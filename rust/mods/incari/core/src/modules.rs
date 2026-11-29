@@ -264,6 +264,8 @@ pub fn all() -> Vec<Module> {
         short_items(),
         weather_changer(),
         fullbright(),
+        clear_fog(),
+        motion_blur(),
         custom_sky(),
         block_outline(),
         hit_color(),
@@ -922,6 +924,35 @@ fn fullbright() -> Module {
     )
 }
 
+fn clear_fog() -> Module {
+    module!(
+        "clearfog",
+        "Clear Fog",
+        "No fog in water, lava and powder snow, as clear-water packs do.",
+        Category::Visual
+    )
+    .setting(s::bool("water", "Water", true).described("See as far underwater as on land."))
+    .setting(s::bool("lava", "Lava", true).described("See through lava instead of an orange wall."))
+    .setting(
+        s::bool("powder-snow", "Powder snow", true)
+            .described("See out of powder snow while stuck in it."),
+    )
+}
+
+fn motion_blur() -> Module {
+    module!(
+        "motionblur",
+        "Motion Blur",
+        "Blurs the world as you turn and move. Costs some frame rate.",
+        Category::Visual
+    )
+    .setting(
+        s::int("strength", "Strength", 10, 90, 50)
+            .formatted(percent)
+            .described("How much of the last frame stays on screen: more is a longer trail."),
+    )
+}
+
 fn custom_sky() -> Module {
     module!(
         "customsky",
@@ -1395,7 +1426,7 @@ mod tests {
 
     #[test]
     fn has_every_java_module() {
-        assert_eq!(all().len(), 36, "Features.all registers 36");
+        assert_eq!(all().len(), 38, "Features.all registers 38");
         let theme = all().into_iter().find(|m| m.id == "theme").unwrap();
         assert!(theme.always_on);
         let fps = all().into_iter().find(|m| m.id == "fpsdisplay").unwrap();

@@ -1,0 +1,44 @@
+# Incari's Motion Blur (features/motionblur) for the Rust build (ADR 0068, 0069). Hooks by name
+# only (native-hooks.json). Its settings are the client's (rust/mods/incari), shown in the module
+# menu. The frame's picture is the renderer's (horizon-client-render), which can't reach the game:
+# the game's frame hook hands the strength to `runtime.rs`, a public module of the renderer's
+# `gfx::native_render`, and the hand_drawn hook blurs the frame (`gpu.rs`).
+[mod]
+id = "incari_motionblur"
+version = "0.1.0"
+priority = 100
+
+[[module]]
+id = "runtime"
+file = "crates/horizon-client-render/src/gfx/native_render.rs"
+name = "incari_motionblur"
+source = "runtime.rs"
+visibility = "pub"
+
+[[module]]
+id = "gpu"
+file = "crates/horizon-client-render/src/gfx/native_render.rs"
+name = "incari_motionblur_gpu"
+source = "gpu.rs"
+
+[[injection]]
+id = "frame"
+hook = "frame"
+hook_version = 1
+kind = "HEAD"
+helper = "frame.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[injection]]
+# hand_drawn: after the world (with its world post pass) and the first-person hand, before entity
+# outlines, post effects, screen effects and the HUD; only on frames that draw the world.
+id = "hand"
+hook = "hand_drawn"
+hook_version = 1
+kind = "HEAD"
+helper = "hand.rs"
+bindings = [
+  { name = "hand", ty = "&mut crate::gfx::native_render::HandDrawn<'_>", value = "&mut *hand" },
+]

@@ -7,6 +7,8 @@ pub mod incari_armorpotionview;
 pub mod incari_blockoutline;
 #[path = "mods/clearchat/runtime.rs"]
 pub mod incari_clearchat;
+#[path = "mods/clearfog/runtime.rs"]
+pub mod incari_clearfog;
 #[path = "mods/cooldownindicator/runtime.rs"]
 pub mod incari_cooldownindicator;
 #[path = "mods/coordinates/runtime.rs"]
@@ -43,6 +45,8 @@ pub mod incari_lowfire;
 pub mod incari_lowshield;
 #[path = "mods/minimap/runtime.rs"]
 pub mod incari_minimap;
+#[path = "mods/motionblur/runtime.rs"]
+pub mod incari_motionblur;
 #[path = "mods/nohurtcam/runtime.rs"]
 pub mod incari_nohurtcam;
 #[path = "mods/norender/runtime.rs"]

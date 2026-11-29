@@ -158,6 +158,12 @@ public interface Game {
         public void showPackSkies(float brightness) {}
 
         @Override
+        public void clearFog(boolean water, boolean lava, boolean powderSnow) {}
+
+        @Override
+        public void motionBlur(float strength) {}
+
+        @Override
         public void overrideHitColor(int rgb, int strength) {}
 
         @Override
@@ -331,6 +337,20 @@ public interface Game {
      * stronger. Held until changed.
      */
     void overrideBrightness(float level);
+
+    /**
+     * Lifts the fog in water, lava and powder snow (each when true) out to the render distance, as
+     * the resource packs that clear it do, on this client only. Blindness and darkness keep theirs.
+     * All false gives the game's own back. Held until changed.
+     */
+    void clearFog(boolean water, boolean lava, boolean powderSnow);
+
+    /**
+     * Blurs what moves on screen by mixing each frame of the world with the ones before it, on this
+     * client only: {@code strength} is the share of the last frame kept at 60 frames a second, from
+     * 0 (off: the game's own picture) to 0.95. The HUD and menus stay sharp. Held until changed.
+     */
+    void motionBlur(float strength);
 
     /**
      * Draws the custom skies the resource packs bring (OptiFine's {@code optifine/sky/world0}), in

@@ -12,6 +12,7 @@ Rust build has it (ADR 0068, 0069): its settings and HUD are the Rust client's o
 | [Armor & Potion View](armorpotionview/README.md) | HUD | Armor durability and active effects | Ported |
 | [Block Outline](blockoutline/README.md) | Visual | Your own block outline colour and width | Ported |
 | [Clear Chat](clearchat/README.md) | HUD | No dark box behind chat | Ported |
+| [Clear Fog](clearfog/README.md) | Visual | No fog in water, lava and powder snow | Ported |
 | [Cooldown Indicator](cooldownindicator/README.md) | Combat | Attack cooldown as a bar, ring or percentage | Ported |
 | [Coordinates](coordinates/README.md) | HUD | Position, facing, biome, other-dimension spot | Ported |
 | [CPS](cps/README.md) | HUD | Clicks per second | Ported |
@@ -30,6 +31,7 @@ Rust build has it (ADR 0068, 0069): its settings and HUD are the Rust client's o
 | [Low Fire](lowfire/README.md) | Visual | Fire overlay drawn lower | Ported |
 | [Low Shield](lowshield/README.md) | Visual | Shield drawn lower | Ported |
 | [Minimap](minimap/README.md) | HUD | Live map, world map, remembered exploration | Ported |
+| [Motion Blur](motionblur/README.md) | Visual | The world blurred as you turn and move | Ported |
 | [No Hurt Cam](nohurtcam/README.md) | Visual | No camera tilt when hurt | Ported |
 | [No Render](norender/README.md) | Visual | Hide items on the ground, XP orbs, particles | Ported |
 | [Old Textures](oldtextures/README.md) | Visual | Programmer Art on and off | Ported |
