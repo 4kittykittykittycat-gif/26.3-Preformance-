@@ -21,6 +21,7 @@ import incari.features.keystrokes.Keystrokes;
 import incari.features.lowfire.LowFire;
 import incari.features.lowshield.LowShield;
 import incari.features.minimap.Minimap;
+import incari.features.motionblur.MotionBlurModule;
 import incari.features.nohurtcam.NoHurtCam;
 import incari.features.norender.NoRenderModule;
 import incari.features.oldanimations.OldAnimations;
@@ -74,6 +75,7 @@ final class Features {
                 new ShortItems(),
                 new WeatherChanger(),
                 new Fullbright(),
+                new MotionBlurModule(),
                 new CustomSky(),
                 new BlockOutline(),
                 new HitColor(),

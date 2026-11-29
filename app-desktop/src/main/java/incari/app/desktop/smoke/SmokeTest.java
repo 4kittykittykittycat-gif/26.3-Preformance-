@@ -1119,6 +1119,29 @@ public final class SmokeTest {
             crosshair.setEnabled(false);
             return null;
         });
+
+        // Motion Blur: a smear while turning, sharp when still.
+        incari.framework.Module blur = module(system, "motionblur");
+        onGameThread(() -> {
+            blur.setEnabled(true);
+            return null;
+        });
+        injector().focus();
+        sleep(Duration.ofMillis(300));
+        // The blur shows only in frames that turn: the shot is taken while the mouse still moves.
+        for (int i = 0; i < 12; i++) {
+            injector().look(40, 0);
+            sleep(Duration.ofMillis(8));
+            if (i == 6) {
+                screenshot("visual-motionblur-turning");
+            }
+        }
+        sleep(Duration.ofMillis(800));
+        screenshot("visual-motionblur-still");
+        onGameThread(() -> {
+            blur.setEnabled(false);
+            return null;
+        });
         sleep(Duration.ofMillis(500));
         system.flush();
     }

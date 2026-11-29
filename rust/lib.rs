@@ -43,6 +43,8 @@ pub mod incari_lowfire;
 pub mod incari_lowshield;
 #[path = "mods/minimap/runtime.rs"]
 pub mod incari_minimap;
+#[path = "mods/motionblur/runtime.rs"]
+pub mod incari_motionblur;
 #[path = "mods/nohurtcam/runtime.rs"]
 pub mod incari_nohurtcam;
 #[path = "mods/norender/runtime.rs"]

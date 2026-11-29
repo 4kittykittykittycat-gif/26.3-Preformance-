@@ -264,6 +264,7 @@ pub fn all() -> Vec<Module> {
         short_items(),
         weather_changer(),
         fullbright(),
+        motion_blur(),
         custom_sky(),
         block_outline(),
         hit_color(),
@@ -922,6 +923,20 @@ fn fullbright() -> Module {
     )
 }
 
+fn motion_blur() -> Module {
+    module!(
+        "motionblur",
+        "Motion Blur",
+        "Blurs the world as you turn and move. Costs some frame rate.",
+        Category::Visual
+    )
+    .setting(
+        s::int("strength", "Strength", 10, 100, 50)
+            .formatted(percent)
+            .described("How long the smear is: at 100% it covers the whole movement of a frame at 60 fps."),
+    )
+}
+
 fn custom_sky() -> Module {
     module!(
         "customsky",
@@ -1395,7 +1410,7 @@ mod tests {
 
     #[test]
     fn has_every_java_module() {
-        assert_eq!(all().len(), 36, "Features.all registers 36");
+        assert_eq!(all().len(), 37, "Features.all registers 37");
         let theme = all().into_iter().find(|m| m.id == "theme").unwrap();
         assert!(theme.always_on);
         let fps = all().into_iter().find(|m| m.id == "fpsdisplay").unwrap();

@@ -308,6 +308,11 @@ final class ModuleGame implements Game {
     }
 
     @Override
+    public void motionBlur(float strength) {
+        incari.client.render.MotionBlur.strength(strength);
+    }
+
+    @Override
     public void showPackSkies(float brightness) {
         ModuleSkyLayers.show(brightness);
     }

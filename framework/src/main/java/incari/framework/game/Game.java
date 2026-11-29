@@ -158,6 +158,9 @@ public interface Game {
         public void showPackSkies(float brightness) {}
 
         @Override
+        public void motionBlur(float strength) {}
+
+        @Override
         public void overrideHitColor(int rgb, int strength) {}
 
         @Override
@@ -331,6 +334,13 @@ public interface Game {
      * stronger. Held until changed.
      */
     void overrideBrightness(float level);
+
+    /**
+     * Blurs the world along the way it moves on screen as the player turns and moves, on this client
+     * only: {@code strength} is the share of a sixtieth of a second's movement smeared, from 0 (off:
+     * the game's own picture) to 1. The hand, HUD and menus stay sharp. Held until changed.
+     */
+    void motionBlur(float strength);
 
     /**
      * Draws the custom skies the resource packs bring (OptiFine's {@code optifine/sky/world0}), in
