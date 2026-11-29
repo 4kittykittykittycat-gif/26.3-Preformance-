@@ -6,16 +6,16 @@ import incari.framework.event.Events;
 import incari.framework.setting.IntSetting;
 
 /**
- * Motion Blur: each frame of the world is mixed with the ones before it ({@code Game.motionBlur}),
- * so turning and moving leave a trail. The HUD stays sharp. It costs a full-screen pass a frame, so
- * it's off until the player turns it on.
+ * Motion Blur: the world smeared along the way it moves on screen as the player turns and moves
+ * ({@code Game.motionBlur}). The hand and the HUD stay sharp. It costs a full-screen pass a frame,
+ * so it's off until the player turns it on.
  */
 public final class MotionBlurModule extends Module {
 
     final IntSetting strength = settings()
-            .integer("strength", "Strength", 10, 90, 50)
+            .integer("strength", "Strength", 10, 100, 50)
             .formattedAs(percent -> percent + "%")
-            .describedAs("How much of the last frame stays on screen: more is a longer trail.");
+            .describedAs("How long the smear is: at 100% it covers the whole movement of a frame at 60 fps.");
 
     /** Motion Blur, off until the player turns it on. */
     public MotionBlurModule() {

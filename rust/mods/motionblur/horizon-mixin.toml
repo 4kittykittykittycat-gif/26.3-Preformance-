@@ -2,7 +2,7 @@
 # only (native-hooks.json). Its settings are the client's (rust/mods/incari), shown in the module
 # menu. The frame's picture is the renderer's (horizon-client-render), which can't reach the game:
 # the game's frame hook hands the strength to `runtime.rs`, a public module of the renderer's
-# `gfx::native_render`, and the hand_drawn hook blurs the frame (`gpu.rs`).
+# `gfx::native_render`, and the world_drawn hook smears the world by its depth (`gpu.rs`).
 [mod]
 id = "incari_motionblur"
 version = "0.1.0"
@@ -32,13 +32,47 @@ bindings = [
 ]
 
 [[injection]]
-# hand_drawn: after the world (with its world post pass) and the first-person hand, before entity
-# outlines, post effects, screen effects and the HUD; only on frames that draw the world.
-id = "hand"
-hook = "hand_drawn"
+# render_needs: the world pass keeps its depth while the blur is on.
+id = "needs"
+hook = "render_needs"
 hook_version = 1
 kind = "HEAD"
-helper = "hand.rs"
+helper = "needs.rs"
 bindings = [
-  { name = "hand", ty = "&mut crate::gfx::native_render::HandDrawn<'_>", value = "&mut *hand" },
+  { name = "needs", ty = "&mut crate::gfx::native_render::RenderNeeds", value = "&mut *needs" },
+]
+
+[[injection]]
+# world_drawn: after the world and its post pass (TAA, resolution scale), before the first-person
+# hand, entity outlines, post effects, camera overlays and the HUD; not on the title screen.
+id = "world"
+hook = "world_drawn"
+hook_version = 1
+kind = "HEAD"
+helper = "world.rs"
+bindings = [
+  { name = "world", ty = "&mut crate::gfx::native_render::WorldDrawn<'_>", value = "&mut *world" },
+]
+
+[[injection]]
+id = "tick"
+hook = "tick"
+hook_version = 1
+kind = "HEAD"
+helper = "tick.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+]
+
+[[injection]]
+# camera_pose: the frame's camera placed, `partial` ticks past the last tick (the player's
+# interpolation, Camera.getCameraEntityPartialTicks). Not on the title screen.
+id = "camera"
+hook = "camera_pose"
+hook_version = 1
+kind = "HEAD"
+helper = "camera.rs"
+bindings = [
+  { name = "game", ty = "&crate::game::Game<'_>", value = "self" },
+  { name = "partial", ty = "f32", value = "partial" },
 ]

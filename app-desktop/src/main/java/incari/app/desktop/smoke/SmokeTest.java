@@ -1165,11 +1165,14 @@ public final class SmokeTest {
         });
         injector().focus();
         sleep(Duration.ofMillis(300));
-        for (int i = 0; i < 8; i++) {
-            injector().look(60, 0);
-            sleep(Duration.ofMillis(16));
+        // The blur shows only in frames that turn: the shot is taken while the mouse still moves.
+        for (int i = 0; i < 12; i++) {
+            injector().look(40, 0);
+            sleep(Duration.ofMillis(8));
+            if (i == 6) {
+                screenshot("visual-motionblur-turning");
+            }
         }
-        screenshot("visual-motionblur-turning");
         sleep(Duration.ofMillis(800));
         screenshot("visual-motionblur-still");
         onGameThread(() -> {

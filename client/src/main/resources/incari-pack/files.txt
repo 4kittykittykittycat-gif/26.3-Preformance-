@@ -11,3 +11,4 @@ assets/incari/font/poppins.ttf
 assets/incari/font/jetbrains_mono.ttf
 assets/incari/font/badge.json
 assets/incari/textures/font/badge.png
+assets/incari/shaders/post/motion_blur.fsh = assets/incari/shaders/post/motion_blur.frag

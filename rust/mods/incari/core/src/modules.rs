@@ -947,9 +947,9 @@ fn motion_blur() -> Module {
         Category::Visual
     )
     .setting(
-        s::int("strength", "Strength", 10, 90, 50)
+        s::int("strength", "Strength", 10, 100, 50)
             .formatted(percent)
-            .described("How much of the last frame stays on screen: more is a longer trail."),
+            .described("How long the smear is: at 100% it covers the whole movement of a frame at 60 fps."),
     )
 }
 

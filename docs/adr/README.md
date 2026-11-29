@@ -94,4 +94,4 @@ when you make a decision someone would otherwise have to rediscover.
 | [0073](0073-combat-prediction-not-automation.md) | Combat modules predict; they never play for the player |
 | [0074](0074-no-mojang-services-in-the-browser.md) | The browser build never calls Mojang's services on its own |
 | [0075](0075-network-latency-in-the-browser.md) | Server messages reach the game within a frame in the browser |
-| [0076](0076-clear-fog-and-motion-blur-without-shaders.md) | Clear Fog and Motion Blur without shaders of Incari's own |
+| [0076](0076-clear-fog-and-motion-blur-without-shaders.md) | Clear Fog from the fog's values; Motion Blur as Incari's first own shader |

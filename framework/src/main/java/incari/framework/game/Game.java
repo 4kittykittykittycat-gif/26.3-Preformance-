@@ -346,9 +346,9 @@ public interface Game {
     void clearFog(boolean water, boolean lava, boolean powderSnow);
 
     /**
-     * Blurs what moves on screen by mixing each frame of the world with the ones before it, on this
-     * client only: {@code strength} is the share of the last frame kept at 60 frames a second, from
-     * 0 (off: the game's own picture) to 0.95. The HUD and menus stay sharp. Held until changed.
+     * Blurs the world along the way it moves on screen as the player turns and moves, on this client
+     * only: {@code strength} is the share of a sixtieth of a second's movement smeared, from 0 (off:
+     * the game's own picture) to 1. The hand, HUD and menus stay sharp. Held until changed.
      */
     void motionBlur(float strength);
 
