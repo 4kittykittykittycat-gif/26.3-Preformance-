@@ -158,9 +158,6 @@ public interface Game {
         public void showPackSkies(float brightness) {}
 
         @Override
-        public void clearFog(boolean water, boolean lava, boolean powderSnow) {}
-
-        @Override
         public void motionBlur(float strength) {}
 
         @Override
@@ -337,13 +334,6 @@ public interface Game {
      * stronger. Held until changed.
      */
     void overrideBrightness(float level);
-
-    /**
-     * Lifts the fog in water, lava and powder snow (each when true) out to the render distance, as
-     * the resource packs that clear it do, on this client only. Blindness and darkness keep theirs.
-     * All false gives the game's own back. Held until changed.
-     */
-    void clearFog(boolean water, boolean lava, boolean powderSnow);
 
     /**
      * Blurs the world along the way it moves on screen as the player turns and moves, on this client

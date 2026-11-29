@@ -308,11 +308,6 @@ final class ModuleGame implements Game {
     }
 
     @Override
-    public void clearFog(boolean water, boolean lava, boolean powderSnow) {
-        ModuleEffects.clearFog(water, lava, powderSnow);
-    }
-
-    @Override
     public void motionBlur(float strength) {
         incari.client.render.MotionBlur.strength(strength);
     }

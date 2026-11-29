@@ -11,11 +11,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
-import net.minecraft.client.renderer.fog.FogData;
-import net.minecraft.client.renderer.fog.environment.FogEnvironment;
-import net.minecraft.client.renderer.fog.environment.LavaFogEnvironment;
-import net.minecraft.client.renderer.fog.environment.PowderedSnowFogEnvironment;
-import net.minecraft.client.renderer.fog.environment.WaterFogEnvironment;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.ReloadableTexture;
@@ -37,8 +32,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The personal effects modules hold (ADR 0061): the block outline's color, width and fill (Block
  * Outline), the hurt tint (Hit Color), the enchantment glint's color (Enchant Glint), and particles
- * on what the player hit and where it died (Hit &amp; Kill Effects), and the fog Clear Fog lifts. All
- * on this client only.
+ * on what the player hit and where it died (Hit &amp; Kill Effects). All on this client only.
  *
  * <p>Render and game thread (one thread in Incari's builds). The outline's hooks run each frame:
  * while no module holds the outline they're a field read.
@@ -78,41 +72,7 @@ public final class ModuleEffects {
     private static float lastHeight = 1.8F;
     private static boolean hadTarget;
 
-    private static boolean clearWater;
-    private static boolean clearLava;
-    private static boolean clearSnow;
-
     private ModuleEffects() {}
-
-    // ---------------------------------------------------------------------------------------------
-    // Clear Fog
-    // ---------------------------------------------------------------------------------------------
-
-    /** {@code Game.clearFog}'s. */
-    static void clearFog(boolean water, boolean lava, boolean powderSnow) {
-        clearWater = water;
-        clearLava = lava;
-        clearSnow = powderSnow;
-    }
-
-    /**
-     * Hook ({@code FogRenderer.setupFog}, after the environment set the fog): water's, lava's and
-     * powder snow's fog lifted to the render distance when Clear Fog holds them. Packs that clear
-     * fog do it in their shaders, which the browser build can't run (ADR 0007); this is the same
-     * look from the fog's values. Blindness and darkness are left alone. Once a frame; no
-     * allocation.
-     */
-    public static void fog(FogEnvironment environment, FogData fog, float renderDistance) {
-        boolean clear = (clearWater && environment instanceof WaterFogEnvironment)
-                || (clearLava && environment instanceof LavaFogEnvironment)
-                || (clearSnow && environment instanceof PowderedSnowFogEnvironment);
-        if (clear) {
-            fog.environmentalStart = renderDistance;
-            fog.environmentalEnd = renderDistance;
-            fog.skyEnd = renderDistance;
-            fog.cloudEnd = renderDistance;
-        }
-    }
 
     // ---------------------------------------------------------------------------------------------
     // Fullbright

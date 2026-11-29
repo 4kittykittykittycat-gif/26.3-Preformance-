@@ -7,8 +7,6 @@ pub mod incari_armorpotionview;
 pub mod incari_blockoutline;
 #[path = "mods/clearchat/runtime.rs"]
 pub mod incari_clearchat;
-#[path = "mods/clearfog/runtime.rs"]
-pub mod incari_clearfog;
 #[path = "mods/cooldownindicator/runtime.rs"]
 pub mod incari_cooldownindicator;
 #[path = "mods/coordinates/runtime.rs"]

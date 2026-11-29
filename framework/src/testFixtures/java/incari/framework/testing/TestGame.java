@@ -417,13 +417,6 @@ public final class TestGame implements KeyInput, Game {
     /** The brightness a module last asked for ({@link Game#overrideBrightness}): 0 for the game's. */
     public float brightness;
 
-    /** The fogs a module last asked to clear ({@link Game#clearFog}). */
-    public boolean clearWaterFog;
-
-    public boolean clearLavaFog;
-
-    public boolean clearSnowFog;
-
     /** The motion blur a module last asked for ({@link Game#motionBlur}): 0 for none. */
     public float motionBlur;
 
@@ -478,13 +471,6 @@ public final class TestGame implements KeyInput, Game {
     @Override
     public void overrideBrightness(float level) {
         brightness = level;
-    }
-
-    @Override
-    public void clearFog(boolean water, boolean lava, boolean powderSnow) {
-        clearWaterFog = water;
-        clearLavaFog = lava;
-        clearSnowFog = powderSnow;
     }
 
     @Override

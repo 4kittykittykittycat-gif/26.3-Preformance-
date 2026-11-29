@@ -3,7 +3,6 @@ package incari.client.modules;
 import incari.features.armorpotionview.ArmorPotionView;
 import incari.features.blockoutline.BlockOutline;
 import incari.features.clearchat.ClearChat;
-import incari.features.clearfog.ClearFog;
 import incari.features.cooldownindicator.CooldownIndicator;
 import incari.features.coordinates.Coordinates;
 import incari.features.cps.Cps;
@@ -76,7 +75,6 @@ final class Features {
                 new ShortItems(),
                 new WeatherChanger(),
                 new Fullbright(),
-                new ClearFog(),
                 new MotionBlurModule(),
                 new CustomSky(),
                 new BlockOutline(),

@@ -34,7 +34,6 @@ colours from Theme's settings.
 | [`armorpotionview`](mods/armorpotionview/) | [Armor & Potion View](../features/armorpotionview/README.md) | hud | Neutral effects count as harmful; effects the game hides are listed, in Horizon's order; unbreakable items show durability |
 | [`blockoutline`](mods/blockoutline/) | [Block Outline](../features/blockoutline/README.md) | block highlight, visuals | Fill; widths past 4; the game's own colour under High Contrast |
 | [`clearchat`](mods/clearchat/) | [Clear Chat](../features/clearchat/README.md) | frame | Holds the chat box clear itself, not the game's slider, so moving Text Background Opacity doesn't turn it off |
-| [`clearfog`](mods/clearfog/) | [Clear Fog](../features/clearfog/README.md) | render fog | Lifted a block past the render distance, not to it (Horizon keeps a frame's fog only while its end is past its start) |
 | [`cooldownindicator`](mods/cooldownindicator/) | [Cooldown Indicator](../features/cooldownindicator/README.md) | hud | Holding the game's Attack Indicator off (turn it off in Options) |
 | [`coordinates`](mods/coordinates/) | [Coordinates](../features/coordinates/README.md) | hud | Biome |
 | [`cosmetics`](mods/cosmetics/) | Cosmetics (ADR 0061) | player look\*, mob layer, name tag\*, tab list name\*, chat message\*, frame, tick, key | Preview drawn by the client, not the game's renderer; others' trails only in view; wheel key fixed to G |

@@ -1120,44 +1120,7 @@ public final class SmokeTest {
             return null;
         });
 
-        // Clear Fog: under water, the fog out at the render distance, then the game's back.
-        injector().mouseButton(3, false);
-        serverCommands(
-                "item replace entity @p weapon.mainhand with air",
-                "execute at @p run fill ~-6 ~-1 ~-6 ~6 ~4 ~6 water",
-                "execute as @p at @s run tp @s ~ ~ ~ 180 10");
-        waitUntil(
-                Duration.ofSeconds(10),
-                () -> onGameThread(() -> minecraft.gameRenderer.gameRenderState()
-                                .levelRenderState
-                                .cameraRenderState
-                                .fogData
-                                .environmentalEnd
-                        < 100));
-        float waterFog = onGameThread(() ->
-                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalEnd);
-        screenshot("visual-clearfog-game");
-        incari.framework.Module clearFog = module(system, "clearfog");
-        onGameThread(() -> {
-            clearFog.setEnabled(true);
-            return null;
-        });
-        sleep(Duration.ofMillis(500));
-        float clearedFog = onGameThread(() ->
-                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalEnd);
-        screenshot("visual-clearfog-on");
-        report.check("clear fog lifts the water's fog", clearedFog > waterFog + 16, waterFog + " -> " + clearedFog);
-        onGameThread(() -> {
-            clearFog.setEnabled(false);
-            return null;
-        });
-        sleep(Duration.ofMillis(500));
-        float backFog = onGameThread(() ->
-                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalEnd);
-        report.check("clear fog gives the water's fog back", backFog < clearedFog, String.valueOf(backFog));
-        serverCommands("execute at @p run fill ~-6 ~-1 ~-6 ~6 ~4 ~6 air replace water");
-
-        // Motion Blur: a trail while turning.
+        // Motion Blur: a smear while turning, sharp when still.
         incari.framework.Module blur = module(system, "motionblur");
         onGameThread(() -> {
             blur.setEnabled(true);
