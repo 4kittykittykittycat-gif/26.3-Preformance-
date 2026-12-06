@@ -95,3 +95,4 @@ when you make a decision someone would otherwise have to rediscover.
 | [0074](0074-no-mojang-services-in-the-browser.md) | The browser build never calls Mojang's services on its own |
 | [0075](0075-network-latency-in-the-browser.md) | Server messages reach the game within a frame in the browser |
 | [0076](0076-motion-blur-incaris-own-shader.md) | Motion Blur, Incari's first shader of its own |
+| [0077](0077-teavm-0-17.md) | TeaVM 0.17.0 |
