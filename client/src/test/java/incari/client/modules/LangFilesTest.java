@@ -132,6 +132,10 @@ class LangFilesTest {
             }
         }
         Lang.install(text -> text);
+        // The cosmetics' names, translated where the Wardrobe shows them (Lang.tr(cosmetic.name())).
+        for (incari.online.Cosmetic cosmetic : incari.online.Catalog.all()) {
+            keys.add(cosmetic.name());
+        }
         for (String source : SOURCES) {
             Path dir = ROOT.resolve(source);
             if (!Files.isDirectory(dir)) {

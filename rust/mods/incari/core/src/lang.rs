@@ -154,6 +154,23 @@ fn fill_into(out: &mut String, template: &str, args: &[&dyn Display]) {
     out.push_str(&template[start..]);
 }
 
+/// The text of Horizon's own Edit Profile screen (the fork's `title/profile_screen.rs`), which
+/// looks it up in the game's language by its English: listed here so the lang files keep it
+/// (`lang_keys.rs`, `LangFilesTest`).
+pub const HORIZON_PROFILE_SCREEN: &[&str] = &[
+    "Edit Profile",                                // lang
+    "Username",                                    // lang
+    "Skin",                                        // lang
+    "Imported Skin",                               // lang
+    "Arms: Slim",                                  // lang
+    "Arms: Classic",                               // lang
+    "Remove Cape",                                 // lang
+    "Import Cape...",                              // lang
+    "Import Skin...",                              // lang
+    "Pictures are imported in the browser build.", // lang
+    "Could not save the profile: %s",              // lang
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;

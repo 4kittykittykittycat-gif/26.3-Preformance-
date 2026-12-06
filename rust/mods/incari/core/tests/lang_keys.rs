@@ -41,6 +41,10 @@ fn declared(keys: &mut BTreeSet<String>) {
             keys.insert(b.label.into());
         }
     }
+    // The cosmetics' names, translated where the Wardrobe shows them.
+    for c in incari_core::cosmetics::catalog::all() {
+        keys.insert(c.name.into());
+    }
 }
 
 /// The string literal at the start of `text` (after spaces), unescaped.

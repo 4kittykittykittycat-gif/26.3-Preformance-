@@ -134,7 +134,7 @@ impl Screen for ModuleList {
             };
             cx.prefs.dirty = true;
         }
-        let profile = cx.modules.active_profile().to_owned();
+        let profile = crate::framework::profiles::shown_name(cx.modules.active_profile());
         if ui::entry(
             cx.p,
             cx.ui,

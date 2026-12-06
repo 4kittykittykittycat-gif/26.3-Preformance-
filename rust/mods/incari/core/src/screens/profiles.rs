@@ -35,7 +35,9 @@ impl Screen for Profiles {
             false,
             |cx, rows| {
                 for (i, n) in names.iter().enumerate() {
-                    let Some(r) = rows.row(cx, n, "", &[CONTROL_WIDTH, SMALL_BUTTON_WIDTH]) else {
+                    let shown = crate::framework::profiles::shown_name(n);
+                    let Some(r) = rows.row(cx, &shown, "", &[CONTROL_WIDTH, SMALL_BUTTON_WIDTH])
+                    else {
                         continue;
                     };
                     let chosen = *n == active;
