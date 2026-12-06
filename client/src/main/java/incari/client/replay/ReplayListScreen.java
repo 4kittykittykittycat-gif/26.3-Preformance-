@@ -1,11 +1,13 @@
 package incari.client.replay;
 
+import incari.client.modules.TextEntryScreen;
 import incari.client.platform.ClientPlatform;
 import incari.client.ui.ControlList;
 import incari.client.ui.ListScreen;
 import incari.client.ui.Theme;
 import incari.client.ui.Ui;
 import incari.features.replay.ReplayTimes;
+import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayHeader;
 import incari.platform.api.PlatformShell;
 import java.io.IOException;
@@ -34,7 +36,7 @@ public final class ReplayListScreen extends ListScreen {
 
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", Locale.ROOT);
     private static final DateTimeFormatter SHORT = DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ROOT);
-    private static final int BUTTON = 44;
+    private static final int BUTTON = 40;
 
     private long revision;
     private List<ReplayFiles.Saved> saved = List.of();
@@ -78,11 +80,14 @@ public final class ReplayListScreen extends ListScreen {
         int protocol = SharedConstants.getProtocolVersion();
         for (ReplayFiles.Saved replay : saved) {
             ReplayHeader header = replay.header();
-            String name = header != null
-                    ? header.title() + ", "
-                            + SHORT.format(
-                                    Instant.ofEpochMilli(header.startedAt()).atZone(ZoneId.systemDefault()))
-                    : ReplayFiles.title(replay.file());
+            String given = replay.extras().name();
+            String name = !given.isEmpty()
+                    ? given
+                    : header != null
+                            ? header.title() + ", "
+                                    + SHORT.format(Instant.ofEpochMilli(header.startedAt())
+                                            .atZone(ZoneId.systemDefault()))
+                            : ReplayFiles.title(replay.file());
             Button watch = Ui.button(Component.literal("Watch"), BUTTON, () -> watch(replay));
             String why = "";
             if (header == null) {
@@ -101,8 +106,10 @@ public final class ReplayListScreen extends ListScreen {
                     BUTTON,
                     () -> shell.openPath(replay.file().toAbsolutePath().toString()));
             download.setTooltip(Tooltip.create(Component.literal("Downloads the replay file, to keep or share.")));
+            Button rename = Ui.button(Component.literal("Rename"), BUTTON, () -> rename(replay, given));
             Button delete = Ui.button(Component.literal("Delete"), BUTTON, () -> confirmDelete(replay, name));
-            rows.add(list.row(Component.literal(name), describe(replay), List.of(watch, download, delete), () -> {}));
+            rows.add(list.row(
+                    Component.literal(name), describe(replay), List.of(watch, download, rename, delete), () -> {}));
         }
         return rows;
     }
@@ -115,7 +122,30 @@ public final class ReplayListScreen extends ListScreen {
         }
         String when = WHEN.format(Instant.ofEpochMilli(header.startedAt()).atZone(ZoneId.systemDefault()));
         String length = header.finished() ? ReplayTimes.format(header.lengthMillis()) : "unfinished";
-        return when + ", " + length + ", " + size + ". " + header.player() + " in " + header.gameVersion() + ".";
+        ReplayExtras extras = replay.extras();
+        String more = "";
+        if (!extras.markers().isEmpty()) {
+            more += " " + extras.markers().size() + (extras.markers().size() == 1 ? " marker." : " markers.");
+        }
+        if (!extras.path().places().isEmpty()) {
+            more += " A camera path of " + extras.path().places().size() + " keyframes.";
+        }
+        String title = extras.name().isEmpty() ? "" : header.title() + ", ";
+        return title + when + ", " + length + ", " + size + ". " + header.player() + " in " + header.gameVersion() + "."
+                + more;
+    }
+
+    private void rename(ReplayFiles.Saved replay, String given) {
+        minecraft.gui.setScreen(new TextEntryScreen(
+                this, "Rename the replay", "A name to find it by. Empty: its world or server's.", given, name -> {
+                    try {
+                        ReplayFiles.rename(replay.file(), name);
+                    } catch (IOException e) {
+                        problem = "Couldn't rename it: " + e.getMessage();
+                    }
+                    saved = ReplayFiles.list(minecraft);
+                    revision++;
+                }));
     }
 
     private boolean inWorld() {

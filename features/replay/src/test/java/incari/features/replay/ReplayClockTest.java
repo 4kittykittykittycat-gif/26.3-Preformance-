@@ -84,12 +84,12 @@ class ReplayClockTest {
     @Test
     void speedsStepThroughTheList() {
         assertThat(clock.faster()).isEqualTo(2);
-        clock.setSpeed(4);
-        assertThat(clock.faster()).isEqualTo(4);
+        clock.setSpeed(8);
+        assertThat(clock.faster()).isEqualTo(8);
         clock.setSpeed(0.25F);
         assertThat(clock.slower()).isEqualTo(0.25F);
         clock.setSpeed(9);
-        assertThat(clock.speed()).isEqualTo(4);
+        assertThat(clock.speed()).isEqualTo(8);
     }
 
     @Test
@@ -100,5 +100,28 @@ class ReplayClockTest {
         assertThat(ReplayTimes.speed(0.25F)).isEqualTo("0.25x");
         assertThat(ReplayTimes.speed(0.5F)).isEqualTo("0.5x");
         assertThat(ReplayTimes.speed(4)).isEqualTo("4x");
+    }
+
+    @Test
+    void aCameraPathDrivesTheTimeAndRealTimeWaits() {
+        ReplayClock clock = new ReplayClock();
+        clock.start(60_000);
+        clock.drive(5_000, 2);
+        assertThat(clock.driving()).isTrue();
+        assertThat(clock.rate()).isEqualTo(2);
+        assertThat(clock.advance(1_000)).isEqualTo(5_000);
+        clock.heard(5_000);
+        clock.drive(3_000, 0);
+        assertThat(clock.position()).as("never back").isEqualTo(5_000);
+        assertThat(clock.rate()).isZero();
+        clock.stopDriving();
+        assertThat(clock.rate()).isEqualTo(clock.speed());
+        assertThat(clock.advance(1_000)).isEqualTo(6_000);
+    }
+
+    @Test
+    void speedsGoUpTo8x() {
+        assertThat(ReplayClock.step(4, true)).isEqualTo(8);
+        assertThat(ReplayClock.step(8, true)).isEqualTo(8);
     }
 }

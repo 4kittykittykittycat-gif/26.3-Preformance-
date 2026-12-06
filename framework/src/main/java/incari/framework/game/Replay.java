@@ -102,7 +102,7 @@ public interface Replay {
     /** Pauses or plays. */
     void setPaused(boolean paused);
 
-    /** Plays at {@code speed} times the recorded pace, from 0.25 to 4 (clamped). */
+    /** Plays at {@code speed} times the recorded pace, from 0.25 to 8 (clamped). */
     void setSpeed(float speed);
 
     /** Jumps to {@code millis} from the start. Back is a replay from the start, caught up fast. */
@@ -111,6 +111,76 @@ public interface Replay {
     /** Opens the list of saved replays over whatever's shown. */
     void openReplays();
 
-    /** Opens the timeline over the replay being watched: play, pause, jump, speed. */
+    /**
+     * Opens the timeline over the replay being watched: play, pause, jump, speed, its markers and
+     * its camera path.
+     */
     void openTimeline();
+
+    /** Adds a marker where the recording or the replay being watched is now. */
+    default void mark() {}
+
+    /** How many markers the replay being watched has. */
+    default int markers() {
+        return 0;
+    }
+
+    /** Where its {@code index}th marker is, in milliseconds. */
+    default long markerAt(int index) {
+        return 0;
+    }
+
+    /** Opens the list of the replay's players: watch one, or hide them. */
+    default void openPlayers() {}
+
+    /** Rolls the camera by {@code degrees}, clockwise; 0 levels it again. */
+    default void roll(float degrees) {}
+
+    /** Whether the world is lit as by day while watching (ambient lighting). */
+    default boolean lit() {
+        return false;
+    }
+
+    default void setLit(boolean lit) {}
+
+    /** Whether the camera path is drawn in the world. */
+    default boolean pathShown() {
+        return false;
+    }
+
+    default void setPathShown(boolean shown) {}
+
+    /** Whether the camera path curves through its keyframes (else goes straight between them). */
+    default boolean smoothPath() {
+        return true;
+    }
+
+    default void setSmoothPath(boolean smooth) {}
+
+    /**
+     * Adds a camera keyframe where the camera is, at the path's cursor; the cursor then moves on,
+     * so one press per spot lays a path.
+     */
+    default void addCameraKeyframe() {}
+
+    /** Adds a time keyframe at the path's cursor: the replay's moment now. */
+    default void addTimeKeyframe() {}
+
+    /** Whether the camera path is playing. */
+    default boolean playingPath() {
+        return false;
+    }
+
+    /** Plays the camera path from its start, or stops it. */
+    default void playPath(boolean play) {}
+
+    /** Where the path playing is, or its cursor, in milliseconds of the path's own time. */
+    default long pathPosition() {
+        return 0;
+    }
+
+    /** How long the camera path is. */
+    default long pathLength() {
+        return 0;
+    }
 }

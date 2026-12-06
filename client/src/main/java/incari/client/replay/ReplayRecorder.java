@@ -2,6 +2,7 @@ package incari.client.replay;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Pair;
+import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayHeader;
 import incari.features.replay.format.ReplayPhase;
 import incari.features.replay.format.ReplayWriter;
@@ -145,6 +146,9 @@ final class ReplayRecorder {
     private final long start = Util.getMillis();
     private final UUID cameraId = UUID.randomUUID();
     private boolean finished;
+
+    /** The markers the player added while recording, written after the packets at the end. */
+    private final ReplayExtras markers = new ReplayExtras();
 
     /** The play protocol as the connection last had it, to write the player's own packets in. */
     private volatile @Nullable ProtocolInfo<?> play;
@@ -491,7 +495,16 @@ final class ReplayRecorder {
         info.codec().encode(out, (Packet<? super T>) packet);
     }
 
-    /** Ends the recording: the file gets its length. Any thread. */
+    /** Adds a marker where the recording is now; says where. Game thread. */
+    synchronized long mark() {
+        long at = millis();
+        if (!finished) {
+            markers.mark(new ReplayExtras.Marker(at, ""));
+        }
+        return at;
+    }
+
+    /** Ends the recording: the file gets its length, and its markers. Any thread. */
     synchronized void finish() {
         if (finished) {
             return;
@@ -500,6 +513,11 @@ final class ReplayRecorder {
         long length = millis();
         try {
             writer.finish(length);
+            if (!markers.isEmpty()) {
+                try (RandomAccessFile random = new RandomAccessFile(file.toFile(), "rw")) {
+                    markers.write(random);
+                }
+            }
             LOGGER.info("Saved a replay of {} s to {}", length / 1000, file.getFileName());
         } catch (IOException e) {
             LOGGER.warn("Couldn't finish the replay {}", file, e);

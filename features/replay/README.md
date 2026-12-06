@@ -3,34 +3,78 @@
 Records what you play and lets you watch it again from any angle, as the Replay Mod does
 (ADR 0078). While it's on, each world you join is recorded from the moment you're in until you
 leave, and a red "REC" shows in the corner. Watch from **Replays** on the title screen or the pause
-menu: you fly around as a spectator, through walls. Left-click a player to see what they saw, and
-sneak to come back out.
+menu: you fly around as a spectator, through walls. Click a player (left or right) to see what they
+saw, and sneak to come back out.
+
+## While watching
+
+| Key | Does |
+| --- | --- |
+| P | Play or pause. The pause menu pauses too |
+| Left, Right | Jump back or forward (10 s, a setting) |
+| Up, Down | Faster or slower: 0.25x, 0.5x, 1x, 2x, 4x, 8x |
+| R | The timeline: click or drag to jump, markers, the camera path |
+| M | A marker here (while recording too) |
+| B | The players: watch from one, hide one, hide all |
+| J, L, K | Roll the camera clockwise, counterclockwise, level it |
+| Z | Light: caves and nights lit as by day |
+| I | A camera keyframe where you are; the path's cursor moves on 3 s |
+| U | A time keyframe: the path shows this moment of the replay there |
+| Enter | Play the camera path, or stop it |
+| H | Show or hide the path as a red line in the world |
+| O | Path between keyframes: curved or straight |
+
+Every key is a setting. The game's own L (advancements) and P (social) do nothing while watching.
+
+## Markers
+
+Press M at a moment worth finding. They show as yellow ticks on the timeline. In the timeline
+screen: right-click one to jump to it, double-click to name it, click and Delete to remove it.
+
+## Camera paths
+
+A path is camera keyframes (where the camera is, its look and roll) and time keyframes (which
+moment of the replay shows), on the path's own clock, as the Replay Mod's.
+
+1. Fly to the first spot. Press U, then I: the replay's moment and the camera, at 0:00.
+2. Let the replay play (or jump), fly to the next spot, press U and I again: at 0:03.
+3. Press Enter. The camera flies the path while the replay plays from moment to moment.
+
+Without time keyframes the replay just plays on while the camera flies. Two time keyframes at the
+same moment hold the replay still (a frozen moment to fly around). The replay only plays forward: a
+path whose time keyframes go back won't play. Starting a path behind the replay's moment jumps back
+first, behind a loading screen.
+
+In the timeline screen's path track: click to move the cursor, then **+ Camera** or **+ Time**;
+drag a keyframe to move it, right-click to go to it, Delete to remove it, **Clear** for all.
+
+## Other
+
+- **Rename** in the list gives a replay a name (and renames its file to match).
+- Hidden players, markers, names and the path are kept in the replay file, after its packets, so
+  they go with it when shared.
+- Files are `replays/<date> <world>.ireplay` in the game folder. A recording cut off (the game
+  closed) still plays up to a few seconds before the end. A replay plays only in the game version
+  that recorded it.
+- Not in a replay: your own footsteps and attack sounds, block-breaking cracks, and server
+  resource packs. Nothing about your health, inventory or screens is recorded.
+- Not here (the Replay Mod has them): rendering a path to a video, spectator keyframes, thumbnails,
+  quick mode, undo, and saved keyframe presets.
 
 | Setting | Kind | Default |
 | --- | --- | --- |
 | Record servers | on/off | On: servers, Via servers, LAN and shared worlds |
 | Record singleplayer | on/off | Off |
 | Jump by (seconds) | 1-60 | 10 |
-| Play/pause key | key | K |
-| Back key, Forward key | key | Left, Right |
-| Faster key, Slower key | key | Up, Down: 0.25x, 0.5x, 1x, 2x, 4x |
-| Timeline key | key | B: a bar to click or drag to jump, and buttons |
-| Saved replays | button | Opens the list: watch, save (download) or delete |
+| Keys | key | As above |
+| Saved replays | button | Opens the list: watch, save (download), rename or delete |
 
 | HUD element | Shows |
 | --- | --- |
 | Recording light | "REC 1:23" while recording |
-| Timeline | Time, length, speed and a progress bar while watching |
-
-- Files are `replays/<date> <world>.ireplay` in the game folder. A recording cut off (the game
-  closed) still plays up to a few seconds before the end. A replay plays only in the game version
-  that recorded it.
-- Paused, or with the pause menu open, the world stands still and the camera still flies. Jumping
-  back plays the replay again from the start, quickly, behind a loading screen.
-- Not in a replay: your own footsteps and attack sounds, block-breaking cracks, and server
-  resource packs. Nothing about your health, inventory or screens is recorded.
+| Timeline | Time, length, speed, markers and a progress bar while watching |
 
 ```sh
 ./gradlew :features:replay:check
-./gradlew :app-desktop:smokeReplay   # records singleplayer, watches it back
+./gradlew :app-desktop:smokeReplay   # records singleplayer, watches it, lays and plays a path
 ```

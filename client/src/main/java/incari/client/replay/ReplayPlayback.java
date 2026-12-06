@@ -3,7 +3,10 @@ package incari.client.replay;
 import incari.client.net.PlatformEventLoopGroupHolder;
 import incari.client.net.PlatformSocketChannel;
 import incari.features.replay.ReplayClock;
+import incari.features.replay.format.BoundedInputStream;
 import incari.features.replay.format.ReplayException;
+import incari.features.replay.format.ReplayExtras;
+import incari.features.replay.format.ReplayPhase;
 import incari.features.replay.format.ReplayReader;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
@@ -11,6 +14,7 @@ import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelPipeline;
 import java.io.BufferedInputStream;
 import java.io.IOException;
+import java.io.RandomAccessFile;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.SharedConstants;
@@ -22,6 +26,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.LevelLoadTracker;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.login.ServerboundHelloPacket;
 import net.minecraft.util.Util;
@@ -43,6 +49,9 @@ final class ReplayPlayback {
     /** What a tick hands over while catching up to a jump, at most: the game takes it in pieces. */
     private static final int CATCH_UP_BYTES = 2 * 1024 * 1024;
 
+    /** The longest a jump back's world loading holds the time, in milliseconds. */
+    private static final long MOST_HOLD = 3_000;
+
     /** At most this much real time counts as passing in one tick, so a stall doesn't skip ahead. */
     private static final long LONGEST_TICK = 250;
 
@@ -55,6 +64,12 @@ final class ReplayPlayback {
     private boolean ranOut;
     private boolean broken;
     private long lastMillis = Util.getMillis();
+
+    /** Whether this is a jump back's replay, caught up to a moment: held there while the world loads. */
+    private boolean jumpedBack;
+
+    /** Held no later than this. */
+    private long holdUntil;
 
     /** Where the camera goes once a jump back has caught up: where it was. */
     private double @Nullable [] cameraBack;
@@ -85,7 +100,13 @@ final class ReplayPlayback {
      */
     static ReplayPlayback open(Minecraft minecraft, Path file, ReplayClock clock, long from, double @Nullable [] camera)
             throws IOException {
-        ReplayReader reader = new ReplayReader(new BufferedInputStream(Files.newInputStream(file), 64 * 1024));
+        long bodyEnd;
+        try (RandomAccessFile random = new RandomAccessFile(file.toFile(), "r")) {
+            bodyEnd = ReplayExtras.bodyEnd(random);
+        }
+        // Its packets only: never its trailer (markers, path), even in a file cut off mid-way.
+        ReplayReader reader = new ReplayReader(
+                new BufferedInputStream(new BoundedInputStream(Files.newInputStream(file), bodyEnd), 64 * 1024));
         int protocol = SharedConstants.getProtocolVersion();
         if (reader.header().protocol() != protocol) {
             String made = reader.header().gameVersion();
@@ -129,6 +150,8 @@ final class ReplayPlayback {
         clock.knowLength(reader.header().lengthMillis());
         ReplayPlayback playback = new ReplayPlayback(file, clock, reader, link, connection);
         playback.cameraBack = camera;
+        playback.jumpedBack = from > 0;
+        playback.holdUntil = Util.getMillis() + MOST_HOLD;
         return playback;
     }
 
@@ -159,8 +182,22 @@ final class ReplayPlayback {
             // As the game does for a join's connection until there's a world to tick it with.
             connection.tick();
         }
-        // The pause menu pauses the replay too.
-        boolean menu = minecraft.gui.screen() instanceof PauseScreen;
+        // Keys the Replay module uses that the game would act on too: L (advancements), P (players).
+        while (minecraft.options.keyAdvancements.consumeClick()) {
+            // Swallowed: rolls the camera here.
+        }
+        while (minecraft.options.keySocialInteractions.consumeClick()) {
+            // Swallowed: plays and pauses here.
+        }
+        // The pause menu pauses the replay too. So does loading the world after a jump back (its
+        // packets up to the moment jumped to are all in), so that moment is there to see; not
+        // for long, in case the world waits on packets after it.
+        boolean loading = minecraft.gui.screen() instanceof LevelLoadingScreen
+                && jumpedBack
+                && minecraft.level != null
+                && !clock.seeking()
+                && now < holdUntil;
+        boolean menu = minecraft.gui.screen() instanceof PauseScreen || loading;
         long due = clock.advance(menu ? 0 : elapsed);
         handOver(due);
         follow(minecraft, menu);
@@ -196,6 +233,12 @@ final class ReplayPlayback {
                 heard = due;
                 break;
             }
+            if (!switchedTo(reader.phase())) {
+                // A live server waits for the client to switch phases before it sends the next
+                // phase's packets: the game takes them in only then (it adds the bundler after it
+                // reads what's waiting). So the next phase waits for the next tick.
+                break;
+            }
             link.add(reader.buffer(), reader.length());
             holding = false;
             heard = reader.time();
@@ -209,6 +252,20 @@ final class ReplayPlayback {
         }
     }
 
+    /** Whether the game reads packets of {@code phase} now. */
+    private boolean switchedTo(ReplayPhase phase) {
+        PacketListener listener = connection.getPacketListener();
+        if (listener == null) {
+            return phase == ReplayPhase.LOGIN;
+        }
+        ConnectionProtocol protocol = listener.protocol();
+        return switch (phase) {
+            case LOGIN -> protocol == ConnectionProtocol.LOGIN;
+            case CONFIGURATION -> protocol == ConnectionProtocol.CONFIGURATION;
+            case PLAY -> protocol == ConnectionProtocol.PLAY;
+        };
+    }
+
     /** The world ticks as the clock runs; the camera keeps its own pace. */
     private void follow(Minecraft minecraft, boolean menu) {
         ClientLevel level = minecraft.level;
@@ -216,14 +273,15 @@ final class ReplayPlayback {
         if (level == null || player == null) {
             return;
         }
-        boolean frozen = clock.paused() || menu;
+        // A camera path holding the time still freezes the world as a pause does.
+        boolean frozen = clock.paused() || menu || clock.rate() <= 0;
         TickRateManager rates = level.tickRateManager();
         if (rates.isFrozen() != frozen) {
             rates.setFrozen(frozen);
         }
         // The game never ticks faster than 20 a second: faster replays just hand packets over sooner.
-        float scale = frozen ? 1 : Math.min(1, clock.speed());
-        float rate = 20 * Math.min(1, clock.speed());
+        float scale = frozen ? 1 : Math.min(1, clock.rate());
+        float rate = frozen ? 20 : 20 * Math.max(0.05F, Math.min(1, clock.rate()));
         if (rates.tickrate() != rate) {
             rates.setTickRate(rate);
         }
@@ -274,13 +332,20 @@ final class ReplayPlayback {
             minecraft.setCameraEntity(player);
             camera = player;
         }
+        // Left-click as the game's spectators do, right-click as the Replay Mod does.
+        boolean clicked = false;
         while (minecraft.options.keyAttack.consumeClick()) {
-            if (minecraft.gui.screen() == null
-                    && camera == player
-                    && minecraft.hitResult instanceof EntityHitResult hit) {
-                minecraft.setCameraEntity(hit.getEntity());
-                camera = hit.getEntity();
-            }
+            clicked = true;
+        }
+        while (minecraft.options.keyUse.consumeClick()) {
+            clicked = true;
+        }
+        if (clicked
+                && minecraft.gui.screen() == null
+                && camera == player
+                && !Replays.INSTANCE.playingPath()
+                && minecraft.hitResult instanceof EntityHitResult hit) {
+            minecraft.setCameraEntity(hit.getEntity());
         }
     }
 

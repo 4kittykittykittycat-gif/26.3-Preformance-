@@ -9,7 +9,7 @@ package incari.features.replay;
 public final class ReplayClock {
 
     /** The speeds Faster and Slower step through. */
-    static final float[] SPEEDS = {0.25F, 0.5F, 1, 2, 4};
+    static final float[] SPEEDS = {0.25F, 0.5F, 1, 2, 4, 8};
 
     private double position;
     private float speed = 1;
@@ -19,6 +19,10 @@ public final class ReplayClock {
     private long target = -1;
     /** How far packets have been played. */
     private long heard;
+    /** Whether a camera path sets the time ({@link #drive}), not the real clock. */
+    private boolean driving;
+    /** How fast a camera path moves the time now: replay milliseconds a real one. */
+    private float drivenRate;
 
     /**
      * Starts at the beginning, playing at the current speed.
@@ -26,6 +30,7 @@ public final class ReplayClock {
      * @param lengthMillis the replay's length, 0 if not known yet
      */
     public void start(long lengthMillis) {
+        driving = false;
         position = 0;
         heard = 0;
         target = -1;
@@ -69,6 +74,39 @@ public final class ReplayClock {
     /** Plays at {@code speed}, held to the slowest and fastest of {@link #SPEEDS}. */
     public void setSpeed(float speed) {
         this.speed = Math.max(SPEEDS[0], Math.min(SPEEDS[SPEEDS.length - 1], speed));
+    }
+
+    /**
+     * How fast the world moves now: the speed, or while a camera path sets the time, its rate (0
+     * where the path holds the time still).
+     */
+    public float rate() {
+        return driving ? drivenRate : speed;
+    }
+
+    /**
+     * A camera path sets the time to {@code millis}, moving at {@code rate}. Time doesn't go back:
+     * an earlier {@code millis} than what's been played is taken as that. Real time no longer
+     * moves it until {@link #stopDriving}.
+     */
+    public void drive(long millis, float rate) {
+        driving = true;
+        drivenRate = Math.max(0, rate);
+        paused = false;
+        long to = Math.max(heard, length > 0 ? Math.min(length, millis) : millis);
+        if (target < 0) {
+            position = Math.max(position, (double) to);
+        }
+    }
+
+    /** Real time moves it again, at its speed. */
+    public void stopDriving() {
+        driving = false;
+    }
+
+    /** Whether a camera path sets the time. */
+    public boolean driving() {
+        return driving;
     }
 
     /** The next speed up from the current one. */
@@ -131,7 +169,7 @@ public final class ReplayClock {
      * at or before it should be played now.
      */
     public long advance(long realMillis) {
-        if (target < 0 && !paused) {
+        if (target < 0 && !paused && !driving) {
             position += Math.max(0, realMillis) * (double) speed;
             if (length > 0 && position >= length) {
                 position = length;

@@ -278,6 +278,10 @@ public final class SmokeTest {
         takeControl();
         java.util.UUID recorded = onGameThread(() -> player().getUUID());
         walk();
+        onGameThread(() -> {
+            replay.mark();
+            return null;
+        });
         jump();
         look();
         holdKey(26, 'w', Duration.ofSeconds(2));
@@ -334,6 +338,11 @@ public final class SmokeTest {
         long later = onGameThread(replay::position);
         report.check("replay: time runs", later - start >= 1_000, start + " -> " + later + " ms");
         screenshot("replay-watching");
+        report.check(
+                "replay: the marker made while recording is there",
+                onGameThread(replay::markers) == 1,
+                onGameThread(replay::markers) + " markers");
+        replayPath(replay);
 
         onGameThread(() -> {
             replay.setPaused(true);
@@ -353,16 +362,25 @@ public final class SmokeTest {
             return null;
         });
         boolean forward = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::seeking));
-        report.check("replay: jumps forward", forward && onGameThread(replay::position) >= pausedAt + 2_000, "");
+        // At most the end: where its last packet is.
+        long wanted = Math.min(pausedAt + 2_000, onGameThread(replay::length) - 100);
+        report.check(
+                "replay: jumps forward",
+                forward && onGameThread(replay::position) >= wanted,
+                onGameThread(replay::position) + " ms, wanted " + wanted);
 
         onGameThread(() -> {
             replay.seek(500);
             return null;
         });
+        sleep(Duration.ofMillis(700));
         boolean back = waitUntil(
                 Duration.ofMinutes(2), () -> !onGameThread(replay::seeking) && inWorld() && player().tickCount > 20);
         long afterBack = onGameThread(replay::position);
-        report.check("replay: jumps back", back && afterBack < pausedAt, afterBack + " ms");
+        report.check(
+                "replay: jumps back",
+                back && afterBack < pausedAt,
+                afterBack + " ms" + (back ? "" : ", " + stateDescription()));
         boolean seenAgain =
                 waitUntil(Duration.ofSeconds(10), () -> onGameThread(() -> level().getPlayerByUUID(recorded) != null));
         report.check("replay: the recording player after the jump back", seenAgain, "");
@@ -378,6 +396,122 @@ public final class SmokeTest {
         report.check("replay: leaving goes to the replay list", list, stateDescription());
         report.check("replay: watching ends", !onGameThread(replay::watching), "");
         screenshot("replay-list");
+    }
+
+    /** Replay's camera path, roll, players and timeline: a path laid by keyframes, then played. */
+    private void replayPath(incari.framework.game.Replay replay) {
+        Vec3 from = onGameThread(() -> {
+            player().snapTo(player().getX(), player().getY() + 4, player().getZ(), 0, 30);
+            return player().getEyePosition();
+        });
+        sleep(Duration.ofMillis(200));
+        onGameThread(() -> {
+            replay.addCameraKeyframe();
+            replay.addTimeKeyframe();
+            player().snapTo(player().getX() + 12, player().getY() + 3, player().getZ() + 6, 90, 20);
+            return null;
+        });
+        sleep(Duration.ofMillis(200));
+        onGameThread(() -> {
+            replay.addCameraKeyframe();
+            player().snapTo(player().getX() + 12, player().getY() + 3, player().getZ() + 6, 120, 20);
+            return null;
+        });
+        sleep(Duration.ofMillis(200));
+        Vec3 to = onGameThread(() -> {
+            replay.addCameraKeyframe();
+            replay.setPathShown(true);
+            // Back near the start, to see the path drawn from there.
+            player().snapTo(from.x - 3, from.y - 1.62, from.z - 6, 20, 15);
+            return new Vec3(from.x + 24, from.y + 6, from.z + 12);
+        });
+        report.check(
+                "replay: camera keyframes lay a path",
+                onGameThread(replay::pathLength) == 6_000,
+                onGameThread(replay::pathLength) + " ms");
+        sleep(Duration.ofMillis(300));
+        screenshot("replay-path-shown");
+        onGameThread(() -> {
+            replay.openTimeline();
+            return null;
+        });
+        sleep(Duration.ofMillis(500));
+        screenshot("replay-editor");
+        long t0 = System.nanoTime();
+        onGameThread(() -> {
+            minecraft.gui.setScreen(null);
+            replay.playPath(true);
+            return null;
+        });
+        long t1 = System.nanoTime();
+        // The path starts with a jump back, which leaves the world and joins again: the game drops
+        // what it was asked meanwhile. Asked after that.
+        sleep(Duration.ofMillis(700));
+        // The time keyframe is behind the replay now: the path starts with a jump back to it.
+        String[] last = {""};
+        boolean playing = waitUntil(
+                Duration.ofSeconds(30),
+                () -> onGameThread(() -> {
+                    String now = "screen "
+                            + (minecraft.gui.screen() == null
+                                    ? "none"
+                                    : minecraft.gui.screen().getClass().getSimpleName())
+                            + " playing " + replay.playingPath() + " seeking " + replay.seeking() + " at "
+                            + replay.pathPosition() / 1000;
+                    if (!last[0].contains(now)) {
+                        last[0] += " | " + now;
+                    }
+                    return minecraft.gui.screen() == null
+                            && replay.playingPath()
+                            && !replay.seeking()
+                            && replay.pathPosition() > 1_000;
+                }));
+        // Where the camera is, and where on the path, at once.
+        double[] seen = onGameThread(() -> {
+            Vec3 camera = minecraft.gameRenderer.mainCamera().position();
+            return new double[] {camera.x, camera.y, camera.z, replay.pathPosition()};
+        });
+        screenshot("replay-path-playing");
+        Vec3 middle = new Vec3(seen[0], seen[1], seen[2]);
+        double along =
+                middle.subtract(from).dot(to.subtract(from)) / to.subtract(from).lengthSqr();
+        report.check(
+                "replay: the camera moves along the path",
+                playing && along > 0.05 && along < 0.95,
+                String.format(java.util.Locale.ROOT, "%.0f%% of the way at %.1f s", along * 100, seen[3] / 1000)
+                        + (playing
+                                ? ""
+                                : ", " + stateDescription() + ", play took " + (t1 - t0) / 1_000_000 + " ms, last "
+                                        + last[0]));
+        boolean done = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::playingPath));
+        double off = onGameThread(() -> player().getEyePosition().distanceTo(to));
+        report.check(
+                "replay: the path ends at its last keyframe",
+                done && off < 0.5,
+                String.format(java.util.Locale.ROOT, "%.2f blocks off", off));
+        onGameThread(() -> {
+            replay.roll(25);
+            replay.setLit(true);
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        screenshot("replay-rolled-lit");
+        onGameThread(() -> {
+            replay.roll(0);
+            replay.setLit(false);
+            replay.openPlayers();
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        String players = onGameThread(() -> minecraft.gui.screen() == null
+                ? "none"
+                : minecraft.gui.screen().getClass().getSimpleName());
+        report.check("replay: the player list opens", players.equals("ReplayPlayersScreen"), players);
+        screenshot("replay-players");
+        onGameThread(() -> {
+            minecraft.gui.setScreen(null);
+            return null;
+        });
     }
 
     private static java.util.Set<Path> replayFiles(Path folder) throws java.io.IOException {

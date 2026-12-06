@@ -111,4 +111,105 @@ public final class TestReplay implements Replay {
     public void openTimeline() {
         timelinesOpened++;
     }
+
+    /** Markers added ({@link #mark}), at the position then. */
+    public final java.util.List<Long> marks = new java.util.ArrayList<>();
+
+    /** How many times the player list was opened. */
+    public int playersOpened;
+
+    /** The camera's roll, in degrees. */
+    public float roll;
+
+    /** Ambient lighting. */
+    public boolean lit;
+
+    /** Whether the path is drawn. */
+    public boolean pathShown;
+
+    /** Whether the path curves. */
+    public boolean smoothPath = true;
+
+    /** Camera and time keyframes added. */
+    public int cameraKeyframes;
+
+    public int timeKeyframes;
+
+    /** Whether the path plays. */
+    public boolean playingPath;
+
+    @Override
+    public void mark() {
+        marks.add(watching ? position : recordedMillis);
+    }
+
+    @Override
+    public int markers() {
+        return marks.size();
+    }
+
+    @Override
+    public long markerAt(int index) {
+        return marks.get(index);
+    }
+
+    @Override
+    public void openPlayers() {
+        playersOpened++;
+    }
+
+    @Override
+    public void roll(float degrees) {
+        roll = degrees == 0 ? 0 : roll + degrees;
+    }
+
+    @Override
+    public boolean lit() {
+        return lit;
+    }
+
+    @Override
+    public void setLit(boolean lit) {
+        this.lit = lit;
+    }
+
+    @Override
+    public boolean pathShown() {
+        return pathShown;
+    }
+
+    @Override
+    public void setPathShown(boolean shown) {
+        pathShown = shown;
+    }
+
+    @Override
+    public boolean smoothPath() {
+        return smoothPath;
+    }
+
+    @Override
+    public void setSmoothPath(boolean smooth) {
+        smoothPath = smooth;
+    }
+
+    @Override
+    public void addCameraKeyframe() {
+        cameraKeyframes++;
+    }
+
+    @Override
+    public void addTimeKeyframe() {
+        timeKeyframes++;
+    }
+
+    @Override
+    public boolean playingPath() {
+        return playingPath;
+    }
+
+    @Override
+    public void playPath(boolean play) {
+        playingPath = play;
+    }
 }

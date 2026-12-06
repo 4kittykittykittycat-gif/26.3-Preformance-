@@ -45,9 +45,9 @@ class ReplayModuleTest {
         replay.length = 120_000;
         replay.position = 30_000;
 
-        press(ReplayModule.KEY_K);
+        press(ReplayModule.KEY_P);
         assertThat(replay.paused).isTrue();
-        press(ReplayModule.KEY_K);
+        press(ReplayModule.KEY_P);
         assertThat(replay.paused).isFalse();
 
         press(ReplayModule.RIGHT);
@@ -62,16 +62,63 @@ class ReplayModuleTest {
         press(ReplayModule.DOWN);
         assertThat(replay.speed).isEqualTo(0.5F);
 
-        press(ReplayModule.KEY_B);
+        press(ReplayModule.KEY_R);
         assertThat(replay.timelinesOpened).isEqualTo(1);
+    }
+
+    @Test
+    void theReplayModsKeysMarkLightRollAndLayAPath() {
+        module.setEnabled(true);
+        replay.watching = true;
+        replay.position = 12_000;
+
+        press(ReplayModule.KEY_M);
+        assertThat(replay.marks).containsExactly(12_000L);
+        press(ReplayModule.KEY_B);
+        assertThat(replay.playersOpened).isEqualTo(1);
+        press(ReplayModule.KEY_Z);
+        assertThat(replay.lit).isTrue();
+
+        game.hold(Key.keyboard(ReplayModule.KEY_J), true);
+        game.ticks(3);
+        game.hold(Key.keyboard(ReplayModule.KEY_J), false);
+        assertThat(replay.roll).isGreaterThan(0);
+        press(ReplayModule.KEY_K);
+        assertThat(replay.roll).isZero();
+
+        press(ReplayModule.KEY_I);
+        press(ReplayModule.KEY_U);
+        assertThat(replay.cameraKeyframes).isEqualTo(1);
+        assertThat(replay.timeKeyframes).isEqualTo(1);
+        press(ReplayModule.KEY_H);
+        assertThat(replay.pathShown).isTrue();
+        press(ReplayModule.KEY_O);
+        assertThat(replay.smoothPath).isFalse();
+        press(ReplayModule.ENTER);
+        assertThat(replay.playingPath).isTrue();
+        press(ReplayModule.ENTER);
+        assertThat(replay.playingPath).isFalse();
+    }
+
+    @Test
+    void markersCanBeAddedWhileRecording() {
+        module.setEnabled(true);
+        replay.recording = true;
+        replay.recordedMillis = 5_000;
+        press(ReplayModule.KEY_M);
+        assertThat(replay.marks).containsExactly(5_000L);
     }
 
     @Test
     void theKeysDoNothingOutsideAReplay() {
         module.setEnabled(true);
-        press(ReplayModule.KEY_K);
+        press(ReplayModule.KEY_P);
         press(ReplayModule.RIGHT);
-        press(ReplayModule.KEY_B);
+        press(ReplayModule.KEY_R);
+        press(ReplayModule.KEY_M);
+        press(ReplayModule.KEY_I);
+        assertThat(replay.marks).isEmpty();
+        assertThat(replay.cameraKeyframes).isZero();
         assertThat(replay.paused).isFalse();
         assertThat(replay.position).isZero();
         assertThat(replay.timelinesOpened).isZero();

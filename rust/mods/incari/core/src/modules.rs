@@ -1273,7 +1273,7 @@ fn replay() -> Module {
             .described("How far the back and forward keys jump while watching."),
     )
     .setting(
-        s::key("pause", "Play/pause key", Key::Keyboard(14))
+        s::key("pause", "Play/pause key", Key::Keyboard(19))
             .described("Pauses or plays the replay you're watching."),
     )
     .setting(
@@ -1286,15 +1286,62 @@ fn replay() -> Module {
     )
     .setting(
         s::key("faster", "Faster key", Key::Keyboard(82))
-            .described("Plays the replay you're watching faster, up to 4x."),
+            .described("Plays the replay you're watching faster, up to 8x."),
     )
     .setting(
         s::key("slower", "Slower key", Key::Keyboard(81))
             .described("Plays the replay you're watching slower, down to 0.25x."),
     )
     .setting(
-        s::key("timeline", "Timeline key", Key::Keyboard(5))
-            .described("Opens the timeline of the replay you're watching, to jump with the mouse."),
+        s::key("timeline", "Timeline key", Key::Keyboard(21)).described(
+            "Opens the timeline: jump with the mouse, edit markers and the camera path.",
+        ),
+    )
+    .setting(
+        s::key("marker", "Marker key", Key::Keyboard(16)).described(
+            "Marks the moment, while recording or watching, to find it on the timeline.",
+        ),
+    )
+    .setting(
+        s::key("players", "Players key", Key::Keyboard(5))
+            .described("Lists the replay's players: watch from one, or hide them."),
+    )
+    .setting(
+        s::key("roll-right", "Roll clockwise key", Key::Keyboard(13))
+            .described("Tilts the camera clockwise while held."),
+    )
+    .setting(
+        s::key("roll-left", "Roll counterclockwise key", Key::Keyboard(15))
+            .described("Tilts the camera counterclockwise while held."),
+    )
+    .setting(
+        s::key("roll-reset", "Level camera key", Key::Keyboard(14))
+            .described("Levels the camera again."),
+    )
+    .setting(
+        s::key("light", "Light key", Key::Keyboard(29))
+            .described("Lights the replay as by day, caves and nights too."),
+    )
+    .setting(
+        s::key("camera-keyframe", "Camera keyframe key", Key::Keyboard(12)).described(
+            "Adds a camera keyframe where you are; the path's cursor then moves on 3 seconds.",
+        ),
+    )
+    .setting(
+        s::key("time-keyframe", "Time keyframe key", Key::Keyboard(24))
+            .described("Adds a time keyframe: the path shows this moment of the replay there."),
+    )
+    .setting(
+        s::key("play-path", "Play path key", Key::Keyboard(40))
+            .described("Plays the camera path from its start, or stops it."),
+    )
+    .setting(
+        s::key("preview", "Show path key", Key::Keyboard(11))
+            .described("Shows or hides the camera path as a line in the world."),
+    )
+    .setting(
+        s::key("smooth", "Smooth path key", Key::Keyboard(18))
+            .described("Switches the camera path between curves and straight lines."),
     )
     .setting(
         s::action("open", "Saved replays", "Open")

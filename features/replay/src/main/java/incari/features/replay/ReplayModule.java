@@ -2,6 +2,7 @@ package incari.features.replay;
 
 import incari.framework.Category;
 import incari.framework.Module;
+import incari.framework.event.Events;
 import incari.framework.game.Replay;
 import incari.framework.hud.Anchor;
 import incari.framework.hud.HudCanvas;
@@ -22,14 +23,28 @@ import org.jspecify.annotations.Nullable;
  */
 public final class ReplayModule extends Module {
 
-    /** Scancodes (USB HID) of the default keys. */
+    /** Scancodes (USB HID) of the default keys: the Replay Mod's where it has one. */
     static final int KEY_B = 5;
 
+    static final int KEY_H = 11;
+    static final int KEY_I = 12;
+    static final int KEY_J = 13;
     static final int KEY_K = 14;
+    static final int KEY_L = 15;
+    static final int KEY_M = 16;
+    static final int KEY_O = 18;
+    static final int KEY_P = 19;
+    static final int KEY_R = 21;
+    static final int KEY_U = 24;
+    static final int KEY_Z = 29;
+    static final int ENTER = 40;
     static final int RIGHT = 79;
     static final int LEFT = 80;
     static final int DOWN = 81;
     static final int UP = 82;
+
+    /** How far the roll keys turn the camera each tick they're held, in degrees. */
+    static final float ROLL_STEP = 2;
 
     final BooleanSetting servers = settings()
             .bool("servers", "Record servers", true)
@@ -41,7 +56,7 @@ public final class ReplayModule extends Module {
             .integer("skip", "Jump by (seconds)", 1, 60, 10)
             .describedAs("How far the back and forward keys jump while watching.");
     final KeySetting pause = settings()
-            .key("pause", "Play/pause key", Key.keyboard(KEY_K))
+            .key("pause", "Play/pause key", Key.keyboard(KEY_P))
             .describedAs("Pauses or plays the replay you're watching.");
     final KeySetting back = settings()
             .key("back", "Back key", Key.keyboard(LEFT))
@@ -51,13 +66,46 @@ public final class ReplayModule extends Module {
             .describedAs("Jumps forward in the replay you're watching.");
     final KeySetting faster = settings()
             .key("faster", "Faster key", Key.keyboard(UP))
-            .describedAs("Plays the replay you're watching faster, up to 4x.");
+            .describedAs("Plays the replay you're watching faster, up to 8x.");
     final KeySetting slower = settings()
             .key("slower", "Slower key", Key.keyboard(DOWN))
             .describedAs("Plays the replay you're watching slower, down to 0.25x.");
     final KeySetting timeline = settings()
-            .key("timeline", "Timeline key", Key.keyboard(KEY_B))
-            .describedAs("Opens the timeline of the replay you're watching, to jump with the mouse.");
+            .key("timeline", "Timeline key", Key.keyboard(KEY_R))
+            .describedAs("Opens the timeline: jump with the mouse, edit markers and the camera path.");
+    final KeySetting marker = settings()
+            .key("marker", "Marker key", Key.keyboard(KEY_M))
+            .describedAs("Marks the moment, while recording or watching, to find it on the timeline.");
+    final KeySetting players = settings()
+            .key("players", "Players key", Key.keyboard(KEY_B))
+            .describedAs("Lists the replay's players: watch from one, or hide them.");
+    final KeySetting rollRight = settings()
+            .key("roll-right", "Roll clockwise key", Key.keyboard(KEY_J))
+            .describedAs("Tilts the camera clockwise while held.");
+    final KeySetting rollLeft = settings()
+            .key("roll-left", "Roll counterclockwise key", Key.keyboard(KEY_L))
+            .describedAs("Tilts the camera counterclockwise while held.");
+    final KeySetting rollReset = settings()
+            .key("roll-reset", "Level camera key", Key.keyboard(KEY_K))
+            .describedAs("Levels the camera again.");
+    final KeySetting light = settings()
+            .key("light", "Light key", Key.keyboard(KEY_Z))
+            .describedAs("Lights the replay as by day, caves and nights too.");
+    final KeySetting cameraKeyframe = settings()
+            .key("camera-keyframe", "Camera keyframe key", Key.keyboard(KEY_I))
+            .describedAs("Adds a camera keyframe where you are; the path's cursor then moves on 3 seconds.");
+    final KeySetting timeKeyframe = settings()
+            .key("time-keyframe", "Time keyframe key", Key.keyboard(KEY_U))
+            .describedAs("Adds a time keyframe: the path shows this moment of the replay there.");
+    final KeySetting playPath = settings()
+            .key("play-path", "Play path key", Key.keyboard(ENTER))
+            .describedAs("Plays the camera path from its start, or stops it.");
+    final KeySetting preview = settings()
+            .key("preview", "Show path key", Key.keyboard(KEY_H))
+            .describedAs("Shows or hides the camera path as a line in the world.");
+    final KeySetting smooth = settings()
+            .key("smooth", "Smooth path key", Key.keyboard(KEY_O))
+            .describedAs("Switches the camera path between curves and straight lines.");
 
     /** Replay, off until the player turns it on. */
     @SuppressWarnings("this-escape") // Listeners and HUD are registered before the system holds it.
@@ -89,12 +137,22 @@ public final class ReplayModule extends Module {
                 replay.setSpeed(ReplayClock.step(replay.speed(), false));
             }
         });
-        timeline.onPress(() -> {
+        timeline.onPress(() -> whileWatching(Replay::openTimeline));
+        marker.onPress(() -> {
             Replay replay = replay();
-            if (replay.watching()) {
-                replay.openTimeline();
+            if (replay.watching() || replay.recording()) {
+                replay.mark();
             }
         });
+        players.onPress(() -> whileWatching(Replay::openPlayers));
+        rollReset.onPress(() -> whileWatching(replay -> replay.roll(0)));
+        light.onPress(() -> whileWatching(replay -> replay.setLit(!replay.lit())));
+        cameraKeyframe.onPress(() -> whileWatching(Replay::addCameraKeyframe));
+        timeKeyframe.onPress(() -> whileWatching(Replay::addTimeKeyframe));
+        playPath.onPress(() -> whileWatching(replay -> replay.playPath(!replay.playingPath())));
+        preview.onPress(() -> whileWatching(replay -> replay.setPathShown(!replay.pathShown())));
+        smooth.onPress(() -> whileWatching(replay -> replay.setSmoothPath(!replay.smoothPath())));
+        on(Events.TICK, this::rollHeld);
         hud(new RecordingLight());
         hud(new Timeline());
     }
@@ -117,6 +175,23 @@ public final class ReplayModule extends Module {
 
     private Replay replay() {
         return system().game().replay();
+    }
+
+    private void whileWatching(java.util.function.Consumer<Replay> action) {
+        Replay replay = replay();
+        if (replay.watching()) {
+            action.accept(replay);
+        }
+    }
+
+    private void rollHeld() {
+        if (rollRight.isDown() == rollLeft.isDown()) {
+            return;
+        }
+        Replay replay = replay();
+        if (replay.watching()) {
+            replay.roll(rollRight.isDown() ? ROLL_STEP : -ROLL_STEP);
+        }
     }
 
     private void jump(int direction) {
@@ -200,7 +275,7 @@ public final class ReplayModule extends Module {
             long position = sample ? 83_000 : replay.position();
             long length = sample ? 300_000 : replay.length();
             float speed = sample ? 1 : replay.speed();
-            int state = sample ? 0 : replay.seeking() ? 2 : replay.paused() ? 1 : 0;
+            int state = sample ? 0 : replay.playingPath() ? 3 : replay.seeking() ? 2 : replay.paused() ? 1 : 0;
             long second = position / 1000;
             if (second != shownSecond || length != shownLength) {
                 shownSecond = second;
@@ -210,7 +285,7 @@ public final class ReplayModule extends Module {
             if (speed != shownSpeed || state != shownState) {
                 shownSpeed = speed;
                 shownState = state;
-                String status = state == 2 ? "Catching up" : state == 1 ? "Paused" : "";
+                String status = state == 3 ? "Path" : state == 2 ? "Catching up" : state == 1 ? "Paused" : "";
                 right = status.isEmpty() ? ReplayTimes.speed(speed) : status + "  " + ReplayTimes.speed(speed);
             }
             int height = height(canvas);
@@ -222,6 +297,11 @@ public final class ReplayModule extends Module {
             if (length > 0) {
                 int filled = (int) ((WIDTH - 8) * Math.min(1, position / (double) length));
                 canvas.fill(4, barY, filled, BAR, Tone.ACCENT);
+                int markers = sample ? 0 : replay.markers();
+                for (int i = 0; i < markers; i++) {
+                    int x = 4 + (int) ((WIDTH - 9) * Math.min(1, replay.markerAt(i) / (double) length));
+                    canvas.fill(x, barY - 2, 1, BAR + 4, Tone.WARNING);
+                }
             }
         }
     }

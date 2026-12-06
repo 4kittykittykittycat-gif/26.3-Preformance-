@@ -79,7 +79,7 @@ public record ReplayHeader(
     }
 
     /** Names kept short: a server's MOTD-length name shouldn't bloat every file's header. */
-    private static String clip(String text) {
+    static String clip(String text) {
         return text.length() > 200 ? text.substring(0, 200) : text;
     }
 }
