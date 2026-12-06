@@ -1747,6 +1747,12 @@ public final class SmokeTest {
                 return null;
             });
             sleep(Duration.ofSeconds(2));
+            // Cyrillic from Incari's fallback under a smooth font, from the game's sheets under the pixel one.
+            boolean smoothCyrillic = onGameThread(() -> incari.client.ui.SmoothFont.draws('Ж'));
+            report.check(
+                    "font " + font[0] + " Cyrillic",
+                    smoothCyrillic == (font[1] != null),
+                    smoothCyrillic ? "drawn smooth" : "drawn by the game's pixel font");
             for (int[] size : LAYOUT_SIZES) {
                 if (!windowSize(size[0], size[1])) {
                     continue;
