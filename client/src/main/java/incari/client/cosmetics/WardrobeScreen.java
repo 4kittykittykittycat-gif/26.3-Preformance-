@@ -10,6 +10,7 @@ import incari.client.ui.RoundRects;
 import incari.client.ui.ScreenPanels;
 import incari.client.ui.Theme;
 import incari.client.ui.Ui;
+import incari.framework.lang.Lang;
 import incari.framework.online.Online;
 import incari.online.Catalog;
 import incari.online.Cosmetic;
@@ -18,6 +19,7 @@ import incari.online.OnlineService;
 import incari.online.Wardrobe;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
@@ -58,7 +60,6 @@ public final class WardrobeScreen extends Screen {
     private static final int CARD_HEIGHT = 74;
     private static final int GAP = 6;
     private static final int SCROLL_STEP = 24;
-    private static final String[] LETTERS = {"W", "A", "R", "D", "R", "O", "B", "E"};
 
     /** A kind of cosmetic down the left, and Outfits. */
     private enum Tab {
@@ -77,7 +78,7 @@ public final class WardrobeScreen extends Screen {
         }
 
         String label() {
-            return slot == null ? "Outfits" : slot.label();
+            return slot == null ? Lang.tr("Outfits") : Lang.tr(slot.label());
         }
     }
 
@@ -113,8 +114,14 @@ public final class WardrobeScreen extends Screen {
 
     private @Nullable Component notice;
 
+    /** The sidebar's spaced-out mark, a letter each, made with the layout (drawn every frame). */
+    private String[] letters = new String[0];
+
+    /** The Emotes tab's hint, which names the wheel's key: made with the layout, not every frame. */
+    private String emoteHint = "";
+
     public WardrobeScreen(@Nullable Screen parent) {
-        super(Component.literal("Wardrobe"));
+        super(Component.literal(Lang.tr("Wardrobe")));
         this.parent = parent;
     }
 
@@ -137,6 +144,10 @@ public final class WardrobeScreen extends Screen {
         panelY = (height - panelHeight) / 2;
         ScreenPanels.clear(this);
         ScreenPanels.add(this, panelX, panelY, panelWidth, panelHeight);
+        letters = letters(Lang.tr("Wardrobe").toUpperCase(Locale.ROOT));
+        emoteHint = Lang.format(
+                "In a world, hold %s",
+                IncariKeys.EMOTE_WHEEL.getTranslatedKeyMessage().getString());
 
         // The kinds, down the left.
         int x = panelX + 8;
@@ -164,13 +175,13 @@ public final class WardrobeScreen extends Screen {
         preview = player;
         addRenderableWidget(player);
         int belowY = previewTop + previewHeight + 4;
-        Button signInButton = Ui.button(Component.literal("Sign In"), previewWidth, () -> {
+        Button signInButton = Ui.button(Component.literal(Lang.tr("Sign In")), previewWidth, () -> {
             if (minecraft != null) {
                 minecraft.gui.setScreen(new AccountScreen(this));
             }
         });
         signInButton.setPosition(previewX, belowY + 12);
-        signInButton.setTooltip(Ui.tooltip("Sign in so other Incari players can see your cosmetics"));
+        signInButton.setTooltip(Ui.tooltip(Lang.tr("Sign in so other Incari players can see your cosmetics")));
         signIn = signInButton;
         addRenderableWidget(signInButton);
         addRenderableWidget(new OthersSwitch(previewX, panelY + panelHeight - 8 - 14, previewWidth));
@@ -184,18 +195,19 @@ public final class WardrobeScreen extends Screen {
             // A grid too narrow for both side by side puts Save under the name.
             boolean stacked = gridWidth < saveWidth + Theme.GAP + 80;
             int nameWidth = stacked ? gridWidth : gridWidth - saveWidth - Theme.GAP;
-            EditBox name = Ui.textField(font, Component.literal("Outfit name"), nameWidth, 24);
+            EditBox name = Ui.textField(font, Component.literal(Lang.tr("Outfit name")), nameWidth, 24);
             name.setMaxLength(Wardrobe.MAX_OUTFIT_NAME);
-            name.setHint(Component.literal(Ui.fit(font, "Name this outfit", nameWidth - 8)));
+            name.setHint(Component.literal(Ui.fit(font, Lang.tr("Name this outfit"), nameWidth - 8)));
             name.setPosition(gridX, gridY);
             addRenderableWidget(name);
             outfitName = name;
             if (stacked) {
                 gridY += Theme.CONTROL_HEIGHT + Theme.GAP;
             }
-            Button save = Ui.button(Component.literal("Save"), stacked ? gridWidth : saveWidth, this::saveOutfit);
+            Button save =
+                    Ui.button(Component.literal(Lang.tr("Save")), stacked ? gridWidth : saveWidth, this::saveOutfit);
             save.setPosition(stacked ? gridX : gridX + gridWidth - saveWidth, gridY);
-            save.setTooltip(Ui.tooltip("Save what you're wearing as an outfit"));
+            save.setTooltip(Ui.tooltip(Lang.tr("Save what you're wearing as an outfit")));
             addRenderableWidget(save);
             gridY += Theme.CONTROL_HEIGHT + PADDING;
         }
@@ -223,6 +235,17 @@ public final class WardrobeScreen extends Screen {
             addWidget(card);
         }
         layOutCards();
+    }
+
+    /** {@code text} a character each, to draw spaced out. */
+    private static String[] letters(String text) {
+        List<String> each = new ArrayList<>();
+        for (int i = 0; i < text.length(); ) {
+            int end = i + Character.charCount(text.codePointAt(i));
+            each.add(text.substring(i, end));
+            i = end;
+        }
+        return each.toArray(new String[0]);
     }
 
     private String count(Tab each) {
@@ -279,10 +302,10 @@ public final class WardrobeScreen extends Screen {
         EditBox name = outfitName;
         String typed = name == null ? "" : name.getValue();
         if (wardrobe.saveOutfit(typed)) {
-            notice = Component.literal("Outfit saved.");
+            notice = Component.literal(Lang.tr("Outfit saved."));
             rebuildWidgets();
         } else {
-            notice = Component.literal("No room for more outfits. Delete one first.")
+            notice = Component.literal(Lang.tr("No room for more outfits. Delete one first."))
                     .withStyle(style -> style.withColor(Theme.WARNING));
         }
     }
@@ -314,7 +337,7 @@ public final class WardrobeScreen extends Screen {
         // The sidebar's mark, and the lines between the columns.
         Icons.HANGER.draw(graphics, panelX + 10, panelY + 10, 13, Theme.TEXT);
         int letterX = panelX + 28;
-        for (String letter : LETTERS) {
+        for (String letter : letters) {
             graphics.text(font, letter, letterX, panelY + 14, Theme.TEXT, false);
             letterX += font.width(letter) + 2;
         }
@@ -347,7 +370,8 @@ public final class WardrobeScreen extends Screen {
         PlayerPreview player = preview;
         int statusY = player == null ? panelY : player.getBottom() + 4;
         boolean shared = wardrobe.shared();
-        String status = Ui.fit(font, shared ? "Incari players see these" : "Only you see these", previewWidth - 12);
+        String status = Ui.fit(
+                font, shared ? Lang.tr("Incari players see these") : Lang.tr("Only you see these"), previewWidth - 12);
         int statusWidth = font.width(status) + 12;
         int statusX = previewX + (previewWidth - statusWidth) / 2;
         (shared ? Icons.CHECK : Icons.EYE).draw(graphics, statusX, statusY, 9, shared ? Theme.POSITIVE : Theme.MUTED);
@@ -363,7 +387,7 @@ public final class WardrobeScreen extends Screen {
         if (tab == Tab.OUTFITS && cards.size() <= 1) {
             int lineY = gridY + CARD_HEIGHT + 16;
             for (FormattedCharSequence line :
-                    Ui.wrap(font, "Put on what you like, name it above and press Save.", gridWidth, 3)) {
+                    Ui.wrap(font, Lang.tr("Put on what you like, name it above and press Save."), gridWidth, 3)) {
                 graphics.centeredText(font, line, gridX + gridWidth / 2, lineY, Theme.MUTED);
                 lineY += font.lineHeight + 1;
             }
@@ -388,12 +412,10 @@ public final class WardrobeScreen extends Screen {
 
     private String hint() {
         return switch (tab) {
-            case EMOTES ->
-                "In a world, hold "
-                        + IncariKeys.EMOTE_WHEEL.getTranslatedKeyMessage().getString();
-            case NAMETAGS -> "Unless the server colors names";
-            case HATS -> "Hidden under a helmet";
-            case BACK -> "Hidden under an elytra";
+            case EMOTES -> emoteHint;
+            case NAMETAGS -> Lang.tr("Unless the server colors names");
+            case HATS -> Lang.tr("Hidden under a helmet");
+            case BACK -> Lang.tr("Hidden under an elytra");
             default -> "";
         };
     }
@@ -458,8 +480,9 @@ public final class WardrobeScreen extends Screen {
     private final class OthersSwitch extends AbstractButton {
 
         OthersSwitch(int x, int y, int width) {
-            super(x, y, width, 12, Component.literal("Show others' cosmetics"));
-            setTooltip(Ui.tooltip("Off hides other players' capes, hats, wings, trails and emotes. Yours still show."));
+            super(x, y, width, 12, Component.literal(Lang.tr("Show others' cosmetics")));
+            setTooltip(Ui.tooltip(
+                    Lang.tr("Off hides other players' capes, hats, wings, trails and emotes. Yours still show.")));
         }
 
         @Override
@@ -511,12 +534,12 @@ public final class WardrobeScreen extends Screen {
         private static Component label(
                 @Nullable Cosmetic cosmetic, Wardrobe.@Nullable Outfit outfit, Cosmetic.@Nullable Slot slot) {
             if (cosmetic != null) {
-                return Component.literal(cosmetic.name());
+                return Component.literal(Lang.tr(cosmetic.name()));
             }
             if (outfit != null) {
                 return Component.literal(outfit.name());
             }
-            return Component.literal(slot == null ? "Take Off All" : "None");
+            return Component.literal(slot == null ? Lang.tr("Take Off All") : Lang.tr("None"));
         }
 
         /** What the preview wears while the pointer's here. */
@@ -569,7 +592,7 @@ public final class WardrobeScreen extends Screen {
             if (saved != null) {
                 if (trash) {
                     wardrobe.deleteOutfit(saved);
-                    notice = Component.literal("Deleted " + saved.name() + ".");
+                    notice = Component.literal(Lang.format("Deleted %s.", saved.name()));
                     rebuildWidgets();
                 } else {
                     wardrobe.wear(saved.loadout());
@@ -636,7 +659,7 @@ public final class WardrobeScreen extends Screen {
                         graphics, getRight() - 5 - TRASH, getY() + 5, TRASH, hot ? Theme.NEGATIVE : Theme.MUTED);
             }
             if (!owned) {
-                graphics.text(font, "Locked", getX() + 5, getY() + 5, Theme.MUTED, false);
+                graphics.text(font, Lang.tr("Locked"), getX() + 5, getY() + 5, Theme.MUTED, false);
             }
         }
 

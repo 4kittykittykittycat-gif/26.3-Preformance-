@@ -1,5 +1,6 @@
 package incari.features.replay;
 
+import incari.framework.lang.Lang;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -158,11 +159,11 @@ public final class CameraPath {
      */
     public @Nullable String problem() {
         if (places.size() < 2) {
-            return "Add at least two camera keyframes.";
+            return Lang.tr("Add at least two camera keyframes.");
         }
         for (int i = 1; i < times.size(); i++) {
             if (times.get(i).replay() < times.get(i - 1).replay()) {
-                return "Time keyframes go back in the replay: it only plays forward.";
+                return Lang.tr("Time keyframes go back in the replay: it only plays forward.");
             }
         }
         return null;

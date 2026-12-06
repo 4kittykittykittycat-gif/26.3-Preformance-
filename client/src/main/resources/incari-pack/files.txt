@@ -12,3 +12,30 @@ assets/incari/font/jetbrains_mono.ttf
 assets/incari/font/badge.json
 assets/incari/textures/font/badge.png
 assets/incari/shaders/post/motion_blur.fsh = assets/incari/shaders/post/motion_blur.frag
+# Incari's text in other languages (ADR 0079); a regional variant reads its language's file.
+assets/incari/lang/de_de.json
+assets/incari/lang/es_es.json
+assets/incari/lang/fr_fr.json
+assets/incari/lang/it_it.json
+assets/incari/lang/ja_jp.json
+assets/incari/lang/ko_kr.json
+assets/incari/lang/nl_nl.json
+assets/incari/lang/pl_pl.json
+assets/incari/lang/pt_br.json
+assets/incari/lang/ru_ru.json
+assets/incari/lang/tr_tr.json
+assets/incari/lang/uk_ua.json
+assets/incari/lang/zh_cn.json
+assets/incari/lang/zh_tw.json
+assets/incari/lang/de_at.json = assets/incari/lang/de_de.json
+assets/incari/lang/de_ch.json = assets/incari/lang/de_de.json
+assets/incari/lang/es_ar.json = assets/incari/lang/es_es.json
+assets/incari/lang/es_cl.json = assets/incari/lang/es_es.json
+assets/incari/lang/es_ec.json = assets/incari/lang/es_es.json
+assets/incari/lang/es_mx.json = assets/incari/lang/es_es.json
+assets/incari/lang/es_uy.json = assets/incari/lang/es_es.json
+assets/incari/lang/es_ve.json = assets/incari/lang/es_es.json
+assets/incari/lang/fr_ca.json = assets/incari/lang/fr_fr.json
+assets/incari/lang/nl_be.json = assets/incari/lang/nl_nl.json
+assets/incari/lang/pt_pt.json = assets/incari/lang/pt_br.json
+assets/incari/lang/zh_hk.json = assets/incari/lang/zh_tw.json

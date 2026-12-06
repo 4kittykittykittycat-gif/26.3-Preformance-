@@ -6,15 +6,9 @@ use crate::framework::module::{Category, Module};
 use crate::framework::setting::{self as s, Shown};
 use crate::input::Key;
 
-/// A module with its toggle key described as the Java one's: "Turns <name> on and off."
+/// A module (`Module::new` describes its toggle key as the Java one's: "Turns %s on and off.").
 macro_rules! module {
-    ($id:literal, $name:literal, $description:literal, $category:expr) => {{
-        let mut m = Module::new($id, $name, $description, $category);
-        if let Some(toggle) = m.settings.get_mut("toggle") {
-            toggle.description = concat!("Turns ", $name, " on and off.");
-        }
-        m
-    }};
+    ($id:literal, $name:literal, $description:literal, $category:expr) => {{ Module::new($id, $name, $description, $category) }};
 }
 
 /// Hold or Toggle: Toggle Sprint's sneak key, and Freelook's and Zoom's keys.
@@ -191,13 +185,13 @@ fn pixels(v: f64) -> String {
 }
 
 fn blocks(v: f64) -> String {
-    format!("{} blocks", v.round() as i64)
+    crate::lang::format("%s blocks", &[&(v.round() as i64)])
 }
 
 /// Reach Display's "Hide after": "Never" or "3 s".
 fn seconds_or_never(v: f64) -> String {
     match v.round() as i64 {
-        0 => "Never".into(),
+        0 => crate::lang::tr("Never").to_string(),
         n => format!("{n} s"),
     }
 }
@@ -210,7 +204,7 @@ fn clock(v: f64) -> String {
 /// The minimap's zoom as "96 blocks across".
 fn blocks_across(v: f64) -> String {
     let level = (v.round() as usize).clamp(1, ZOOMS.len());
-    format!("{} blocks across", ZOOMS[level - 1])
+    crate::lang::format("%s blocks across", &[&ZOOMS[level - 1]])
 }
 
 /// Zoom's amount: "4x", "2.5x" (Java's `Double.toString` for a fraction).
@@ -1538,7 +1532,7 @@ mod tests {
         assert!(theme.always_on);
         let fps = all().into_iter().find(|m| m.id == "fpsdisplay").unwrap();
         assert_eq!(
-            fps.settings.get("toggle").unwrap().description,
+            fps.settings.get("toggle").unwrap().description_tr(),
             "Turns FPS Display on and off."
         );
     }

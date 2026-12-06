@@ -7,6 +7,7 @@ import incari.features.replay.ReplayClock;
 import incari.features.replay.ReplayTimes;
 import incari.features.replay.format.ReplayExtras;
 import incari.framework.game.Replay;
+import incari.framework.lang.Lang;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.file.Path;
@@ -132,7 +133,10 @@ public final class Replays implements Replay {
         } catch (IOException e) {
             // Damaged from here on: it stays where it got to.
             LOGGER.warn("Couldn't read on in the replay {}", current.file(), e);
-            tell(minecraft, "Replay damaged here", e.getMessage() != null ? e.getMessage() : "It can't be read on.");
+            tell(
+                    minecraft,
+                    Lang.tr("Replay damaged here"),
+                    e.getMessage() != null ? e.getMessage() : Lang.tr("It can't be read on."));
             current.close();
             current.stopReading();
         }
@@ -198,7 +202,7 @@ public final class Replays implements Replay {
             return null;
         } catch (IOException e) {
             LOGGER.warn("Couldn't watch the replay {}", file, e);
-            return e.getMessage() != null ? e.getMessage() : "It can't be read.";
+            return e.getMessage() != null ? e.getMessage() : Lang.tr("It can't be read.");
         }
     }
 
@@ -212,7 +216,7 @@ public final class Replays implements Replay {
             extras.write(random);
         } catch (IOException e) {
             LOGGER.warn("Couldn't save the replay's markers and path in {}", current, e);
-            tell(Minecraft.getInstance(), "Couldn't save the changes", String.valueOf(e.getMessage()));
+            tell(Minecraft.getInstance(), Lang.tr("Couldn't save the changes"), String.valueOf(e.getMessage()));
         }
     }
 
@@ -341,7 +345,7 @@ public final class Replays implements Replay {
             playback = ReplayPlayback.open(minecraft, from.file(), clock, millis, camera);
         } catch (IOException e) {
             LOGGER.warn("Couldn't jump back in the replay {}", from.file(), e);
-            tell(minecraft, "Couldn't jump back", e.getMessage() != null ? e.getMessage() : "");
+            tell(minecraft, Lang.tr("Couldn't jump back"), e.getMessage() != null ? e.getMessage() : "");
             left();
         }
     }
@@ -377,13 +381,13 @@ public final class Replays implements Replay {
             long at = clock.position();
             extras.mark(new ReplayExtras.Marker(at, ""));
             save();
-            say(minecraft, "Marker at " + ReplayTimes.format(at));
+            say(minecraft, Lang.format("Marker at %s", ReplayTimes.format(at)));
             return;
         }
         ReplayRecorder recording = ReplayTap.recording();
         if (recording != null) {
             long at = recording.mark();
-            say(minecraft, "Marker at " + ReplayTimes.format(at));
+            say(minecraft, Lang.format("Marker at %s", ReplayTimes.format(at)));
         }
     }
 
@@ -470,7 +474,7 @@ public final class Replays implements Replay {
         this.lit = lit;
         // Off: Fullbright, if it's on, takes over again next tick.
         ModuleEffects.brightness(lit ? 1 : 0);
-        say(Minecraft.getInstance(), lit ? "Light on" : "Light off");
+        say(Minecraft.getInstance(), lit ? Lang.tr("Light on") : Lang.tr("Light off"));
     }
 
     // The camera path.
@@ -485,7 +489,7 @@ public final class Replays implements Replay {
         if (pathShown != shown) {
             pathShown = shown;
             if (playback != null) {
-                say(Minecraft.getInstance(), shown ? "Path shown" : "Path hidden");
+                say(Minecraft.getInstance(), shown ? Lang.tr("Path shown") : Lang.tr("Path hidden"));
             }
         }
     }
@@ -502,7 +506,7 @@ public final class Replays implements Replay {
         }
         extras.path().setSmooth(smooth);
         save();
-        say(Minecraft.getInstance(), smooth ? "Path: smooth curves" : "Path: straight lines");
+        say(Minecraft.getInstance(), smooth ? Lang.tr("Path: smooth curves") : Lang.tr("Path: straight lines"));
     }
 
     @Override
@@ -548,7 +552,7 @@ public final class Replays implements Replay {
             pathCursor = at + KEYFRAME_STEP;
         }
         save();
-        say(minecraft, "Camera keyframe " + path.places().size() + " at " + ReplayTimes.format(at));
+        say(minecraft, Lang.format("Camera keyframe %s at %s", path.places().size(), ReplayTimes.format(at)));
     }
 
     @Override
@@ -563,7 +567,8 @@ public final class Replays implements Replay {
         save();
         say(
                 Minecraft.getInstance(),
-                "Time keyframe at " + ReplayTimes.format(at) + ": shows " + ReplayTimes.format(clock.position()));
+                Lang.format(
+                        "Time keyframe at %s: shows %s", ReplayTimes.format(at), ReplayTimes.format(clock.position())));
     }
 
     void removePlace(long at) {
@@ -666,11 +671,11 @@ public final class Replays implements Replay {
             return;
         }
         if (!ScreenRecorder.supported()) {
-            say(minecraft, "Rendering is in the browser only: here, record Play path with a screen recorder");
+            say(minecraft, Lang.tr("Rendering is in the browser only: here, record Play path with a screen recorder"));
             return;
         }
         if (ScreenRecorder.active()) {
-            say(minecraft, "The screen recorder is on: stop it first (F8)");
+            say(minecraft, Lang.tr("The screen recorder is on: stop it first (F8)"));
             return;
         }
         playPath(true);
@@ -686,7 +691,7 @@ public final class Replays implements Replay {
         if (rendering && renderAsked && !ScreenRecorder.active()) {
             // The recorder stopped (F8, or it failed): what it recorded has downloaded.
             stopPath(true);
-            say(minecraft, "Render stopped");
+            say(minecraft, Lang.tr("Render stopped"));
             return;
         }
         if (pathState == PathState.WAITING) {
@@ -712,7 +717,7 @@ public final class Replays implements Replay {
                     renderAsked = ScreenRecorder.startClean("incari-replay");
                     if (!renderAsked) {
                         stopPath(true);
-                        say(minecraft, "Couldn't start recording");
+                        say(minecraft, Lang.tr("Couldn't start recording"));
                     }
                 }
                 return;
@@ -736,7 +741,7 @@ public final class Replays implements Replay {
             ReplayCamera.roll((float) pose[5]);
             boolean rendered = rendering;
             stopPath(true);
-            say(minecraft, rendered ? "Rendered: the video downloads" : "Path done");
+            say(minecraft, rendered ? Lang.tr("Rendered: the video downloads") : Lang.tr("Path done"));
         }
     }
 

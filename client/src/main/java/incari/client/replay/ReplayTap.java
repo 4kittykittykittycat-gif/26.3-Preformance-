@@ -3,6 +3,7 @@ package incari.client.replay;
 import incari.client.singleplayer.ChannelLink;
 import incari.client.singleplayer.WorkerWorlds;
 import incari.features.replay.format.ReplayHeader;
+import incari.framework.lang.Lang;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
@@ -166,6 +167,9 @@ public final class ReplayTap {
         String name = ReplayFiles.title(ending.file());
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.execute(() -> SystemToast.addOrUpdate(
-                minecraft.gui.toastManager(), SAVED, Component.literal("Replay saved"), Component.literal(name)));
+                minecraft.gui.toastManager(),
+                SAVED,
+                Component.literal(Lang.tr("Replay saved")),
+                Component.literal(name)));
     }
 }

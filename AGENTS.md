@@ -90,6 +90,11 @@ Whole-class deletes or replacements go in `patches/classes.txt`.
   "worker-side, no game objects", "hot path, don't allocate").
 - Player-facing text is plain words, fitted to its box (`Ui.fit`, `Ui.wrap`). Screens fit 320x240
   GUI units; `./gradlew :app-desktop:smokeLayout` checks.
+- Player-facing text is translated where it's shown: `Lang.tr("English")`, `Lang.format("%s joined",
+  name)` (Rust: `tr`, `lang::format`), never pieces glued together. Module, setting and HUD names are
+  translated by the framework. A new or changed string needs every `assets/incari/lang/*.json`
+  updated: `LangFilesTest` fails otherwise and writes the keys to `client/build/lang/keys.json`
+  (ADR 0079). Players' and servers' text is never translated.
 
 ## Docs
 

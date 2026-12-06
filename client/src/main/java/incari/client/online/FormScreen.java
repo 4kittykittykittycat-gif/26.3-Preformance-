@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * <p>While a request is out, the screen is busy: its main action does nothing and the status line
  * says what it's waiting for. Answers come back on a later tick, on the game thread.
  *
- * <p>English only for now; Incari's screens don't have language files yet.
+ * <p>Text comes in already in the player's language: callers translate it with {@code Lang}.
  */
 abstract class FormScreen extends Screen {
 

@@ -4,6 +4,7 @@ import incari.client.ui.ControlList;
 import incari.client.ui.ListScreen;
 import incari.client.ui.Theme;
 import incari.client.ui.Ui;
+import incari.framework.lang.Lang;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -31,7 +32,7 @@ final class ReplayPlayersScreen extends ListScreen {
     private List<UUID> shown = List.of();
 
     ReplayPlayersScreen(Replays replays, @Nullable Screen parent) {
-        super(Component.literal("Players"), parent);
+        super(Component.literal(Lang.tr("Players")), parent);
         this.replays = replays;
     }
 
@@ -39,8 +40,8 @@ final class ReplayPlayersScreen extends ListScreen {
     protected Component caption() {
         return Component.literal(
                 players().isEmpty()
-                        ? "No players nearby in the replay."
-                        : "Watch from a player's eyes, or hide players. Hidden ones stay hidden next time.");
+                        ? Lang.tr("No players nearby in the replay.")
+                        : Lang.tr("Watch from a player's eyes, or hide players. Hidden ones stay hidden next time."));
     }
 
     @Override
@@ -71,18 +72,19 @@ final class ReplayPlayersScreen extends ListScreen {
             UUID id = player.getUUID();
             ids.add(id);
             boolean hidden = replays.hidden(id);
-            Button watch = Ui.button(Component.literal("Watch"), BUTTON, () -> {
+            Button watch = Ui.button(Component.literal(Lang.tr("Watch")), BUTTON, () -> {
                 minecraft.setCameraEntity(player);
                 minecraft.gui.setScreen(null);
             });
-            Button hide = Ui.button(Component.literal(hidden ? "Show" : "Hide"), BUTTON, () -> {
+            Button hide = Ui.button(Component.literal(hidden ? Lang.tr("Show") : Lang.tr("Hide")), BUTTON, () -> {
                 replays.setHidden(id, !replays.hidden(id));
                 revision++;
             });
             String name = player.getGameProfile().name();
             rows.add(list.row(
-                    Component.literal(hidden ? name + " (hidden)" : name).withColor(hidden ? Theme.MUTED : Theme.TEXT),
-                    hidden ? "Hidden in this replay." : "",
+                    Component.literal(hidden ? Lang.format("%s (hidden)", name) : name)
+                            .withColor(hidden ? Theme.MUTED : Theme.TEXT),
+                    hidden ? Lang.tr("Hidden in this replay.") : "",
                     List.of(watch, hide),
                     () -> {}));
         }
@@ -93,11 +95,11 @@ final class ReplayPlayersScreen extends ListScreen {
     @Override
     protected void footer(LinearLayout footer) {
         int width = (Theme.FOOTER_BUTTON_WIDTH * 2 + Theme.GAP) / 3;
-        footer.addChild(Ui.button(Component.literal("Hide All"), width, () -> {
+        footer.addChild(Ui.button(Component.literal(Lang.tr("Hide All")), width, () -> {
             replays.setAllHidden(players().stream().map(Player::getUUID).toList(), true);
             revision++;
         }));
-        footer.addChild(Ui.button(Component.literal("Show All"), width, () -> {
+        footer.addChild(Ui.button(Component.literal(Lang.tr("Show All")), width, () -> {
             replays.setAllHidden(List.of(), false);
             revision++;
         }));

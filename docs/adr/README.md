@@ -97,3 +97,4 @@ when you make a decision someone would otherwise have to rediscover.
 | [0076](0076-motion-blur-incaris-own-shader.md) | Motion Blur, Incari's first shader of its own |
 | [0077](0077-teavm-0-17.md) | TeaVM 0.17.0 |
 | [0078](0078-replay.md) | Replay: worlds recorded as the client heard them, watched from a free camera |
+| [0079](0079-incari-in-the-players-language.md) | Incari in the player's language: English keys, the game's language picks |

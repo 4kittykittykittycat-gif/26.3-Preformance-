@@ -339,7 +339,11 @@ pub fn switch(p: &mut Painter, ui: &mut Ui, r: Rect, on: bool) -> bool {
     let hot = ui.over(r);
     skin::button(p, r, false, hot, 1.0);
     let th = p.theme;
-    let label = if on { "On" } else { "Off" };
+    let label = if on {
+        crate::lang::tr("On")
+    } else {
+        crate::lang::tr("Off")
+    };
     let sx = r[0] + r[2] - 8.0 - crate::panels::SWITCH_WIDTH;
     crate::panels::toggle(
         p,
@@ -349,7 +353,7 @@ pub fn switch(p: &mut Painter, ui: &mut Ui, r: Rect, on: bool) -> bool {
         1.0,
     );
     p.text(
-        label,
+        &label,
         r[0] + 8.0,
         r[1] + ((r[3] - 7.0) / 2.0).floor(),
         if on { th.text } else { th.muted },
