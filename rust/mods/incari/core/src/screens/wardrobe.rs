@@ -33,7 +33,6 @@ const CARD_HEIGHT: f32 = 74.0;
 const CARD_GAP: f32 = 6.0;
 const SCROLL_STEP: f32 = 24.0;
 const TRASH: f32 = 9.0;
-const LETTERS: [&str; 8] = ["W", "A", "R", "D", "R", "O", "B", "E"];
 
 /// A kind of cosmetic down the left, and Outfits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -224,10 +223,23 @@ impl Screen for Wardrobe {
 
         // The sidebar's mark, and the lines between the columns.
         cx.p.icon(Icon::Hanger, px + 10.0, py + 10.0, 13.0, th.text);
-        let mut lx = px + 28.0;
-        for letter in LETTERS {
-            cx.p.text(letter, lx, py + 14.0, th.text, false);
-            lx += cx.p.width(letter) + 2.0;
+        // The word in capitals, spaced out where it fits beside the mark, closer or cut where it's
+        // long (some languages' words are), never past the sidebar's line.
+        let word = lang::tr("Wardrobe").to_uppercase();
+        let room = SIDEBAR - 28.0 - 6.0;
+        let letters: Vec<String> = word.chars().map(String::from).collect();
+        let width: f32 = letters.iter().map(|l| cx.p.width(l)).sum();
+        let gaps = letters.len().saturating_sub(1) as f32;
+        let spacing = if width + 2.0 * gaps > room { 0.0 } else { 2.0 };
+        if width > room {
+            let cut = cx.p.fit(&word, room).into_owned();
+            cx.p.text(&cut, px + 28.0, py + 14.0, th.text, false);
+        } else {
+            let mut lx = px + 28.0;
+            for letter in &letters {
+                cx.p.text(letter, lx, py + 14.0, th.text, false);
+                lx += cx.p.width(letter) + spacing;
+            }
         }
         let preview_w =
             (panel_w - SIDEBAR - 2.0 * PADDING - 2.0 * CARD_WIDTH - CARD_GAP).clamp(88.0, PREVIEW);
@@ -335,7 +347,8 @@ impl Screen for Wardrobe {
             grid_y += CONTROL_HEIGHT + PADDING;
         } else {
             // The grid's heading: the kind, and a hint for the ones that need one.
-            let label = self.tab.label();
+            // Cut to the grid, never into the name over the preview (a long one in some languages).
+            let label = cx.p.fit(&self.tab.label(), grid_w).into_owned();
             cx.p.text(&label, grid_x, py + PADDING, th.text, false);
             // Cut on a narrow grid rather than run into the label.
             let hint = self.hint();

@@ -336,17 +336,33 @@ public final class WardrobeScreen extends Screen {
 
         // The sidebar's mark, and the lines between the columns.
         Icons.HANGER.draw(graphics, panelX + 10, panelY + 10, 13, Theme.TEXT);
+        // Spaced out where the word fits beside the mark, closer or cut where it's long (some
+        // languages' words are), never past the sidebar's line.
         int letterX = panelX + 28;
+        int room = SIDEBAR - 28 - 6;
+        int spacing = 2;
+        int width = 0;
         for (String letter : letters) {
-            graphics.text(font, letter, letterX, panelY + 14, Theme.TEXT, false);
-            letterX += font.width(letter) + 2;
+            width += font.width(letter);
+        }
+        if (width + spacing * (letters.length - 1) > room) {
+            spacing = 0;
+        }
+        if (width > room) {
+            graphics.text(font, Ui.fit(font, String.join("", letters), room), letterX, panelY + 14, Theme.TEXT, false);
+        } else {
+            for (String letter : letters) {
+                graphics.text(font, letter, letterX, panelY + 14, Theme.TEXT, false);
+                letterX += font.width(letter) + spacing;
+            }
         }
         graphics.fill(panelX + SIDEBAR, panelY + 8, panelX + SIDEBAR + 1, panelY + panelHeight - 8, 0x1AFFFFFF);
         graphics.fill(previewX - 5, panelY + 8, previewX - 4, panelY + panelHeight - 8, 0x1AFFFFFF);
 
         // The grid's heading: the kind, and a hint for the ones that need one.
         if (tab != Tab.OUTFITS) {
-            String label = tab.label();
+            // Cut to the grid, never into the name over the preview (a long one in some languages).
+            String label = Ui.fit(font, tab.label(), gridWidth);
             graphics.text(font, label, gridX, panelY + PADDING, Theme.TEXT, false);
             // Cut on a narrow grid rather than run into the label.
             String hint = Ui.fit(font, hint(), gridWidth - font.width(label) - 8);
@@ -442,6 +458,16 @@ public final class WardrobeScreen extends Screen {
             super(x, y, width, ENTRY, label);
             this.value = value;
             this.target = target;
+            // A label cut to fit (a long one in some languages) is shown whole under the pointer.
+            if (!shown().equals(label.getString())) {
+                setTooltip(Ui.tooltip(label.getString()));
+            }
+        }
+
+        /** The label as drawn: cut short of the count on the right. */
+        private String shown() {
+            int valueLeft = getRight() - 6 - font.width(value);
+            return Ui.fit(font, getMessage().getString(), valueLeft - 4 - (getX() + 7));
         }
 
         @Override
@@ -466,7 +492,7 @@ public final class WardrobeScreen extends Screen {
                 RoundRects.fill(graphics, getX(), getY() + 4, 2, getHeight() - 8, 1, Theme.ACCENT);
             }
             int textY = getY() + (getHeight() - 7) / 2;
-            graphics.text(font, getMessage(), getX() + 7, textY, on ? Theme.TEXT : Theme.MUTED, false);
+            graphics.text(font, shown(), getX() + 7, textY, on ? Theme.TEXT : Theme.MUTED, false);
             graphics.text(font, value, getRight() - 6 - font.width(value), textY, Theme.MUTED, false);
         }
 

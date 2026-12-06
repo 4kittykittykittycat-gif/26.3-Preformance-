@@ -351,16 +351,33 @@ final class ModuleListScreen extends Screen {
             this.value = value;
             this.chosen = chosen;
             this.action = action;
-            // A value cut to fit (a long profile name) is shown whole under the pointer.
+            // Text cut to fit (a long profile name, a long label in some languages) is shown whole
+            // under the pointer.
             Font font = net.minecraft.client.Minecraft.getInstance().font;
-            if (!shown(font).equals(value)) {
-                setTooltip(Ui.tooltip(label.getString() + ": " + value));
+            boolean cutLabel = !shownLabel(font).equals(label.getString());
+            if (cutLabel || !shown(font).equals(value)) {
+                setTooltip(
+                        Ui.tooltip(value.isEmpty() || count() ? label.getString() : label.getString() + ": " + value));
             }
         }
 
-        /** The value as drawn: cut short of the label. */
+        /** Whether the value is a count (a category's modules): always shown, the label cut beside it. */
+        private boolean count() {
+            return !value.isEmpty() && value.chars().allMatch(c -> c >= '0' && c <= '9');
+        }
+
+        /** The label as drawn: cut short of a count, or of the entry's edge. */
+        private String shownLabel(Font font) {
+            int right = getRight() - 6 - (count() ? font.width(value) + 4 : 0);
+            return Ui.fit(font, getMessage().getString(), right - (getX() + 7));
+        }
+
+        /** The value as drawn: cut short of the label (a count always fits: the label was cut). */
         private String shown(Font font) {
-            int labelRight = getX() + 7 + font.width(getMessage()) + 6;
+            if (count()) {
+                return value;
+            }
+            int labelRight = getX() + 7 + font.width(shownLabel(font)) + 6;
             return Ui.fit(font, value, getRight() - 6 - labelRight);
         }
 
@@ -387,7 +404,7 @@ final class ModuleListScreen extends Screen {
             }
             Font font = net.minecraft.client.Minecraft.getInstance().font;
             int textY = getY() + (getHeight() - 7) / 2;
-            graphics.text(font, getMessage(), getX() + 7, textY, on ? Theme.TEXT : Theme.MUTED, false);
+            graphics.text(font, shownLabel(font), getX() + 7, textY, on ? Theme.TEXT : Theme.MUTED, false);
             // A long profile name is cut, never drawn over the label.
             String shown = shown(font);
             graphics.text(font, shown, getRight() - 6 - font.width(shown), textY, Theme.MUTED, false);

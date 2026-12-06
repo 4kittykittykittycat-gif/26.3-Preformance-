@@ -141,7 +141,11 @@ abstract class FormScreen extends Screen {
 
     private void applyScroll() {
         for (int i = 0; i < stacked.size(); i++) {
-            stacked.get(i).setY(baseY[i] - scroll);
+            AbstractWidget widget = stacked.get(i);
+            widget.setY(baseY[i] - scroll);
+            // Wholly off the screen, a widget isn't drawn: a label too long for its button (some
+            // languages') is clipped to the button, and a clip off the window stops the game.
+            widget.visible = widget.getBottom() > 0 && widget.getY() < this.height;
         }
         ScreenPanels.clear(this);
         ScreenPanels.add(this, left - PADDING, top - scroll, CONTENT_WIDTH + 2 * PADDING, panelHeight);
