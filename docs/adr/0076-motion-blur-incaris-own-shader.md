@@ -21,9 +21,10 @@ Smooth blur needs a shader that smears each pixel along its own movement.
 
 ## Rejected
 
-- **Clear Fog** (water's, lava's and powder snow's fog moved out to the render distance): some
-  servers count seeing through lava and water fog as a cheat. Packs that change fog shaders still
-  do nothing in the browser (ADR 0007).
+- **Clear Fog** (water's, lava's and powder snow's fog moved out to the render distance). Packs
+  that change fog shaders still do nothing in the browser (ADR 0007). No Fog (`features/nofog`,
+  added later) lifts only the air's fog the same way, from the fog's values; water, lava, powder
+  snow, blindness and darkness keep theirs.
 
 ## Consequences
 

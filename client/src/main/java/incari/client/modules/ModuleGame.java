@@ -308,6 +308,11 @@ final class ModuleGame implements Game {
     }
 
     @Override
+    public void noFog(boolean on) {
+        ModuleEffects.noFog(on);
+    }
+
+    @Override
     public void motionBlur(float strength) {
         incari.client.render.MotionBlur.strength(strength);
     }

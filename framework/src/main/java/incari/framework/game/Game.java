@@ -158,6 +158,9 @@ public interface Game {
         public void showPackSkies(float brightness) {}
 
         @Override
+        public void noFog(boolean on) {}
+
+        @Override
         public void motionBlur(float strength) {}
 
         @Override
@@ -334,6 +337,14 @@ public interface Game {
      * stronger. Held until changed.
      */
     void overrideBrightness(float level);
+
+    /**
+     * Lifts the air's fog (with rain's, the Nether's and the End's) out to the render distance when
+     * {@code on}, on this client only; the fade at the render distance's edge stays. Water, lava,
+     * powder snow, blindness and darkness keep theirs. False gives the game's own back. Held until
+     * changed.
+     */
+    void noFog(boolean on);
 
     /**
      * Blurs the world along the way it moves on screen as the player turns and moves, on this client

@@ -11,6 +11,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
+import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
+import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.ReloadableTexture;
@@ -32,7 +35,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * The personal effects modules hold (ADR 0061): the block outline's color, width and fill (Block
  * Outline), the hurt tint (Hit Color), the enchantment glint's color (Enchant Glint), and particles
- * on what the player hit and where it died (Hit &amp; Kill Effects). All on this client only.
+ * on what the player hit and where it died (Hit &amp; Kill Effects), and the air's fog No Fog lifts.
+ * All on this client only.
  *
  * <p>Render and game thread (one thread in Incari's builds). The outline's hooks run each frame:
  * while no module holds the outline they're a field read.
@@ -72,7 +76,32 @@ public final class ModuleEffects {
     private static float lastHeight = 1.8F;
     private static boolean hadTarget;
 
+    private static boolean noFog;
+
     private ModuleEffects() {}
+
+    // ---------------------------------------------------------------------------------------------
+    // No Fog
+    // ---------------------------------------------------------------------------------------------
+
+    /** {@code Game.noFog}'s. */
+    static void noFog(boolean on) {
+        noFog = on;
+    }
+
+    /**
+     * Hook ({@code FogRenderer.setupFog}, after the environment set the fog): the air's fog (rain's,
+     * the Nether's and the End's with it) lifted to the render distance while No Fog is on. The
+     * render distance's own fade is set apart and stays. Only the atmospheric environment: water,
+     * lava, powder snow, blindness and darkness come before it and keep theirs (ADR 0076). Sky and
+     * clouds keep their look. Once a frame; no allocation.
+     */
+    public static void fog(FogEnvironment environment, FogData fog, float renderDistance) {
+        if (noFog && environment instanceof AtmosphericFogEnvironment) {
+            fog.environmentalStart = renderDistance;
+            fog.environmentalEnd = renderDistance;
+        }
+    }
 
     // ---------------------------------------------------------------------------------------------
     // Fullbright

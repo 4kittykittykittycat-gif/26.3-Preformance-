@@ -417,6 +417,9 @@ public final class TestGame implements KeyInput, Game {
     /** The brightness a module last asked for ({@link Game#overrideBrightness}): 0 for the game's. */
     public float brightness;
 
+    /** Whether a module last asked for no fog ({@link Game#noFog}). */
+    public boolean noFog;
+
     /** The motion blur a module last asked for ({@link Game#motionBlur}): 0 for none. */
     public float motionBlur;
 
@@ -471,6 +474,11 @@ public final class TestGame implements KeyInput, Game {
     @Override
     public void overrideBrightness(float level) {
         brightness = level;
+    }
+
+    @Override
+    public void noFog(boolean on) {
+        noFog = on;
     }
 
     @Override

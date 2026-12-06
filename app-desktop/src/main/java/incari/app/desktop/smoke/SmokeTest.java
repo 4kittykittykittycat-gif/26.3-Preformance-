@@ -1120,6 +1120,28 @@ public final class SmokeTest {
             return null;
         });
 
+        // No Fog: the air's fog out at the render distance while on, the game's back after.
+        float airFog = onGameThread(() ->
+                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalStart);
+        incari.framework.Module noFog = module(system, "nofog");
+        onGameThread(() -> {
+            noFog.setEnabled(true);
+            return null;
+        });
+        sleep(Duration.ofMillis(500));
+        float liftedFog = onGameThread(() ->
+                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalStart);
+        screenshot("visual-nofog-on");
+        report.check("no fog lifts the air's fog", liftedFog > airFog + 16, airFog + " -> " + liftedFog);
+        onGameThread(() -> {
+            noFog.setEnabled(false);
+            return null;
+        });
+        sleep(Duration.ofMillis(500));
+        float backFog = onGameThread(() ->
+                minecraft.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData.environmentalStart);
+        report.check("no fog gives the air's fog back", backFog < liftedFog, String.valueOf(backFog));
+
         // Motion Blur: a smear while turning, sharp when still.
         incari.framework.Module blur = module(system, "motionblur");
         onGameThread(() -> {
