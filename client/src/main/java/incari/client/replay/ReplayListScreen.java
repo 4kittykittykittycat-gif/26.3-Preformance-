@@ -9,6 +9,7 @@ import incari.client.ui.Ui;
 import incari.features.replay.ReplayTimes;
 import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayHeader;
+import incari.framework.lang.Lang;
 import incari.platform.api.PlatformShell;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -44,7 +45,7 @@ public final class ReplayListScreen extends ListScreen {
     private int ticks;
 
     public ReplayListScreen(@Nullable Screen parent) {
-        super(Component.literal("Replays"), parent);
+        super(Component.literal(Lang.tr("Replays")), parent);
     }
 
     @Override
@@ -59,12 +60,12 @@ public final class ReplayListScreen extends ListScreen {
             return Component.literal(problem).withColor(Theme.WARNING);
         }
         if (inWorld()) {
-            return Component.literal("Leave the world to watch a replay.");
+            return Component.literal(Lang.tr("Leave the world to watch a replay."));
         }
         if (saved.isEmpty()) {
-            return Component.literal("No replays yet. With Replay on, each world you join is recorded.");
+            return Component.literal(Lang.tr("No replays yet. With Replay on, each world you join is recorded."));
         }
-        return Component.literal("Watch from any angle: fly around, click a player to see what they saw.");
+        return Component.literal(Lang.tr("Watch from any angle: fly around, click a player to see what they saw."));
     }
 
     @Override
@@ -88,26 +89,27 @@ public final class ReplayListScreen extends ListScreen {
                                     + SHORT.format(Instant.ofEpochMilli(header.startedAt())
                                             .atZone(ZoneId.systemDefault()))
                             : ReplayFiles.title(replay.file());
-            Button watch = Ui.button(Component.literal("Watch"), BUTTON, () -> watch(replay));
+            Button watch = Ui.button(Component.literal(Lang.tr("Watch")), BUTTON, () -> watch(replay));
             String why = "";
             if (header == null) {
                 why = replay.problem();
             } else if (header.protocol() != protocol) {
-                why = "Recorded in " + header.gameVersion() + ": plays only there.";
+                why = Lang.format("Recorded in %s: plays only there.", header.gameVersion());
             } else if (inWorld) {
-                why = "Leave the world first.";
+                why = Lang.tr("Leave the world first.");
             }
             watch.active = why.isEmpty();
             if (!why.isEmpty()) {
                 watch.setTooltip(Tooltip.create(Component.literal(why)));
             }
             Button download = Ui.button(
-                    Component.literal("Save"),
+                    Component.literal(Lang.tr("Save")),
                     BUTTON,
                     () -> shell.openPath(replay.file().toAbsolutePath().toString()));
-            download.setTooltip(Tooltip.create(Component.literal("Downloads the replay file, to keep or share.")));
-            Button rename = Ui.button(Component.literal("Rename"), BUTTON, () -> rename(replay, given));
-            Button delete = Ui.button(Component.literal("Delete"), BUTTON, () -> confirmDelete(replay, name));
+            download.setTooltip(
+                    Tooltip.create(Component.literal(Lang.tr("Downloads the replay file, to keep or share."))));
+            Button rename = Ui.button(Component.literal(Lang.tr("Rename")), BUTTON, () -> rename(replay, given));
+            Button delete = Ui.button(Component.literal(Lang.tr("Delete")), BUTTON, () -> confirmDelete(replay, name));
             rows.add(list.row(
                     Component.literal(name), describe(replay), List.of(watch, download, rename, delete), () -> {}));
         }
@@ -121,27 +123,37 @@ public final class ReplayListScreen extends ListScreen {
             return replay.problem() + ". " + size;
         }
         String when = WHEN.format(Instant.ofEpochMilli(header.startedAt()).atZone(ZoneId.systemDefault()));
-        String length = header.finished() ? ReplayTimes.format(header.lengthMillis()) : "unfinished";
+        String length = header.finished() ? ReplayTimes.format(header.lengthMillis()) : Lang.tr("unfinished");
         ReplayExtras extras = replay.extras();
         String more = "";
         if (!extras.markers().isEmpty()) {
-            more += " " + extras.markers().size() + (extras.markers().size() == 1 ? " marker." : " markers.");
+            more += " "
+                    + (extras.markers().size() == 1
+                            ? Lang.tr("1 marker.")
+                            : Lang.format("%s markers.", extras.markers().size()));
         }
         if (!extras.path().places().isEmpty()) {
-            more += " A camera path of " + extras.path().places().size() + " keyframes.";
+            more += " "
+                    + Lang.format(
+                            "A camera path of %s keyframes.",
+                            extras.path().places().size());
         }
-        String title = extras.name().isEmpty() ? "" : header.title() + ", ";
-        return title + when + ", " + length + ", " + size + ". " + header.player() + " in " + header.gameVersion() + "."
-                + more;
+        String about = Lang.format("%s, %s, %s. %s in %s.", when, length, size, header.player(), header.gameVersion());
+        // A replay given its own name says the world's too.
+        return (extras.name().isEmpty() ? "" : header.title() + ", ") + about + more;
     }
 
     private void rename(ReplayFiles.Saved replay, String given) {
         minecraft.gui.setScreen(new TextEntryScreen(
-                this, "Rename the replay", "A name to find it by. Empty: its world or server's.", given, name -> {
+                this,
+                Lang.tr("Rename the replay"),
+                Lang.tr("A name to find it by. Empty: its world or server's."),
+                given,
+                name -> {
                     try {
                         ReplayFiles.rename(replay.file(), name);
                     } catch (IOException e) {
-                        problem = "Couldn't rename it: " + e.getMessage();
+                        problem = Lang.format("Couldn't rename it: %s", String.valueOf(e.getMessage()));
                     }
                     saved = ReplayFiles.list(minecraft);
                     revision++;
@@ -168,25 +180,25 @@ public final class ReplayListScreen extends ListScreen {
                         try {
                             Files.deleteIfExists(replay.file());
                         } catch (IOException e) {
-                            problem = "Couldn't delete it: " + e.getMessage();
+                            problem = Lang.format("Couldn't delete it: %s", String.valueOf(e.getMessage()));
                         }
                         revision++;
                     }
                     minecraft.gui.setScreen(this);
                 },
-                Component.literal("Delete " + name + "?"),
-                Component.literal("This can't be undone.")));
+                Component.literal(Lang.format("Delete %s?", name)),
+                Component.literal(Lang.tr("This can't be undone."))));
     }
 
     @Override
     protected void footer(LinearLayout footer) {
         PlatformShell shell = ClientPlatform.get().shell();
-        Component label = Component.literal(shell.showsFolders() ? "Open Folder" : "Add Replays");
+        Component label = Component.literal(shell.showsFolders() ? Lang.tr("Open Folder") : Lang.tr("Add Replays"));
         footer.addChild(Ui.button(label, Theme.FOOTER_BUTTON_WIDTH, () -> {
             try {
                 Files.createDirectories(ReplayFiles.folder(minecraft));
             } catch (IOException e) {
-                problem = "Couldn't make the replays folder: " + e.getMessage();
+                problem = Lang.format("Couldn't make the replays folder: %s", String.valueOf(e.getMessage()));
                 revision++;
                 return;
             }

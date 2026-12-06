@@ -550,13 +550,15 @@ impl CameraPath {
         places.max(self.times.last().map_or(0, |t| t.at))
     }
 
-    /// Why it can't play, or None.
-    pub fn problem(&self) -> Option<&'static str> {
+    /// Why it can't play, in the player's language, or None.
+    pub fn problem(&self) -> Option<std::rc::Rc<str>> {
         if self.places.len() < 2 {
-            return Some("Add at least two camera keyframes.");
+            return Some(incari_core::lang::tr("Add at least two camera keyframes."));
         }
         if self.times.windows(2).any(|w| w[1].replay < w[0].replay) {
-            return Some("Time keyframes go back in the replay: it only plays forward.");
+            return Some(incari_core::lang::tr(
+                "Time keyframes go back in the replay: it only plays forward.",
+            ));
         }
         None
     }
@@ -1004,7 +1006,10 @@ mod tests {
     #[test]
     fn camera_paths_pass_through_keyframes_ease_and_turn_the_short_way() {
         let mut path = CameraPath::default();
-        assert_eq!(path.problem(), Some("Add at least two camera keyframes."));
+        assert_eq!(
+            path.problem().as_deref(),
+            Some("Add at least two camera keyframes.")
+        );
         path.put_place(place(0, 0.0, 170.0));
         path.put_place(place(1_000, 10.0, -170.0));
         assert_eq!(path.problem(), None);

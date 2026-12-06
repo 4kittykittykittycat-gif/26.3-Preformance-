@@ -6,6 +6,16 @@ use serde_json::{Map, Value, json};
 pub const FORMAT: i64 = 1;
 pub const DEFAULT: &str = "Default";
 pub const INDEX: &str = "profiles.json";
+
+/// A profile's name as the menus show it: the built-in one in the player's language (it stays
+/// "Default" in the files), one the player named as they wrote it.
+pub fn shown_name(name: &str) -> String {
+    if name == DEFAULT {
+        crate::lang::tr("Default").to_string()
+    } else {
+        name.to_owned()
+    }
+}
 const MAX_NAME: usize = 24;
 
 /// A profile's file, beside the index.

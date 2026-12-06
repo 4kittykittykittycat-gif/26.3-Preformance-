@@ -8,6 +8,7 @@ import incari.features.replay.format.ReplayException;
 import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayPhase;
 import incari.features.replay.format.ReplayReader;
+import incari.framework.lang.Lang;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;
@@ -111,8 +112,10 @@ final class ReplayPlayback {
         if (reader.header().protocol() != protocol) {
             String made = reader.header().gameVersion();
             reader.close();
-            throw new ReplayException("Recorded in " + made + ": plays only there, not in "
-                    + SharedConstants.getCurrentVersion().name());
+            // Shown to the player as why the replay didn't open.
+            throw new ReplayException(Lang.format(
+                    "Recorded in %s: plays only there, not in %s",
+                    made, SharedConstants.getCurrentVersion().name()));
         }
         if (minecraft.level != null || minecraft.getConnection() != null) {
             minecraft.disconnectWithProgressScreen(false);

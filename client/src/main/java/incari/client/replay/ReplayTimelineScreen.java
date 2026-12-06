@@ -8,6 +8,7 @@ import incari.features.replay.CameraPath;
 import incari.features.replay.ReplayClock;
 import incari.features.replay.ReplayTimes;
 import incari.features.replay.format.ReplayExtras;
+import incari.framework.lang.Lang;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -78,7 +79,7 @@ final class ReplayTimelineScreen extends Screen {
     private @Nullable Button clear;
 
     ReplayTimelineScreen(Replays replays) {
-        super(Component.literal("Replay timeline"));
+        super(Component.literal(Lang.tr("Replay timeline")));
         this.replays = replays;
     }
 
@@ -114,25 +115,29 @@ final class ReplayTimelineScreen extends Screen {
         x += each + 2;
         add(Ui.button(Component.literal("+10s"), each, () -> replays.seek(replays.position() + STEP)), x, y);
         x += each + 2;
-        add(Ui.button(Component.literal("Slower"), each, () -> replays.setSpeed(step(false))), x, y);
+        add(Ui.button(Component.literal(Lang.tr("Slower")), each, () -> replays.setSpeed(step(false))), x, y);
         x += each + 2;
-        add(Ui.button(Component.literal("Faster"), each, () -> replays.setSpeed(step(true))), x, y);
+        add(Ui.button(Component.literal(Lang.tr("Faster")), each, () -> replays.setSpeed(step(true))), x, y);
         x += each + 2;
-        Button marker = add(Ui.button(Component.literal("Marker"), each, replays::mark), x, y);
-        marker.setTooltip(Tooltip.create(Component.literal("Marks this moment on the timeline.")));
+        Button marker = add(Ui.button(Component.literal(Lang.tr("Marker")), each, replays::mark), x, y);
+        marker.setTooltip(Tooltip.create(Component.literal(Lang.tr("Marks this moment on the timeline."))));
 
         trackY = y + Theme.CONTROL_HEIGHT + 10 + 10 + 4;
         y = trackY + TRACK_HEIGHT + 6;
         int buttons = 8;
         each = Math.min(BUTTON, (barWidth - (buttons - 1) * 2) / buttons);
         x = panelX + (panelWidth - (buttons * each + (buttons - 1) * 2)) / 2;
-        addCamera = add(Ui.button(Component.literal("+ Camera"), each, () -> replays.addCameraKeyframe(false)), x, y);
-        addCamera.setTooltip(Tooltip.create(Component.literal(
-                "A camera keyframe at the cursor: where the camera is now. Fly there first (I adds one as you fly).")));
+        addCamera = add(
+                Ui.button(Component.literal(Lang.tr("+ Camera")), each, () -> replays.addCameraKeyframe(false)), x, y);
+        addCamera.setTooltip(
+                Tooltip.create(
+                        Component.literal(
+                                Lang.tr(
+                                        "A camera keyframe at the cursor: where the camera is now. Fly there first (I adds one as you fly)."))));
         x += each + 2;
-        addTime = add(Ui.button(Component.literal("+ Time"), each, replays::addTimeKeyframe), x, y);
-        addTime.setTooltip(Tooltip.create(
-                Component.literal("A time keyframe at the cursor: the path shows this moment of the replay there.")));
+        addTime = add(Ui.button(Component.literal(Lang.tr("+ Time")), each, replays::addTimeKeyframe), x, y);
+        addTime.setTooltip(Tooltip.create(Component.literal(
+                Lang.tr("A time keyframe at the cursor: the path shows this moment of the replay there."))));
         x += each + 2;
         pathButton = add(
                 Ui.button(pathLabel(), each, () -> {
@@ -145,7 +150,7 @@ final class ReplayTimelineScreen extends Screen {
                 y);
         x += each + 2;
         renderButton = add(
-                Ui.button(Component.literal("Render"), each, () -> {
+                Ui.button(Component.literal(Lang.tr("Render")), each, () -> {
                     replays.renderPath();
                     if (replays.playingPath()) {
                         onClose();
@@ -157,22 +162,23 @@ final class ReplayTimelineScreen extends Screen {
                 Tooltip.create(
                         Component.literal(
                                 replays.canRender()
-                                        ? "Records the path to a video, without the HUD: it downloads when the path ends."
-                                                + " Uses the screen recorder's settings."
-                                        : "Records the path to a video: in the browser only. Here, use a screen recorder and Play path.")));
+                                        ? Lang.tr(
+                                                "Records the path to a video, without the HUD: it downloads when the path ends. Uses the screen recorder's settings.")
+                                        : Lang.tr(
+                                                "Records the path to a video: in the browser only. Here, use a screen recorder and Play path."))));
         x += each + 2;
         showButton = add(Ui.button(showLabel(), each, () -> replays.setPathShown(!replays.pathShown())), x, y);
         x += each + 2;
         smoothButton = add(Ui.button(smoothLabel(), each, () -> replays.setSmoothPath(!replays.smoothPath())), x, y);
         x += each + 2;
         clear = add(
-                Ui.button(Component.literal("Clear"), each, () -> {
+                Ui.button(Component.literal(Lang.tr("Clear")), each, () -> {
                     replays.clearPath();
                     selected = Kind.NONE;
                 }),
                 x,
                 y);
-        clear.setTooltip(Tooltip.create(Component.literal("Removes every keyframe of the path.")));
+        clear.setTooltip(Tooltip.create(Component.literal(Lang.tr("Removes every keyframe of the path."))));
         x += each + 2;
         add(Ui.button(CommonComponents.GUI_DONE, each, this::onClose), x, y);
     }
@@ -191,19 +197,19 @@ final class ReplayTimelineScreen extends Screen {
     }
 
     private Component playLabel() {
-        return Component.literal(replays.paused() || replays.playingPath() ? "Play" : "Pause");
+        return Component.literal(replays.paused() || replays.playingPath() ? Lang.tr("Play") : Lang.tr("Pause"));
     }
 
     private Component pathLabel() {
-        return Component.literal(replays.playingPath() ? "Stop" : "Play path");
+        return Component.literal(replays.playingPath() ? Lang.tr("Stop") : Lang.tr("Play path"));
     }
 
     private Component showLabel() {
-        return Component.literal(replays.pathShown() ? "Hide path" : "Show path");
+        return Component.literal(replays.pathShown() ? Lang.tr("Hide path") : Lang.tr("Show path"));
     }
 
     private Component smoothLabel() {
-        return Component.literal(replays.smoothPath() ? "Curved" : "Straight");
+        return Component.literal(replays.smoothPath() ? Lang.tr("Curved") : Lang.tr("Straight"));
     }
 
     @Override
@@ -246,9 +252,10 @@ final class ReplayTimelineScreen extends Screen {
         String time = ReplayTimes.format(position) + (length > 0 ? " / " + ReplayTimes.format(length) : "");
         graphics.text(this.font, time, barX, panelY + PAD, Theme.TEXT, false);
         String state = replays.playingPath()
-                ? "Path  "
-                : replays.seeking() ? "Catching up  " : replays.paused() ? "Paused  " : "";
-        String right = state + ReplayTimes.speed(replays.speed());
+                ? Lang.tr("Path")
+                : replays.seeking() ? Lang.tr("Catching up") : replays.paused() ? Lang.tr("Paused") : "";
+        String speed = ReplayTimes.speed(replays.speed());
+        String right = state.isEmpty() ? speed : state + "  " + speed;
         graphics.text(this.font, right, barX + barWidth - this.font.width(right), panelY + PAD, Theme.MUTED, false);
         @Nullable String tip = null;
         int tipX = mouseX;
@@ -266,7 +273,7 @@ final class ReplayTimelineScreen extends Screen {
                 graphics.fill(x - 1, barY - 3, x + 2, barY + BAR_HEIGHT + 3, chosen ? Theme.TEXT : MARKER_COLOR);
             }
             if (over != null) {
-                tip = (over.name().isEmpty() ? "Marker" : over.name()) + " " + ReplayTimes.format(over.at());
+                tip = (over.name().isEmpty() ? Lang.tr("Marker") : over.name()) + " " + ReplayTimes.format(over.at());
             } else if (overBar(mouseX, mouseY)) {
                 tip = ReplayTimes.format(timeAt(mouseX));
             }
@@ -275,10 +282,10 @@ final class ReplayTimelineScreen extends Screen {
         // The camera path.
         CameraPath path = replays.path();
         int headY = trackY - 4 - 10;
-        graphics.text(this.font, "Camera path", barX, headY, Theme.TEXT, false);
-        String where = (replays.playingPath() ? "" : "cursor ")
-                + ReplayTimes.format(replays.pathPosition())
-                + " / " + ReplayTimes.format(path.length());
+        graphics.text(this.font, Lang.tr("Camera path"), barX, headY, Theme.TEXT, false);
+        // Put together every frame as the times change: the template only adds a word to it.
+        String times = ReplayTimes.format(replays.pathPosition()) + " / " + ReplayTimes.format(path.length());
+        String where = replays.playingPath() ? times : Lang.format("cursor %s", times);
         graphics.text(this.font, where, barX + barWidth - this.font.width(where), headY, Theme.MUTED, false);
         graphics.fill(barX, trackY, barX + barWidth, trackY + TRACK_HEIGHT, Theme.BUTTON);
         int mid = trackY + TRACK_HEIGHT / 2;
@@ -301,11 +308,12 @@ final class ReplayTimelineScreen extends Screen {
             CameraPath.Place place = placeAt(mouseX, mouseY);
             CameraPath.TimeKey key = timeKeyAt(mouseX, mouseY);
             if (place != null) {
-                tip = "Camera keyframe " + ReplayTimes.format(place.at()) + ". Right-click: go there";
+                tip = Lang.format("Camera keyframe %s. Right-click: go there", ReplayTimes.format(place.at()));
             } else if (key != null) {
-                tip = "Time keyframe " + ReplayTimes.format(key.at()) + ": shows " + ReplayTimes.format(key.replay());
+                tip = Lang.format(
+                        "Time keyframe %s: shows %s", ReplayTimes.format(key.at()), ReplayTimes.format(key.replay()));
             } else {
-                tip = ReplayTimes.format(trackTime(mouseX)) + ". Click: put the cursor here";
+                tip = Lang.format("%s. Click: put the cursor here", ReplayTimes.format(trackTime(mouseX)));
             }
         }
         if (tip != null) {
@@ -448,8 +456,8 @@ final class ReplayTimelineScreen extends Screen {
     private void rename(ReplayExtras.Marker marker) {
         minecraft.gui.setScreen(new TextEntryScreen(
                 this,
-                "Name the marker",
-                "What happens at " + ReplayTimes.format(marker.at()) + "? Shown when you point at it.",
+                Lang.tr("Name the marker"),
+                Lang.format("What happens at %s? Shown when you point at it.", ReplayTimes.format(marker.at())),
                 marker.name(),
                 name -> replays.renameMarker(marker, name)));
     }

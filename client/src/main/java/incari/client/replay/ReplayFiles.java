@@ -3,6 +3,7 @@ package incari.client.replay;
 import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayHeader;
 import incari.features.replay.format.ReplayReader;
+import incari.framework.lang.Lang;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
@@ -53,7 +54,7 @@ final class ReplayFiles {
                     saved.add(new Saved(
                             file,
                             null,
-                            e.getMessage() != null ? e.getMessage() : "Can't be read",
+                            e.getMessage() != null ? e.getMessage() : Lang.tr("Can't be read"),
                             size,
                             new ReplayExtras()));
                 }

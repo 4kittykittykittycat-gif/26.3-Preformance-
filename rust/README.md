@@ -76,6 +76,12 @@ one-line change for when it's stamped. Block highlight is Horizon's own; the res
 state helpers (`native_attack_strength`, `native_effect`, `native_equipped`...), are Incari's, in
 the fork's `incari_client_hooks.json`, to offer upstream.
 
+Incari's text follows the game's language (ADR 0079), keyed by its English as in the Java build:
+`incari_core::lang::tr("...")` and `lang::format("... %s ...", &[&x])` where text is shown (a table
+of labels: each on a line ending `// lang`), backed by Horizon's language, which reads the pack's
+`assets/incari/lang/<code>.json`; `glue.rs` installs it. `cargo test -p incari-core --test
+lang_keys -- --ignored --nocapture` lists every key.
+
 An Eaglercraft server's own pause menu (its `pause_menu.yml`: server info and Discord buttons, and
 pictures beside the menu's buttons and title) shows in Incari's pause menu in place of the game's
 Server Links button, as in the Java build. Horizon reads it (the fork's `eagler::pause_menu`,

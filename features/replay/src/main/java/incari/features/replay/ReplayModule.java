@@ -9,6 +9,7 @@ import incari.framework.hud.HudCanvas;
 import incari.framework.hud.HudElement;
 import incari.framework.hud.TextElement;
 import incari.framework.hud.Tone;
+import incari.framework.lang.Lang;
 import incari.framework.setting.BooleanSetting;
 import incari.framework.setting.IntSetting;
 import incari.framework.setting.Key;
@@ -246,6 +247,7 @@ public final class ReplayModule extends Module {
         private long shownLength = -1;
         private float shownSpeed = -1;
         private int shownState = -1;
+        private @Nullable String shownStatus;
         private String left = "";
         private String right = "";
 
@@ -269,6 +271,7 @@ public final class ReplayModule extends Module {
         }
 
         @Override
+        @SuppressWarnings("ReferenceEquality") // Lang hands out the same String until the language changes.
         public void draw(HudCanvas canvas) {
             Replay replay = replay();
             boolean sample = !replay.watching();
@@ -282,10 +285,13 @@ public final class ReplayModule extends Module {
                 shownLength = length;
                 left = ReplayTimes.format(position) + (length > 0 ? " / " + ReplayTimes.format(length) : "");
             }
-            if (speed != shownSpeed || state != shownState) {
+            String status = state == 3
+                    ? Lang.tr("Path")
+                    : state == 2 ? Lang.tr("Catching up") : state == 1 ? Lang.tr("Paused") : "";
+            if (speed != shownSpeed || state != shownState || status != shownStatus) {
                 shownSpeed = speed;
                 shownState = state;
-                String status = state == 3 ? "Path" : state == 2 ? "Catching up" : state == 1 ? "Paused" : "";
+                shownStatus = status;
                 right = status.isEmpty() ? ReplayTimes.speed(speed) : status + "  " + ReplayTimes.speed(speed);
             }
             int height = height(canvas);
