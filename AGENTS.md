@@ -11,7 +11,7 @@ it. Top priority: performance on typical crappy school Chromebooks.
 - **Patch-only:** the game is downloaded and decompiled into `work/` (git-ignored); the repo holds
   Incari's code and `patches/` (ADR 0001).
 - **Target:** Minecraft 26.3 (unobfuscated, Java 25).
-- **Compiler:** TeaVM 0.16.0, WebAssembly GC, two builds: Fast (JSPI) and Compatible (coroutines)
+- **Compiler:** TeaVM 0.17.0, WebAssembly GC, two builds: Fast (JSPI) and Compatible (coroutines)
   (ADR 0036). Vineflower 1.12.0 decompiles. Both pinned exactly.
 - **Graphics:** WebGL2 under Mojang's `GpuDevice` API, shaders translated at build time.
 - **Networking:** WebSocket, Eagler's handshake, and ViaVersion in the client (any server 1.8+).
@@ -53,7 +53,7 @@ tools/ci/check-patch-budget.sh # patch size against patches/budget.properties
 ./incari assets                # once: the game's sounds and languages
 ./gradlew :app-desktop:run     # play on the desktop
 ./gradlew :app-desktop:smokeTest   # unattended session (also smokeHost + smokeJoin)
-./gradlew :app-web:teavm       # browser build, ~10 minutes, ~20 GB memory
+./gradlew :app-web:teavm       # browser build, ~30 minutes, ~20 GB memory
 ./gradlew :app-web:serve       # serve it on localhost
 ./gradlew :app-web:browserCheck    # run it headless until the game loop ticks
 ./incari build --only rust     # the experimental Rust build on Horizon (ADR 0068, rust/README.md)
