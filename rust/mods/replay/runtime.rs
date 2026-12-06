@@ -845,7 +845,7 @@ mod tests {
             length_millis: 0,
             started_at: 1_765_000_000_000,
             title: "play.example.net".into(),
-            game_version: "26.3".into(),
+            game_version: "1.21.11".into(),
             player: "Steve".into(),
         }
     }
