@@ -432,4 +432,9 @@ public interface Game {
      * file's name and contents (game thread, screen closed), and isn't called on cancel.
      */
     void chooseFile(String title, String folder, List<String> extensions, BiConsumer<String, byte[]> chosen);
+
+    /** Recording worlds and watching them again (ADR 0078). {@link Replay#NONE} where there's none. */
+    default Replay replay() {
+        return Replay.NONE;
+    }
 }

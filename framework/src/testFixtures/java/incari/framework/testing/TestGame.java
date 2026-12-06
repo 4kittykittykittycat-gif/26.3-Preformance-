@@ -417,6 +417,14 @@ public final class TestGame implements KeyInput, Game {
     /** The brightness a module last asked for ({@link Game#overrideBrightness}): 0 for the game's. */
     public float brightness;
 
+    /** Replays as modules see them ({@link Game#replay}). */
+    public final TestReplay replay = new TestReplay();
+
+    @Override
+    public incari.framework.game.Replay replay() {
+        return replay;
+    }
+
     /** Whether a module last asked for no fog ({@link Game#noFog}). */
     public boolean noFog;
 

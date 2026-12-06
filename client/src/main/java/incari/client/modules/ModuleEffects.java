@@ -108,7 +108,7 @@ public final class ModuleEffects {
     // ---------------------------------------------------------------------------------------------
 
     /** {@code Game.overrideBrightness}'s. */
-    static void brightness(float level) {
+    public static void brightness(float level) {
         brightness = Math.clamp(level, 0, 1);
     }
 

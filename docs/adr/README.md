@@ -96,3 +96,4 @@ when you make a decision someone would otherwise have to rediscover.
 | [0075](0075-network-latency-in-the-browser.md) | Server messages reach the game within a frame in the browser |
 | [0076](0076-motion-blur-incaris-own-shader.md) | Motion Blur, Incari's first shader of its own |
 | [0077](0077-teavm-0-17.md) | TeaVM 0.17.0 |
+| [0078](0078-replay.md) | Replay: worlds recorded as the client heard them, watched from a free camera |

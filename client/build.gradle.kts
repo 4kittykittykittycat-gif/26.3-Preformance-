@@ -186,6 +186,7 @@ dependencies {
     implementation(project(":features:hiteffects"))
     implementation(project(":features:fullbright"))
     implementation(project(":features:nofog"))
+    implementation(project(":features:replay"))
     implementation(project(":features:motionblur"))
     implementation(project(":features:customsky"))
     implementation(project(":features:hitboxes"))

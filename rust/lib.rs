@@ -57,6 +57,8 @@ pub mod incari_oldanimations;
 pub mod incari_oldtextures;
 #[path = "mods/reachdisplay/runtime.rs"]
 pub mod incari_reachdisplay;
+#[path = "mods/replay/runtime.rs"]
+pub mod incari_replay;
 #[path = "mods/saturation/runtime.rs"]
 pub mod incari_saturation;
 #[path = "mods/schematics/runtime.rs"]

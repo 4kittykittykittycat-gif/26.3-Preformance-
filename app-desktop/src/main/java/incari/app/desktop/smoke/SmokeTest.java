@@ -171,6 +171,8 @@ public final class SmokeTest {
                 hudModulesScenario();
             } else if (mode.equals("visualmodules")) {
                 visualModulesScenario();
+            } else if (mode.equals("replay")) {
+                replayScenario();
             } else if (mode.equals("screenmodules")) {
                 screenModulesScenario();
             } else if (mode.equals("fit")) {
@@ -243,6 +245,291 @@ public final class SmokeTest {
         boolean left = waitUntil(
                 Duration.ofMinutes(1), () -> minecraft.level == null && minecraft.gui.screen() instanceof TitleScreen);
         report.check("save and quit", left, left ? "back on the title screen" : stateDescription());
+    }
+
+    /**
+     * Replay (ADR 0078): a singleplayer session recorded, then watched: the camera a spectator,
+     * the recording player in the world, time running, pause freezing it, jumps forward and back,
+     * and leaving back to the replay list.
+     */
+    private void replayScenario() throws Exception {
+        waitForTitle();
+        incari.framework.ModuleSystem system = onGameThread(incari.client.modules.IncariModules::system);
+        incari.framework.Module replayModule = module(system, "replay");
+        incari.framework.game.Replay replay = incari.client.replay.Replays.INSTANCE;
+        onGameThread(() -> {
+            if (replayModule.settings().get("singleplayer")
+                    instanceof incari.framework.setting.BooleanSetting setting) {
+                setting.set(true);
+            }
+            replayModule.setEnabled(true);
+            return null;
+        });
+        Path folder = minecraft.gameDirectory.toPath().resolve("replays");
+        java.util.Set<Path> before = replayFiles(folder);
+        newSurvivalWorld();
+        boolean loaded = waitUntil(Duration.ofMinutes(3), () -> inWorld() && player().tickCount > 60);
+        report.check("replay: world to record", loaded, loaded ? "" : stateDescription());
+        if (!loaded) {
+            screenshot("fail-world");
+            return;
+        }
+        report.check("replay: recording", onGameThread(replay::recording), "");
+        takeControl();
+        java.util.UUID recorded = onGameThread(() -> player().getUUID());
+        walk();
+        onGameThread(() -> {
+            replay.mark();
+            return null;
+        });
+        jump();
+        look();
+        holdKey(26, 'w', Duration.ofSeconds(2));
+        sleep(Duration.ofSeconds(1));
+        long recordedFor = onGameThread(replay::recordedMillis);
+        report.check("replay: recorded time runs", recordedFor > 4_000, recordedFor + " ms");
+        screenshot("replay-recording");
+        onGameThread(() -> {
+            minecraft.disconnectWithSavingScreen();
+            return null;
+        });
+        waitUntil(Duration.ofMinutes(1), () -> onGameThread(() -> minecraft.level == null));
+        boolean saved = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::recording));
+        java.util.Set<Path> made = replayFiles(folder);
+        made.removeAll(before);
+        report.check("replay: saved on leaving", saved && made.size() == 1, made.toString());
+        if (made.size() != 1) {
+            return;
+        }
+        Path file = made.iterator().next();
+        // The header's length (ADR 0078's format: magic, version, protocol, then the length).
+        long length;
+        try (java.io.DataInputStream in = new java.io.DataInputStream(java.nio.file.Files.newInputStream(file))) {
+            in.readInt();
+            in.readUnsignedShort();
+            in.readInt();
+            length = in.readInt() & 0xFFFFFFFFL;
+        }
+        report.check(
+                "replay: file finished",
+                length > 0 && length >= recordedFor - 1_000,
+                length + " ms, " + java.nio.file.Files.size(file) + " bytes");
+
+        String refused = onGameThread(() -> incari.client.replay.Replays.INSTANCE.watch(minecraft, file));
+        report.check("replay: opens", refused == null, String.valueOf(refused));
+        boolean watching = waitUntil(Duration.ofMinutes(2), () -> inWorld() && player().tickCount > 20);
+        report.check("replay: world shown", watching, watching ? "" : stateDescription());
+        if (!watching) {
+            screenshot("fail-replay");
+            return;
+        }
+        boolean spectator =
+                onGameThread(() -> player().isSpectator() && !player().getUUID().equals(recorded));
+        report.check("replay: camera is a spectator of its own", spectator, "");
+        boolean seen = waitUntil(
+                Duration.ofSeconds(10),
+                () -> onGameThread(() -> {
+                    net.minecraft.world.entity.player.Player other = level().getPlayerByUUID(recorded);
+                    return other != null && other.getId() != player().getId();
+                }));
+        report.check("replay: the recording player is in the world", seen, "");
+        long start = onGameThread(replay::position);
+        sleep(Duration.ofSeconds(2));
+        long later = onGameThread(replay::position);
+        report.check("replay: time runs", later - start >= 1_000, start + " -> " + later + " ms");
+        screenshot("replay-watching");
+        report.check(
+                "replay: the marker made while recording is there",
+                onGameThread(replay::markers) == 1,
+                onGameThread(replay::markers) + " markers");
+        replayPath(replay);
+
+        onGameThread(() -> {
+            replay.setPaused(true);
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        long pausedAt = onGameThread(replay::position);
+        boolean frozen = onGameThread(() -> level().tickRateManager().isFrozen());
+        sleep(Duration.ofSeconds(1));
+        report.check(
+                "replay: pause stops time and the world",
+                frozen && onGameThread(replay::position) == pausedAt,
+                pausedAt + " ms, frozen " + frozen);
+        onGameThread(() -> {
+            replay.setPaused(false);
+            replay.seek(replay.position() + 2_000);
+            return null;
+        });
+        boolean forward = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::seeking));
+        // At most the end: where its last packet is.
+        long wanted = Math.min(pausedAt + 2_000, onGameThread(replay::length) - 100);
+        report.check(
+                "replay: jumps forward",
+                forward && onGameThread(replay::position) >= wanted,
+                onGameThread(replay::position) + " ms, wanted " + wanted);
+
+        onGameThread(() -> {
+            replay.seek(500);
+            return null;
+        });
+        sleep(Duration.ofMillis(700));
+        boolean back = waitUntil(
+                Duration.ofMinutes(2), () -> !onGameThread(replay::seeking) && inWorld() && player().tickCount > 20);
+        long afterBack = onGameThread(replay::position);
+        report.check(
+                "replay: jumps back",
+                back && afterBack < pausedAt,
+                afterBack + " ms" + (back ? "" : ", " + stateDescription()));
+        boolean seenAgain =
+                waitUntil(Duration.ofSeconds(10), () -> onGameThread(() -> level().getPlayerByUUID(recorded) != null));
+        report.check("replay: the recording player after the jump back", seenAgain, "");
+        screenshot("replay-after-jump");
+
+        onGameThread(() -> {
+            minecraft.disconnectFromWorld(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            return null;
+        });
+        boolean list = waitUntil(
+                Duration.ofSeconds(20),
+                () -> onGameThread(() -> minecraft.gui.screen() instanceof incari.client.replay.ReplayListScreen));
+        report.check("replay: leaving goes to the replay list", list, stateDescription());
+        report.check("replay: watching ends", !onGameThread(replay::watching), "");
+        screenshot("replay-list");
+    }
+
+    /** Replay's camera path, roll, players and timeline: a path laid by keyframes, then played. */
+    private void replayPath(incari.framework.game.Replay replay) {
+        Vec3 from = onGameThread(() -> {
+            player().snapTo(player().getX(), player().getY() + 4, player().getZ(), 0, 30);
+            return player().getEyePosition();
+        });
+        sleep(Duration.ofMillis(200));
+        onGameThread(() -> {
+            replay.addCameraKeyframe();
+            replay.addTimeKeyframe();
+            player().snapTo(player().getX() + 12, player().getY() + 3, player().getZ() + 6, 90, 20);
+            return null;
+        });
+        sleep(Duration.ofMillis(200));
+        onGameThread(() -> {
+            replay.addCameraKeyframe();
+            player().snapTo(player().getX() + 12, player().getY() + 3, player().getZ() + 6, 120, 20);
+            return null;
+        });
+        sleep(Duration.ofMillis(200));
+        Vec3 to = onGameThread(() -> {
+            replay.addCameraKeyframe();
+            replay.setPathShown(true);
+            // Back near the start, to see the path drawn from there.
+            player().snapTo(from.x - 3, from.y - 1.62, from.z - 6, 20, 15);
+            return new Vec3(from.x + 24, from.y + 6, from.z + 12);
+        });
+        report.check(
+                "replay: camera keyframes lay a path",
+                onGameThread(replay::pathLength) == 6_000,
+                onGameThread(replay::pathLength) + " ms");
+        sleep(Duration.ofMillis(300));
+        screenshot("replay-path-shown");
+        onGameThread(() -> {
+            replay.openTimeline();
+            return null;
+        });
+        sleep(Duration.ofMillis(500));
+        screenshot("replay-editor");
+        // Rendering needs the browser's recorder: here it says so and plays nothing.
+        boolean renderRefused = onGameThread(() -> {
+            incari.client.replay.Replays.INSTANCE.renderPath();
+            return !incari.client.replay.Replays.INSTANCE.canRender()
+                    && !replay.playingPath()
+                    && !incari.client.replay.Replays.INSTANCE.rendering();
+        });
+        report.check("replay: rendering is the browser's only", renderRefused, "");
+        long t0 = System.nanoTime();
+        onGameThread(() -> {
+            minecraft.gui.setScreen(null);
+            replay.playPath(true);
+            return null;
+        });
+        long t1 = System.nanoTime();
+        // The path starts with a jump back, which leaves the world and joins again: the game drops
+        // what it was asked meanwhile. Asked after that.
+        sleep(Duration.ofMillis(700));
+        // The time keyframe is behind the replay now: the path starts with a jump back to it.
+        String[] last = {""};
+        boolean playing = waitUntil(
+                Duration.ofSeconds(30),
+                () -> onGameThread(() -> {
+                    String now = "screen "
+                            + (minecraft.gui.screen() == null
+                                    ? "none"
+                                    : minecraft.gui.screen().getClass().getSimpleName())
+                            + " playing " + replay.playingPath() + " seeking " + replay.seeking() + " at "
+                            + replay.pathPosition() / 1000;
+                    if (!last[0].contains(now)) {
+                        last[0] += " | " + now;
+                    }
+                    return minecraft.gui.screen() == null
+                            && replay.playingPath()
+                            && !replay.seeking()
+                            && replay.pathPosition() > 1_000;
+                }));
+        // Where the camera is, and where on the path, at once.
+        double[] seen = onGameThread(() -> {
+            Vec3 camera = minecraft.gameRenderer.mainCamera().position();
+            return new double[] {camera.x, camera.y, camera.z, replay.pathPosition()};
+        });
+        screenshot("replay-path-playing");
+        Vec3 middle = new Vec3(seen[0], seen[1], seen[2]);
+        double along =
+                middle.subtract(from).dot(to.subtract(from)) / to.subtract(from).lengthSqr();
+        report.check(
+                "replay: the camera moves along the path",
+                playing && along > 0.05 && along < 0.95,
+                String.format(java.util.Locale.ROOT, "%.0f%% of the way at %.1f s", along * 100, seen[3] / 1000)
+                        + (playing
+                                ? ""
+                                : ", " + stateDescription() + ", play took " + (t1 - t0) / 1_000_000 + " ms, last "
+                                        + last[0]));
+        boolean done = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::playingPath));
+        double off = onGameThread(() -> player().getEyePosition().distanceTo(to));
+        report.check(
+                "replay: the path ends at its last keyframe",
+                done && off < 0.5,
+                String.format(java.util.Locale.ROOT, "%.2f blocks off", off));
+        onGameThread(() -> {
+            replay.roll(25);
+            replay.setLit(true);
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        screenshot("replay-rolled-lit");
+        onGameThread(() -> {
+            replay.roll(0);
+            replay.setLit(false);
+            replay.openPlayers();
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        String players = onGameThread(() -> minecraft.gui.screen() == null
+                ? "none"
+                : minecraft.gui.screen().getClass().getSimpleName());
+        report.check("replay: the player list opens", players.equals("ReplayPlayersScreen"), players);
+        screenshot("replay-players");
+        onGameThread(() -> {
+            minecraft.gui.setScreen(null);
+            return null;
+        });
+    }
+
+    private static java.util.Set<Path> replayFiles(Path folder) throws java.io.IOException {
+        java.util.Set<Path> files = new java.util.HashSet<>();
+        if (java.nio.file.Files.isDirectory(folder)) {
+            try (java.util.stream.Stream<Path> list = java.nio.file.Files.list(folder)) {
+                list.filter(p -> p.toString().endsWith(".ireplay")).forEach(files::add);
+            }
+        }
+        return files;
     }
 
     /** Creates and enters a new peaceful survival world from the smoke test's seed. */

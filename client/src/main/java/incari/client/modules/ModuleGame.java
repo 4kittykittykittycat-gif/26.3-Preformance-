@@ -308,6 +308,11 @@ final class ModuleGame implements Game {
     }
 
     @Override
+    public incari.framework.game.Replay replay() {
+        return incari.client.replay.Replays.INSTANCE;
+    }
+
+    @Override
     public void noFog(boolean on) {
         ModuleEffects.noFog(on);
     }
