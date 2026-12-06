@@ -437,6 +437,14 @@ public final class SmokeTest {
         });
         sleep(Duration.ofMillis(500));
         screenshot("replay-editor");
+        // Rendering needs the browser's recorder: here it says so and plays nothing.
+        boolean renderRefused = onGameThread(() -> {
+            incari.client.replay.Replays.INSTANCE.renderPath();
+            return !incari.client.replay.Replays.INSTANCE.canRender()
+                    && !replay.playingPath()
+                    && !incari.client.replay.Replays.INSTANCE.rendering();
+        });
+        report.check("replay: rendering is the browser's only", renderRefused, "");
         long t0 = System.nanoTime();
         onGameThread(() -> {
             minecraft.gui.setScreen(null);

@@ -22,6 +22,7 @@ while playing.
 | The camera | Vanilla spectator: flies through walls. Left-click a player or mob to watch from its eyes; sneak to leave | `ReplayPlayback` |
 | Markers, paths, names, hidden players | Kept in a trailer after the packets (`IRPX` and its length at the file's end), so they travel with the file; readers stop at it. Markers made while recording are written there when it ends | `ReplayExtras`, `BoundedInputStream` |
 | Camera paths | As the Replay Mod's: camera keyframes (position, look, roll) and time keyframes (the replay's moment) on the path's own clock. The camera follows a cubic curve with ease in and out (or straight lines); the replay's time moves evenly between time keyframes, driving the clock, which only goes forward. The camera is placed each frame from the path at that frame's time, through one hook in `Camera.alignWithEntity` that also rolls it; the player is moved along each tick so the world loads around it | `CameraPath`, `ReplayCamera` |
+| Rendering | **Render** plays the path with the HUD hidden while the browser's screen recorder (ADR 0062) records it: the canvas and game sound into a `MediaRecorder`, the browser's own encoder, off the page's thread. Recording starts with the camera at the path's first pose and stops at its end, then the video downloads. No REC in the picture, no microphone. Real time, so dropped frames are kept; the desktop has no recorder | `Replays.renderPath`, `ScreenRecorder.startClean` |
 | Phases | Packets of the next phase (login, configuration, play) wait until the game has switched to it, as a live server waits for the client: the game reads held-back bytes before it adds its bundler, so a bundle in the same batch broke catching up | `ReplayPlayback` |
 | Module | Settings and keys as the Replay Mod's (P pause, M marker, B players, J/L/K roll, Z light, H path, O curves), plus arrows to jump and change speed, R timeline, I/U keyframes, Enter to play a path; the REC light and the timeline bar; Replays on the title screen and pause menu | `features/replay`, `Replay` in `:framework` |
 
@@ -32,8 +33,9 @@ while playing.
   recorded it, as packets are the game's own.
 - **Re-encoding decoded packets.** Encoding every chunk again costs a Chromebook CPU it doesn't
   have. The bytes are already there: a copy is cheaper. Only the few packets that change are encoded.
-- **Rendering paths to video.** A Chromebook can't encode video at any useful speed, and the
-  browser build has no encoder; screen recorders do it already.
+- **Rendering paths frame by frame**, as the Replay Mod does (each frame drawn at a fixed step,
+  read back and encoded). A Chromebook can't read back and encode frames at any useful speed in
+  the page, and TeaVM has no encoder; `MediaRecorder` encodes in real time off the page's thread.
 - **Spectator keyframes, quick mode, keyframe presets and undo.** Left for later: the path editor
   covers the common case (a fly-through of a moment).
 - **Keyframes for jumping back.** Snapshots of the world cost memory. Jumping back joins the replay
@@ -41,6 +43,9 @@ while playing.
 
 ## Consequences
 
+- TeaVM's `RandomAccessFile` opens only files that exist, even `"rw"`: the recorder creates its
+  file first (until then, no recording started in the browser). `replay-render.steps` covers
+  recording, watching and rendering in the page.
 - Recordings are big at the start: the smoke test's 12 seconds of singleplayer came to 4 MB, mostly
   the chunks sent on joining. In the browser the file lives in the in-memory file system (ADR 0011),
   so long recordings use memory.

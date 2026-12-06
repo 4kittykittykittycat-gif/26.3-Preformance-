@@ -70,6 +70,7 @@ final class ReplayTimelineScreen extends Screen {
 
     private @Nullable Button playButton;
     private @Nullable Button pathButton;
+    private @Nullable Button renderButton;
     private @Nullable Button showButton;
     private @Nullable Button smoothButton;
     private @Nullable Button addCamera;
@@ -122,7 +123,7 @@ final class ReplayTimelineScreen extends Screen {
 
         trackY = y + Theme.CONTROL_HEIGHT + 10 + 10 + 4;
         y = trackY + TRACK_HEIGHT + 6;
-        int buttons = 7;
+        int buttons = 8;
         each = Math.min(BUTTON, (barWidth - (buttons - 1) * 2) / buttons);
         x = panelX + (panelWidth - (buttons * each + (buttons - 1) * 2)) / 2;
         addCamera = add(Ui.button(Component.literal("+ Camera"), each, () -> replays.addCameraKeyframe(false)), x, y);
@@ -142,6 +143,23 @@ final class ReplayTimelineScreen extends Screen {
                 }),
                 x,
                 y);
+        x += each + 2;
+        renderButton = add(
+                Ui.button(Component.literal("Render"), each, () -> {
+                    replays.renderPath();
+                    if (replays.playingPath()) {
+                        onClose();
+                    }
+                }),
+                x,
+                y);
+        renderButton.setTooltip(
+                Tooltip.create(
+                        Component.literal(
+                                replays.canRender()
+                                        ? "Records the path to a video, without the HUD: it downloads when the path ends."
+                                                + " Uses the screen recorder's settings."
+                                        : "Records the path to a video: in the browser only. Here, use a screen recorder and Play path.")));
         x += each + 2;
         showButton = add(Ui.button(showLabel(), each, () -> replays.setPathShown(!replays.pathShown())), x, y);
         x += each + 2;
@@ -203,6 +221,9 @@ final class ReplayTimelineScreen extends Screen {
             if (button != null) {
                 button.active = editing;
             }
+        }
+        if (renderButton != null) {
+            renderButton.active = editing && replays.canRender();
         }
     }
 

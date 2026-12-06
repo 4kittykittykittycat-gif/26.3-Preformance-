@@ -1,6 +1,7 @@
 package incari.client.replay;
 
 import incari.client.modules.ModuleEffects;
+import incari.client.recorder.ScreenRecorder;
 import incari.features.replay.CameraPath;
 import incari.features.replay.ReplayClock;
 import incari.features.replay.ReplayTimes;
@@ -72,6 +73,15 @@ public final class Replays implements Replay {
 
     /** The path: not playing, waiting for the replay to reach its start, or playing. */
     private PathState pathState = PathState.STOPPED;
+
+    /** Whether the path playing is being rendered: recorded to a video, the HUD hidden. */
+    private boolean rendering;
+
+    /** Whether the render's recording was asked for: from then, its recorder stopping ends the render. */
+    private boolean renderAsked;
+
+    /** Whether the render hid the HUD (and shows it again when done). */
+    private boolean renderHidHud;
 
     private enum PathState {
         STOPPED,
@@ -635,15 +645,76 @@ public final class Replays implements Replay {
         }
     }
 
+    /** Whether this platform can render a path to a video: the browser's screen recorder (ADR 0062). */
+    public boolean canRender() {
+        return ScreenRecorder.supported();
+    }
+
+    /** Whether the path playing is being rendered. */
+    public boolean rendering() {
+        return rendering;
+    }
+
+    /**
+     * Renders the camera path to a video (ADR 0078): plays it with the HUD hidden while the
+     * screen recorder records the game's picture and sound, from the path's first frame to its
+     * last. The video downloads when it ends; stopping the path, or the recorder, ends it early.
+     */
+    public void renderPath() {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (playback == null || pathState != PathState.STOPPED) {
+            return;
+        }
+        if (!ScreenRecorder.supported()) {
+            say(minecraft, "Rendering is in the browser only: here, record Play path with a screen recorder");
+            return;
+        }
+        if (ScreenRecorder.active()) {
+            say(minecraft, "The screen recorder is on: stop it first (F8)");
+            return;
+        }
+        playPath(true);
+        rendering = pathState != PathState.STOPPED;
+    }
+
     private void tickPath(Minecraft minecraft) {
         if (pathState == PathState.STOPPED) {
             return;
         }
         CameraPath path = extras.path();
         LocalPlayer player = minecraft.player;
+        if (rendering && renderAsked && !ScreenRecorder.active()) {
+            // The recorder stopped (F8, or it failed): what it recorded has downloaded.
+            stopPath(true);
+            say(minecraft, "Render stopped");
+            return;
+        }
         if (pathState == PathState.WAITING) {
             // Starts once the world is shown: not under a loading screen, or any other.
             if (clock.seeking() || player == null || minecraft.gui.screen() != null) {
+                return;
+            }
+            if (rendering && !ScreenRecorder.recording()) {
+                if (!renderAsked) {
+                    // The first frame recorded is the path's first: the camera waits there, HUD hidden.
+                    double[] start = new double[6];
+                    path.pose(0, start);
+                    player.snapTo(
+                            start[0], start[1] - player.getEyeHeight(), start[2], (float) start[3], (float) start[4]);
+                    player.setDeltaMovement(0, 0, 0);
+                    ReplayCamera.roll((float) start[5]);
+                    clock.setPaused(true);
+                    if (!minecraft.gui.hud.isHidden()) {
+                        minecraft.gui.hud.toggle();
+                        renderHidHud = true;
+                    }
+                    minecraft.gui.hud.setOverlayMessage(Component.empty(), false);
+                    renderAsked = ScreenRecorder.startClean("incari-replay");
+                    if (!renderAsked) {
+                        stopPath(true);
+                        say(minecraft, "Couldn't start recording");
+                    }
+                }
                 return;
             }
             pathState = PathState.PLAYING;
@@ -663,8 +734,9 @@ public final class Replays implements Replay {
         }
         if (at >= path.length()) {
             ReplayCamera.roll((float) pose[5]);
+            boolean rendered = rendering;
             stopPath(true);
-            say(minecraft, "Path done");
+            say(minecraft, rendered ? "Rendered: the video downloads" : "Path done");
         }
     }
 
@@ -675,6 +747,18 @@ public final class Replays implements Replay {
         }
         boolean wasDriving = clock.driving();
         pathState = PathState.STOPPED;
+        if (rendering) {
+            rendering = false;
+            if (renderAsked && ScreenRecorder.active()) {
+                ScreenRecorder.stop();
+            }
+            renderAsked = false;
+            Minecraft minecraft = Minecraft.getInstance();
+            if (renderHidHud && minecraft.gui.hud.isHidden()) {
+                minecraft.gui.hud.toggle();
+            }
+            renderHidHud = false;
+        }
         ReplayCamera.play(null);
         clock.stopDriving();
         if (pause && (wasDriving || !clock.paused())) {

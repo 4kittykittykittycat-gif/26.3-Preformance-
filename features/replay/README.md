@@ -48,6 +48,15 @@ first, behind a loading screen.
 In the timeline screen's path track: click to move the cursor, then **+ Camera** or **+ Time**;
 drag a keyframe to move it, right-click to go to it, Delete to remove it, **Clear** for all.
 
+### Rendering to a video (browser)
+
+**Render** in the timeline screen plays the path with the HUD hidden while the screen recorder
+(ADR 0062) records it, from its first frame to its last; the video (MP4 or WebM) downloads when
+it ends. It uses the recorder's frame rate, bit rate and game volume, never the microphone. Stop
+the path (Enter) or the recorder (F8) to end it early. It records in real time, as it's shown:
+a slow Chromebook's dropped frames are in the video too. The desktop has no recorder: record
+Play path with a screen recorder there.
+
 ## Other
 
 - **Rename** in the list gives a replay a name (and renames its file to match).
@@ -58,8 +67,9 @@ drag a keyframe to move it, right-click to go to it, Delete to remove it, **Clea
   that recorded it.
 - Not in a replay: your own footsteps and attack sounds, block-breaking cracks, and server
   resource packs. Nothing about your health, inventory or screens is recorded.
-- Not here (the Replay Mod has them): rendering a path to a video, spectator keyframes, thumbnails,
-  quick mode, undo, and saved keyframe presets.
+- Not here (the Replay Mod has them): frame-by-frame rendering (360°, stereo, higher than the
+  screen's resolution), spectator keyframes, thumbnails, quick mode, undo, and saved keyframe
+  presets.
 
 | Setting | Kind | Default |
 | --- | --- | --- |

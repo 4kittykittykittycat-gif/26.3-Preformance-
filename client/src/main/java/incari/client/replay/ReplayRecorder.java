@@ -183,6 +183,10 @@ final class ReplayRecorder {
     static @Nullable ReplayRecorder start(Channel channel, Path file, ReplayHeader header, boolean singleplayer) {
         try {
             java.nio.file.Files.createDirectories(file.getParent());
+            // The browser's RandomAccessFile (TeaVM's) opens only a file that exists, even "rw".
+            if (!java.nio.file.Files.exists(file)) {
+                java.nio.file.Files.createFile(file);
+            }
             ReplayWriter writer = ReplayWriter.create(new RandomAccessFile(file.toFile(), "rw"), header);
             LOGGER.info("Recording a replay to {}", file.getFileName());
             return new ReplayRecorder(channel, file, writer, singleplayer);
