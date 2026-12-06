@@ -278,6 +278,7 @@ pub fn all() -> Vec<Module> {
         no_render(),
         waypoints(),
         schematics(),
+        replay(),
         shulker_tooltips(),
     ]
 }
@@ -943,7 +944,9 @@ fn motion_blur() -> Module {
     .setting(
         s::int("strength", "Strength", 10, 100, 50)
             .formatted(percent)
-            .described("How long the smear is: at 100% it covers the whole movement of a frame at 60 fps."),
+            .described(
+                "How long the smear is: at 100% it covers the whole movement of a frame at 60 fps.",
+            ),
     )
 }
 
@@ -1250,6 +1253,69 @@ fn waypoints() -> Module {
     )
 }
 
+fn replay() -> Module {
+    module!(
+        "replay",
+        "Replay",
+        "Record what you play and watch it again from any angle.",
+        Category::Utility
+    )
+    .setting(
+        s::bool("servers", "Record servers", true)
+            .described("Records each server you join, from the moment you're in."),
+    )
+    .setting(
+        s::bool("singleplayer", "Record singleplayer", false)
+            .described("Records your singleplayer worlds too."),
+    )
+    .setting(
+        s::int("skip", "Jump by (seconds)", 1, 60, 10)
+            .described("How far the back and forward keys jump while watching."),
+    )
+    .setting(
+        s::key("pause", "Play/pause key", Key::Keyboard(14))
+            .described("Pauses or plays the replay you're watching."),
+    )
+    .setting(
+        s::key("back", "Back key", Key::Keyboard(80))
+            .described("Jumps back in the replay you're watching."),
+    )
+    .setting(
+        s::key("forward", "Forward key", Key::Keyboard(79))
+            .described("Jumps forward in the replay you're watching."),
+    )
+    .setting(
+        s::key("faster", "Faster key", Key::Keyboard(82))
+            .described("Plays the replay you're watching faster, up to 4x."),
+    )
+    .setting(
+        s::key("slower", "Slower key", Key::Keyboard(81))
+            .described("Plays the replay you're watching slower, down to 0.25x."),
+    )
+    .setting(
+        s::key("timeline", "Timeline key", Key::Keyboard(5))
+            .described("Opens the timeline of the replay you're watching, to jump with the mouse."),
+    )
+    .setting(
+        s::action("open", "Saved replays", "Open")
+            .described("Lists your replays, to watch, download or delete."),
+    )
+    .element(HudElement::text(
+        "recording",
+        "Recording light",
+        Anchor::TopLeft,
+        4,
+        4,
+    ))
+    .element(HudElement::new(
+        "timeline",
+        "Timeline",
+        Anchor::Bottom,
+        0,
+        6,
+    ))
+}
+
 fn schematics() -> Module {
     // Java shows Place, Turn, Mirror and Unload only while a schematic is loaded, which no setting
     // says: they show always here, and the game side ignores them with none loaded.
@@ -1420,7 +1486,7 @@ mod tests {
 
     #[test]
     fn has_every_java_module() {
-        assert_eq!(all().len(), 38, "Features.all registers 38");
+        assert_eq!(all().len(), 39, "Features.all registers 39");
         let theme = all().into_iter().find(|m| m.id == "theme").unwrap();
         assert!(theme.always_on);
         let fps = all().into_iter().find(|m| m.id == "fpsdisplay").unwrap();

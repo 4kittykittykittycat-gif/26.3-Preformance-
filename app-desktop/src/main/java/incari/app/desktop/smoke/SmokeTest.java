@@ -171,6 +171,8 @@ public final class SmokeTest {
                 hudModulesScenario();
             } else if (mode.equals("visualmodules")) {
                 visualModulesScenario();
+            } else if (mode.equals("replay")) {
+                replayScenario();
             } else if (mode.equals("screenmodules")) {
                 screenModulesScenario();
             } else if (mode.equals("fit")) {
@@ -243,6 +245,149 @@ public final class SmokeTest {
         boolean left = waitUntil(
                 Duration.ofMinutes(1), () -> minecraft.level == null && minecraft.gui.screen() instanceof TitleScreen);
         report.check("save and quit", left, left ? "back on the title screen" : stateDescription());
+    }
+
+    /**
+     * Replay (ADR 0078): a singleplayer session recorded, then watched: the camera a spectator,
+     * the recording player in the world, time running, pause freezing it, jumps forward and back,
+     * and leaving back to the replay list.
+     */
+    private void replayScenario() throws Exception {
+        waitForTitle();
+        incari.framework.ModuleSystem system = onGameThread(incari.client.modules.IncariModules::system);
+        incari.framework.Module replayModule = module(system, "replay");
+        incari.framework.game.Replay replay = incari.client.replay.Replays.INSTANCE;
+        onGameThread(() -> {
+            if (replayModule.settings().get("singleplayer")
+                    instanceof incari.framework.setting.BooleanSetting setting) {
+                setting.set(true);
+            }
+            replayModule.setEnabled(true);
+            return null;
+        });
+        Path folder = minecraft.gameDirectory.toPath().resolve("replays");
+        java.util.Set<Path> before = replayFiles(folder);
+        newSurvivalWorld();
+        boolean loaded = waitUntil(Duration.ofMinutes(3), () -> inWorld() && player().tickCount > 60);
+        report.check("replay: world to record", loaded, loaded ? "" : stateDescription());
+        if (!loaded) {
+            screenshot("fail-world");
+            return;
+        }
+        report.check("replay: recording", onGameThread(replay::recording), "");
+        takeControl();
+        java.util.UUID recorded = onGameThread(() -> player().getUUID());
+        walk();
+        jump();
+        look();
+        holdKey(26, 'w', Duration.ofSeconds(2));
+        sleep(Duration.ofSeconds(1));
+        long recordedFor = onGameThread(replay::recordedMillis);
+        report.check("replay: recorded time runs", recordedFor > 4_000, recordedFor + " ms");
+        screenshot("replay-recording");
+        onGameThread(() -> {
+            minecraft.disconnectWithSavingScreen();
+            return null;
+        });
+        waitUntil(Duration.ofMinutes(1), () -> onGameThread(() -> minecraft.level == null));
+        boolean saved = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::recording));
+        java.util.Set<Path> made = replayFiles(folder);
+        made.removeAll(before);
+        report.check("replay: saved on leaving", saved && made.size() == 1, made.toString());
+        if (made.size() != 1) {
+            return;
+        }
+        Path file = made.iterator().next();
+        // The header's length (ADR 0078's format: magic, version, protocol, then the length).
+        long length;
+        try (java.io.DataInputStream in = new java.io.DataInputStream(java.nio.file.Files.newInputStream(file))) {
+            in.readInt();
+            in.readUnsignedShort();
+            in.readInt();
+            length = in.readInt() & 0xFFFFFFFFL;
+        }
+        report.check(
+                "replay: file finished",
+                length > 0 && length >= recordedFor - 1_000,
+                length + " ms, " + java.nio.file.Files.size(file) + " bytes");
+
+        String refused = onGameThread(() -> incari.client.replay.Replays.INSTANCE.watch(minecraft, file));
+        report.check("replay: opens", refused == null, String.valueOf(refused));
+        boolean watching = waitUntil(Duration.ofMinutes(2), () -> inWorld() && player().tickCount > 20);
+        report.check("replay: world shown", watching, watching ? "" : stateDescription());
+        if (!watching) {
+            screenshot("fail-replay");
+            return;
+        }
+        boolean spectator =
+                onGameThread(() -> player().isSpectator() && !player().getUUID().equals(recorded));
+        report.check("replay: camera is a spectator of its own", spectator, "");
+        boolean seen = waitUntil(
+                Duration.ofSeconds(10),
+                () -> onGameThread(() -> {
+                    net.minecraft.world.entity.player.Player other = level().getPlayerByUUID(recorded);
+                    return other != null && other.getId() != player().getId();
+                }));
+        report.check("replay: the recording player is in the world", seen, "");
+        long start = onGameThread(replay::position);
+        sleep(Duration.ofSeconds(2));
+        long later = onGameThread(replay::position);
+        report.check("replay: time runs", later - start >= 1_000, start + " -> " + later + " ms");
+        screenshot("replay-watching");
+
+        onGameThread(() -> {
+            replay.setPaused(true);
+            return null;
+        });
+        sleep(Duration.ofMillis(300));
+        long pausedAt = onGameThread(replay::position);
+        boolean frozen = onGameThread(() -> level().tickRateManager().isFrozen());
+        sleep(Duration.ofSeconds(1));
+        report.check(
+                "replay: pause stops time and the world",
+                frozen && onGameThread(replay::position) == pausedAt,
+                pausedAt + " ms, frozen " + frozen);
+        onGameThread(() -> {
+            replay.setPaused(false);
+            replay.seek(replay.position() + 2_000);
+            return null;
+        });
+        boolean forward = waitUntil(Duration.ofSeconds(10), () -> !onGameThread(replay::seeking));
+        report.check("replay: jumps forward", forward && onGameThread(replay::position) >= pausedAt + 2_000, "");
+
+        onGameThread(() -> {
+            replay.seek(500);
+            return null;
+        });
+        boolean back = waitUntil(
+                Duration.ofMinutes(2), () -> !onGameThread(replay::seeking) && inWorld() && player().tickCount > 20);
+        long afterBack = onGameThread(replay::position);
+        report.check("replay: jumps back", back && afterBack < pausedAt, afterBack + " ms");
+        boolean seenAgain =
+                waitUntil(Duration.ofSeconds(10), () -> onGameThread(() -> level().getPlayerByUUID(recorded) != null));
+        report.check("replay: the recording player after the jump back", seenAgain, "");
+        screenshot("replay-after-jump");
+
+        onGameThread(() -> {
+            minecraft.disconnectFromWorld(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            return null;
+        });
+        boolean list = waitUntil(
+                Duration.ofSeconds(20),
+                () -> onGameThread(() -> minecraft.gui.screen() instanceof incari.client.replay.ReplayListScreen));
+        report.check("replay: leaving goes to the replay list", list, stateDescription());
+        report.check("replay: watching ends", !onGameThread(replay::watching), "");
+        screenshot("replay-list");
+    }
+
+    private static java.util.Set<Path> replayFiles(Path folder) throws java.io.IOException {
+        java.util.Set<Path> files = new java.util.HashSet<>();
+        if (java.nio.file.Files.isDirectory(folder)) {
+            try (java.util.stream.Stream<Path> list = java.nio.file.Files.list(folder)) {
+                list.filter(p -> p.toString().endsWith(".ireplay")).forEach(files::add);
+            }
+        }
+        return files;
     }
 
     /** Creates and enters a new peaceful survival world from the smoke test's seed. */

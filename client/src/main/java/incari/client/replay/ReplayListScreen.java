@@ -1,0 +1,185 @@
+package incari.client.replay;
+
+import incari.client.platform.ClientPlatform;
+import incari.client.ui.ControlList;
+import incari.client.ui.ListScreen;
+import incari.client.ui.Theme;
+import incari.client.ui.Ui;
+import incari.features.replay.ReplayTimes;
+import incari.features.replay.format.ReplayHeader;
+import incari.platform.api.PlatformShell;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.SharedConstants;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.layouts.LinearLayout;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The saved replays (ADR 0078), newest first: watch one, download it, or delete it. Watching
+ * leaves a replay being watched, but not a world: the player leaves that first.
+ */
+public final class ReplayListScreen extends ListScreen {
+
+    private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", Locale.ROOT);
+    private static final DateTimeFormatter SHORT = DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ROOT);
+    private static final int BUTTON = 44;
+
+    private long revision;
+    private List<ReplayFiles.Saved> saved = List.of();
+    private String problem = "";
+    private int ticks;
+
+    public ReplayListScreen(@Nullable Screen parent) {
+        super(Component.literal("Replays"), parent);
+    }
+
+    @Override
+    protected void init() {
+        saved = ReplayFiles.list(minecraft);
+        super.init();
+    }
+
+    @Override
+    protected Component caption() {
+        if (!problem.isEmpty()) {
+            return Component.literal(problem).withColor(Theme.WARNING);
+        }
+        if (inWorld()) {
+            return Component.literal("Leave the world to watch a replay.");
+        }
+        if (saved.isEmpty()) {
+            return Component.literal("No replays yet. With Replay on, each world you join is recorded.");
+        }
+        return Component.literal("Watch from any angle: fly around, click a player to see what they saw.");
+    }
+
+    @Override
+    protected long revision() {
+        return revision;
+    }
+
+    @Override
+    protected List<ControlList.Row> rows(ControlList list) {
+        List<ControlList.Row> rows = new ArrayList<>();
+        PlatformShell shell = ClientPlatform.get().shell();
+        boolean inWorld = inWorld();
+        int protocol = SharedConstants.getProtocolVersion();
+        for (ReplayFiles.Saved replay : saved) {
+            ReplayHeader header = replay.header();
+            String name = header != null
+                    ? header.title() + ", "
+                            + SHORT.format(
+                                    Instant.ofEpochMilli(header.startedAt()).atZone(ZoneId.systemDefault()))
+                    : ReplayFiles.title(replay.file());
+            Button watch = Ui.button(Component.literal("Watch"), BUTTON, () -> watch(replay));
+            String why = "";
+            if (header == null) {
+                why = replay.problem();
+            } else if (header.protocol() != protocol) {
+                why = "Recorded in " + header.gameVersion() + ": plays only there.";
+            } else if (inWorld) {
+                why = "Leave the world first.";
+            }
+            watch.active = why.isEmpty();
+            if (!why.isEmpty()) {
+                watch.setTooltip(Tooltip.create(Component.literal(why)));
+            }
+            Button download = Ui.button(
+                    Component.literal("Save"),
+                    BUTTON,
+                    () -> shell.openPath(replay.file().toAbsolutePath().toString()));
+            download.setTooltip(Tooltip.create(Component.literal("Downloads the replay file, to keep or share.")));
+            Button delete = Ui.button(Component.literal("Delete"), BUTTON, () -> confirmDelete(replay, name));
+            rows.add(list.row(Component.literal(name), describe(replay), List.of(watch, download, delete), () -> {}));
+        }
+        return rows;
+    }
+
+    private static String describe(ReplayFiles.Saved replay) {
+        ReplayHeader header = replay.header();
+        String size = String.format(Locale.ROOT, "%.1f MB", replay.size() / (1024.0 * 1024.0));
+        if (header == null) {
+            return replay.problem() + ". " + size;
+        }
+        String when = WHEN.format(Instant.ofEpochMilli(header.startedAt()).atZone(ZoneId.systemDefault()));
+        String length = header.finished() ? ReplayTimes.format(header.lengthMillis()) : "unfinished";
+        return when + ", " + length + ", " + size + ". " + header.player() + " in " + header.gameVersion() + ".";
+    }
+
+    private boolean inWorld() {
+        return minecraft.level != null && !Replays.INSTANCE.watching();
+    }
+
+    private void watch(ReplayFiles.Saved replay) {
+        String failed = Replays.INSTANCE.watch(minecraft, replay.file());
+        if (failed != null) {
+            problem = failed;
+            minecraft.gui.setScreen(this);
+            revision++;
+        }
+    }
+
+    private void confirmDelete(ReplayFiles.Saved replay, String name) {
+        minecraft.gui.setScreen(new ConfirmScreen(
+                yes -> {
+                    if (yes) {
+                        try {
+                            Files.deleteIfExists(replay.file());
+                        } catch (IOException e) {
+                            problem = "Couldn't delete it: " + e.getMessage();
+                        }
+                        revision++;
+                    }
+                    minecraft.gui.setScreen(this);
+                },
+                Component.literal("Delete " + name + "?"),
+                Component.literal("This can't be undone.")));
+    }
+
+    @Override
+    protected void footer(LinearLayout footer) {
+        PlatformShell shell = ClientPlatform.get().shell();
+        Component label = Component.literal(shell.showsFolders() ? "Open Folder" : "Add Replays");
+        footer.addChild(Ui.button(label, Theme.FOOTER_BUTTON_WIDTH, () -> {
+            try {
+                Files.createDirectories(ReplayFiles.folder(minecraft));
+            } catch (IOException e) {
+                problem = "Couldn't make the replays folder: " + e.getMessage();
+                revision++;
+                return;
+            }
+            shell.openPath(ReplayFiles.folder(minecraft).toAbsolutePath().toString());
+        }));
+        footer.addChild(Ui.button(CommonComponents.GUI_DONE, Theme.FOOTER_BUTTON_WIDTH, this::onClose));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        // Files added from outside (the browser's import) show up.
+        if (minecraft.level == null && (minecraft.gui.screen() == this) && ticks++ % 40 == 39) {
+            List<ReplayFiles.Saved> now = ReplayFiles.list(minecraft);
+            if (now.size() != saved.size()) {
+                saved = now;
+                revision++;
+            }
+        }
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}

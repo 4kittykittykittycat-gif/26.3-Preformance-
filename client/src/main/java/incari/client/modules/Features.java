@@ -28,6 +28,7 @@ import incari.features.norender.NoRenderModule;
 import incari.features.oldanimations.OldAnimations;
 import incari.features.oldtextures.OldTextures;
 import incari.features.reachdisplay.ReachDisplay;
+import incari.features.replay.ReplayModule;
 import incari.features.saturation.Saturation;
 import incari.features.schematics.SchematicsModule;
 import incari.features.shieldtotem.ShieldTotem;
@@ -90,6 +91,7 @@ final class Features {
                 new NoRenderModule(),
                 new WaypointsModule(),
                 new SchematicsModule(),
+                new ReplayModule(),
                 new ShulkerTooltips());
     }
 }
