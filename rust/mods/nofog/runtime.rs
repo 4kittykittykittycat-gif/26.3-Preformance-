@@ -26,7 +26,10 @@ mod tests {
     #[test]
     fn lifts_only_the_airs_fog() {
         assert!(lifts(true, false));
-        assert!(!lifts(false, false), "water, lava and powder snow keep theirs");
+        assert!(
+            !lifts(false, false),
+            "water, lava and powder snow keep theirs"
+        );
         assert!(!lifts(true, true), "blindness and darkness keep theirs");
     }
 
