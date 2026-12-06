@@ -264,6 +264,7 @@ pub fn all() -> Vec<Module> {
         short_items(),
         weather_changer(),
         fullbright(),
+        no_fog(),
         motion_blur(),
         custom_sky(),
         block_outline(),
@@ -923,6 +924,15 @@ fn fullbright() -> Module {
     )
 }
 
+fn no_fog() -> Module {
+    module!(
+        "nofog",
+        "No Fog",
+        "No fog in the air: see as far as your render distance.",
+        Category::Visual
+    )
+}
+
 fn motion_blur() -> Module {
     module!(
         "motionblur",
@@ -1410,7 +1420,7 @@ mod tests {
 
     #[test]
     fn has_every_java_module() {
-        assert_eq!(all().len(), 37, "Features.all registers 37");
+        assert_eq!(all().len(), 38, "Features.all registers 38");
         let theme = all().into_iter().find(|m| m.id == "theme").unwrap();
         assert!(theme.always_on);
         let fps = all().into_iter().find(|m| m.id == "fpsdisplay").unwrap();
