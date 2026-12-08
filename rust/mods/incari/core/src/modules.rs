@@ -196,6 +196,14 @@ fn seconds_or_never(v: f64) -> String {
     }
 }
 
+/// Replay's storage limit, in steps of 50 MB: "No limit" or "500 MB".
+fn replay_limit(v: f64) -> String {
+    match v.round() as i64 {
+        0 => crate::lang::tr("No limit").to_string(),
+        n => crate::lang::format("%s MB", &[&(n * 50)]),
+    }
+}
+
 /// "06:00".
 fn clock(v: f64) -> String {
     format!("{:02}:00", v.round() as i64)
@@ -1254,13 +1262,23 @@ fn replay() -> Module {
         "Record what you play and watch it again from any angle.",
         Category::Utility
     )
+    .setting(s::key("record", "Record key", Key::Keyboard(64)).described(
+        "Starts recording the world you're in, from now. Press again to stop and save.",
+    ))
     .setting(
-        s::bool("servers", "Record servers", true)
-            .described("Records each server you join, from the moment you're in."),
+        s::bool("servers", "Record servers on join", true)
+            .described("Starts recording by itself as you join a server."),
     )
     .setting(
-        s::bool("singleplayer", "Record singleplayer", false)
-            .described("Records your singleplayer worlds too."),
+        s::bool("singleplayer", "Record singleplayer on join", false)
+            .described("Starts recording by itself as you open a singleplayer world."),
+    )
+    .setting(
+        s::int("limit", "Storage limit", 0, 40, 10)
+            .formatted(replay_limit)
+            .described(
+                "When a recording ends, the oldest replays past this are deleted. Replays you named or marked are kept.",
+            ),
     )
     .setting(
         s::int("skip", "Jump by (seconds)", 1, 60, 10)

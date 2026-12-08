@@ -24,6 +24,43 @@ const PACKET: u8 = 1;
 /// The end record.
 const END: u8 = 2;
 
+/// One saved replay, as the storage limit sees it (Java's `ReplayStorage.Entry`, ADR 0080).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Stored {
+    pub id: String,
+    pub size: u64,
+    /// When it was recorded: older ones go first.
+    pub started_at: i64,
+    /// Never deleted: named, marked, a path laid, or the one just made.
+    pub kept: bool,
+}
+
+/// The ids of `replays` to delete, oldest first, for the rest to take at most `limit` bytes; none
+/// for a limit of 0 (no limit). Kept ones count but are never picked (Java's `ReplayStorage`).
+pub fn to_delete(replays: &[Stored], limit: u64) -> Vec<String> {
+    if limit == 0 {
+        return Vec::new();
+    }
+    let mut total: u64 = replays.iter().map(|r| r.size).sum();
+    let mut oldest_first: Vec<&Stored> = replays.iter().collect();
+    oldest_first.sort_by(|a, b| {
+        a.started_at
+            .cmp(&b.started_at)
+            .then_with(|| a.id.cmp(&b.id))
+    });
+    let mut picked = Vec::new();
+    for replay in oldest_first {
+        if total <= limit {
+            break;
+        }
+        if !replay.kept {
+            picked.push(replay.id.clone());
+            total -= replay.size;
+        }
+    }
+    picked
+}
+
 /// Which stage of the connection a packet came in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Phase {
@@ -848,6 +885,38 @@ mod tests {
             game_version: "1.21.11".into(),
             player: "Steve".into(),
         }
+    }
+
+    fn stored(id: &str, megabytes: u64, started_at: i64, kept: bool) -> Stored {
+        Stored {
+            id: id.to_string(),
+            size: megabytes << 20,
+            started_at,
+            kept,
+        }
+    }
+
+    #[test]
+    fn the_oldest_replays_go_until_the_rest_fit() {
+        let replays = [
+            stored("new", 40, 300, false),
+            stored("old", 30, 100, false),
+            stored("middle", 30, 200, false),
+        ];
+        assert_eq!(to_delete(&replays, 50 << 20), vec!["old", "middle"]);
+        assert_eq!(to_delete(&replays, 70 << 20), vec!["old"]);
+        assert!(to_delete(&replays, 100 << 20).is_empty());
+    }
+
+    #[test]
+    fn kept_replays_stay_and_still_count() {
+        let replays = [
+            stored("named", 60, 100, true),
+            stored("plain", 30, 200, false),
+            stored("made", 30, 300, true),
+        ];
+        assert_eq!(to_delete(&replays, 50 << 20), vec!["plain"]);
+        assert!(to_delete(&[stored("a", 900, 1, false)], 0).is_empty());
     }
 
     #[test]
