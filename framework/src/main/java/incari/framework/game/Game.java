@@ -339,8 +339,9 @@ public interface Game {
     void overrideBrightness(float level);
 
     /**
-     * Lifts the air's fog (with rain's, the Nether's and the End's) out to the render distance when
-     * {@code on}, on this client only; the fade at the render distance's edge stays. Water, lava,
+     * Lifts the air's fog (with rain's, the Nether's and the End's), the sky's and the fade at the
+     * render distance's edge when {@code on}, on this client only: the world ends at a hard edge.
+     * Water, lava,
      * powder snow, blindness and darkness keep theirs. False gives the game's own back. Held until
      * changed.
      */

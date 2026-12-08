@@ -6,7 +6,7 @@ Subject: [PATCH] modules: No Fog lifts the air's fog
 Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/renderer/fog/FogRenderer.java b/src/main/java/net/minecraft/client/renderer/fog/FogRenderer.java
-index b05af62de35185851a2e6d16929f709e0d1af0a0..0a94ec42ec6cc96ccf988dce24f77943120aa1fd 100644
+index b05af62de35185851a2e6d16929f709e0d1af0a0..c6249ff9c8a4baf6ec66f3a10da05f457133687e 100644
 --- a/src/main/java/net/minecraft/client/renderer/fog/FogRenderer.java
 +++ b/src/main/java/net/minecraft/client/renderer/fog/FogRenderer.java
 @@ -173,2 +173,5 @@
@@ -15,3 +15,9 @@ index b05af62de35185851a2e6d16929f709e0d1af0a0..0a94ec42ec6cc96ccf988dce24f77943
 +                incari.client.modules.ModuleEffects.fog(fogEnvironment, fog, renderDistanceInBlocks);
 +                // Incari end
                  break;
+@@ -180,2 +183,5 @@
+         fog.renderDistanceEnd = renderDistanceInBlocks;
++        // Incari start: No Fog may lift the render distance's fade too
++        incari.client.modules.ModuleEffects.renderDistanceFog(fog);
++        // Incari end
+         return fog;
