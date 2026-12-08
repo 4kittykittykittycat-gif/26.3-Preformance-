@@ -27,6 +27,7 @@ import net.minecraft.network.PacketListener;
 import net.minecraft.network.ProtocolInfo;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.protocol.BundleDelimiterPacket;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 import net.minecraft.network.protocol.common.CommonPacketTypes;
@@ -164,6 +165,18 @@ final class ReplayRecorder {
     private boolean placeCamera;
 
     /**
+     * Whether a recording started part-way through waits for its split ({@link #holdFromHere}):
+     * what's decoded until then is applied before {@link #snapshot}, so it's in the snapshot.
+     */
+    private boolean waiting;
+
+    /**
+     * While {@link #waiting}, the split put off to the end of a bundle ({@link #afterBundle}): run
+     * at the bundle's closing delimiter. Null when not put off.
+     */
+    private @Nullable Runnable splitDue;
+
+    /**
      * Packets the server sent while a recording started part-way through is still writing what
      * came before them ({@link #snapshot}): written after it, in order. Null when not holding.
      */
@@ -239,6 +252,14 @@ final class ReplayRecorder {
      */
     synchronized void received(ProtocolInfo<?> info, Packet<?> packet, ByteBuf input, int offset, int length) {
         if (finished) {
+            return;
+        }
+        if (waiting) {
+            Runnable split = splitDue;
+            if (split != null && packet instanceof BundleDelimiterPacket<?>) {
+                splitDue = null;
+                split.run();
+            }
             return;
         }
         byte[] bytes = new byte[length];
@@ -335,16 +356,17 @@ final class ReplayRecorder {
     /**
      * Starts a recording part-way through a session (ADR 0080), first part, on the game thread:
      * the join as the server made it ({@code join}: its login reply, as the camera's, and its
-     * configuration), then holds back what the server sends until {@link #snapshot} has written
-     * the world as it is. Never with packets already written.
+     * configuration). Then it waits for {@link #holdFromHere}, leaving out what the server sends
+     * meanwhile. Never with packets already written.
      */
     synchronized void beginFromJoin(ReplayJoin join) {
         ProtocolInfo<?> loginInfo = join.loginInfo();
         ClientboundLoginFinishedPacket finishedLogin = join.loginFinished();
         if (loginInfo == null || finishedLogin == null) {
+            fail(new IOException("No join to record"));
             return;
         }
-        held = new ArrayList<>();
+        waiting = true;
         write(
                 loginInfo,
                 ReplayPhase.LOGIN,
@@ -357,7 +379,36 @@ final class ReplayRecorder {
     }
 
     /**
-     * The second part ({@link #beginFromJoin}): the play login, the world as the client has it now
+     * The split ({@link #beginFromJoin}), on the connection's event loop between two packets: what
+     * was decoded before it is left out, as the game applies it before {@link #snapshot} (queued
+     * behind it); what's decoded from here is held back until the snapshot is written. False if
+     * the recording isn't waiting for it (it ended).
+     */
+    synchronized boolean holdFromHere() {
+        if (!waiting || finished) {
+            return false;
+        }
+        waiting = false;
+        held = new ArrayList<>();
+        return true;
+    }
+
+    /**
+     * Puts the split off to the end of the bundle the server has open: its first packets were
+     * left out, and the game applies the bundle only once it's closed, after a snapshot taken now.
+     * {@code split} runs at the closing delimiter, on the event loop. False if the recording isn't
+     * waiting for its split (it ended).
+     */
+    synchronized boolean afterBundle(Runnable split) {
+        if (!waiting || finished) {
+            return false;
+        }
+        splitDue = split;
+        return true;
+    }
+
+    /**
+     * The third part ({@link #holdFromHere}): the play login, the world as the client has it now
      * ({@link ReplaySnapshot}), then what the server sent meanwhile. The player is added at the
      * next {@link #tick}, as after a login. Game thread.
      */
@@ -657,6 +708,8 @@ final class ReplayRecorder {
     private synchronized void fail(IOException e) {
         LOGGER.warn("Stopped recording a replay: couldn't write {}", file, e);
         finished = true;
+        waiting = false;
+        splitDue = null;
         held = null;
         writer.abandon();
     }

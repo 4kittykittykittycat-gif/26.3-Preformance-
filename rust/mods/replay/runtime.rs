@@ -31,7 +31,7 @@ pub struct Stored {
     pub size: u64,
     /// When it was recorded: older ones go first.
     pub started_at: i64,
-    /// Never deleted: named, marked, a path laid, or the one just made.
+    /// Never deleted: named, marked, a path laid, the one just made, or the one being made.
     pub kept: bool,
 }
 

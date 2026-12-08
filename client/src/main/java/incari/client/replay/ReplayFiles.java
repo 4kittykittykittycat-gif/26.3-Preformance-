@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.Nullable;
@@ -131,10 +132,10 @@ final class ReplayFiles {
 
     /**
      * Deletes the oldest replays until those left take at most {@code limit} bytes ({@link
-     * ReplayStorage}), never {@code keep} (the one just recorded) or one the player put work into
-     * ({@link #kept}). How many it deleted.
+     * ReplayStorage}), never one of {@code keep} (the one just recorded, the one being recorded) or
+     * one the player put work into ({@link #kept}). How many it deleted.
      */
-    static int prune(Minecraft minecraft, long limit, @Nullable Path keep) {
+    static int prune(Minecraft minecraft, long limit, Set<Path> keep) {
         List<Saved> saved = list(minecraft);
         List<ReplayStorage.Entry> entries = new ArrayList<>(saved.size());
         java.util.Map<String, Path> files = new java.util.HashMap<>();
@@ -145,7 +146,7 @@ final class ReplayFiles {
                     id,
                     replay.size(),
                     replay.header() != null ? replay.header().startedAt() : 0,
-                    replay.file().equals(keep) || kept(replay.extras())));
+                    keep.contains(replay.file()) || kept(replay.extras())));
         }
         int deleted = 0;
         for (String id : ReplayStorage.toDelete(entries, limit)) {

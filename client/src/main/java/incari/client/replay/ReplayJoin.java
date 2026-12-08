@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.ProtocolInfo;
+import net.minecraft.network.protocol.BundleDelimiterPacket;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketType;
 import net.minecraft.network.protocol.game.ClientboundLoginPacket;
@@ -46,12 +47,20 @@ final class ReplayJoin {
     private byte @Nullable [] tabList;
     private byte @Nullable [] time;
 
+    /** Whether the server has opened a bundle it hasn't closed yet: the game applies it whole, once closed. */
+    private boolean inBundle;
+
     ReplayJoin(Channel channel) {
         this.channel = channel;
     }
 
     Channel channel() {
         return channel;
+    }
+
+    /** Whether a bundle is open: the packets decoded since its start are applied only once it's closed. Network thread. */
+    synchronized boolean inBundle() {
+        return inBundle;
     }
 
     /**
@@ -69,6 +78,8 @@ final class ReplayJoin {
                 spawn = joined.commonPlayerSpawnInfo();
                 chunkRadius = joined.chunkRadius();
                 simulationDistance = joined.simulationDistance();
+            } else if (packet instanceof BundleDelimiterPacket<?>) {
+                inBundle = !inBundle;
             } else if (packet instanceof ClientboundRespawnPacket respawn) {
                 spawn = respawn.commonPlayerSpawnInfo();
             } else if (packet instanceof ClientboundSetChunkCacheRadiusPacket radius) {
@@ -83,6 +94,7 @@ final class ReplayJoin {
                 tabList = copy(input, offset, length);
             }
         } else if (protocol == ConnectionProtocol.CONFIGURATION) {
+            inBundle = false;
             if (!configuring) {
                 // A new configuration (a proxy moving the player on) replaces the last one whole.
                 configuring = true;

@@ -14,16 +14,22 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.RejectedExecutionException;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.ProtocolInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.PacketType;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.component.SwingAnimation;
@@ -81,7 +87,8 @@ public final class ReplayTap {
             return;
         }
         ReplayJoin current = join;
-        if (minecraft.getConnection() == null || minecraft.player == null || minecraft.level == null) {
+        ClientPacketListener listener = minecraft.getConnection();
+        if (listener == null || minecraft.player == null || minecraft.level == null) {
             refuse(minecraft, Lang.tr("Not in a world"), Lang.tr("Join a world to record it."));
             return;
         }
@@ -96,12 +103,73 @@ public final class ReplayTap {
             return;
         }
         started.beginFromJoin(current);
+        if (started.finished()) {
+            refuse(minecraft, Lang.tr("Couldn't start recording"), Lang.tr("The world couldn't be recorded."));
+            return;
+        }
         recorder = started;
         channel.closeFuture().addListener(future -> end(started));
-        started.snapshot(minecraft, current);
+        // Packets decoded but not yet applied (queued for the game's thread) must land in the
+        // snapshot or the recording, not between them: the split is made on the connection's
+        // event loop, between two packets, and the snapshot is queued behind those before it.
+        channel.eventLoop().execute(() -> split(minecraft, started, current, listener));
+    }
+
+    /**
+     * The split ({@link ReplayRecorder#holdFromHere}), on the connection's event loop, where the
+     * packets are decoded and queued for the game's thread: every packet before it is queued, none
+     * after it, so the snapshot queued here comes after exactly those it leaves out. Put off to
+     * the end of a bundle the server has open, which the game applies only once it's closed.
+     */
+    private static void split(
+            Minecraft minecraft, ReplayRecorder started, ReplayJoin join, ClientPacketListener listener) {
+        if (join.inBundle()) {
+            started.afterBundle(
+                    () -> started.channel().eventLoop().execute(() -> split(minecraft, started, join, listener)));
+            return;
+        }
+        if (!started.holdFromHere()) {
+            return;
+        }
+        try {
+            minecraft
+                    .packetProcessor()
+                    .scheduleIfPossible(listener, new Snapshot(() -> snapshot(minecraft, started, join)));
+        } catch (RejectedExecutionException e) {
+            // The game is stopping.
+            end(started);
+        }
+    }
+
+    /** The world as it is into the recording, behind the packets queued before the split. Game thread. */
+    private static void snapshot(Minecraft minecraft, ReplayRecorder started, ReplayJoin join) {
+        if (started.finished()) {
+            return;
+        }
+        started.snapshot(minecraft, join);
         if (started.finished()) {
             end(started);
             refuse(minecraft, Lang.tr("Couldn't start recording"), Lang.tr("The world couldn't be recorded."));
+        }
+    }
+
+    /**
+     * Not a packet: the snapshot, put in the game's queue of packets to apply so it runs after the
+     * packets queued before it and before those after. Never sent or written.
+     */
+    private record Snapshot(Runnable task) implements Packet<ClientGamePacketListener> {
+
+        private static final PacketType<Snapshot> TYPE =
+                new PacketType<>(PacketFlow.CLIENTBOUND, Identifier.fromNamespaceAndPath("incari", "replay_snapshot"));
+
+        @Override
+        public PacketType<Snapshot> type() {
+            return TYPE;
+        }
+
+        @Override
+        public void handle(ClientGamePacketListener listener) {
+            task.run();
         }
     }
 
@@ -270,13 +338,18 @@ public final class ReplayTap {
         });
     }
 
-    /** Keeps replays under the storage limit, never deleting {@code keep}; says if it deleted any. Game thread. */
+    /**
+     * Keeps replays under the storage limit, never deleting {@code keep} or the recording under
+     * way (one begun on a new join before this ran); says if it deleted any. Game thread.
+     */
     private static void prune(Minecraft minecraft, Path keep) {
         int megabytes = limit;
         if (megabytes <= 0) {
             return;
         }
-        int deleted = ReplayFiles.prune(minecraft, (long) megabytes << 20, keep);
+        ReplayRecorder current = recorder;
+        Set<Path> kept = current != null && !current.file().equals(keep) ? Set.of(keep, current.file()) : Set.of(keep);
+        int deleted = ReplayFiles.prune(minecraft, (long) megabytes << 20, kept);
         if (deleted > 0) {
             SystemToast.addOrUpdate(
                     minecraft.gui.toastManager(),
