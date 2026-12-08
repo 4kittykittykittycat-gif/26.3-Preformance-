@@ -56,7 +56,7 @@ public final class ReplayModule extends Module {
             .key("record", "Record key", Key.keyboard(F7))
             .describedAs("Starts recording the world you're in, from now. Press again to stop and save.");
     final BooleanSetting servers = settings()
-            .bool("servers", "Record servers on join", true)
+            .bool("servers", "Record servers on join", false)
             .describedAs("Starts recording by itself as you join a server.");
     final BooleanSetting singleplayer = settings()
             .bool("singleplayer", "Record singleplayer on join", false)

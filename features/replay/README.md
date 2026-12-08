@@ -8,7 +8,7 @@ Records what you play and lets you watch it again from any angle, as the Replay 
 | How | Does |
 | --- | --- |
 | F7 (the record key) | Records the world you're in, from now. F7 again stops and saves |
-| On join | Servers start recording by themselves as you join (a setting, on); singleplayer too if you turn it on |
+| On join | Off unless you turn it on: servers, singleplayer, or both start recording by themselves as you join |
 | Leaving the world | Stops and saves |
 
 While recording, a red "REC 1:23  12 MB" shows in the corner: the time and the file's size. Started
@@ -87,7 +87,7 @@ Play path with a screen recorder there.
 | Setting | Kind | Default |
 | --- | --- | --- |
 | Record key | key | F7 |
-| Record servers on join | on/off | On: servers, Via servers, LAN and shared worlds |
+| Record servers on join | on/off | Off. Servers, Via servers, LAN and shared worlds |
 | Record singleplayer on join | on/off | Off |
 | Storage limit | 0-2000 MB (0: no limit) | 500 MB. When a recording ends, the oldest replays past it are deleted; never one you named, marked or laid a path in |
 | Jump by (seconds) | 1-60 | 10 |

@@ -16,12 +16,13 @@ class ReplayModuleTest {
     private final TestReplay replay = game.replay;
 
     @Test
-    void recordsServersWhileOnAndStopsWhenOff() {
-        assertThat(replay.servers).isFalse();
+    void nothingRecordsOnJoiningUntilAskedAndStopsWhenOff() {
         module.setEnabled(true);
-        assertThat(replay.servers).isTrue();
+        assertThat(replay.servers).isFalse();
         assertThat(replay.singleplayer).isFalse();
 
+        ((BooleanSetting) module.settings().get("servers")).set(true);
+        assertThat(replay.servers).isTrue();
         ((BooleanSetting) module.settings().get("singleplayer")).set(true);
         assertThat(replay.singleplayer).isTrue();
         ((BooleanSetting) module.settings().get("servers")).set(false);

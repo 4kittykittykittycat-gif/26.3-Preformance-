@@ -1266,7 +1266,7 @@ fn replay() -> Module {
         "Starts recording the world you're in, from now. Press again to stop and save.",
     ))
     .setting(
-        s::bool("servers", "Record servers on join", true)
+        s::bool("servers", "Record servers on join", false)
             .described("Starts recording by itself as you join a server."),
     )
     .setting(
