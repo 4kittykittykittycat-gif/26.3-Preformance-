@@ -64,8 +64,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * One recording (ADR 0078): from the server's login reply to the connection's end, the packets
- * the client decoded, into a replay file. A recording is made to be watched from a camera of its
+ * One recording (ADR 0078): from the server's login reply (or the press of the record key, ADR
+ * 0080) to the connection's end (or the next press), the packets the client decoded, into a
+ * replay file. A recording is made to be watched from a camera of its
  * own, so as it's written:
  *
  * <ul>
@@ -162,6 +163,16 @@ final class ReplayRecorder {
     /** Whether the server's next placing of the player is kept: where the camera starts. */
     private boolean placeCamera;
 
+    /**
+     * Packets the server sent while a recording started part-way through is still writing what
+     * came before them ({@link #snapshot}): written after it, in order. Null when not holding.
+     */
+    private @Nullable List<Held> held;
+
+    /** A packet held back: as {@link #received} was given it. */
+    @SuppressWarnings("ArrayRecordComponent") // never compared: written out once, as is
+    private record Held(ProtocolInfo<?> info, Packet<?> packet, byte[] bytes) {}
+
     // What the replay last said about the player: game thread.
     private double lastX = Double.NaN;
     private double lastY;
@@ -213,6 +224,15 @@ final class ReplayRecorder {
         return Util.getMillis() - start;
     }
 
+    /** About how big its file is so far. */
+    long bytes() {
+        try {
+            return writer.size();
+        } catch (IOException e) {
+            return 0;
+        }
+    }
+
     /**
      * A packet the client decoded: {@code length} bytes of {@code input} from {@code offset}, in
      * {@code info}'s protocol. Kept, changed or left out. Network thread.
@@ -221,6 +241,18 @@ final class ReplayRecorder {
         if (finished) {
             return;
         }
+        byte[] bytes = new byte[length];
+        input.getBytes(offset, bytes);
+        List<Held> holding = held;
+        if (holding != null) {
+            holding.add(new Held(info, packet, bytes));
+            return;
+        }
+        process(info, packet, bytes);
+    }
+
+    /** A packet the server sent, kept, changed or left out. */
+    private void process(ProtocolInfo<?> info, Packet<?> packet, byte[] bytes) {
         ConnectionProtocol protocol = info.id();
         ReplayPhase phase =
                 switch (protocol) {
@@ -284,13 +316,102 @@ final class ReplayRecorder {
                 }
             }
         }
+        writeRaw(phase, bytes);
+    }
+
+    /** Writes a packet as the server sent it. */
+    private synchronized void writeRaw(ReplayPhase phase, byte[] bytes) {
+        if (finished) {
+            return;
+        }
         try {
-            byte[] bytes = new byte[length];
-            input.getBytes(offset, bytes);
-            writer.packet(millis(), phase, bytes, 0, length);
+            writer.packet(millis(), phase, bytes, 0, bytes.length);
             writer.flushIfDue(Util.getMillis());
         } catch (IOException e) {
             fail(e);
+        }
+    }
+
+    /**
+     * Starts a recording part-way through a session (ADR 0080), first part, on the game thread:
+     * the join as the server made it ({@code join}: its login reply, as the camera's, and its
+     * configuration), then holds back what the server sends until {@link #snapshot} has written
+     * the world as it is. Never with packets already written.
+     */
+    synchronized void beginFromJoin(ReplayJoin join) {
+        ProtocolInfo<?> loginInfo = join.loginInfo();
+        ClientboundLoginFinishedPacket finishedLogin = join.loginFinished();
+        if (loginInfo == null || finishedLogin == null) {
+            return;
+        }
+        held = new ArrayList<>();
+        write(
+                loginInfo,
+                ReplayPhase.LOGIN,
+                new ClientboundLoginFinishedPacket(new GameProfile(cameraId, CAMERA_NAME), finishedLogin.sessionId()));
+        for (ReplayJoin.Raw raw : join.configuration()) {
+            if (!LEFT_OUT.contains(raw.type())) {
+                writeRaw(ReplayPhase.CONFIGURATION, raw.bytes());
+            }
+        }
+    }
+
+    /**
+     * The second part ({@link #beginFromJoin}): the play login, the world as the client has it now
+     * ({@link ReplaySnapshot}), then what the server sent meanwhile. The player is added at the
+     * next {@link #tick}, as after a login. Game thread.
+     */
+    void snapshot(Minecraft minecraft, ReplayJoin join) {
+        ProtocolInfo<?> info = join.play();
+        ClientboundLoginPacket login = join.login();
+        LocalPlayer player = minecraft.player;
+        ClientPacketListener connection = minecraft.getConnection();
+        net.minecraft.client.multiplayer.ClientLevel level = minecraft.level;
+        try {
+            if (info == null || login == null || player == null || connection == null || level == null) {
+                fail(new IOException("No world to record"));
+                return;
+            }
+            play = info;
+            selfId = player.getId();
+            write(info, ReplayPhase.PLAY, asCamera(login));
+            write(info, ReplayPhase.PLAY, cameraInfo());
+            for (Packet<?> packet : ReplaySnapshot.world(minecraft, connection, level)) {
+                write(info, ReplayPhase.PLAY, packet);
+            }
+            byte[] tabList = join.tabList();
+            if (tabList != null) {
+                writeRaw(ReplayPhase.PLAY, tabList);
+            }
+            byte[] time = join.time();
+            if (time != null) {
+                writeRaw(ReplayPhase.PLAY, time);
+            }
+            write(info, ReplayPhase.PLAY, ReplaySnapshot.place(player));
+            for (Packet<?> packet : ReplaySnapshot.chunks(level, player, Math.max(join.chunkRadius(), 2))) {
+                write(info, ReplayPhase.PLAY, packet);
+            }
+            for (Packet<?> packet : ReplaySnapshot.entities(level, player)) {
+                write(info, ReplayPhase.PLAY, packet);
+            }
+            spawnDue = true;
+        } catch (RuntimeException e) {
+            LOGGER.warn("Couldn't record the world as it is", e);
+            fail(new IOException("The world couldn't be recorded", e));
+        } finally {
+            release();
+        }
+    }
+
+    /** Writes what was held back, and stops holding. */
+    private synchronized void release() {
+        List<Held> holding = held;
+        held = null;
+        if (holding == null || finished) {
+            return;
+        }
+        for (Held packet : holding) {
+            process(packet.info(), packet.packet(), packet.bytes());
         }
     }
 
@@ -533,9 +654,10 @@ final class ReplayRecorder {
         return finished;
     }
 
-    private void fail(IOException e) {
+    private synchronized void fail(IOException e) {
         LOGGER.warn("Stopped recording a replay: couldn't write {}", file, e);
         finished = true;
+        held = null;
         writer.abandon();
     }
 }

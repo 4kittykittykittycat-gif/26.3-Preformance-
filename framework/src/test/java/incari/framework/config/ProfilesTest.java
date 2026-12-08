@@ -2,6 +2,8 @@ package incari.framework.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import incari.framework.Category;
 import incari.framework.Module;
 import incari.framework.setting.ColorSetting;
@@ -134,5 +136,23 @@ class ProfilesTest {
         assertThat(ProfileCodec.parseColor("#80000000")).isEqualTo(0x80000000);
         assertThat(ProfileCodec.parseColor("00AA11")).isNull();
         assertThat(ProfileCodec.parseColor("#GG0000")).isNull();
+    }
+
+    @Test
+    void aFormatOneProfileForgetsReplaysOldRecordOnJoin() {
+        JsonObject old = JsonParser.parseString("{\"format\":1,\"modules\":{\"replay\":{\"enabled\":true,"
+                        + "\"settings\":{\"servers\":true,\"singleplayer\":true}}}}")
+                .getAsJsonObject();
+        JsonObject migrated = ProfileCodec.migrate(old);
+        JsonObject settings =
+                migrated.getAsJsonObject("modules").getAsJsonObject("replay").getAsJsonObject("settings");
+        assertThat(settings.has("servers")).isFalse();
+        assertThat(settings.get("singleplayer").getAsBoolean()).isTrue();
+        assertThat(old.toString()).contains("\"servers\":true");
+
+        JsonObject current = JsonParser.parseString(
+                        "{\"format\":2,\"modules\":{\"replay\":{\"settings\":{\"servers\":true}}}}")
+                .getAsJsonObject();
+        assertThat(ProfileCodec.migrate(current)).isSameAs(current);
     }
 }

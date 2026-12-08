@@ -69,17 +69,38 @@ public interface Replay {
     };
 
     /**
-     * Which worlds joined from now on are recorded, from the moment the server accepts the join:
-     * servers' (multiplayer, Via and LAN too), singleplayer's, both or neither. A recording under
-     * way when this turns its kind off ends there.
+     * Which worlds start recording on their own as they're joined, from the moment the server
+     * accepts the join: servers' (multiplayer, Via and LAN too), singleplayer's, both or neither.
+     * A recording under way goes on: {@link #stopRecording} ends it.
      */
     void record(boolean servers, boolean singleplayer);
+
+    /**
+     * Starts recording the world the player is in, from now: what the client knows of it (the
+     * chunks, entities and players around) is written first, then what the server sends. Says why
+     * not if it can't (no world, watching a replay, already recording).
+     */
+    default void startRecording() {}
+
+    /** Ends the recording under way and saves it; nothing if there's none. */
+    default void stopRecording() {}
+
+    /**
+     * How much room saved replays may take, in megabytes; 0 for no limit. When a recording ends,
+     * the oldest past it are deleted, but never one the player named, marked or laid a path in.
+     */
+    default void setStorageLimit(int megabytes) {}
 
     /** Whether a recording is being written. */
     boolean recording();
 
     /** How long the recording under way has run, in milliseconds; 0 if none is. */
     long recordedMillis();
+
+    /** About how big the recording under way's file is, in bytes; 0 if none is. */
+    default long recordedBytes() {
+        return 0;
+    }
 
     /** Whether the player is watching a replay. The rest of the reads are about it. */
     boolean watching();

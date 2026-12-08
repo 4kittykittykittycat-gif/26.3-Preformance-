@@ -30,28 +30,85 @@ import net.minecraft.world.item.component.SwingAnimation;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Recording (ADR 0078): which worlds the Replay module wants recorded, and the recording under way.
- * One hook in the game's packet decoder ({@link #decoded}) hands it every packet the client
- * decodes; a recording starts at the server's login reply on a connection of a kind that's
- * recorded, and ends when that connection closes.
+ * Recording (ADR 0078, ADR 0080): which worlds the Replay module wants recorded as they're joined,
+ * and the recording under way. One hook in the game's packet decoder ({@link #decoded}) hands it
+ * every packet the client decodes. A recording starts at the server's login reply on a connection
+ * of a kind recorded on joining, or at the record key ({@link #start(Minecraft)}) from the world as
+ * it is; it ends at the key again or when the connection closes. The connection in use keeps what
+ * a recording started part-way needs from its join ({@link ReplayJoin}).
  */
 public final class ReplayTap {
 
     private static final SystemToast.SystemToastId SAVED = new SystemToast.SystemToastId();
+    private static final SystemToast.SystemToastId NOT_RECORDING = new SystemToast.SystemToastId();
+    private static final SystemToast.SystemToastId DELETED = new SystemToast.SystemToastId();
     private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss", Locale.ROOT);
 
     private static volatile boolean servers;
     private static volatile boolean singleplayer;
     private static volatile @Nullable ReplayRecorder recorder;
+    private static volatile @Nullable ReplayJoin join;
+
+    /** How many megabytes replays may take; 0 for no limit. */
+    private static volatile int limit;
 
     private ReplayTap() {}
 
-    /** Which worlds joined from now are recorded (the module's settings). Game thread. */
+    /**
+     * Which worlds joined from now start recording on their own (the module's settings). A
+     * recording under way goes on. Game thread.
+     */
     static void record(boolean servers, boolean singleplayer) {
         ReplayTap.servers = servers;
         ReplayTap.singleplayer = singleplayer;
+    }
+
+    /** How much room replays may take, in megabytes; 0 for no limit. Applied as a recording ends. */
+    static void limit(int megabytes) {
+        limit = Math.max(0, megabytes);
+    }
+
+    /**
+     * The record key: records the world the player is in from now, or says why it can't. Game
+     * thread, from a tick.
+     */
+    static void start(Minecraft minecraft) {
+        if (recording() != null) {
+            return;
+        }
+        if (Replays.INSTANCE.watching()) {
+            refuse(minecraft, Lang.tr("You're watching a replay"), Lang.tr("Leave it to record."));
+            return;
+        }
+        ReplayJoin current = join;
+        if (minecraft.getConnection() == null || minecraft.player == null || minecraft.level == null) {
+            refuse(minecraft, Lang.tr("Not in a world"), Lang.tr("Join a world to record it."));
+            return;
+        }
+        if (current == null || !current.channel().isOpen() || !current.complete()) {
+            refuse(minecraft, Lang.tr("Can't record this world yet"), Lang.tr("Leave and join it again."));
+            return;
+        }
+        Channel channel = current.channel();
+        ReplayRecorder started = open(minecraft, channel);
+        if (started == null) {
+            refuse(minecraft, Lang.tr("Couldn't start recording"), Lang.tr("The replay file can't be written."));
+            return;
+        }
+        started.beginFromJoin(current);
+        recorder = started;
+        channel.closeFuture().addListener(future -> end(started));
+        started.snapshot(minecraft, current);
+        if (started.finished()) {
+            end(started);
+            refuse(minecraft, Lang.tr("Couldn't start recording"), Lang.tr("The world couldn't be recorded."));
+        }
+    }
+
+    /** The record key again: ends the recording under way and saves it. Game thread. */
+    static void stop() {
         ReplayRecorder current = recorder;
-        if (current != null && !(current.singleplayer() ? singleplayer : servers)) {
+        if (current != null) {
             end(current);
         }
     }
@@ -72,18 +129,43 @@ public final class ReplayTap {
         if (info.flow() != PacketFlow.CLIENTBOUND) {
             return;
         }
-        ReplayRecorder current = recorder;
         Channel channel = ctx.channel();
+        remember(channel, info, packet, input, length);
+        ReplayRecorder current = recorder;
         if (current != null && current.channel() == channel) {
             current.received(info, packet, input, input.readerIndex() - length, length);
             return;
         }
         if (packet instanceof ClientboundLoginFinishedPacket && (servers || singleplayer)) {
-            ReplayRecorder started = start(channel);
+            ReplayRecorder started = startOnJoin(channel);
             if (started != null) {
                 started.received(info, packet, input, input.readerIndex() - length, length);
             }
         }
+    }
+
+    /**
+     * Keeps what a recording started part-way through needs from the connection's join: from its
+     * login reply on, the connection in use only (a replay being watched isn't one).
+     */
+    @SuppressWarnings("ReferenceEquality") // the connection's own channel, not an equal one
+    private static void remember(Channel channel, ProtocolInfo<?> info, Packet<?> packet, ByteBuf input, int length) {
+        ReplayJoin current = join;
+        if (current == null || current.channel() != channel) {
+            if (!(packet instanceof ClientboundLoginFinishedPacket)
+                    || channel.remoteAddress() instanceof ReplayLink.Address) {
+                return;
+            }
+            ReplayJoin started = new ReplayJoin(channel);
+            join = started;
+            channel.closeFuture().addListener(future -> {
+                if (join == started) {
+                    join = null;
+                }
+            });
+            current = started;
+        }
+        current.seen(info, packet, input, input.readerIndex() - length, length);
     }
 
     /**
@@ -110,21 +192,37 @@ public final class ReplayTap {
         current.tick(minecraft);
     }
 
-    private static @Nullable ReplayRecorder start(Channel channel) {
+    /** A recording of a world as it's joined, if its kind is recorded on joining. Network thread. */
+    private static @Nullable ReplayRecorder startOnJoin(Channel channel) {
         SocketAddress address = channel.remoteAddress();
         if (address instanceof ReplayLink.Address) {
             // A replay being watched isn't recorded again.
             return null;
         }
-        boolean local = address instanceof ChannelLink.Address || address instanceof LocalAddress;
-        if (!(local ? singleplayer : servers)) {
+        if (!(local(address) ? singleplayer : servers)) {
             return null;
         }
         ReplayRecorder previous = recorder;
         if (previous != null) {
             end(previous);
         }
-        Minecraft minecraft = Minecraft.getInstance();
+        ReplayRecorder started = open(Minecraft.getInstance(), channel);
+        if (started == null) {
+            return null;
+        }
+        recorder = started;
+        channel.closeFuture().addListener(future -> end(started));
+        return started;
+    }
+
+    private static boolean local(SocketAddress address) {
+        return address instanceof ChannelLink.Address || address instanceof LocalAddress;
+    }
+
+    /** A new replay file for the world on {@code channel}, its header written; null if it can't be. */
+    private static @Nullable ReplayRecorder open(Minecraft minecraft, Channel channel) {
+        SocketAddress address = channel.remoteAddress();
+        boolean local = local(address);
         ServerData server = minecraft.getCurrentServer();
         String title = server != null ? server.name : local ? worldName(minecraft) : String.valueOf(address);
         ReplayHeader header = new ReplayHeader(
@@ -137,13 +235,7 @@ public final class ReplayTap {
         Path file = ReplayFiles.folder(minecraft)
                 .resolve(FILE_TIME.format(LocalDateTime.now(ZoneId.systemDefault())) + " " + ReplayFiles.safeName(title)
                         + ReplayFiles.EXTENSION);
-        ReplayRecorder started = ReplayRecorder.start(channel, file, header, local);
-        if (started == null) {
-            return null;
-        }
-        recorder = started;
-        channel.closeFuture().addListener(future -> end(started));
-        return started;
+        return ReplayRecorder.start(channel, file, header, local);
     }
 
     /** The singleplayer world's name: its folder's, in a worker or on the game's own server. */
@@ -164,12 +256,38 @@ public final class ReplayTap {
             return;
         }
         ending.finish();
-        String name = ReplayFiles.title(ending.file());
+        Path file = ending.file();
+        String name = ReplayFiles.title(file);
         Minecraft minecraft = Minecraft.getInstance();
-        minecraft.execute(() -> SystemToast.addOrUpdate(
-                minecraft.gui.toastManager(),
-                SAVED,
-                Component.literal(Lang.tr("Replay saved")),
-                Component.literal(name)));
+        minecraft.execute(() -> {
+            SystemToast.addOrUpdate(
+                    minecraft.gui.toastManager(),
+                    SAVED,
+                    Component.literal(Lang.tr("Replay saved")),
+                    Component.literal(name));
+            ReplayFiles.release(file);
+            prune(minecraft, file);
+        });
+    }
+
+    /** Keeps replays under the storage limit, never deleting {@code keep}; says if it deleted any. Game thread. */
+    private static void prune(Minecraft minecraft, Path keep) {
+        int megabytes = limit;
+        if (megabytes <= 0) {
+            return;
+        }
+        int deleted = ReplayFiles.prune(minecraft, (long) megabytes << 20, keep);
+        if (deleted > 0) {
+            SystemToast.addOrUpdate(
+                    minecraft.gui.toastManager(),
+                    DELETED,
+                    Component.literal(Lang.tr("Old replays deleted")),
+                    Component.literal(Lang.format("%s deleted to stay under %s MB", deleted, megabytes)));
+        }
+    }
+
+    private static void refuse(Minecraft minecraft, String title, String detail) {
+        SystemToast.addOrUpdate(
+                minecraft.gui.toastManager(), NOT_RECORDING, Component.literal(title), Component.literal(detail));
     }
 }

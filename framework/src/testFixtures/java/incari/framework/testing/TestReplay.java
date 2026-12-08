@@ -17,6 +17,18 @@ public final class TestReplay implements Replay {
     /** How long it has run. */
     public long recordedMillis;
 
+    /** How big its file is. */
+    public long recordedBytes;
+
+    /** How many times a recording was started by hand ({@link #startRecording}). */
+    public int starts;
+
+    /** How many times one was stopped ({@link #stopRecording}). */
+    public int stops;
+
+    /** The storage limit asked for, in megabytes ({@link #setStorageLimit}); -1 before. */
+    public int storageLimit = -1;
+
     /** Whether a replay is being watched, as a test sets it. */
     public boolean watching;
 
@@ -45,6 +57,28 @@ public final class TestReplay implements Replay {
     public void record(boolean servers, boolean singleplayer) {
         this.servers = servers;
         this.singleplayer = singleplayer;
+    }
+
+    @Override
+    public void startRecording() {
+        starts++;
+        recording = true;
+    }
+
+    @Override
+    public void stopRecording() {
+        stops++;
+        recording = false;
+    }
+
+    @Override
+    public void setStorageLimit(int megabytes) {
+        storageLimit = megabytes;
+    }
+
+    @Override
+    public long recordedBytes() {
+        return recordedBytes;
     }
 
     @Override

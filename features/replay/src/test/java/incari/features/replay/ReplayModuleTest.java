@@ -3,6 +3,7 @@ package incari.features.replay;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import incari.framework.setting.BooleanSetting;
+import incari.framework.setting.IntSetting;
 import incari.framework.setting.Key;
 import incari.framework.testing.TestGame;
 import incari.framework.testing.TestReplay;
@@ -15,12 +16,13 @@ class ReplayModuleTest {
     private final TestReplay replay = game.replay;
 
     @Test
-    void recordsServersWhileOnAndStopsWhenOff() {
-        assertThat(replay.servers).isFalse();
+    void nothingRecordsOnJoiningUntilAskedAndStopsWhenOff() {
         module.setEnabled(true);
-        assertThat(replay.servers).isTrue();
+        assertThat(replay.servers).isFalse();
         assertThat(replay.singleplayer).isFalse();
 
+        ((BooleanSetting) module.settings().get("servers")).set(true);
+        assertThat(replay.servers).isTrue();
         ((BooleanSetting) module.settings().get("singleplayer")).set(true);
         assertThat(replay.singleplayer).isTrue();
         ((BooleanSetting) module.settings().get("servers")).set(false);
@@ -140,7 +142,39 @@ class ReplayModuleTest {
         assertThat(game.drawHud().drawn).noneMatch(line -> line.contains("REC"));
         replay.recording = true;
         replay.recordedMillis = 83_400;
-        assertThat(game.drawHud().drawn).anyMatch(line -> line.startsWith("text \"REC 1:23\""));
+        replay.recordedBytes = 12L * 1024 * 1024 + 5;
+        assertThat(game.drawHud().drawn).anyMatch(line -> line.startsWith("text \"REC 1:23  12 MB\""));
+    }
+
+    @Test
+    void theRecordKeyStartsAndStops() {
+        module.setEnabled(true);
+        press(ReplayModule.F7);
+        assertThat(replay.starts).isEqualTo(1);
+        assertThat(replay.recording).isTrue();
+        press(ReplayModule.F7);
+        assertThat(replay.stops).isEqualTo(1);
+        assertThat(replay.recording).isFalse();
+    }
+
+    @Test
+    void turningItOffStopsTheRecording() {
+        module.setEnabled(true);
+        replay.recording = true;
+        module.setEnabled(false);
+        assertThat(replay.recording).isFalse();
+    }
+
+    @Test
+    void theStorageLimitIsInMegabytes() {
+        module.setEnabled(true);
+        assertThat(replay.storageLimit).isEqualTo(500);
+        ((IntSetting) module.settings().get("limit")).set(0);
+        assertThat(replay.storageLimit).isZero();
+        ((IntSetting) module.settings().get("limit")).set(4);
+        assertThat(replay.storageLimit).isEqualTo(200);
+        assertThat(module.limit.format(0)).isEqualTo("No limit");
+        assertThat(module.limit.format(40)).isEqualTo("2000 MB");
     }
 
     @Test
