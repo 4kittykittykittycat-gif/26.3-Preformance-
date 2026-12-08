@@ -3,6 +3,7 @@
 - Status: proposed
 - Date: 2026-12-06
 - Builds on: ADR 0011 (storage), ADR 0039 (singleplayer's worker link), ADR 0046 (module framework)
+- Amended by: ADR 0080 (the record key, the storage limit, replays out of memory)
 
 ## Context
 

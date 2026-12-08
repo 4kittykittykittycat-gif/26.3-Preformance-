@@ -161,6 +161,7 @@ public final class Replays implements Replay {
         pauseWhenShown = false;
         if (current != null) {
             current.close();
+            ReplayFiles.release(current.file());
         }
         stopPath(false);
         clock.stopDriving();
@@ -249,6 +250,27 @@ public final class Replays implements Replay {
     public long recordedMillis() {
         ReplayRecorder current = ReplayTap.recording();
         return current != null ? current.millis() : 0;
+    }
+
+    @Override
+    public long recordedBytes() {
+        ReplayRecorder current = ReplayTap.recording();
+        return current != null ? current.bytes() : 0;
+    }
+
+    @Override
+    public void startRecording() {
+        ReplayTap.start(Minecraft.getInstance());
+    }
+
+    @Override
+    public void stopRecording() {
+        ReplayTap.stop();
+    }
+
+    @Override
+    public void setStorageLimit(int megabytes) {
+        ReplayTap.limit(megabytes);
     }
 
     @Override

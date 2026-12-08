@@ -17,10 +17,11 @@ import incari.framework.setting.KeySetting;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Replay (ADR 0078): while it's on, each world joined is recorded as the client heard it, and the
- * saved replays can be watched again from a free camera, as the Replay Mod does. Recording and
- * playing are the client's ({@link Replay}); this module says what to record, and gives the
- * player keys, a recording light and a timeline while watching.
+ * Replay (ADR 0078, ADR 0080): while it's on, the record key records the world the player is in
+ * from that moment, and worlds can start recording on their own as they're joined; saved replays
+ * can be watched again from a free camera, as the Replay Mod does. Recording and playing are the
+ * client's ({@link Replay}); this module says when to record, how much room replays may take, and
+ * gives the player keys, a recording light and a timeline while watching.
  */
 public final class ReplayModule extends Module {
 
@@ -39,6 +40,7 @@ public final class ReplayModule extends Module {
     static final int KEY_U = 24;
     static final int KEY_Z = 29;
     static final int ENTER = 40;
+    static final int F7 = 64;
     static final int RIGHT = 79;
     static final int LEFT = 80;
     static final int DOWN = 81;
@@ -47,12 +49,23 @@ public final class ReplayModule extends Module {
     /** How far the roll keys turn the camera each tick they're held, in degrees. */
     static final float ROLL_STEP = 2;
 
+    /** The storage limit's steps: each is this many megabytes. */
+    static final int LIMIT_STEP = 50;
+
+    final KeySetting record = settings()
+            .key("record", "Record key", Key.keyboard(F7))
+            .describedAs("Starts recording the world you're in, from now. Press again to stop and save.");
     final BooleanSetting servers = settings()
-            .bool("servers", "Record servers", true)
-            .describedAs("Records each server you join, from the moment you're in.");
+            .bool("servers", "Record servers on join", true)
+            .describedAs("Starts recording by itself as you join a server.");
     final BooleanSetting singleplayer = settings()
-            .bool("singleplayer", "Record singleplayer", false)
-            .describedAs("Records your singleplayer worlds too.");
+            .bool("singleplayer", "Record singleplayer on join", false)
+            .describedAs("Starts recording by itself as you open a singleplayer world.");
+    final IntSetting limit = settings()
+            .integer("limit", "Storage limit", 0, 40, 10)
+            .formattedAs(steps -> steps == 0 ? Lang.tr("No limit") : Lang.format("%s MB", steps * LIMIT_STEP))
+            .describedAs("When a recording ends, the oldest replays past this are deleted. Replays you named or"
+                    + " marked are kept.");
     final IntSetting skip = settings()
             .integer("skip", "Jump by (seconds)", 1, 60, 10)
             .describedAs("How far the back and forward keys jump while watching.");
@@ -118,6 +131,15 @@ public final class ReplayModule extends Module {
         menuButton("replays", "Replays", "replay", () -> replay().openReplays());
         servers.onChange(this::applyRecording);
         singleplayer.onChange(this::applyRecording);
+        limit.onChange(this::applyLimit);
+        record.onPress(() -> {
+            Replay replay = replay();
+            if (replay.recording()) {
+                replay.stopRecording();
+            } else {
+                replay.startRecording();
+            }
+        });
         pause.onPress(() -> {
             Replay replay = replay();
             if (replay.watching()) {
@@ -161,16 +183,25 @@ public final class ReplayModule extends Module {
     @Override
     protected void onEnable() {
         applyRecording();
+        applyLimit();
     }
 
     @Override
     protected void onDisable() {
-        replay().record(false, false);
+        Replay replay = replay();
+        replay.record(false, false);
+        replay.stopRecording();
     }
 
     private void applyRecording() {
         if (isEnabled()) {
             replay().record(servers.get(), singleplayer.get());
+        }
+    }
+
+    private void applyLimit() {
+        if (isEnabled()) {
+            replay().setStorageLimit(limit.get() * LIMIT_STEP);
         }
     }
 
@@ -202,10 +233,11 @@ public final class ReplayModule extends Module {
         }
     }
 
-    /** "REC 1:23" in the top left while recording. */
+    /** "REC 1:23  12 MB" in the top left while recording. */
     final class RecordingLight extends TextElement {
 
         private long shownSecond = -1;
+        private long shownMegabytes = -1;
         private String text = "";
 
         RecordingLight() {
@@ -216,12 +248,14 @@ public final class ReplayModule extends Module {
         protected @Nullable String text(HudCanvas canvas) {
             Replay replay = replay();
             if (!replay.recording()) {
-                return canvas.editing() ? "REC 0:00" : null;
+                return canvas.editing() ? "REC 0:00  4 MB" : null;
             }
             long second = replay.recordedMillis() / 1000;
-            if (second != shownSecond) {
+            long megabytes = replay.recordedBytes() / (1024 * 1024);
+            if (second != shownSecond || megabytes != shownMegabytes) {
                 shownSecond = second;
-                text = "REC " + ReplayTimes.format(second * 1000);
+                shownMegabytes = megabytes;
+                text = "REC " + ReplayTimes.format(second * 1000) + "  " + Lang.format("%s MB", megabytes);
             }
             return text;
         }
@@ -233,7 +267,7 @@ public final class ReplayModule extends Module {
 
         @Override
         protected String widest() {
-            return "REC 00:00";
+            return "REC 00:00  0000 MB";
         }
     }
 

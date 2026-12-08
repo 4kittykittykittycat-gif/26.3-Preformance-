@@ -396,6 +396,104 @@ public final class SmokeTest {
         report.check("replay: leaving goes to the replay list", list, stateDescription());
         report.check("replay: watching ends", !onGameThread(replay::watching), "");
         screenshot("replay-list");
+        replayOnDemand(replayModule, replay, folder);
+    }
+
+    /**
+     * Replay's record key (ADR 0080): a world not recorded on joining, recorded from part-way
+     * through by the key, stopped by it again, then watched: the world as it was when the key was
+     * pressed (its chunks, a mob, the scoreboard) is all there.
+     */
+    private void replayOnDemand(incari.framework.Module replayModule, incari.framework.game.Replay replay, Path folder)
+            throws Exception {
+        onGameThread(() -> {
+            minecraft.gui.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+            if (replayModule.settings().get("singleplayer")
+                    instanceof incari.framework.setting.BooleanSetting setting) {
+                setting.set(false);
+            }
+            return null;
+        });
+        java.util.Set<Path> before = replayFiles(folder);
+        newSurvivalWorld();
+        boolean loaded = waitUntil(Duration.ofMinutes(3), () -> inWorld() && player().tickCount > 100);
+        report.check("replay key: world", loaded, loaded ? "" : stateDescription());
+        if (!loaded) {
+            screenshot("fail-world-key");
+            return;
+        }
+        report.check("replay key: not recorded on joining", !onGameThread(replay::recording), "");
+        serverCommand("scoreboard objectives add incari dummy \"Incari\"");
+        serverCommand("scoreboard objectives setdisplay sidebar incari");
+        serverCommand("scoreboard players set Snow incari 12");
+        serverCommand("execute at @p run summon villager ~3 ~ ~ {NoAI:1b,Invulnerable:1b,CustomName:'\"Keyed\"'}");
+        boolean mob = waitUntil(Duration.ofSeconds(10), () -> onGameThread(() -> villagerNear() != null));
+        report.check("replay key: a mob to record", mob, "");
+        onGameThread(() -> {
+            replay.startRecording();
+            return null;
+        });
+        report.check("replay key: recording from the key", onGameThread(replay::recording), "");
+        takeControl();
+        walk();
+        sleep(Duration.ofSeconds(2));
+        long bytes = onGameThread(replay::recordedBytes);
+        report.check("replay key: the world written first", bytes > 100_000, bytes + " bytes");
+        onGameThread(() -> {
+            replay.stopRecording();
+            return null;
+        });
+        report.check("replay key: stopped by the key", !onGameThread(replay::recording), "");
+        java.util.Set<Path> made = replayFiles(folder);
+        made.removeAll(before);
+        report.check("replay key: saved", made.size() == 1, made.toString());
+        onGameThread(() -> {
+            minecraft.disconnectWithSavingScreen();
+            return null;
+        });
+        waitUntil(Duration.ofMinutes(1), () -> onGameThread(() -> minecraft.level == null));
+        if (made.size() != 1) {
+            return;
+        }
+        Path file = made.iterator().next();
+        String refused = onGameThread(() -> incari.client.replay.Replays.INSTANCE.watch(minecraft, file));
+        report.check("replay key: opens", refused == null, String.valueOf(refused));
+        boolean watching = waitUntil(Duration.ofMinutes(2), () -> inWorld() && player().tickCount > 40);
+        report.check("replay key: world shown", watching, watching ? "" : stateDescription());
+        if (!watching) {
+            screenshot("fail-replay-key");
+            return;
+        }
+        int chunks = onGameThread(() -> level().getChunkSource().getLoadedChunksCount());
+        report.check("replay key: chunks from before the key", chunks > 50, chunks + " chunks");
+        boolean mobSeen = waitUntil(Duration.ofSeconds(10), () -> onGameThread(() -> villagerNear() != null));
+        report.check("replay key: the mob from before the key", mobSeen, "");
+        boolean scores = onGameThread(() -> level().getScoreboard().getObjective("incari") != null);
+        report.check("replay key: the scoreboard from before the key", scores, "");
+        boolean self = waitUntil(
+                Duration.ofSeconds(10),
+                () -> onGameThread(() -> level().players().size() >= 2));
+        report.check(
+                "replay key: the recording player is in the world",
+                self,
+                onGameThread(() -> level().players().size()) + " players");
+        screenshot("replay-key-watching");
+        onGameThread(() -> {
+            minecraft.disconnectFromWorld(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            return null;
+        });
+        waitUntil(Duration.ofSeconds(20), () -> onGameThread(() -> minecraft.level == null));
+    }
+
+    /** A villager named "Keyed" within 16 blocks of the player, if there is one. Game thread. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable Entity villagerNear() {
+        for (net.minecraft.world.entity.Entity entity : level().entitiesForRendering()) {
+            if (entity.getType().equals(net.minecraft.world.entity.EntityTypes.VILLAGER)
+                    && entity.distanceTo(player()) < 16) {
+                return entity;
+            }
+        }
+        return null;
     }
 
     /** Replay's camera path, roll, players and timeline: a path laid by keyframes, then played. */

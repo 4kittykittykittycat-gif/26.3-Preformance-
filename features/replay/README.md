@@ -1,8 +1,19 @@
 # replay: Replay
 
 Records what you play and lets you watch it again from any angle, as the Replay Mod does
-(ADR 0078). While it's on, each world you join is recorded from the moment you're in until you
-leave, and a red "REC" shows in the corner. Watch from **Replays** on the title screen or the pause
+(ADR 0078, ADR 0080).
+
+## Recording
+
+| How | Does |
+| --- | --- |
+| F7 (the record key) | Records the world you're in, from now. F7 again stops and saves |
+| On join | Servers start recording by themselves as you join (a setting, on); singleplayer too if you turn it on |
+| Leaving the world | Stops and saves |
+
+While recording, a red "REC 1:23  12 MB" shows in the corner: the time and the file's size. Started
+part-way through, a replay begins with the world as your client had it at the press (chunks,
+mobs, players, scores, weather); boss bars and maps come back when the server next sends them. Watch from **Replays** on the title screen or the pause
 menu: you fly around as a spectator, through walls. Click a player (left or right) to see what they
 saw, and sneak to come back out.
 
@@ -65,6 +76,8 @@ Play path with a screen recorder there.
 - Files are `replays/<date> <world>.ireplay` in the game folder. A recording cut off (the game
   closed) still plays up to a few seconds before the end. A replay plays only in the game version
   that recorded it.
+- Size: about 4 MB to start (the world around you), then roughly 1-4 MB a minute. In the browser,
+  saved replays stay in storage and are read a piece at a time, not kept in memory (ADR 0080).
 - Not in a replay: your own footsteps and attack sounds, block-breaking cracks, and server
   resource packs. Nothing about your health, inventory or screens is recorded.
 - Not here (the Replay Mod has them): frame-by-frame rendering (360°, stereo, higher than the
@@ -73,18 +86,21 @@ Play path with a screen recorder there.
 
 | Setting | Kind | Default |
 | --- | --- | --- |
-| Record servers | on/off | On: servers, Via servers, LAN and shared worlds |
-| Record singleplayer | on/off | Off |
+| Record key | key | F7 |
+| Record servers on join | on/off | On: servers, Via servers, LAN and shared worlds |
+| Record singleplayer on join | on/off | Off |
+| Storage limit | 0-2000 MB (0: no limit) | 500 MB. When a recording ends, the oldest replays past it are deleted; never one you named, marked or laid a path in |
 | Jump by (seconds) | 1-60 | 10 |
 | Keys | key | As above |
 | Saved replays | button | Opens the list: watch, save (download), rename or delete |
 
 | HUD element | Shows |
 | --- | --- |
-| Recording light | "REC 1:23" while recording |
+| Recording light | "REC 1:23  12 MB" while recording |
 | Timeline | Time, length, speed, markers and a progress bar while watching |
 
 ```sh
 ./gradlew :features:replay:check
-./gradlew :app-desktop:smokeReplay   # records singleplayer, watches it, lays and plays a path
+./gradlew :app-desktop:smokeReplay   # records singleplayer, watches it, lays and plays a path;
+                                     # then records from the key part-way and watches that
 ```

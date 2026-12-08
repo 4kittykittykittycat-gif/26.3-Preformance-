@@ -1,5 +1,7 @@
 package incari.client.replay;
 
+import incari.client.platform.ClientPlatform;
+import incari.features.replay.ReplayStorage;
 import incari.features.replay.format.ReplayExtras;
 import incari.features.replay.format.ReplayHeader;
 import incari.features.replay.format.ReplayReader;
@@ -15,9 +17,13 @@ import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** Where replays are kept: {@code replays/} in the game directory, one {@code .ireplay} file each. */
 final class ReplayFiles {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ReplayFiles.class);
 
     static final String EXTENSION = ".ireplay";
 
@@ -93,7 +99,69 @@ final class ReplayFiles {
         if (target.equals(file) || Files.exists(target)) {
             return file;
         }
-        return Files.move(file, target);
+        Path moved = Files.move(file, target);
+        release(moved);
+        return moved;
+    }
+
+    /**
+     * Lets go of {@code file}'s bytes in memory once they're stored (the browser, ADR 0080): a
+     * replay just recorded, changed or watched is read from storage again when next opened, so
+     * replays never sit in memory. Closed first. May wait for storage; game thread.
+     */
+    static void release(Path file) {
+        try {
+            ClientPlatform.get().storage().release(file.toAbsolutePath().toString());
+        } catch (RuntimeException e) {
+            // Still in memory, as before: nothing lost.
+            LOGGER.debug("Couldn't let go of {}", file, e);
+        }
+    }
+
+    /**
+     * Whether the player put work into {@code extras}' replay (a name, markers or a camera path):
+     * the storage limit never deletes those.
+     */
+    static boolean kept(ReplayExtras extras) {
+        return !extras.name().isBlank()
+                || !extras.markers().isEmpty()
+                || !extras.path().places().isEmpty()
+                || !extras.path().times().isEmpty();
+    }
+
+    /**
+     * Deletes the oldest replays until those left take at most {@code limit} bytes ({@link
+     * ReplayStorage}), never {@code keep} (the one just recorded) or one the player put work into
+     * ({@link #kept}). How many it deleted.
+     */
+    static int prune(Minecraft minecraft, long limit, @Nullable Path keep) {
+        List<Saved> saved = list(minecraft);
+        List<ReplayStorage.Entry> entries = new ArrayList<>(saved.size());
+        java.util.Map<String, Path> files = new java.util.HashMap<>();
+        for (Saved replay : saved) {
+            String id = replay.file().toString();
+            files.put(id, replay.file());
+            entries.add(new ReplayStorage.Entry(
+                    id,
+                    replay.size(),
+                    replay.header() != null ? replay.header().startedAt() : 0,
+                    replay.file().equals(keep) || kept(replay.extras())));
+        }
+        int deleted = 0;
+        for (String id : ReplayStorage.toDelete(entries, limit)) {
+            Path file = files.get(id);
+            if (file == null) {
+                continue;
+            }
+            try {
+                Files.delete(file);
+                deleted++;
+                LOGGER.info("Deleted the replay {} to stay under {} MB", file.getFileName(), limit >> 20);
+            } catch (IOException e) {
+                LOGGER.warn("Couldn't delete the replay {}", file, e);
+            }
+        }
+        return deleted;
     }
 
     private static long sizeOf(Path file) {
