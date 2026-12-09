@@ -58,9 +58,11 @@ jobs:
         run: ./gradlew check --continue
       - name: TypeScript checks
         if: always()
-        run: npm run check
+        run: |
+          [ -d node_modules ] || npm ci
+          npm run check
       - name: Shaders translate for WebGL2
-        if: always()
+        if: success() || failure()
         run: |
           sudo apt-get install -y --no-install-recommends glslang-tools
           ./gradlew :app-web:shaders

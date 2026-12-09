@@ -1,6 +1,6 @@
-# Incari architecture
+# Architecture
 
-Incari compiles Minecraft's Java client to WebAssembly with TeaVM. The game's code runs almost
+This client compiles Minecraft's Java client to WebAssembly with TeaVM. The game's code runs almost
 unchanged. Everything underneath it is different. The reasons behind each decision are in
 [`docs/adr/`](docs/adr/README.md), and terms are defined in [`docs/glossary.md`](docs/glossary.md).
 
@@ -8,7 +8,6 @@ unchanged. Everything underneath it is different. The reasons behind each decisi
 
 | Layer | What | Where |
 | --- | --- | --- |
-| 5. Incari features | Module framework, modules, UI kit and look | `framework`, `features/*`, `online`, `client`'s `modules` and `ui` |
 | 4. Performance rewrites | Worker mesher, batched terrain, culling, memory diet, start-up | `mesher`, `render-webgl2`, `client`, patches |
 | 3. Minecraft client | The decompiled 26.3 client, compiled nearly as-is | `work/client` (generated), built by `client` |
 | 2. Java libraries | Mojang's pinned libraries (fastutil, Guava, Gson, JOML, Netty…), ViaVersion | Mojang's jars, Maven |
@@ -41,16 +40,14 @@ platform layer).
 | `net` | WebSocket transport under the game's Netty pipeline; Eagler's handshake, messages, skins and relays; Wisp; Microsoft sign-in over its own TLS (Bouncy Castle) | `platform-api` |
 | `via` | ViaVersion and ViaBackwards as a pipeline stage, to join servers of other versions | nothing |
 | `mesher` | Terrain mesher: section snapshot in, vertices out, byte-identical to the game's. Also compiled alone for workers | nothing |
-| `client` | The patched game plus the adapter code its patches call. Package map in [`client/README.md`](client/README.md) | `platform-api`, `net`, `via`, `mesher`, `framework`, `online`, `features/*` |
-| `framework` | Module framework: `Module`, events, settings, keybinds, HUD elements, profiles, waypoints, the game as modules see it. No game types | nothing |
-| `online` | Incari accounts, friends, chat, cosmetics, client side. No game types | `platform-api`, `framework` |
-| `features/<name>` | One module each, with its own README | `framework` only |
+| `client` | The patched game plus the adapter code its patches call. Package map in [`client/README.md`](client/README.md) | `platform-api`, `net`, `via`, `mesher`, `framework` |
+| `framework` | Settings and translations (`Lang`) the few remaining screens use (Via, Wisp, Microsoft sign-in, Edit Profile). No game types | nothing |
 | `render-webgl2` | WebGL2 backend under the game's renderer | `client` |
 | `web-classlib` | JDK classes TeaVM lacks, and LWJGL stand-ins, for the browser build | nothing |
 | `app-desktop` | Desktop runtime: installs `platform-desktop`, starts the game | `client`, `platform-desktop` |
 | `app-web` | Browser build: entry point, mesher worker, loader page | `client`, `platform-web`, `web-classlib`, `render-webgl2` |
 | `tools/*` | Build CLI, TeaVM compile, shader and sprite translation, dev servers ([`tools/README.md`](tools/README.md)) | see `module-boundaries.txt` |
-| `rust/` | Not a Gradle module: Incari on Horizon, the experimental Rust build: the client (`incari_core`, its look, screens and framework) and its feature mods ([`rust/README.md`](rust/README.md), ADR 0068, 0069) | Horizon's hook points only |
+| `rust/` | Not a Gradle module: the Rust build is Horizon as it comes, with the title line edited ([`rust/README.md`](rust/README.md)) | - |
 
 **Why `client` is one compilation:** patches call Incari code that uses game types, so the two can't
 be compiled separately. The vendor half is compiled without lint, and `strictCompile` rechecks
