@@ -6,7 +6,6 @@ import com.google.gson.JsonParser;
 import com.mojang.renderpearl.api.pipeline.PolygonMode;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
-import incari.client.render.IncariPipelines;
 import incari.render.webgl2.shaders.ShaderStageKey;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -49,7 +48,6 @@ final class PipelineCatalog {
         all.addAll(RenderPipelines.requiredPipelines());
         all.addAll(RenderPipelines.optionalPipelines());
         all.addAll(declaredPipelines());
-        all.addAll(IncariPipelines.all());
         List<Pipeline> pipelines = new ArrayList<>();
         for (RenderPipeline pipeline : all) {
             if (seen.add(pipeline)) {
