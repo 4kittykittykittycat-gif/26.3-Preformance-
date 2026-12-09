@@ -40,7 +40,7 @@ Decided by the maintainer:
 
 ### Friends
 
-- **Requests go to a username, or to an Chromium player on your server** (by `pid`). Usernames are
+- **Requests go to a username, or to a Chromium player on your server** (by `pid`). Usernames are
   shared only between friends; sending a request shares yours.
 - **A request to someone with requests off, or across a block, answers `ok` and is never
   delivered.** Unknown usernames are `bad_request`.

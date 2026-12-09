@@ -32,7 +32,7 @@ public final class Platforms {
      * The installed platform.
      *
      * @throws IllegalStateException if none is installed yet, which means the game was started
-     *     without going through an Chromium entry point
+     *     without going through a Chromium entry point
      */
     public static Platform current() {
         Platform platform = current;

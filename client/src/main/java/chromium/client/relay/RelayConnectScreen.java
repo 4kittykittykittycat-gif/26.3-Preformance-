@@ -64,7 +64,7 @@ public final class RelayConnectScreen extends Screen {
                         int ours = net.minecraft.SharedConstants.getCurrentVersion()
                                 .protocolVersion();
                         if (hostProtocol >= 0 && hostProtocol != ours) {
-                            // An Chromium host of another version (ADR 0062): Via is for 1.8 hosts only.
+                            // A Chromium host of another version (ADR 0062): Via is for 1.8 hosts only.
                             address.open(new chromium.platform.api.net.NetConnection.Listener() {
                                         @Override
                                         public void connected() {}

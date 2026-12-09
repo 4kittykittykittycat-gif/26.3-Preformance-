@@ -255,7 +255,7 @@ public final class ServerConnections {
     }
 
     /**
-     * A world an Chromium player shares (ADR 0062): its host says so first on the channel, and plays
+     * A world a Chromium player shares (ADR 0062): its host says so first on the channel, and plays
      * today's game, so the client joins it as it is, with nothing between but the data channel's
      * framing.
      */

@@ -8,7 +8,7 @@
 Chromium is two halves: Mojang's decompiled game, which is touched as little as possible, and
 Chromium's own code, which people and agents write in parallel streams (graphics, platform,
 network, features). Without mechanical checks, the architecture erodes one convenient import at a
-time. It's also easy to paste decompiled code into an Chromium module, which is a quality problem
+time. It's also easy to paste decompiled code into a Chromium module, which is a quality problem
 and a legal one.
 
 ## Decision

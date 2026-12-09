@@ -26,7 +26,7 @@ Rights Reserved: written from the wire protocol only.
 - **Eagler's own messages** (`0xEE`, bundled `0xEE 0xFF`) go to an `EaglerSession`.
 - **Server list MOTD:** WebSockets gain text messages. A hook in `ServerStatusPinger.pingServer`
   sends `Accept: motd` (`EaglerPings`) and fills the entry: MOTD, counts, names, and the 64×64 icon.
-  An Chromium extension field `data.protocol` is read when present; otherwise the server is taken as 1.8.
+  A Chromium extension field `data.protocol` is read when present; otherwise the server is taken as 1.8.
 - **Skins:** the player's own is sent at login (`skin_v2`, `cape_v1`; chosen on Edit Profile since
   ADR 0029). Others' are asked for by UUID the first time they're drawn (`EaglerSkins`, a hook in
   `PlayerInfo`), registered as `chromium:eagler/...` textures, released on disconnect. Invalidations and

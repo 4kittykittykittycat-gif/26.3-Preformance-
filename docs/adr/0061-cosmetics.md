@@ -6,7 +6,7 @@
 
 ## Context
 
-ADR 0058 made cosmetics belong to an Chromium account, and its lookups already carry cosmetic ids.
+ADR 0058 made cosmetics belong to a Chromium account, and its lookups already carry cosmetic ids.
 This ADR decides what they are, how they're drawn and picked, and how the service learns what's worn.
 
 Asked for: capes (animated too), hats, wings and back items, name tag colours, trails, emotes, saved

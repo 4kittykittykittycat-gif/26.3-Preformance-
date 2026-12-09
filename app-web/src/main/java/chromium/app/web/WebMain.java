@@ -98,7 +98,7 @@ import org.teavm.jso.JSBody;
  *       compiler, or both and compare, instead of in Chromium's workers.
  * </ul>
  *
- * <p>To compare an Chromium change with the game's own way:
+ * <p>To compare a Chromium change with the game's own way:
  *
  * <ul>
  *   <li>Memory and start-up: {@code ?text=game} (lay out world text every frame),

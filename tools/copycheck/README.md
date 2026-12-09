@@ -1,6 +1,6 @@
 # tools/copycheck: the verbatim-copy check
 
-Fails if an Chromium Java file has a long run of code identical to the decompiled game. Pasting
+Fails if a Chromium Java file has a long run of code identical to the decompiled game. Pasting
 from the decompiled tree is easy to do by accident, for people and agents. This is the mechanical
 half of "write it fresh"; review is the other half.
 

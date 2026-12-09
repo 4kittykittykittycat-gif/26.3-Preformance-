@@ -1,4 +1,4 @@
-# ADR 0062: a guest joining an Chromium player's shared world (?shared=<relay>|<code>, the code from
+# ADR 0062: a guest joining a Chromium player's shared world (?shared=<relay>|<code>, the code from
 # share-host.steps' console): joined as it is, no Via; the world arrives and the guest plays in it.
 sleep:4000
 click:0.5,0.945

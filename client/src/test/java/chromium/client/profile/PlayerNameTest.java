@@ -163,11 +163,11 @@ class PlayerNameTest {
     }
 
     @Test
-    void suggestsNamesWithChromiumThatEveryServerTakes() {
+    void suggestsNamesWithChromThatEveryServerTakes() {
         Random random = new Random(1);
         for (int i = 0; i < 10_000; i++) {
             String name = PlayerName.suggest(random);
-            assertThat(name).contains("Chromium");
+            assertThat(name).contains("Chrom");
             assertThat(PlayerName.isValid(name)).as(name).isTrue();
             assertThat(PlayerName.isSuggestion(name)).as(name).isTrue();
         }
@@ -175,12 +175,12 @@ class PlayerNameTest {
 
     @Test
     void tellsMadeUpNamesFromChosenOnes() {
-        assertThat(PlayerName.isSuggestion("ChromiumFox482")).isTrue();
-        assertThat(PlayerName.isSuggestion("YeeChromium07")).isFalse();
-        assertThat(PlayerName.isSuggestion("YeeChromium70")).isTrue();
-        assertThat(PlayerName.isSuggestion("ChromiumFox")).isFalse();
-        assertThat(PlayerName.isSuggestion("ChromiumFox1")).isFalse();
+        assertThat(PlayerName.isSuggestion("ChromFox482")).isTrue();
+        assertThat(PlayerName.isSuggestion("YeeChrom07")).isFalse();
+        assertThat(PlayerName.isSuggestion("YeeChrom70")).isTrue();
+        assertThat(PlayerName.isSuggestion("ChromFox")).isFalse();
+        assertThat(PlayerName.isSuggestion("ChromFox1")).isFalse();
         assertThat(PlayerName.isSuggestion("Steve_123")).isFalse();
-        assertThat(PlayerName.isSuggestion("Chromium123")).isFalse();
+        assertThat(PlayerName.isSuggestion("Chrom123")).isFalse();
     }
 }

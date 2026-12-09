@@ -31,7 +31,7 @@ that vanilla doesn't, except the title screen's "made by maz_35".
 - **Never commit Mojang files or anything from `work/`**: jars, decompiled source, textures,
   sounds, models, language files, shaders (translated too), data dumps.
 - **Never commit or publish a build**, or link to a hosted one.
-- **Never copy decompiled code into an Chromium module.** `./chromium copycheck` checks.
+- **Never copy decompiled code into a Chromium module.** `./chromium copycheck` checks.
 - **Never hand-edit `patches/`.** Commit in `work/client`, then `./chromium rebuild`.
 - **Never reformat vendor code** or edit it to silence a warning.
 - **Never commit secrets.** Use environment variables.
@@ -72,7 +72,7 @@ tools/ci/check-patch-budget.sh # patch size against patches/budget.properties
 
 ## Changing game code
 
-1. Edit `work/client/src/main/java`: a one- or two-line hook into an Chromium module, marked
+1. Edit `work/client/src/main/java`: a one- or two-line hook into a Chromium module, marked
    `// Chromium start: <reason>` and `// Chromium end`.
 2. Commit in `work/client`, one concern each, subject `<subsystem>: <summary>`.
 3. `./chromium rebuild`, then commit `patches/` here.

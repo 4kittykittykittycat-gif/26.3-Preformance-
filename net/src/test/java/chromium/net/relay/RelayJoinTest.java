@@ -144,7 +144,7 @@ class RelayJoinTest {
         assertThat((int) success.readUnsignedByte()).isEqualTo(0x05);
         assertThat(ascii8(success)).isEqualTo("host1");
         assertThat(relayClosed).isTrue();
-        // A moment for an Chromium host's hello; Eagler's hosts never speak first.
+        // A moment for a Chromium host's hello; Eagler's hosts never speak first.
         assertThat(joined).isNull();
         now += HostHello.WAIT_MILLIS + 1;
         join.tick();

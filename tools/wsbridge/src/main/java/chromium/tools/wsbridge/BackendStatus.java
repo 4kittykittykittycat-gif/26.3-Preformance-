@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The backend's vanilla status (the server list ping), turned into the MOTD answer an Eagler
  * server gives a query ({@code Accept: motd}): up to two MOTD lines in legacy formatting, player
- * counts and names, the icon as 64x64 RGBA pixels, and (an Chromium extension, which Eagler servers
+ * counts and names, the icon as 64x64 RGBA pixels, and (a Chromium extension, which Eagler servers
  * don't send) the backend's protocol version, so the client's automatic version choice finds it.
  */
 // Writes and closes are fire-and-forget: a failed one closes its channel, which fails the future.

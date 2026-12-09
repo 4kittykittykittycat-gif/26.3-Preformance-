@@ -39,7 +39,7 @@ cd ../..
 
 Then commit the changed `patches/` files in this repo. Never edit patch files by hand.
 
-- **Keep patches thin.** A patch should be a one- or two-line hook into an Chromium module, marked
+- **Keep patches thin.** A patch should be a one- or two-line hook into a Chromium module, marked
   `// Chromium start: <reason>` … `// Chromium end`. Put the logic in the module.
 - **Never reformat vendor code.** Every changed line makes the next Minecraft update harder to rebase.
 - **Deleting or replacing a whole class** goes in `patches/classes.txt`, not in a patch.

@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  *       host answers;
  *   <li>the client sends all its ICE candidates at once, when it has them; the host sends its own;
  *   <li>once the data channel opens, the client tells the relay it succeeded and leaves;
- *   <li>an Chromium host then says so first on the channel ({@link HostHello}, ADR 0062); a moment
+ *   <li>a Chromium host then says so first on the channel ({@link HostHello}, ADR 0062); a moment
  *       without it means one of Eagler's.
  * </ol>
  *
@@ -64,7 +64,7 @@ public final class RelayJoin implements NetConnection.Listener, RtcPeer.Listener
         GATHERING,
         AWAITING_HOST_CANDIDATES,
         OPENING,
-        /** The channel is open: a moment for an Chromium host's hello (ADR 0062). */
+        /** The channel is open: a moment for a Chromium host's hello (ADR 0062). */
         HEARING_HOST,
         JOINED,
         FAILED
@@ -275,7 +275,7 @@ public final class RelayJoin implements NetConnection.Listener, RtcPeer.Listener
         if (channel == null) {
             return;
         }
-        // An Chromium host speaks first (HostHello); Eagler's never do, so the wait ends at the
+        // A Chromium host speaks first (HostHello); Eagler's never do, so the wait ends at the
         // first message or after a moment.
         state = State.HEARING_HOST;
         deadline = clock.getAsLong() + HostHello.WAIT_MILLIS;

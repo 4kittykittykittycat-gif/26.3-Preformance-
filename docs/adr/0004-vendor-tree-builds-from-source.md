@@ -32,7 +32,7 @@ doesn't ship; the rest are generics, casts and variable scopes the decompiler lo
 - **Compile against Mojang's jar and patch only bytecode**: patches would be bytecode transforms
   instead of readable source diffs, and the desktop debugger would show decompiled, not patched,
   source.
-- **Replace every broken class through `classes.txt`**: an Chromium-authored copy of a Mojang class
+- **Replace every broken class through `classes.txt`**: a Chromium-authored copy of a Mojang class
   is exactly the verbatim copying the repo forbids.
 - **Tune Vineflower until the output compiles**: tried with `--explicit-generics`, which made it
   worse; each new drop would need retuning anyway.

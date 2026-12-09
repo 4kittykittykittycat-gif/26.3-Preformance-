@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 
-/** An {@link Online} a test sets by hand: signed in or not, and who in the world is an Chromium player. */
+/** An {@link Online} a test sets by hand: signed in or not, and who in the world is a Chromium player. */
 public final class FakeOnline implements Online {
 
     private Status status = Status.SIGNED_OUT;
@@ -32,7 +32,7 @@ public final class FakeOnline implements Online {
         return this;
     }
 
-    /** Makes {@code id} an Chromium player in the world, or not ({@code player} null). */
+    /** Makes {@code id} a Chromium player in the world, or not ({@code player} null). */
     public FakeOnline player(UUID id, @Nullable ChromiumPlayer player) {
         if (player == null) {
             players.remove(id);

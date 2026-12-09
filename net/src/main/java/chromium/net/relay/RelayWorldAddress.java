@@ -43,7 +43,7 @@ public final class RelayWorldAddress extends InetSocketAddress {
     }
 
     /**
-     * The game's protocol the host plays if it's an Chromium host ({@link HostHello}, ADR 0062): the
+     * The game's protocol the host plays if it's a Chromium host ({@link HostHello}, ADR 0062): the
      * guest joins it as it is. -1 for Eagler's hosts, which play 1.8 with Eagler's login.
      */
     public int chromiumProtocol() {
@@ -67,7 +67,7 @@ public final class RelayWorldAddress extends InetSocketAddress {
     static final class Buffered implements NetConnection.Listener {
 
         private final List<ByteBuffer> early = new ArrayList<>();
-        /** The protocol an Chromium host's hello named; -1 before one, or for Eagler's hosts. */
+        /** The protocol a Chromium host's hello named; -1 before one, or for Eagler's hosts. */
         int chromiumProtocol = -1;
 
         /** Whether anything came on the channel yet: a hello comes first or not at all. */

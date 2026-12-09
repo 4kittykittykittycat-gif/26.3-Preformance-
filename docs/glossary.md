@@ -11,8 +11,8 @@ so a name in Chromium code means what it means in the game. These are the projec
 | **Chromium code** | Everything in this repo's modules. Held to the full quality gates. |
 | **Patch** | One commit in `work/client` after the `base` tag, saved as a file in `patches/<subsystem>/`. |
 | **Decompile fix** | A patch in `patches/decompile/` that makes the decompiled source compile without changing behavior. |
-| **Hook** | The one- or two-line call a patch adds into an Chromium module. |
-| **Class manifest** | `patches/classes.txt`: whole vendor classes deleted, or replaced by an Chromium source file. |
+| **Hook** | The one- or two-line call a patch adds into a Chromium module. |
+| **Class manifest** | `patches/classes.txt`: whole vendor classes deleted, or replaced by a Chromium source file. |
 | **Platform** | One implementation of `platform-api`: desktop (LWJGL) or web (browser APIs). |
 | **Backend** | A Mojang `GpuBackend`: the graphics API under the renderer. OpenGL on the desktop, WebGL2 in the browser, later WebGPU. |
 | **Section** | Mojang's 16×16×16 block unit of a chunk, the unit the renderer meshes. |

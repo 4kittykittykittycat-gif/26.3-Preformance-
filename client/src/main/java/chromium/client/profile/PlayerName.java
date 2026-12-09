@@ -34,7 +34,7 @@ public final class PlayerName {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     /**
-     * What a suggested name puts beside "Chromium", as Eagler's YeeYeeg926 or EagleDarv633: six letters
+     * What a suggested name puts beside "Chrom", as Eagler's YeeYeeg926 or EagleDarv633: six letters
      * at most, so the name and its digits fit in 16.
      */
     private static final List<String> WORDS = List.of(
@@ -44,7 +44,7 @@ public final class PlayerName {
             "Hyper", "Ninja", "Swift", "Lucky", "Sly", "Zoom", "Blitz", "Nova", "Comet", "Frost", "Ember", "Storm",
             "Echo", "Byte", "Glitch", "Noob", "Pro", "Epic", "Yee", "Darv", "Bob", "Chip");
 
-    private static final String CHROMIUM = "Chromium";
+    private static final String CHROMIUM = "Chrom";
     /** The access token offline launches pass. */
     private static final String OFFLINE_TOKEN = "0";
 
@@ -142,7 +142,7 @@ public final class PlayerName {
     }
 
     /**
-     * A name for a first start, as Eagler clients make one up: "Chromium" and a word, either way round,
+     * A name for a first start, as Eagler clients make one up: "Chrom" and a word, either way round,
      * then 2 to 4 digits. Made-up names repeat, so someone may already play under it.
      */
     public static String suggest(Random random) {

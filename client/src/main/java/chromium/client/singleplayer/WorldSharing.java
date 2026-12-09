@@ -29,7 +29,7 @@ import org.slf4j.Logger;
  * ({@link RelayHost}) and posts the join code in the chat; each guest's WebRTC data channel stays in
  * the page (workers have no WebRTC), and its messages cross to singleplayer's server in the worker,
  * which gives each guest a connection of its own ({@link GuestLink}). Guests join from Multiplayer,
- * Shared..., with the relay and the code; an Chromium guest joins the world as it is (no Via).
+ * Shared..., with the relay and the code; a Chromium guest joins the world as it is (no Via).
  *
  * <p>The relays are Eaglercraft's public ones, tried in order until one gives a code; the list is
  * {@code relays} in {@code chromium/settings.txt} (";"-separated).

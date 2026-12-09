@@ -11,7 +11,7 @@
   `ListScreen`), never by making the game's widgets themselves: the restyle changes that
   package and the screens follow. Colors and sizes come from `Theme`, not literals.
 - The game's own screens are changed with `ScreenEdits` (ADR 0047): `edit` to move, remove or add
-  widgets after each layout, `replace` to show an Chromium screen instead. Prefer that to a new patch
+  widgets after each layout, `replace` to show a Chromium screen instead. Prefer that to a new patch
   per screen. How the GUI looks is a `GuiSkin` (`Skins.use`), never per-screen drawing code; skin
   methods are hot paths.
 - Feature logic lives in `features/*` (ADR 0046); `chromium.client.modules` only adapts the game to

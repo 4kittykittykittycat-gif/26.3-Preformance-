@@ -9,7 +9,7 @@
 One batch of seventeen features and two fixes, with these decisions made up front:
 
 - **Short Swords:** first-person swords smaller, with a slider; other items unchanged.
-- **An Chromium icon**, drawn in code (there was only the wordmark).
+- **A Chromium icon**, drawn in code (there was only the wordmark).
 - **Theme fonts:** a few open fonts in Chromium's pack, loaded only when picked.
 - **Usage counts:** on by default with a switch; anonymous, once a day.
 - **Featured server:** Carrotcraft, pinned, clearly Sponsored, not deletable; replaceable by the service.
@@ -33,7 +33,7 @@ One batch of seventeen features and two fixes, with these decisions made up fron
 | Usage counts | `count`: random install id, version and build kind, once a UTC day; off in Chromium Settings. The service keeps a keyed hash per day (35 days) |
 | Badge | Account setting "Show others I use Chromium" (default on). `Badges` puts one glyph of a bitmap font (`chromium:badge`) before the name tag, the tab list name and the first mention of the player's name in each chat line (matched by tab list name, since most servers send chat as plain text): no new drawing in the world. Only signed-in players see badges |
 | Screen recorder | `PlatformRecorder` (browser only): canvas + game sound (+ mic) into a `MediaRecorder` (MP4 or WebM), downloaded on stop. F8 or Chromium Settings; blinking REC. ~19 MB a minute in memory |
-| Shared worlds | World Options' LAN shares a worker world through a relay (`RelayHost`): a join code in chat, up to 8 players. WebRTC lives on the page (`WorldSharing`) and relays to the worker (`GuestLink`). Chromium hosts send a `HostHello`, so Chromium guests join natively; Eaglercraft 1.8 clients can't join an Chromium host (would need ViaRewind) |
+| Shared worlds | World Options' LAN shares a worker world through a relay (`RelayHost`): a join code in chat, up to 8 players. WebRTC lives on the page (`WorldSharing`) and relays to the worker (`GuestLink`). Chromium hosts send a `HostHello`, so Chromium guests join natively; Eaglercraft 1.8 clients can't join a Chromium host (would need ViaRewind) |
 | Repository and links | `github.com/chromium-client/chromium-client`; Report Bugs → issue template; Give Feedback → Discussions |
 | Mojang's social features | Player Reporting removed; every Friends button opens Chromium Chat |
 | Tab title | Stays "Chromium Client" |

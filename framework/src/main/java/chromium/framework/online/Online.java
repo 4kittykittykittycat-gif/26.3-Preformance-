@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The player's Chromium account and the Chromium players around them (ADR 0058), as features see it.
  * Accounts are optional: with none, or with the service unreachable, everything reads as nobody
- * signed in and nobody an Chromium player, and the game carries on.
+ * signed in and nobody a Chromium player, and the game carries on.
  *
  * <p>Game thread. Every method is a field read or a map lookup; none waits on the service.
  */
@@ -52,7 +52,7 @@ public interface Online {
     /** Where the client stands with the service now. */
     Status status();
 
-    /** Whether the player is signed in to an Chromium account. */
+    /** Whether the player is signed in to a Chromium account. */
     default boolean signedIn() {
         return status() == Status.SIGNED_IN;
     }
@@ -65,7 +65,7 @@ public interface Online {
     String accountName();
 
     /**
-     * The player with this UUID in the current world, if the service says they're an Chromium player
+     * The player with this UUID in the current world, if the service says they're a Chromium player
      * here; null for anyone else, outside a world, or while not signed in.
      */
     @Nullable

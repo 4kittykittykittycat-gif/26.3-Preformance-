@@ -187,7 +187,7 @@ support; worn cosmetics then stay on the device.
 
 | `t` | Fields | When |
 | --- | --- | --- |
-| `seen` | `name`, `pid`, `friend`, `cosmetics`, `badge` | A looked-up name arrived as an Chromium player on the asker's server (no block either way) |
+| `seen` | `name`, `pid`, `friend`, `cosmetics`, `badge` | A looked-up name arrived as a Chromium player on the asker's server (no block either way) |
 | `gone` | `pid` | They left, signed out, or a block came between (looked-up names only) |
 | `cosmetics` | `pid`, `cosmetics` | A looked-up player on the asker's server changed what they wear |
 | `wardrobe` | `owned`, `equipped` | The account's wardrobe changed elsewhere, or it was given a cosmetic |

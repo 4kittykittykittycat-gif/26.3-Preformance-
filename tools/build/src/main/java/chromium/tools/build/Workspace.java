@@ -29,7 +29,7 @@ public record Workspace(Path repoRoot) {
                 return new Workspace(dir);
             }
         }
-        throw new CliException("Not inside an Chromium checkout (no " + BuildConfig.FILE_NAME + " found above "
+        throw new CliException("Not inside a Chromium checkout (no " + BuildConfig.FILE_NAME + " found above "
                 + start.toAbsolutePath() + ")");
     }
 

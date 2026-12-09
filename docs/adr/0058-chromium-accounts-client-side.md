@@ -59,7 +59,7 @@ notice. The page may run from `file://` (origin `null`). The browser has only We
 ### Blocking and reporting
 
 - **Blocks are on accounts** and **enforced by the service**: no requests, no messages, neither shown
-  to the other as an Chromium player. The blocked player isn't told.
+  to the other as a Chromium player. The blocked player isn't told.
 - **Reports** carry a reason; the service keeps the reported account's recent messages to the reporter.
 
 ### Code

@@ -50,7 +50,7 @@ check max.changed.lines "$changed"
 check max.context.lines "$context"
 
 if [ "$over" -ne 0 ]; then
-  echo "Make the patches thinner (move logic into an Chromium module), or raise $budget in this" >&2
+  echo "Make the patches thinner (move logic into a Chromium module), or raise $budget in this" >&2
   echo "pull request and explain the growth in its description." >&2
   exit 1
 fi

@@ -3,7 +3,7 @@ package chromium.framework.online;
 import java.util.List;
 
 /**
- * A player in the world who is signed in to an Chromium account, as the service describes them
+ * A player in the world who is signed in to a Chromium account, as the service describes them
  * (ADR 0058). The service never says which account it is: only an id for this server.
  *
  * @param pid the account's id on this server only: the same account has another on another server
