@@ -9,7 +9,11 @@ command -v glslangValidator >/dev/null || sudo apt-get install -y --no-install-r
 [ -d node_modules ] || npm ci
 ./chromium assets
 if [ ! -f app-web/build/teavm-fast/chromium.wasm ]; then
-  ./gradlew :app-web:teavm :app-web:teavmMesher -Pteavm.fast
+  # The compile's heap: 20 GB, or what this machine has less 3 GB.
+  total=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
+  heap=$(( total - 3 < 20 ? total - 3 : 20 ))
+  echo "Compiling with a ${heap} GB heap (this machine has ${total} GB)"
+  ./gradlew --no-daemon :app-web:teavm :app-web:teavmMesher -Pteavm.fast -Pteavm.heap=${heap}g
 fi
 echo "Open the Ports tab and click port 8080 (or wait for the browser tab to open)."
 ./gradlew :app-web:serve -Pteavm.fast

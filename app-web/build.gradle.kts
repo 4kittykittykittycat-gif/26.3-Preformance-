@@ -164,7 +164,8 @@ tasks.register<JavaExec>("teavm") {
     classpath = webbuildTool
     mainClass = "chromium.tools.webbuild.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
-    maxHeapSize = "20g"
+    // `-Pteavm.heap=12g`: a smaller heap for a machine with less memory (slower, may run out).
+    maxHeapSize = providers.gradleProperty("teavm.heap").getOrElse("20g")
     val libraries = repoRoot.dir("work/cache/libraries").asFile
     // Chromium's classes and the game as :client compiled it; the tool adds the Mojang libraries
     // tools/survey/rules.txt keeps. Mojang's other jars (LWJGL, JNA...) stay out on purpose.
