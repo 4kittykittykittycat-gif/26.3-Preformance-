@@ -119,7 +119,7 @@ final class WebBuild {
         if (source == null) {
             throw new IllegalStateException("A source with nothing missing");
         }
-        Horizon.build(ws, config, source, pin);
+        Horizon.build(ws, config, source);
         return true;
     }
 

@@ -62,9 +62,7 @@ public enum Icons {
     /** Send: a paper plane. */
     SEND,
     /** Cosmetics, the wardrobe: a coat hanger. */
-    HANGER,
-    /** Incari's mark, in its own colours ({@link Logo}): only the colour's alpha applies. */
-    INCARI;
+    HANGER;
 
     private static final int MAX_PIXELS = 128;
 
@@ -73,13 +71,6 @@ public enum Icons {
 
     /** Draws the icon {@code size} GUI units square at ({@code x}, {@code y}), in {@code argb}. */
     public void draw(GuiGraphicsExtractor graphics, int x, int y, int size, int argb) {
-        if (this == INCARI) {
-            // The mark leaves room around the tree for the comet's orbit: drawn a little past the
-            // icon's square, so the tree stands as tall as the line icons beside it.
-            int grow = Math.max(1, size / 4);
-            Logo.draw(graphics, x - grow, y - grow, size + grow * 2, (argb >>> 24) / 255.0F);
-            return;
-        }
         int scale = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
         int pixels = Math.min(MAX_PIXELS, size * scale);
         if (pixels <= 0 || (argb >>> 24) == 0) {
@@ -248,8 +239,6 @@ public enum Icons {
                 yield Math.min(pole, d - stroke * 0.5F);
             }
             case PERSON -> person(x, y, stroke);
-            // Drawn from its image by Logo, never painted here.
-            case INCARI -> Float.MAX_VALUE;
             case HANGER -> {
                 // A hook over a wide triangle, its bottom bar straight.
                 float hook =

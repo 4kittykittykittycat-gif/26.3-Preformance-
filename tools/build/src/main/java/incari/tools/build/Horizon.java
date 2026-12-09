@@ -22,14 +22,15 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The experimental Rust build (ADR 0068): Horizon's browser port with Incari's native mods.
+ * The Rust build (ADR 0068): Horizon's browser port, as Horizon makes it, with no mods. The only
+ * change is the title screen's bottom-left line, which says who made this copy.
  *
  * <p>Horizon is pinned in {@code incari.properties} and cloned into {@code work/horizon}, never
  * committed, as the game is (ADR 0001). {@code INCARI_HORIZON_DIR} names a checkout to build
  * instead, for work on Horizon itself. {@link #build} prepares Horizon's resources from the game
- * files {@code ./incari fetch} and {@code ./incari assets} downloaded, applies {@code rust/mods}
- * with horizon-mixins into {@code work/horizon-stage}, and runs Horizon's {@code web/package.py} there.
- * The folder it writes, {@code app-web/build/rust/}, is what the page offers as Rust.
+ * files {@code ./incari fetch} and {@code ./incari assets} downloaded, copies Horizon into
+ * {@code work/horizon-stage}, makes the title edit there, and runs Horizon's {@code web/package.py}.
+ * The folder it writes, {@code app-web/build/rust/}, is what {@code rust.html} opens.
  */
 final class Horizon {
 
@@ -37,7 +38,7 @@ final class Horizon {
     static final String DIR_VARIABLE = "INCARI_HORIZON_DIR";
 
     /** What {@code incari.properties} pins. */
-    record Pin(String repository, String revision, String mixinsRepository, String mixinsRevision) {
+    record Pin(String repository, String revision) {
 
         static Pin load(Path repoRoot) throws IOException {
             Path file = repoRoot.resolve(BuildConfig.FILE_NAME);
@@ -47,9 +48,7 @@ final class Horizon {
             }
             return new Pin(
                     require(props, file, "horizon.repository"),
-                    require(props, file, "horizon.revision"),
-                    require(props, file, "horizon.mixins.repository"),
-                    require(props, file, "horizon.mixins.revision"));
+                    require(props, file, "horizon.revision"));
         }
 
         private static String require(Properties props, Path file, String key) {
@@ -74,10 +73,6 @@ final class Horizon {
     /** Where the browser build lands, for {@code :app-web:serve} and {@code :app-web:webFolder}. */
     static Path output(Workspace ws) {
         return ws.repoRoot().resolve("app-web/build/rust");
-    }
-
-    static Path mods(Workspace ws) {
-        return ws.repoRoot().resolve("rust/mods");
     }
 
     /** The checkout {@code INCARI_HORIZON_DIR} names, or null to use the pinned one. */
@@ -166,36 +161,23 @@ final class Horizon {
     }
 
     /**
-     * Builds the Rust build into {@link #output}: Horizon's resources, the mods, and its
+     * Builds the Rust build into {@link #output}: Horizon's resources, the title edit, and its
      * threaded WebAssembly build (the page's service worker makes it cross-origin isolated).
      */
-    static void build(Workspace ws, BuildConfig config, Path checkout, Pin pin)
+    static void build(Workspace ws, BuildConfig config, Path checkout)
             throws IOException, InterruptedException {
         Path source = checkout.equals(pinnedSource(ws)) ? checkout : snapshot(ws, checkout);
         Path resources = prepare(ws, config, source);
-        incariPack(ws, resources);
-        Path tool = mixins(ws, pin);
         Path stage = stage(ws);
-        // web/package.py writes its builds inside the source it runs in, and horizon-mixins refuses
-        // to restage over them (a symlink among them). They were copied out after the last build.
+        // web/package.py writes its builds inside the source it runs in. They were copied out after
+        // the last build.
         for (String built : List.of("web/dist", "web/out")) {
             FileTrees.deleteRecursively(stage.resolve(built));
         }
-        Log.step("Applying rust/mods to Horizon (horizon-mixins)");
-        // horizon-mixins rewrites the stage in place, keeping unchanged files' times, so Cargo
-        // recompiles only what the mods touch.
-        ProcessRunner.run(
-                List.of(
-                        tool.toString(),
-                        "apply",
-                        "--workspace",
-                        source.toString(),
-                        "--mods",
-                        mods(ws).toString(),
-                        "--out",
-                        stage.toString()),
-                ws.repoRoot(),
-                false);
+        Log.step("Staging Horizon in work/horizon-stage");
+        // Unchanged files keep their times, so Cargo recompiles only what changed.
+        mirror(source, stage);
+        titleLine(stage);
         Log.step("Compiling Horizon for the browser (long the first time)");
         Path packaged = ws.workDir().resolve("horizon-out");
         ProcessRunner.Result result = ProcessRunner.start(
@@ -203,7 +185,7 @@ final class Horizon {
                 stage,
                 Map.of(
                         "HORIZON_RESOURCES", resources.toString(),
-                        // Outside the stage, which horizon-mixins owns.
+                        // Outside the stage, which mirror() keeps to Horizon's own files.
                         "CARGO_TARGET_DIR",
                                 ws.workDir().resolve("horizon-target/web").toString()),
                 true,
@@ -214,24 +196,34 @@ final class Horizon {
         Path out = output(ws);
         FileTrees.deleteRecursively(out);
         FileTrees.copyTree(packaged.resolve("horizon-web"), out, "");
-        brandPage(ws, out);
+        brandPage(out);
         Log.step("Rust build in " + ws.repoRoot().relativize(out));
     }
 
-    /** The tab's icon, served beside the page. */
-    private static final String TAB_ICON = "icon.png";
+    /** The title screen's bottom-left line, where Horizon names itself and its version. */
+    static final String TITLE_LINE = "made by maz_35";
 
-    /** Horizon's page is titled "Horizon" with no icon; the tab says "Incari Client" with Incari's icon, as the main page does. */
-    static void brandPage(Workspace ws, Path out) throws IOException {
-        Files.copy(
-                ws.repoRoot().resolve(PACK).resolve("assets/incari/textures/gui/icon_256.png"),
-                out.resolve(TAB_ICON),
-                StandardCopyOption.REPLACE_EXISTING);
+    private static final String HORIZON_TITLE_FILE = "crates/horizon-client/src/title.rs";
+    private static final String HORIZON_TITLE_LINE =
+            "let version = format!(\"Horizon {} (Rust)\", horizon_core::VANILLA_VERSION);";
+
+    /** Puts {@link #TITLE_LINE} where the title screen names Horizon, in the stage only. */
+    static void titleLine(Path stage) throws IOException {
+        Path file = stage.resolve(HORIZON_TITLE_FILE);
+        String source = Files.readString(file);
+        String edited = source.replace(
+                HORIZON_TITLE_LINE, "let version = String::from(\"" + TITLE_LINE + "\");");
+        if (edited.equals(source)) {
+            throw new CliException(file + " has no Horizon version line to replace; Horizon's title screen changed");
+        }
+        Files.writeString(file, edited);
+    }
+
+    /** Horizon's page is titled "Horizon"; the tab says "Chromium Rust 26.3". */
+    static void brandPage(Path out) throws IOException {
         Path page = out.resolve("index.html");
         String html = Files.readString(page);
-        String branded = html.replace(
-                "<title>Horizon</title>",
-                "<title>Incari Client</title>\n<link rel=\"icon\" type=\"image/png\" href=\"" + TAB_ICON + "\">");
+        String branded = html.replace("<title>Horizon</title>", "<title>Chromium Rust 26.3</title>");
         if (branded.equals(html)) {
             throw new CliException(page + " has no <title>Horizon</title> to rename; Horizon's page changed");
         }
@@ -286,47 +278,6 @@ final class Horizon {
         return out;
     }
 
-    /** Incari's pack, as the Java client serves it: listed in {@code files.txt}, by path in the pack. */
-    private static final String PACK = "client/src/main/resources/incari-pack";
-
-    /** The pack's files {@code rust/mods/incari} compiles in (ADR 0069), into its git-ignored {@code data/}. */
-    private static final List<String> BUNDLE_DATA = List.of(
-            "assets/incari/textures/gui/icon_256.png",
-            "assets/incari/textures/gui/title_backdrop.png",
-            "assets/incari/font/michroma.ttf");
-
-    /**
-     * Incari's pack over Horizon's prepared resources, as the Java client always has it on: its
-     * fonts, the game's default font made Incari's (ADR 0069). Also the files the client's bundle
-     * compiles in. One copy of each in the repo: copied at each build.
-     */
-    static void incariPack(Workspace ws, Path resources) throws IOException {
-        Path pack = ws.repoRoot().resolve(PACK);
-        for (String line : Files.readAllLines(pack.resolve("files.txt"))) {
-            String entry = line.strip();
-            if (entry.isEmpty() || entry.startsWith("#")) {
-                continue;
-            }
-            int eq = entry.indexOf('=');
-            String served = (eq < 0 ? entry : entry.substring(0, eq)).strip();
-            String file = (eq < 0 ? entry : entry.substring(eq + 1)).strip();
-            Path to = resources.resolve(served);
-            Files.createDirectories(to.getParent());
-            Files.copy(pack.resolve(file), to, StandardCopyOption.REPLACE_EXISTING);
-        }
-        Path data = mods(ws).resolve("incari").resolve("data");
-        Files.createDirectories(data);
-        for (String file : BUNDLE_DATA) {
-            Path from = pack.resolve(file);
-            Files.copy(from, data.resolve(from.getFileName()), StandardCopyOption.REPLACE_EXISTING);
-        }
-        // The version, repository and featured servers the client shows.
-        Files.copy(
-                ws.repoRoot().resolve(BuildConfig.FILE_NAME),
-                data.resolve(BuildConfig.FILE_NAME),
-                StandardCopyOption.REPLACE_EXISTING);
-    }
-
     /** The server jar, which Horizon's resources are exported from too, checked against its SHA-1. */
     private static Path serverJar(Workspace ws, BuildConfig config) throws IOException, InterruptedException {
         Path versionJson = ws.versionJson(config.minecraftVersion());
@@ -346,43 +297,24 @@ final class Horizon {
         return jar;
     }
 
-    /** horizon-mixins at the pinned commit, built once into {@code work/cache/horizon-mixins/<commit>}. */
-    private static Path mixins(Workspace ws, Pin pin) throws IOException, InterruptedException {
-        Path root = ws.cacheDir().resolve("horizon-mixins").resolve(pin.mixinsRevision());
-        boolean windows = System.getProperty("os.name").startsWith("Windows");
-        Path tool = root.resolve("bin").resolve(windows ? "horizon-mixins.exe" : "horizon-mixins");
-        if (Files.isRegularFile(tool)) {
-            return tool;
-        }
-        Log.step("Building horizon-mixins " + pin.mixinsRevision().substring(0, 12) + " (once)");
-        ProcessRunner.run(
-                List.of(
-                        "cargo",
-                        "install",
-                        "--quiet",
-                        "--locked",
-                        "--git",
-                        pin.mixinsRepository(),
-                        "--rev",
-                        pin.mixinsRevision(),
-                        "--root",
-                        root.toString(),
-                        "horizon-mixins-cli"),
-                ws.repoRoot(),
-                true);
-        return tool;
-    }
-
     /**
      * The files of a checkout {@code INCARI_HORIZON_DIR} names, as git sees them (tracked, and new
-     * ones it doesn't ignore), copied into {@code work/horizon-override}: horizon-mixins reads every
-     * file of its workspace, and a checkout's own web build leaves a symlink in its ignored
-     * {@code web/dist} that it refuses. Unchanged files keep their times, so the stage stays
-     * incremental.
+     * ones it doesn't ignore), copied into {@code work/horizon-override}, leaving out the
+     * symlink a checkout's own web build leaves in its ignored {@code web/dist}. Unchanged files keep
+     * their times, so the stage stays incremental.
      */
     static Path snapshot(Workspace ws, Path checkout) throws IOException, InterruptedException {
         Path copy = ws.workDir().resolve("horizon-override");
         Log.step("Copying " + checkout + " into work/horizon-override");
+        mirror(checkout, copy);
+        return copy;
+    }
+
+    /**
+     * Makes {@code copy} hold the files of {@code checkout} that git sees (tracked, and new ones it
+     * doesn't ignore), and nothing else. Unchanged files keep their times.
+     */
+    static void mirror(Path checkout, Path copy) throws IOException, InterruptedException {
         Set<Path> kept = new HashSet<>();
         String names = git(checkout, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
                 .stdout();
@@ -402,6 +334,9 @@ final class Horizon {
             Files.createDirectories(to.getParent());
             Files.copy(from, to, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
         }
+        if (!Files.isDirectory(copy)) {
+            return;
+        }
         List<Path> stale;
         try (Stream<Path> files = Files.walk(copy)) {
             stale = files.filter(f -> !Files.isDirectory(f, LinkOption.NOFOLLOW_LINKS) && !kept.contains(f))
@@ -410,7 +345,6 @@ final class Horizon {
         for (Path file : stale) {
             Files.delete(file);
         }
-        return copy;
     }
 
     private static String head(Path dir) throws IOException, InterruptedException {

@@ -133,7 +133,7 @@ public final class EaglerPings {
         server.protocol = protocolIn(answer);
         int shown = server.protocol != ServerVersions.UNKNOWN ? server.protocol : VersionRetry.learned(server.ip);
         server.version = Component.literal(
-                        versionLabel(shown, ServerVersions.usesVia(server) || FeaturedServers.is(server)))
+                        versionLabel(shown, ServerVersions.usesVia(server)))
                 .withStyle(ChatFormatting.GRAY);
         if (icon != null) {
             byte[] png = iconPng(icon);

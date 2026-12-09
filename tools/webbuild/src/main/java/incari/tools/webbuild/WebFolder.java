@@ -222,6 +222,9 @@ public final class WebFolder {
         if (rust != null) {
             requireFile(rust.resolve("index.html"), "Build it first: ./incari build --only rust");
             FileTrees.copyTree(rust, out.resolve("rust"), "");
+            // Its own page beside the Java build's: rust.html, next to the page's index.html.
+            Path rustPage = options.page().resolveSibling("rust.html");
+            copy(requireFile(rustPage, "the Rust build's rust.html"), out.resolve("rust.html"));
             builds.add("Rust");
         }
         JsonObject manifest = BuildManifest.manifest(options.game(), copied, rust != null);

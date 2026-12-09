@@ -12,6 +12,9 @@ import net.minecraft.util.Util;
  */
 final class Motion {
 
+    /** The GUI's animations: off, the cheap preset's choice. */
+    private static final boolean ANIMATED = false;
+
     /** How many controls are animated at once; the least recently drawn gives up its slot. */
     private static final int SLOTS = 64;
 
@@ -41,7 +44,7 @@ final class Motion {
      * drawn, and returns it. Call {@link #since} next for when it last turned on.
      */
     static float ease(long key, float target) {
-        if (!Look.normal()) {
+        if (!ANIMATED) {
             return target;
         }
         long now = Util.getMillis();

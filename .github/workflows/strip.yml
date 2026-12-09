@@ -1,0 +1,69 @@
+# The FPS-only strip: applies the patches to a fresh decompile, adds the title screen's line, writes
+# patches/ back from work/client (renumbered after the removed ones) and formats the sources, then
+# commits that to the branch and runs the checks. Builds nothing it uploads: every build contains
+# Mojang code, and work/ stays on the runner.
+name: Strip
+
+on:
+  push:
+    branches: [strip-fps]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strip-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    name: Patches, formatting and Java checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Fresh clone to patched tree
+        run: ./incari setup
+      - name: Title screen line
+        run: python3 tools/strip/title_line.py work/client
+      - name: Patches from work/client
+        run: ./incari rebuild
+      - name: Format Java
+        run: ./gradlew spotlessApply --continue
+      - name: Format TypeScript and pages
+        run: npm ci && npx prettier --write .
+      - name: Commit what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A patches client app-web app-desktop tools framework net platform-api platform-desktop platform-web render-webgl2 mesher via web-classlib docs *.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -s -m "strip: Patches written back and sources formatted (CI)"
+            git push
+          fi
+      - name: Build and check
+        run: ./gradlew check --continue
+      - name: TypeScript checks
+        if: always()
+        run: npm run check
+      - name: Shaders translate for WebGL2
+        if: always()
+        run: |
+          sudo apt-get install -y --no-install-recommends glslang-tools
+          ./gradlew :app-web:shaders
+      - name: Nothing copied from the game
+        if: always()
+        run: ./incari copycheck

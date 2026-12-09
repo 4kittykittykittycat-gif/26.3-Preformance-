@@ -123,7 +123,7 @@ public final class ServerVersions {
     public static boolean isCompatible(ServerData server) {
         // A featured server runs the game's version and can't be edited (ADR 0071): what an older
         // build's "Auto" learned for it doesn't count.
-        return isCompatible(server, () -> FeaturedServers.is(server) ? -1 : VersionRetry.learned(server.ip));
+        return isCompatible(server, () -> VersionRetry.learned(server.ip));
     }
 
     /** {@link #isCompatible(ServerData)}, given the version an earlier join found for it (-1 for none). */

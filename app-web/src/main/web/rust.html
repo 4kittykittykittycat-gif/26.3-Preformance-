@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromium Rust 26.3</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 14px system-ui, sans-serif; }
+    #status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <div id="status" role="status" aria-live="polite">Loading</div>
+  <!-- The Rust build's page: Horizon's own page and files are in rust/ (ADR 0068). This page goes
+       straight there, with this page's address options. Builds contain Mojang code: this page is
+       for your own machine or your own server, never published. -->
+  <script>
+    if (!("gpu" in navigator)) {
+      document.getElementById("status").textContent =
+        "The Rust build needs WebGPU: Chrome or Edge 113 or newer, with a graphics card it supports.";
+    } else {
+      location.replace("rust/index.html" + location.search);
+    }
+  </script>
+</body>
+</html>

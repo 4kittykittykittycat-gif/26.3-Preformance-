@@ -58,8 +58,6 @@ public final class PlatformLifecycle {
      * started it: its scheduler's threads would keep the desktop's JVM running.
      */
     public static void stop() {
-        // The modules' last change may still be waiting out its second.
-        incari.client.modules.IncariModules.saveNow();
         incari.via.IncariVia.shutdown();
         ClientPlatform.get().shutdown();
     }

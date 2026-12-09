@@ -1,6 +1,5 @@
 package com.mojang.blaze3d.platform;
 
-import incari.client.modules.IncariModules;
 import incari.client.platform.ClientPlatform;
 import incari.client.platform.PlatformNotices;
 import incari.platform.api.PlatformNotice;
@@ -117,7 +116,6 @@ public class SDLEventHandler implements PlatformEventListener {
     public void minimizedChanged(final boolean minimized) {
         if (minimized) {
             // A hidden page may be closed next, with nothing run after.
-            IncariModules.saveNow();
             // Singleplayer's server on the page saves now too, as it does when the game pauses (a
             // world in a worker is told by the page itself: PlatformChannel.sendWhenLeaving).
             IntegratedServer server = this.minecraft.getSingleplayerServer();
@@ -180,10 +178,8 @@ public class SDLEventHandler implements PlatformEventListener {
 
     @Override
     public void keymapChanged() {
-        // Key names depend on the layout: refresh them where they're shown (the modules' HUD
-        // names keys too, Keystrokes).
+        // Key names depend on the layout: refresh them where they're shown.
         this.minecraft.execute(() -> {
-            IncariModules.keymapChanged();
             if (this.minecraft.gui.screen() instanceof KeyBindsScreen keyBinds) {
                 keyBinds.refreshKeybindLabels();
             }

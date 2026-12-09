@@ -28,7 +28,7 @@ public final class ViaHint {
     public static Component reason(Component reason) {
         ServerData server = ServerConnections.lastRefusedJoin();
         boolean refused = VersionRefusals.isAboutVersions(VersionRetry.textOf(reason));
-        boolean featured = server != null && FeaturedServers.is(server);
+        boolean featured = false;
         if (!applies(server, featured, refused, ServerConnections.lastJoinDroppedDuringLogin())) {
             return reason;
         }

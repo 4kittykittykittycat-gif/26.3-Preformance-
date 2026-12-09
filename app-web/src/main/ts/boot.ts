@@ -1,7 +1,8 @@
 /**
- * The host page's loader: checks the browser, reads the build manifest, offers Fast (recommended) or
- * Compatible where both run (ADR 0036), streams the build with a progress bar, registers the service
- * worker that caches it, and starts the game. The game then reports its start-up steps through
+ * The Java build's page loader: checks the browser, reads the build manifest, runs Fast where the
+ * browser has JSPI and Compatible elsewhere (ADR 0036), with no choice to make, streams the build with
+ * a progress bar, registers the service worker that caches it, and starts the game. The Rust build has
+ * a page of its own, rust.html. The game then reports its start-up steps through
  * `window.incariLoader` until its first frame, when the loading screen goes.
  *
  * Loaded by `index.html` as a module; `:app-web:pageScripts` strips the types.
@@ -28,12 +29,10 @@ import {
   missingWebgl2,
   parseManifest,
   requestedBuild,
-  rustPage,
   sizeOf,
   versioned,
   type BuildKind,
   type BuildManifest,
-  type BuildOption,
   type WasmTarget,
 } from "./loader.ts";
 
@@ -91,8 +90,6 @@ const options = new URLSearchParams(location.search);
 const pageUrl = page.incariFiles?.base ?? location.href;
 
 const screen = element("incari-loader");
-const track = element("incari-track");
-const picker = element("incari-choose");
 const bar = element("incari-bar");
 const statusLine = element("incari-status");
 const detailLine = element("incari-detail");
@@ -132,53 +129,6 @@ function fail(error: unknown): void {
   // One line, so log readers that split on newlines still get the whole stack.
   const stack = error instanceof Error && error.stack !== undefined ? error.stack : text;
   console.error("[Incari] Crashed: " + stack.replace(/\n\s*/g, " | "));
-}
-
-/** Where the player's last pick is kept, to start the next choice on it. */
-const BUILD_KEY = "incari.build";
-
-function rememberedBuild(): string | null {
-  try {
-    return localStorage.getItem(BUILD_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function rememberBuild(kind: BuildKind): void {
-  try {
-    localStorage.setItem(BUILD_KEY, kind);
-  } catch {
-    // Storage blocked: the next choice starts on the recommended build.
-  }
-}
-
-/**
- * Shows the choice between the builds and waits for the player's pick. A build that can't run here
- * is shown disabled, with the reason. Fast is marked as the one to use wherever it works.
- */
-function askForBuild(builds: readonly BuildOption[], initial: BuildKind): Promise<BuildKind> {
-  show("Choose a version", "");
-  track.hidden = true;
-  picker.hidden = false;
-  return new Promise((resolve) => {
-    for (const build of builds) {
-      const button = element(`incari-pick-${build.kind}`) as HTMLButtonElement;
-      // Rust's button is hidden unless this copy has it.
-      button.hidden = false;
-      button.disabled = !build.available;
-      element(`incari-why-${build.kind}`).textContent = build.reason ?? "";
-      button.addEventListener("click", () => {
-        picker.hidden = true;
-        track.hidden = false;
-        rememberBuild(build.kind);
-        resolve(build.kind);
-      });
-      if (build.kind === initial) {
-        button.focus();
-      }
-    }
-  });
 }
 
 async function readManifest(): Promise<BuildManifest> {
@@ -397,30 +347,23 @@ async function boot(): Promise<void> {
   progress(null);
   const features = await detectFeatures();
   const manifest = await readManifest();
-  const builds = buildOptions(features, manifest);
-  // Rust needs neither (it draws through WebGPU); where it can run, the choice says what can't.
+  // The Rust build is never run from here: it has its own page (rust.html).
+  const builds = buildOptions(features, { ...manifest, rust: undefined });
   const missing = missingWebgl2(features) ?? missingWasmGc(features);
-  if (missing !== null && !builds.some((build) => build.kind === "rust" && build.available)) {
+  if (missing !== null) {
     throw new Error(missing);
   }
-  // The player picks where more than one build can run; `?build=fast`, `compatible` or `rust`
-  // picks in the address (the checks and the benchmark do), and a browser that can run only one runs it.
+  // Straight into the game: Fast where it runs, else Compatible. `?build=fast` or `compatible` in
+  // the address (the checks and the benchmark) asks for one.
   const runnable = builds.filter((build) => build.available);
   if (runnable.length === 0) {
     throw new Error(builds.map((build) => build.reason).join(" "));
   }
   const requested = requestedBuild(options.get("build"));
-  const only = runnable.length === 1 ? runnable[0]?.kind : undefined;
-  const picked = requested ?? only ?? (await askForBuild(builds, initialBuild(builds, rememberedBuild())));
+  const picked = requested === "fast" || requested === "compatible" ? requested : initialBuild(builds, null);
   const choice = buildFor(picked, builds, manifest);
-  if (choice.kind === "unsupported") {
-    throw new Error(choice.reason);
-  }
-  if (choice.kind === "rust") {
-    // Its own page, files and service worker (ADR 0068).
-    console.log("[Incari] Loader: opening the Rust build");
-    location.assign(rustPage(choice.target, location.href));
-    return;
+  if (choice.kind === "unsupported" || choice.kind === "rust") {
+    throw new Error(choice.kind === "unsupported" ? choice.reason : "The Rust build runs from rust.html.");
   }
   page.incariBuild = {
     id: manifest.id,
@@ -435,8 +378,7 @@ async function boot(): Promise<void> {
       ]),
     ),
   };
-  const why =
-    requested !== null ? "asked for in the address" : only !== undefined ? "the only one that runs here" : "picked";
+  const why = requested !== null ? "asked for in the address" : "the best that runs here";
   console.log(
     `[Incari] Loader: build ${manifest.id.slice(0, 12)} (${manifest.release ? "release" : "development"}), running ${buildName(
       choice.kind,

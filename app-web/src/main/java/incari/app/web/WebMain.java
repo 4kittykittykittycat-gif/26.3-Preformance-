@@ -9,11 +9,8 @@ import incari.client.datafix.DataFixing;
 import incari.client.gui.HudCache;
 import incari.client.memory.LightCopies;
 import incari.client.memory.PackedUnihex;
-import incari.client.modules.IncariModules;
 import incari.client.net.PacketHandoff;
 import incari.client.net.PlatformEventLoopGroupHolder;
-import incari.client.online.IncariOnline;
-import incari.client.online.UpdateNotice;
 import incari.client.particle.AmbientParticles;
 import incari.client.particle.ParticleBudget;
 import incari.client.particle.ParticleInstancing;
@@ -160,7 +157,6 @@ public final class WebMain {
         LoaderPage.status("Loading sounds");
         WebAssets.install(WebStorage.DEFAULT.assetsDirectory());
         Platforms.install(new WebPlatform(WebStorage.DEFAULT, files));
-        WebCredits.install();
         // Realms is stripped from the browser build (tools/survey/rules.txt).
         OnlineServices.disableRealms();
         // Nor does it call Mojang's other services: no discovery, profile, key or telemetry requests.
@@ -232,10 +228,6 @@ public final class WebMain {
         TerrainDrawLists.setFacingCulling(!"all".equals(option("faces")));
         AnimatedSprites.setEnabled(!"all".equals(option("animations")));
         HudCache.setEnabled(!"live".equals(option("hud")));
-        // Development: ?modules=minimap,coordinates (or all) turns those modules on at start.
-        if (!option("modules").isEmpty()) {
-            IncariModules.startWith(Arrays.asList(option("modules").split(",")));
-        }
         // ADR 0031's changes, each with the game's way to compare.
         AmbientParticles.setEnabled(!"game".equals(option("ambient")));
         GlyphQuads.setEnabled(!"game".equals(option("glyphs")));
@@ -302,9 +294,6 @@ public final class WebMain {
         if (present("profile")) {
             Profiling.collect(true);
         }
-        if (present("overlay")) {
-            Profiling.showOverlay(true);
-        }
         String options = option("options");
         if (!options.isEmpty()) {
             // Development: start with these options (the screenshot-diff harness pins its scenes'
@@ -313,16 +302,6 @@ public final class WebMain {
             Files.createDirectories(gameDirectory);
             Files.write(
                     gameDirectory.resolve("options.txt"), Fetch.bytes(options, "is the page serving " + options + "?"));
-        }
-        if (present("online")) {
-            // Development: Incari accounts against another service (ADR 0058), ?online=ws://localhost:8080/v1/ws;
-            // ?online= (empty) turns them off.
-            IncariOnline.useUrl(option("online"));
-        }
-        if ("on".equals(option("updates"))) {
-            // Testing: the title screen's update notice in a dev build too, ?updates=on (with
-            // ?online= against tools/onlinedev --release <version>).
-            UpdateNotice.force(true);
         }
         String name = option("name");
         if (!name.isEmpty() || !option("server").isEmpty()) {

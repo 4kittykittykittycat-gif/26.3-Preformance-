@@ -12,7 +12,7 @@ public final class Panels {
 
     /** A panel: glass with an edge and, in Normal, a soft shadow below. */
     public static void panel(GuiGraphicsExtractor graphics, int x, int y, int width, int height, float fade) {
-        boolean normal = Look.normal();
+        boolean normal = false;
         RoundRects.box(
                 graphics,
                 x,
@@ -25,14 +25,6 @@ public final class Panels {
                 normal ? 6 : 0,
                 2,
                 alpha(0x40081420, fade));
-    }
-
-    /**
-     * Blurs everything drawn before this stratum (the world, the HUD), at most once a frame: a
-     * screen that frosts its backdrop in either preset ({@link Look#frost}).
-     */
-    public static void blurBehind(GuiGraphicsExtractor graphics) {
-        FrostSkin.blur(graphics);
     }
 
     /** {@code argb} with its alpha scaled by {@code fade}. */
@@ -88,7 +80,7 @@ public final class Panels {
     public static void card(
             GuiGraphicsExtractor graphics, int x, int y, int width, int height, boolean hot, boolean on, float fade) {
         float t = Motion.ease(Motion.key(x, y, width, height), hot ? 1 : 0);
-        boolean normal = Look.normal();
+        boolean normal = false;
         int edge = on ? Theme.ACCENT & 0x8CFFFFFF : normal ? Theme.GLASS_EDGE : Theme.GLASS_EDGE_SOLID;
         if (!normal && hot) {
             edge = Theme.ACCENT;
@@ -112,7 +104,7 @@ public final class Panels {
      * labels. Edged and shadowed like {@link #panel}.
      */
     public static void darkPanel(GuiGraphicsExtractor graphics, int x, int y, int width, int height, float fade) {
-        boolean normal = Look.normal();
+        boolean normal = false;
         RoundRects.box(
                 graphics,
                 x,

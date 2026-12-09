@@ -5,7 +5,6 @@ import com.mojang.renderpearl.api.device.GpuBackend;
 import com.mojang.renderpearl.backend.opengl.GlBackend;
 import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 import incari.app.desktop.smoke.SceneAgent;
-import incari.app.desktop.smoke.SmokeTest;
 import incari.client.datafix.DataFixing;
 import incari.client.platform.GraphicsBackends;
 import incari.client.platform.PlatformLifecycle;
@@ -38,7 +37,6 @@ public final class DesktopMain {
                 nullableOptionValue(arguments, "--assetIndex"));
         Logger logger = LoggerFactory.getLogger("Platform");
         DesktopPlatform platform = new DesktopPlatform(storage, slf4j(logger), logger.isDebugEnabled());
-        SmokeTest.configurePlatform(platform);
         Platforms.install(platform);
         GraphicsBackends.install(DesktopMain::desktopBackends);
         GraphicsBackends.installVulkanCheck(VulkanBackend::checkBackendAvailable);
@@ -48,13 +46,11 @@ public final class DesktopMain {
             DataFixing.buildLazily();
             DeferredModels.enable();
         }
-        if (System.getProperty("incari.smoke") != null
-                || System.getProperty("incari.sceneAgent") != null
+        if (System.getProperty("incari.sceneAgent") != null
                 || Boolean.getBoolean("incari.fixedName")) {
             // Tests, and -Pincari.username, name the player: no Edit Profile at start-up.
             PlayerName.fixAtLaunch();
         }
-        SmokeTest.startIfRequested(storage.gameDirectory());
         SceneAgent.startIfRequested();
         net.minecraft.client.main.Main.main(args);
     }

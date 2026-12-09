@@ -387,7 +387,8 @@ fun pageServerArgs(experiment: Boolean): List<String> {
     val scripts = pageDir.get().dir("scripts").asFile
     val page = layout.projectDirectory.file("src/main/web/index.html").asFile
     val names = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker")
-    return listOf("--file", "index.html=$page") +
+    val rustPage = layout.projectDirectory.file("src/main/web/rust.html").asFile
+    return listOf("--file", "index.html=$page", "--file", "rust.html=$rustPage") +
         names.flatMap { listOf("--file", "$it.js=${scripts.resolve("$it.js")}") } +
         (if (experiment) emptyList() else listOf(
             "--file", "mesher.wasm=${mesherOutput.get().file("mesher.wasm").asFile}",

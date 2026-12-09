@@ -1,6 +1,5 @@
 package incari.client.profiler;
 
-import incari.client.IncariKeys;
 import incari.client.platform.ClientPlatform;
 import incari.client.render.GpuFrameStats;
 import incari.platform.api.profile.FrameSample;
@@ -74,13 +73,6 @@ public final class Profiling {
             return filler;
         }
         return ProfilerFiller.combine(filler, profiling.filler);
-    }
-
-    /** Once a client tick: the overlay's key. */
-    public static void tick() {
-        while (IncariKeys.PROFILER_OVERLAY.consumeClick()) {
-            INSTANCE.overlay = !INSTANCE.overlay;
-        }
     }
 
     /** The frames the overlay draws from. */
