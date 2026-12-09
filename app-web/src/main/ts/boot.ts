@@ -348,7 +348,7 @@ async function boot(): Promise<void> {
   const features = await detectFeatures();
   const manifest = await readManifest();
   // The Rust build is never run from here: it has its own page (rust.html).
-  const builds = buildOptions(features, { ...manifest, rust: undefined });
+  const builds = buildOptions(features, manifest).filter((build) => build.kind !== "rust");
   const missing = missingWebgl2(features) ?? missingWasmGc(features);
   if (missing !== null) {
     throw new Error(missing);

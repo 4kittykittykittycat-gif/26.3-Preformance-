@@ -1,7 +1,8 @@
 # The FPS-only strip: applies the patches to a fresh decompile, adds the title screen's line, writes
-# patches/ back from work/client (renumbered after the removed ones) and formats the sources, then
-# commits that to the branch and runs the checks. Builds nothing it uploads: every build contains
-# Mojang code, and work/ stays on the runner.
+# patches/ back from work/client (renumbered after the removed ones) and formats the sources, prints
+# that change to the log (gzip, base64) to be applied and committed by hand, and runs the checks.
+# Read-only: it pushes nothing and uploads nothing. Every build contains Mojang code, and work/
+# stays on the runner.
 name: Strip
 
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: strip-${{ github.ref }}
@@ -43,17 +44,14 @@ jobs:
         run: ./gradlew spotlessApply --continue
       - name: Format TypeScript and pages
         run: npm ci && npx prettier --write .
-      - name: Commit what changed
+      - name: Print what changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A patches client app-web app-desktop tools framework net platform-api platform-desktop platform-web render-webgl2 mesher via web-classlib docs *.md
-          if git diff --cached --quiet; then
-            echo "Nothing to commit"
-          else
-            git commit -s -m "strip: Patches written back and sources formatted (CI)"
-            git push
-          fi
+          git add -A patches client app-web app-desktop tools framework net platform-api platform-desktop platform-web render-webgl2 mesher via web-classlib
+          git diff --cached --stat | tail -3
+          echo "STRIP-DIFF-BEGIN"
+          git diff --cached --binary | gzip -9 | base64 -w0
+          echo
+          echo "STRIP-DIFF-END"
       - name: Build and check
         run: ./gradlew check --continue
       - name: TypeScript checks
