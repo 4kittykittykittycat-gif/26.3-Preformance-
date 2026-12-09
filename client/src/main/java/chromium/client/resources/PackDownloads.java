@@ -1,10 +1,10 @@
 package chromium.client.resources;
 
+import chromium.client.platform.ClientPlatform;
+import chromium.platform.api.net.PlatformNetwork;
 import com.google.common.hash.HashCode;
 import com.google.common.hash.HashFunction;
 import com.google.common.hash.Hasher;
-import chromium.client.platform.ClientPlatform;
-import chromium.platform.api.net.PlatformNetwork;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.Proxy;

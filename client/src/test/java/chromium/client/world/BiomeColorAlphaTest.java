@@ -2,9 +2,9 @@ package chromium.client.world;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import chromium.client.testing.TestPlatform;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import chromium.client.testing.TestPlatform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;

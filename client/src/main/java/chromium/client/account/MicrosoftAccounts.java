@@ -1,6 +1,5 @@
 package chromium.client.account;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.net.WispServers;
 import chromium.client.platform.ClientPlatform;
 import chromium.framework.lang.Lang;
@@ -10,6 +9,7 @@ import chromium.net.msa.MicrosoftEndpoints;
 import chromium.net.msa.MicrosoftSignIn;
 import chromium.net.tls.Transport;
 import chromium.platform.api.net.PlatformNetwork;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;

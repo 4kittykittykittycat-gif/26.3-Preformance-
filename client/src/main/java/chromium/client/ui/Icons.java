@@ -1,7 +1,7 @@
 package chromium.client.ui;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import chromium.client.ui.UiAtlas.Region;
+import com.mojang.blaze3d.platform.NativeImage;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;

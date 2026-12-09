@@ -5,7 +5,7 @@ Subject: [PATCH] light: Keep a remote server's light arrays as they arrive
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java b/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
-index eda8f52cdd638a7c4b2e03405dca889cee8bb406..ee6b7cfbbdaec9dc2156348d59ca82e70fc6ce67 100644
+index eda8f52cdd638a7c4b2e03405dca889cee8bb406..adfe27f41eb7a02ebc087c8232c810710c264048 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
 @@ -2572,3 +2572,5 @@

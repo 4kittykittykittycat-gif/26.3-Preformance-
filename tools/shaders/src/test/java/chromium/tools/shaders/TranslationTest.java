@@ -3,8 +3,8 @@ package chromium.tools.shaders;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.mojang.renderpearl.api.pipeline.ShaderType;
 import chromium.render.webgl2.shaders.TranslatedStage;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import java.util.Map;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;

@@ -5,7 +5,7 @@ Subject: [PATCH] net: Keep each server's version choice with it
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
-index d7c040d9696f2652ac626b6a7dfcfeee9cbcb260..d341e525944cc6a230b66473898a20b870d2835a 100644
+index d7c040d9696f2652ac626b6a7dfcfeee9cbcb260..cf56b65c64960d5b9460236db9f3cd9c83497f1a 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 @@ -35,2 +35,5 @@

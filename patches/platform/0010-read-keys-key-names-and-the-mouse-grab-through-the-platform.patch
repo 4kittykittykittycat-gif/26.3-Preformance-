@@ -6,7 +6,7 @@ Subject: [PATCH] platform: Read keys, key names and the mouse grab through the
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/platform/InputConstants.java b/src/main/java/com/mojang/blaze3d/platform/InputConstants.java
-index 6b1727fe3f92467b2cf7b49bfd7d3eaf9c0832ec..6c87c6e5f1ea00f919066f601c41693b98593ffd 100644
+index 6b1727fe3f92467b2cf7b49bfd7d3eaf9c0832ec..7fcd2677215b04c5f7c68d2327fb29943ad7f57a 100644
 --- a/src/main/java/com/mojang/blaze3d/platform/InputConstants.java
 +++ b/src/main/java/com/mojang/blaze3d/platform/InputConstants.java
 @@ -20,5 +20,2 @@

@@ -1,11 +1,11 @@
 package chromium.tools.webbuild;
 
+import chromium.tools.build.CliException;
+import chromium.tools.build.FileTrees;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import chromium.tools.build.CliException;
-import chromium.tools.build.FileTrees;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -100,7 +100,9 @@ public final class WebFolder {
         Summary summary = write(options);
         System.out.println("==> Wrote " + options.out() + ": " + summary.files() + " files, "
                 + summary.bytes() / (1024 * 1024) + " MB"
-                + (summary.release() ? "" : " (a DEVELOPMENT build: larger and slower; ./chromium build makes a release)")
+                + (summary.release()
+                        ? ""
+                        : " (a DEVELOPMENT build: larger and slower; ./chromium build makes a release)")
                 + (!summary.sounds()
                         ? ", no sounds"
                         : options.soundFiles() == SoundFiles.ALL ? "" : ", sounds but music")
@@ -199,8 +201,11 @@ public final class WebFolder {
                     module + BuildManifest.DEOBFUSCATOR,
                     folder.resolve("chromium.wasm" + BuildManifest.DEOBFUSCATOR));
             putIfFile(
-                    build, module + BuildManifest.DEBUG_INFO, folder.resolve("chromium.wasm" + BuildManifest.DEBUG_INFO));
-            int isDevelopment = Files.isRegularFile(folder.resolve("chromium.wasm" + BuildManifest.DEOBFUSCATOR)) ? 1 : 0;
+                    build,
+                    module + BuildManifest.DEBUG_INFO,
+                    folder.resolve("chromium.wasm" + BuildManifest.DEBUG_INFO));
+            int isDevelopment =
+                    Files.isRegularFile(folder.resolve("chromium.wasm" + BuildManifest.DEOBFUSCATOR)) ? 1 : 0;
             if (development >= 0 && development != isDevelopment) {
                 throw new CliException("The Fast and Compatible builds must both be release builds (-Pteavm.release)"
                         + " or both development builds");

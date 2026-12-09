@@ -1,12 +1,12 @@
 package chromium.client.profile;
 
-import com.mojang.blaze3d.Blaze3D;
 import chromium.client.account.MicrosoftAccounts;
 import chromium.client.account.MicrosoftScreen;
 import chromium.client.skins.OwnSkin;
 import chromium.client.startup.DeferredModels;
 import chromium.client.ui.Ui;
 import chromium.framework.lang.Lang;
+import com.mojang.blaze3d.Blaze3D;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

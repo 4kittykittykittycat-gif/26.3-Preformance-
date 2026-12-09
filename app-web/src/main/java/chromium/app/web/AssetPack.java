@@ -1,9 +1,9 @@
 package chromium.app.web;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import chromium.classlib.resources.ClassPathResources;
 import chromium.platform.web.storage.WebFileSystem;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

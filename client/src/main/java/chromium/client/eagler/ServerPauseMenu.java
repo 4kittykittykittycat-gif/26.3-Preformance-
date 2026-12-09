@@ -1,10 +1,10 @@
 package chromium.client.eagler;
 
+import chromium.client.ui.Ui;
+import chromium.net.eagler.EaglerPauseMenu;
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
-import chromium.client.ui.Ui;
-import chromium.net.eagler.EaglerPauseMenu;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;

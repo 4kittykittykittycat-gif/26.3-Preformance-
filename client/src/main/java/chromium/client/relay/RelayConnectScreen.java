@@ -1,11 +1,11 @@
 package chromium.client.relay;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.net.ServerConnections;
 import chromium.client.platform.ClientPlatform;
 import chromium.framework.lang.Lang;
 import chromium.net.relay.RelayJoin;
 import chromium.net.relay.RelayWorldAddress;
+import com.mojang.logging.LogUtils;
 import io.netty.channel.ChannelFuture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

@@ -6,7 +6,7 @@ Subject: [PATCH] net: Route remote connections through the platform's
 
 
 diff --git a/src/main/java/net/minecraft/server/network/EventLoopGroupHolder.java b/src/main/java/net/minecraft/server/network/EventLoopGroupHolder.java
-index ca53989da80a7552bfbe22f05f5ceaa147334b81..c468af4312eb7a62b7be5d0173b79c71c143c0fb 100644
+index ca53989da80a7552bfbe22f05f5ceaa147334b81..5d90150fac5d7caf4accd84a5fb7087f517351b8 100644
 --- a/src/main/java/net/minecraft/server/network/EventLoopGroupHolder.java
 +++ b/src/main/java/net/minecraft/server/network/EventLoopGroupHolder.java
 @@ -56,2 +56,7 @@

@@ -6,7 +6,7 @@ Subject: [PATCH] render: Never re-sort a translucent order that holds from
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
-index 166e99bae17be638e9847d4a9ae42ce6a66140fc..39e2e9b38bcad26d4f073e2cd22be84478ad6f94 100644
+index 0657e99f9866b9f2bbc71ed6c5c15a52fac05f59..dc2ff81e4a061ef2a8dc7bceecbbf67d1a57a40b 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 @@ -269,2 +269,5 @@

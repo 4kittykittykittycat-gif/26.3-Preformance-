@@ -6,7 +6,7 @@ Subject: [PATCH] storage: Deflate saved chunks through Chromium's choice of
 
 
 diff --git a/src/main/java/net/minecraft/world/level/chunk/storage/RegionFileVersion.java b/src/main/java/net/minecraft/world/level/chunk/storage/RegionFileVersion.java
-index a7aa9008ac7fc62b0d7275ab90220925b307dc90..98adfed49c78a88014ba9266a885d18d2d5c4186 100644
+index a7aa9008ac7fc62b0d7275ab90220925b307dc90..9943b96ebd039339d990f69c4249db0e34d094e6 100644
 --- a/src/main/java/net/minecraft/world/level/chunk/storage/RegionFileVersion.java
 +++ b/src/main/java/net/minecraft/world/level/chunk/storage/RegionFileVersion.java
 @@ -30,3 +30,5 @@

@@ -6,7 +6,7 @@ Subject: [PATCH] network: Queue packets their handlers only hand off without
 
 
 diff --git a/src/main/java/net/minecraft/network/Connection.java b/src/main/java/net/minecraft/network/Connection.java
-index 8022d63a8589af65e5d030c7c442a13666dea5b6..a03cfeb079892c8b5c52021c0fe5e9c907601bab 100644
+index 0c39e0fa2c74cbb45a33364063f2e92534afbb51..f3eca39b86acb07478b9b85722f8833d1e6a6f16 100644
 --- a/src/main/java/net/minecraft/network/Connection.java
 +++ b/src/main/java/net/minecraft/network/Connection.java
 @@ -152,4 +152,10 @@

@@ -6,7 +6,7 @@ Subject: [PATCH] world: Find a block's biome without the blur's hashing where
 
 
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
-index 5d8e5d71325a04afe02db99fb1ec525705cc2e5f..eaa5ebc7308ae4a39cc19d99737809f00c65cd84 100644
+index 3201c538a1e7ccdc4d4e55034673e22c399424ca..96edb52ad9f053d54157260a4b3d029329546240 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
 @@ -139,5 +139,7 @@

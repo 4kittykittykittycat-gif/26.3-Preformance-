@@ -5,7 +5,7 @@ Subject: [PATCH] combat: Swing before attacking on 1.8 servers
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index c4d07d478932b8b541be74a41cfa29cd17e86e42..d3bbf18b8d7a7c171ce921de8d940a4f0cba9368 100644
+index c226ac53d3cf38b1e1cc76c7b43c797ae91cff7c..ce287077d5a3eaf95a89dec675f66c58ff35eb28 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1685,2 +1685,5 @@

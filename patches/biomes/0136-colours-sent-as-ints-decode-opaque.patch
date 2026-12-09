@@ -12,7 +12,7 @@ grass and leaves drew with alpha 0: invisible.
 Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/util/ExtraCodecs.java b/src/main/java/net/minecraft/util/ExtraCodecs.java
-index ec82f8c31c2f1e2ef2914be65dd12601807a82df..30fb302f3cc805ea42029d5a05997e79b051379f 100644
+index ec82f8c31c2f1e2ef2914be65dd12601807a82df..5dcdaa9f878a884929f956142c291a3fcd807c6a 100644
 --- a/src/main/java/net/minecraft/util/ExtraCodecs.java
 +++ b/src/main/java/net/minecraft/util/ExtraCodecs.java
 @@ -143,3 +143,5 @@

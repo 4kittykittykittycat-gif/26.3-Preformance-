@@ -5,7 +5,7 @@ Subject: [PATCH] render: Let a backend compile its own pipelines
 
 
 diff --git a/src/main/java/com/mojang/renderpearl/frontend/FrontendGpuDevice.java b/src/main/java/com/mojang/renderpearl/frontend/FrontendGpuDevice.java
-index 16e4668fe8eea41ae2377eedfe397904bd367331..04b382488659ada649336291a6dfcee0e6c33aa8 100644
+index 16e4668fe8eea41ae2377eedfe397904bd367331..dbc18ca112a50976c3b3aaf39abeabdd7df53892 100644
 --- a/src/main/java/com/mojang/renderpearl/frontend/FrontendGpuDevice.java
 +++ b/src/main/java/com/mojang/renderpearl/frontend/FrontendGpuDevice.java
 @@ -50,3 +50,5 @@

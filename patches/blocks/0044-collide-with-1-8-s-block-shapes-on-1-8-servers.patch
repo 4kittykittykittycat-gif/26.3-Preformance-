@@ -5,7 +5,7 @@ Subject: [PATCH] blocks: Collide with 1.8's block shapes on 1.8 servers
 
 
 diff --git a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
-index 3eee59b8eb2c635605a013b982fe57731a96e162..dcdeef5b5d58e0ba1ef8b69734d057e634fce0c6 100644
+index 3eee59b8eb2c635605a013b982fe57731a96e162..9c508b495bf6146dc021b74a790ff0050de97a3e 100644
 --- a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 @@ -681,2 +681,6 @@

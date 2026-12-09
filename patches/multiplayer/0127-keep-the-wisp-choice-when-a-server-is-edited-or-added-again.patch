@@ -7,7 +7,7 @@ Subject: [PATCH] multiplayer: Keep the Wisp choice when a server is edited or
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
-index 37251f6a34d8e8e9df484c26c0bc3dab4b193b6d..af67b8a9d3bf14f2470f862a43f586567b389dee 100644
+index 008c62dcce746f97177610d4c6fc6836fc5f9fa7..0a550e20d27caa26c5792ff0076c57e873319d2b 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 @@ -194,4 +194,5 @@

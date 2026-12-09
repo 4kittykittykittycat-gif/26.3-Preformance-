@@ -6,7 +6,7 @@ Subject: [PATCH] startup: Build each advancement trigger's criterion codec
 
 
 diff --git a/src/main/java/net/minecraft/advancements/triggers/Criterion.java b/src/main/java/net/minecraft/advancements/triggers/Criterion.java
-index 67cc1d6c46cd47feb254a5c124a61a66ecc43558..87e6aaa6e8ad9a44e529af7c40bd21a0a8f9ac02 100644
+index 67cc1d6c46cd47feb254a5c124a61a66ecc43558..d372a59e1f07ecf975bc88fda476728ec34315a0 100644
 --- a/src/main/java/net/minecraft/advancements/triggers/Criterion.java
 +++ b/src/main/java/net/minecraft/advancements/triggers/Criterion.java
 @@ -14,3 +14,7 @@

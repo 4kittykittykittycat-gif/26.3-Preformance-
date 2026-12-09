@@ -452,7 +452,9 @@ describe("the storage worker", () => {
     const opfs = new FakeDirectory();
     const worker = new Worker({ opfs });
     await worker.open();
-    await worker.apply([{ op: "write", path: "/chromium/r.mca", size: 10, at: 0, data: bytes("0123456789"), mtime: 1 }]);
+    await worker.apply([
+      { op: "write", path: "/chromium/r.mca", size: 10, at: 0, data: bytes("0123456789"), mtime: 1 },
+    ]);
     const applied = await worker.apply([
       { op: "write", path: "/chromium/r.mca", size: 12, at: 1, data: bytes("ab"), mtime: 2 },
       { op: "write", path: "/chromium/r.mca", size: 12, at: 9, data: bytes("XYZ"), mtime: 2 },

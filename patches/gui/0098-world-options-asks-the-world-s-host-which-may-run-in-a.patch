@@ -6,7 +6,7 @@ Subject: [PATCH] gui: World Options asks the world's host, which may run in a
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java b/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
-index cfaa9fceb2afff72536d8ea26f719ce4f7c1ff27..0f277cba6561ae5b6a84218ab336b06991240ba1 100644
+index cfaa9fceb2afff72536d8ea26f719ce4f7c1ff27..16bc206b28bc686860be16bf094fd313bc2be6c5 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
 @@ -2,2 +2,6 @@

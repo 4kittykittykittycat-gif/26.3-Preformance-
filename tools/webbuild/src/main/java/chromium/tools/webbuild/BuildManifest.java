@@ -1,9 +1,9 @@
 package chromium.tools.webbuild;
 
+import chromium.tools.build.CliException;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import chromium.tools.build.CliException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

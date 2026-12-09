@@ -6,7 +6,7 @@ Subject: [PATCH] render: Drop kept tint biomes only near a chunk that came or
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
-index d7611718193851a0f5b2e02120fdf5f3ea1293a0..0dc59b287c2c223a9dc7ea21aa97fd528b91e0a2 100644
+index 1478de04a48fd6a3c3c12648c45fb66a39c40d33..5b71be64ab5cfe269ce32f5d8ba0e6e0861f31d6 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 @@ -503,3 +503,3 @@

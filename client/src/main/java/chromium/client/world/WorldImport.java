@@ -1,7 +1,7 @@
 package chromium.client.world;
 
-import com.mojang.logging.LogUtils;
 import chromium.framework.lang.Lang;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;

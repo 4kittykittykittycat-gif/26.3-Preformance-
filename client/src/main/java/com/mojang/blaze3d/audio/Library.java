@@ -1,10 +1,10 @@
 package com.mojang.blaze3d.audio;
 
-import com.mojang.logging.LogUtils;
 import chromium.platform.api.Platforms;
 import chromium.platform.api.audio.AudioDevice;
 import chromium.platform.api.audio.AudioException;
 import chromium.platform.api.audio.PlatformAudio;
+import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;

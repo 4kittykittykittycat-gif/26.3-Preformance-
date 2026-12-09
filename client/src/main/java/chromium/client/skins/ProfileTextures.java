@@ -1,5 +1,6 @@
 package chromium.client.skins;
 
+import chromium.client.platform.OnlineServices;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -8,7 +9,6 @@ import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTextures;
 import com.mojang.authlib.properties.Property;
 import com.mojang.logging.LogUtils;
-import chromium.client.platform.OnlineServices;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

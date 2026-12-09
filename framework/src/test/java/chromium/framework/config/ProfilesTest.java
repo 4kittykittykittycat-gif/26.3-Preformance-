@@ -2,13 +2,13 @@ package chromium.framework.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import chromium.framework.Category;
 import chromium.framework.Module;
 import chromium.framework.setting.ColorSetting;
 import chromium.framework.setting.IntSetting;
 import chromium.framework.testing.TestGame;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
 class ProfilesTest {

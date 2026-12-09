@@ -1,7 +1,7 @@
 package chromium.client.audio;
 
-import com.mojang.blaze3d.audio.SoundBuffer;
 import chromium.client.tier.DeviceTier;
+import com.mojang.blaze3d.audio.SoundBuffer;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;

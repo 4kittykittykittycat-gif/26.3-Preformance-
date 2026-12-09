@@ -8,7 +8,7 @@ An EaglerXServer that sends its pause menu gives the player its links
 there; the game's Server Links button repeated them.
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
-index 7340db62e184cf426fa0b20a70aa16bbfc8f598a..eb1902f21f9f78bcbf4daf9b9663cae0e3161994 100644
+index 86424e7abd1b6ddfac33e55d99f33142c08df032..415d5f722c2e4282b83f19443ed0fad600856041 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 @@ -200,2 +200,7 @@

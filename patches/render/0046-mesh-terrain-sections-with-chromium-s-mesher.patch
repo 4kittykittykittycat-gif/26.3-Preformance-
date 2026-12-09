@@ -5,7 +5,7 @@ Subject: [PATCH] render: Mesh terrain sections with Chromium's mesher
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/SectionBufferBuilderPack.java b/src/main/java/net/minecraft/client/renderer/SectionBufferBuilderPack.java
-index 53bb03ecf6d0c313dec78b3c7d34bc79ab0674b8..2d35772d07d877f94006aaa1c8b020ebfb3454a2 100644
+index 53bb03ecf6d0c313dec78b3c7d34bc79ab0674b8..036bc38ba352b258bd92e12bad5a129b1d734906 100644
 --- a/src/main/java/net/minecraft/client/renderer/SectionBufferBuilderPack.java
 +++ b/src/main/java/net/minecraft/client/renderer/SectionBufferBuilderPack.java
 @@ -11,3 +11,5 @@
@@ -16,7 +16,7 @@ index 53bb03ecf6d0c313dec78b3c7d34bc79ab0674b8..2d35772d07d877f94006aaa1c8b020eb
 +        // Chromium end
      );
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionCompiler.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionCompiler.java
-index 5b04118b7f826e44e76817064a2314915719743c..8ff1f10b0c2db47dcc00d18b4eed7d78c37a85d5 100644
+index 5b04118b7f826e44e76817064a2314915719743c..f566e8b51ef3ad0f216c1b4df99627b9d62ad12e 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/SectionCompiler.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionCompiler.java
 @@ -50,2 +50,5 @@
@@ -26,7 +26,7 @@ index 5b04118b7f826e44e76817064a2314915719743c..8ff1f10b0c2db47dcc00d18b4eed7d78
 +        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
-index 4ac2487d579d6446efb0292d4d2d827d510dacf2..129fa392df88f073f8d737e6f901d0e84ab06bfb 100644
+index 4ac2487d579d6446efb0292d4d2d827d510dacf2..3bb4da261a6bc3c2c15deabf89d859fde5f74750 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 @@ -428,4 +428,5 @@

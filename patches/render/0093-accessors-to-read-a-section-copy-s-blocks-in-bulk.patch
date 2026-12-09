@@ -5,7 +5,7 @@ Subject: [PATCH] render: Accessors to read a section copy's blocks in bulk
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/RenderSectionRegion.java b/src/main/java/net/minecraft/client/renderer/chunk/RenderSectionRegion.java
-index cca0c5e25e38003f1ba0d00f154aebb0c89034c0..0cdb2562a818ffc8c4ca8386932ac20859a047d6 100644
+index cca0c5e25e38003f1ba0d00f154aebb0c89034c0..4dff8925b3ecb27dfb3e0e9bec6e1964e218301b 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/RenderSectionRegion.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/RenderSectionRegion.java
 @@ -74,2 +74,6 @@
@@ -16,7 +16,7 @@ index cca0c5e25e38003f1ba0d00f154aebb0c89034c0..0cdb2562a818ffc8c4ca8386932ac208
 +
      @Override
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionCopy.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionCopy.java
-index 967e4fcf526fdd913bac8e826bdbf231ed7dff81..e854b60c65016285c19e7f160286ab9acdf76861 100644
+index 967e4fcf526fdd913bac8e826bdbf231ed7dff81..fef77121bac8147001af9c91cb9f85c2a8e0ddd0 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/SectionCopy.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionCopy.java
 @@ -42,2 +42,7 @@

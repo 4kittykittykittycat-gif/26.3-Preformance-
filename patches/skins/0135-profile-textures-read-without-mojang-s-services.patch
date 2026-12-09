@@ -9,7 +9,7 @@ list or keys, so every skin and custom head stayed the default.
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/resources/SkinManager.java b/src/main/java/net/minecraft/client/resources/SkinManager.java
-index 26dfcdffa8e77cc24db21ada0f564366298736ac..27a1bad4c5a52dbb8cddec953c9e604868b4b738 100644
+index 26dfcdffa8e77cc24db21ada0f564366298736ac..3a2cb1387e616b6ff8a3e2bb8685ccf14ba69532 100644
 --- a/src/main/java/net/minecraft/client/resources/SkinManager.java
 +++ b/src/main/java/net/minecraft/client/resources/SkinManager.java
 @@ -59,3 +59,5 @@

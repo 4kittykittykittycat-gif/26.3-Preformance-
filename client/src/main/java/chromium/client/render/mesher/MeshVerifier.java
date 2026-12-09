@@ -1,8 +1,8 @@
 package chromium.client.render.mesher;
 
-import com.mojang.blaze3d.vertex.MeshData;
 import chromium.mesher.Facings;
 import chromium.mesher.MeshResult;
+import com.mojang.blaze3d.vertex.MeshData;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;

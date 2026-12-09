@@ -5,7 +5,7 @@ Subject: [PATCH] gui: Let Chromium's own render states take the clip
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
-index c663485dc4f2b23b4a37db4a14a5f954e3e57da5..fc82d1f61fce7f5da97dd260be5914234ba41de9 100644
+index c663485dc4f2b23b4a37db4a14a5f954e3e57da5..36e6d2dfdc1029144d5fe2d394113e54f1e3cd3b 100644
 --- a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
 +++ b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
 @@ -157,2 +157,7 @@

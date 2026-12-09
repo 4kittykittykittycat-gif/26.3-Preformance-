@@ -5,7 +5,7 @@ Subject: [PATCH] render: Keep each section's draws between frames
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java b/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
-index ad78869113d09f529bcc707abbf3d9aded3abe57..4090b7e7c15154a2f045ed139769286b23dafce7 100644
+index ad78869113d09f529bcc707abbf3d9aded3abe57..6cb5bf87d678347f20a6c1510b47e6f4e3cc2033 100644
 --- a/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
 +++ b/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
 @@ -96,2 +96,5 @@
@@ -21,7 +21,7 @@ index ad78869113d09f529bcc707abbf3d9aded3abe57..4090b7e7c15154a2f045ed139769286b
 +            // Chromium end
              for (Pair<TlsfAllocator, UberGpuBuffer.UberGpuBufferHeap> node : this.nodes) {
 diff --git a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
-index a5c013a66a0b3ae6c1c75467cacec46e2e8883d4..1cab59c8fb172f0fed7e6b5794e65c3f49d14428 100644
+index 259cdc90cc75242aeeb348dc6887c4cbefc78ba0..d7707cc98058a481e8670b680cf326af3102bc83 100644
 --- a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
 +++ b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
 @@ -894,2 +894,5 @@
@@ -31,7 +31,7 @@ index a5c013a66a0b3ae6c1c75467cacec46e2e8883d4..1cab59c8fb172f0fed7e6b5794e65c3f
 +        // Chromium end
          EnumMap<ChunkSectionLayer, List<LevelRenderer.ChunkDrawGroup>> drawGroups = new EnumMap<>(ChunkSectionLayer.class);
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java b/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
-index 46b753ce8d5e7b23229e938650a4ae72ec3e453c..f275dec2abfc8c416601e31aec30f1754c6c8df1 100644
+index 46b753ce8d5e7b23229e938650a4ae72ec3e453c..e1bd67908150942cc40d1e16ea44b49bc4373cc0 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
 @@ -33,2 +33,5 @@

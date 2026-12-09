@@ -77,7 +77,8 @@ class JournalTest {
         region.write(bytes("hd"), 0, 2);
         assertThat(describe(files.collectChanges()))
                 .containsExactly(
-                        "write /chromium/game/r.0.0.mca 20000 @8 hd", "write /chromium/game/r.0.0.mca 20000 @16384 chunk");
+                        "write /chromium/game/r.0.0.mca 20000 @8 hd",
+                        "write /chromium/game/r.0.0.mca 20000 @16384 chunk");
     }
 
     @Test

@@ -5,7 +5,7 @@ Subject: [PATCH] client: Run Chromium's work once a tick
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index e04f062322dd4263116352428c67399fddef2c5f..c4d07d478932b8b541be74a41cfa29cd17e86e42 100644
+index dcac6ea40a065519954244de893eb85b13d3e4c1..c226ac53d3cf38b1e1cc76c7b43c797ae91cff7c 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1809,2 +1809,5 @@

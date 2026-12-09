@@ -5,7 +5,7 @@ Subject: [PATCH] net: Plan each join for the server's version and handshake
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
-index ee1325f73462eab62d4f8619b689d226dd624dc1..4626640c9473381233d6108bda1347490cf0d640 100644
+index ee1325f73462eab62d4f8619b689d226dd624dc1..b0f5a74b604df77bcf374434f0f738c3805afdc5 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 @@ -118,2 +118,5 @@

@@ -1,9 +1,5 @@
 package chromium.app.desktop;
 
-import com.mojang.blaze3d.platform.NativeLibrariesBootstrap;
-import com.mojang.renderpearl.api.device.GpuBackend;
-import com.mojang.renderpearl.backend.opengl.GlBackend;
-import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 import chromium.app.desktop.smoke.SceneAgent;
 import chromium.client.datafix.DataFixing;
 import chromium.client.platform.GraphicsBackends;
@@ -14,6 +10,10 @@ import chromium.platform.api.PlatformLog;
 import chromium.platform.api.Platforms;
 import chromium.platform.desktop.DesktopPlatform;
 import chromium.platform.desktop.DesktopStorage;
+import com.mojang.blaze3d.platform.NativeLibrariesBootstrap;
+import com.mojang.renderpearl.api.device.GpuBackend;
+import com.mojang.renderpearl.backend.opengl.GlBackend;
+import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 import java.util.List;
 import net.minecraft.client.PreferredGraphicsApi;
 import org.jspecify.annotations.Nullable;

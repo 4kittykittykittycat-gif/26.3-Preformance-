@@ -1,8 +1,8 @@
 package chromium.tools.webbuild;
 
+import chromium.tools.build.CliException;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import chromium.tools.build.CliException;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

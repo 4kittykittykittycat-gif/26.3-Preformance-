@@ -1,7 +1,7 @@
 package chromium.client.platform;
 
-import com.mojang.blaze3d.platform.VideoMode;
 import chromium.platform.api.window.DisplayMode;
+import com.mojang.blaze3d.platform.VideoMode;
 
 /** Converts between the game's {@link VideoMode} and the platform's {@link DisplayMode}. */
 public final class DisplayModes {

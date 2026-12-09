@@ -1,13 +1,13 @@
 package chromium.tools.survey;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import chromium.tools.build.BuildConfig;
 import chromium.tools.build.CliException;
 import chromium.tools.build.FileTrees;
 import chromium.tools.build.GameFiles;
 import chromium.tools.build.Log;
 import chromium.tools.build.Workspace;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;

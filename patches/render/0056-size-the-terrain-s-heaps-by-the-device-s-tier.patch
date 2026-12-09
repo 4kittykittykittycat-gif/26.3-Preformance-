@@ -5,7 +5,7 @@ Subject: [PATCH] render: Size the terrain's heaps by the device's tier
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
-index 129fa392df88f073f8d737e6f901d0e84ab06bfb..166e99bae17be638e9847d4a9ae42ce6a66140fc 100644
+index 3bb4da261a6bc3c2c15deabf89d859fde5f74750..0657e99f9866b9f2bbc71ed6c5c15a52fac05f59 100644
 --- a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 @@ -68,7 +68,9 @@

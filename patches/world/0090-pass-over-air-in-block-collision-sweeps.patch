@@ -5,7 +5,7 @@ Subject: [PATCH] world: Pass over air in block collision sweeps
 
 
 diff --git a/src/main/java/net/minecraft/world/level/BlockCollisions.java b/src/main/java/net/minecraft/world/level/BlockCollisions.java
-index ae02e6148e01471b7647a481199ce32faf307296..49ed5ad6c44c159ff73946abbd41f2bbd39d7079 100644
+index ae02e6148e01471b7647a481199ce32faf307296..c8b8be1f75ae6b75c9363e1d2cfb61e9296889cc 100644
 --- a/src/main/java/net/minecraft/world/level/BlockCollisions.java
 +++ b/src/main/java/net/minecraft/world/level/BlockCollisions.java
 @@ -89,2 +89,5 @@

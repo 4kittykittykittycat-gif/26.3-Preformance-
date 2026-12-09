@@ -6,7 +6,7 @@ Subject: [PATCH] net: Build remote connections with Chromium's pipeline
 
 
 diff --git a/src/main/java/net/minecraft/network/Connection.java b/src/main/java/net/minecraft/network/Connection.java
-index 6c13bfd7dd9aa133a3ab992055f8df553dfc8cf8..8022d63a8589af65e5d030c7c442a13666dea5b6 100644
+index 6c13bfd7dd9aa133a3ab992055f8df553dfc8cf8..0c39e0fa2c74cbb45a33364063f2e92534afbb51 100644
 --- a/src/main/java/net/minecraft/network/Connection.java
 +++ b/src/main/java/net/minecraft/network/Connection.java
 @@ -426,2 +426,7 @@

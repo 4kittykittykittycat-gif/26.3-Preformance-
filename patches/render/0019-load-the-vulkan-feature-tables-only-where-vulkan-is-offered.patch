@@ -6,7 +6,7 @@ Subject: [PATCH] render: Load the Vulkan feature tables only where Vulkan is
 
 
 diff --git a/src/main/java/net/minecraft/client/ClientBootstrap.java b/src/main/java/net/minecraft/client/ClientBootstrap.java
-index b7ab3b2813b17e836cf19cdf9a22319e002cd7f6..0d17dfa4cc4c8fa9629c2f6b68a5045cd092211d 100644
+index b7ab3b2813b17e836cf19cdf9a22319e002cd7f6..73f14a8f41eed6a64f7d0174014c615d638899d0 100644
 --- a/src/main/java/net/minecraft/client/ClientBootstrap.java
 +++ b/src/main/java/net/minecraft/client/ClientBootstrap.java
 @@ -30,3 +30,7 @@

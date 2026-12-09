@@ -1,9 +1,9 @@
 package chromium.client.singleplayer;
 
+import chromium.client.platform.ClientPlatform;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.logging.LogUtils;
-import chromium.client.platform.ClientPlatform;
 import java.net.Proxy;
 import java.nio.file.Path;
 import java.util.Optional;

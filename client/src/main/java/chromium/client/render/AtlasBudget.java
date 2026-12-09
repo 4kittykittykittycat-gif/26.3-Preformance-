@@ -1,7 +1,7 @@
 package chromium.client.render;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import chromium.client.tier.DeviceTier;
+import com.mojang.blaze3d.platform.NativeImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

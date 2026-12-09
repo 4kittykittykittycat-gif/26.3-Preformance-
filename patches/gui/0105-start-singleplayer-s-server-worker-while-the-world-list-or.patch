@@ -6,7 +6,7 @@ Subject: [PATCH] gui: Start singleplayer's server worker while the world list
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
-index 9dd9daf1cd8218450035ac31c50a1683f8127933..f8a5f75460e6d60f1e7876f0fdd01c61db39b7a8 100644
+index 2d5ce97bb25372131795c2e47e0cda238ad157a8..6c95884e2fbc4992a1267c50dc4edd87ef5897cb 100644
 --- a/src/main/java/net/minecraft/client/gui/Gui.java
 +++ b/src/main/java/net/minecraft/client/gui/Gui.java
 @@ -264,2 +264,5 @@

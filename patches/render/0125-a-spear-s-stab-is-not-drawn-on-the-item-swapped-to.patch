@@ -8,7 +8,7 @@ it in its first half, so throwing a pearl just after a stab drew the
 stab on the pearl.
 
 diff --git a/src/main/java/net/minecraft/world/entity/LivingEntity.java b/src/main/java/net/minecraft/world/entity/LivingEntity.java
-index dcb7d6fae467a18f7e590d6e755cce93a4ce29e9..4efd7513dc444c189740ac234fc07b28ddf50046 100644
+index 2262efafe459ab697ab4b335db74192e5e8f98e2..3bc393fbb078f43ad55a8c1feed1a60cec4bbaef 100644
 --- a/src/main/java/net/minecraft/world/entity/LivingEntity.java
 +++ b/src/main/java/net/minecraft/world/entity/LivingEntity.java
 @@ -3360,3 +3360,5 @@

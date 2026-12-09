@@ -5,7 +5,7 @@ Subject: [PATCH] platform: Let the platform pace frames under the frame limit
 
 
 diff --git a/src/main/java/net/minecraft/client/FramerateLimiter.java b/src/main/java/net/minecraft/client/FramerateLimiter.java
-index 4a4cf66c65065475ff2614789cf64830a2b59fa7..b13f2a5b0fa5f2eba44b42c525a8f9e769c73a2d 100644
+index 4a4cf66c65065475ff2614789cf64830a2b59fa7..ee2bd93b21b786115fd6e5d335ace7adcc793429 100644
 --- a/src/main/java/net/minecraft/client/FramerateLimiter.java
 +++ b/src/main/java/net/minecraft/client/FramerateLimiter.java
 @@ -15,2 +15,5 @@

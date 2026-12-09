@@ -1,12 +1,12 @@
 package com.mojang.blaze3d.audio;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.audio.CompressedSoundStream;
 import chromium.platform.api.audio.AudioBuffer;
 import chromium.platform.api.audio.AudioDevice;
 import chromium.platform.api.audio.AudioException;
 import chromium.platform.api.audio.AudioSource;
 import chromium.platform.api.audio.PcmFormat;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicBoolean;

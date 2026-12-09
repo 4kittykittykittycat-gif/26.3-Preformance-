@@ -1,11 +1,11 @@
 package chromium.client.account;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.profile.PlayerName;
 import chromium.framework.lang.Lang;
 import chromium.net.msa.JoinResult;
 import chromium.net.msa.MicrosoftAccount;
 import chromium.net.msa.SignInException;
+import com.mojang.logging.LogUtils;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;

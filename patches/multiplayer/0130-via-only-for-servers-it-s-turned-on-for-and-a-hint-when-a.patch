@@ -7,7 +7,7 @@ Subject: [PATCH] multiplayer: Via only for servers it's turned on for, and a
 Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
-index ed78adea68fdc5111e43d12f1acd60eb9f92d484..853196c80929298d23b20d0ecd561ff8fe8cf138 100644
+index fd660c81e9ddb993252adb1f6c5f2e05da053706..fd8a764c30709499c671de69d1f21bd0309d5421 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
 @@ -48,3 +48,5 @@
@@ -18,7 +18,7 @@ index ed78adea68fdc5111e43d12f1acd60eb9f92d484..853196c80929298d23b20d0ecd561ff8
 +        // Chromium end
          this.layout.defaultCellSetting().padding(2);
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-index 1fa99921cddf97590e119bd6ffaca16a16c090f6..c0777a08c65edd7f862d6ee6d0f224d287690605 100644
+index 3eb2a1be08b3c924b916b81ee1ae910f73ec5005..bbc08e9af24521bac1c5050a4686a0b4db02a427 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 @@ -285,4 +285,4 @@
@@ -29,7 +29,7 @@ index 1fa99921cddf97590e119bd6ffaca16a16c090f6..c0777a08c65edd7f862d6ee6d0f224d2
 +                                                    chromium.client.net.ServerVersions.isCompatible(this.serverData)
                                                      // Chromium end
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
-index e1f287abc6d19e2569d0a596ddff5d696fc34355..e2cb6c86fffebbb321b783920e7c87df15ec77ae 100644
+index 066070738211f984c452d4f04816d70ca6b2c14c..24d10cb423711eb3798edecfa83e8c4c996d4b32 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 @@ -35,4 +35,4 @@

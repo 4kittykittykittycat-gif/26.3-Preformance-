@@ -5,7 +5,7 @@ Subject: [PATCH] net: Resolve WebSocket addresses without DNS or SRV lookups
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
-index e02f8e45a9b5e9c4a995cef0b24a3e0267b55bc9..70f15022312422c2e14931ac1d38bd3bc4687d72 100644
+index e02f8e45a9b5e9c4a995cef0b24a3e0267b55bc9..2fcdf423e69d1948ac27103128d2132db2c1c7c1 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 @@ -21,2 +21,7 @@

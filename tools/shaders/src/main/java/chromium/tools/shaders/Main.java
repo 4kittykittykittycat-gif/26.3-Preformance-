@@ -1,10 +1,10 @@
 package chromium.tools.shaders;
 
-import com.mojang.renderpearl.api.pipeline.ShaderType;
 import chromium.render.webgl2.shaders.ShaderManifest;
 import chromium.render.webgl2.shaders.ShaderStageKey;
 import chromium.render.webgl2.shaders.SourceHash;
 import chromium.render.webgl2.shaders.TranslatedStage;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

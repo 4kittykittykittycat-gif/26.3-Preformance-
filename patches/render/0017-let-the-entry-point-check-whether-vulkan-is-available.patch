@@ -5,7 +5,7 @@ Subject: [PATCH] render: Let the entry point check whether Vulkan is available
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 35571cc31b3e18bb5d0e3643681b25fc81045081..a72fd1dd71a0d0b5c4af495a27424fc822bdf97c 100644
+index d5814ca0fd2fd864276049824efc9320c5df5759..52c9ecbd29940afdee0a0cc4d5a322b13a50b57c 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -476,3 +476,5 @@

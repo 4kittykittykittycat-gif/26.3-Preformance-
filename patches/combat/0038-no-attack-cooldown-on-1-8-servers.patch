@@ -5,7 +5,7 @@ Subject: [PATCH] combat: No attack cooldown on 1.8 servers
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/player/Player.java b/src/main/java/net/minecraft/world/entity/player/Player.java
-index deafd313710dd2f4ce55198ca04c504282efb1e4..c0713e4780476d32f430be240a5bd9e84ad86f42 100644
+index 4b965a87ae267301fc0f9fead717d6823ead8345..2198d05a0d86ec277b6b3fed336283cfcf00c779 100644
 --- a/src/main/java/net/minecraft/world/entity/player/Player.java
 +++ b/src/main/java/net/minecraft/world/entity/player/Player.java
 @@ -1812,2 +1812,5 @@

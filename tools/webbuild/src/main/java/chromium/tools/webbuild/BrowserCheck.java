@@ -1,8 +1,8 @@
 package chromium.tools.webbuild;
 
+import chromium.tools.build.CliException;
 import com.google.gson.JsonPrimitive;
 import com.sun.net.httpserver.HttpServer;
-import chromium.tools.build.CliException;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;

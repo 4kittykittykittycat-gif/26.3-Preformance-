@@ -5,7 +5,7 @@ Subject: [PATCH] client: Report Chromium's brand to servers and the F3 screen
 
 
 diff --git a/src/main/java/net/minecraft/client/ClientBrandRetriever.java b/src/main/java/net/minecraft/client/ClientBrandRetriever.java
-index 33bed39442bf679f36629abe53f4791e889ad225..3b269648ed9eb4a59800e9188d5d8a95f63e9741 100644
+index 33bed39442bf679f36629abe53f4791e889ad225..7f8837b69526b8bf2d488d203af734ba0e02a3bd 100644
 --- a/src/main/java/net/minecraft/client/ClientBrandRetriever.java
 +++ b/src/main/java/net/minecraft/client/ClientBrandRetriever.java
 @@ -6,3 +6,5 @@

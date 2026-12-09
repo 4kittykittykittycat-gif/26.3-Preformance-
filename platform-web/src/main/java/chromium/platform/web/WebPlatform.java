@@ -312,7 +312,8 @@ public final class WebPlatform implements Platform {
         double stall = Dom.frameEnded();
         if (stall < 0) {
             // The render thread waited mid-frame; a wait of 50 ms or more prints where it was.
-            Dom.consoleWarn("[Chromium] Stall: a " + Math.round(-stall) + " ms frame in which the render thread waited");
+            Dom.consoleWarn(
+                    "[Chromium] Stall: a " + Math.round(-stall) + " ms frame in which the render thread waited");
         }
         // What the servers sent during the frame goes to its connections now: the network's thread
         // decodes it while the page waits, and the game handles it as the next frame starts. Handed

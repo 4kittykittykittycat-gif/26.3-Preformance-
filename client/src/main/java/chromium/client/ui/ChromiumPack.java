@@ -1,8 +1,8 @@
 package chromium.client.ui;
 
-import com.mojang.logging.LogUtils;
 import chromium.framework.lang.Lang;
 import chromium.net.NetText;
+import com.mojang.logging.LogUtils;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;

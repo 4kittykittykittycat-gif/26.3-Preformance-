@@ -6,7 +6,7 @@ Subject: [PATCH] platform: Read modifier keys and the cursor position through
 
 
 diff --git a/src/main/java/net/minecraft/client/MouseHandler.java b/src/main/java/net/minecraft/client/MouseHandler.java
-index 07751df566499d9c3b6b9c3573af21e489c83506..2fd7b4bb27d63fd16221421c8844086e022eb51f 100644
+index 07751df566499d9c3b6b9c3573af21e489c83506..0a36a3268cb0dda54fd4855a03c31fcaee9fb116 100644
 --- a/src/main/java/net/minecraft/client/MouseHandler.java
 +++ b/src/main/java/net/minecraft/client/MouseHandler.java
 @@ -30,5 +30,2 @@
@@ -39,7 +39,7 @@ index 07751df566499d9c3b6b9c3573af21e489c83506..2fd7b4bb27d63fd16221421c8844086e
 +            // Chromium end
          }
 diff --git a/src/main/java/net/minecraft/client/input/InputQuirks.java b/src/main/java/net/minecraft/client/input/InputQuirks.java
-index e9182b3c01a7fff28abc6b227921cc87f692e2db..6dc7b5ca723b0a3f307eb76f1f7397ad8ef4a9ee 100644
+index e9182b3c01a7fff28abc6b227921cc87f692e2db..7b29b16ebd566bdd12db861f1f5f8903d34373a9 100644
 --- a/src/main/java/net/minecraft/client/input/InputQuirks.java
 +++ b/src/main/java/net/minecraft/client/input/InputQuirks.java
 @@ -5,3 +5,2 @@

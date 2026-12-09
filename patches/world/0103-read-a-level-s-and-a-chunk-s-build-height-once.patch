@@ -5,7 +5,7 @@ Subject: [PATCH] world: Read a level's and a chunk's build height once
 
 
 diff --git a/src/main/java/net/minecraft/world/level/Level.java b/src/main/java/net/minecraft/world/level/Level.java
-index 8558d22ef726392ca784128fbe6135eaf08a9aae..8c4eac77220f01d20598603aea64ec81daaa546a 100644
+index 8558d22ef726392ca784128fbe6135eaf08a9aae..ab222a47ddabd7490a3f3b4d9f7579dbecdbaa25 100644
 --- a/src/main/java/net/minecraft/world/level/Level.java
 +++ b/src/main/java/net/minecraft/world/level/Level.java
 @@ -124,2 +124,5 @@
@@ -36,7 +36,7 @@ index 8558d22ef726392ca784128fbe6135eaf08a9aae..8c4eac77220f01d20598603aea64ec81
 +
      public Holder<DimensionType> dimensionTypeRegistration() {
 diff --git a/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java b/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java
-index d25d0044f221ec67cbc825f06a3e1e4efa24ef2e..fedc0d10d9f3030a6c19e4804b4c5cd5673179bc 100644
+index d25d0044f221ec67cbc825f06a3e1e4efa24ef2e..118098e8bc9f90656ae1cf0228f98649d62cdeb8 100644
 --- a/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java
 +++ b/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java
 @@ -78,2 +78,5 @@

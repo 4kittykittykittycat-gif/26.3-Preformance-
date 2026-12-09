@@ -1,9 +1,9 @@
 package chromium.client.ui;
 
+import chromium.client.ui.UiAtlas.Region;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import chromium.client.ui.UiAtlas.Region;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;

@@ -5,7 +5,7 @@ Subject: [PATCH] gui: Keep the HUD in a texture between refreshes
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
-index 3fd7c2d6e118c66a04b946dcb2dc9d2e121c10ae..9dd9daf1cd8218450035ac31c50a1683f8127933 100644
+index 3fd7c2d6e118c66a04b946dcb2dc9d2e121c10ae..2d5ce97bb25372131795c2e47e0cda238ad157a8 100644
 --- a/src/main/java/net/minecraft/client/gui/Gui.java
 +++ b/src/main/java/net/minecraft/client/gui/Gui.java
 @@ -149,2 +149,5 @@
@@ -25,7 +25,7 @@ index 3fd7c2d6e118c66a04b946dcb2dc9d2e121c10ae..9dd9daf1cd8218450035ac31c50a1683
 +        // Chromium end
          if (shouldRenderLevel) {
 diff --git a/src/main/java/net/minecraft/client/gui/Hud.java b/src/main/java/net/minecraft/client/gui/Hud.java
-index 35c23b1f1784381744b15753da5c79ea9dc01754..4f48d5f660e4119c562486419c94646eebbdadb1 100644
+index 35c23b1f1784381744b15753da5c79ea9dc01754..43ee5162ac56cab4fbe01c1e33ab872eee3353e2 100644
 --- a/src/main/java/net/minecraft/client/gui/Hud.java
 +++ b/src/main/java/net/minecraft/client/gui/Hud.java
 @@ -225,2 +225,5 @@
@@ -35,7 +35,7 @@ index 35c23b1f1784381744b15753da5c79ea9dc01754..4f48d5f660e4119c562486419c94646e
 +                // Chromium end
                  this.extractHotbarAndDecorations(graphics, deltaTracker);
 diff --git a/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
-index 31771b85e536090eae4ee8adc8b09118bca8e443..0080b0292d90d51bca11e1ad8b38d82f1120bd3b 100644
+index 31771b85e536090eae4ee8adc8b09118bca8e443..f2b75fdfb842c60ff57f3999789507f5affbdbd5 100644
 --- a/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
 +++ b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
 @@ -131,2 +131,5 @@

@@ -1,14 +1,14 @@
 package chromium.client.net;
 
+import chromium.client.platform.ClientPlatform;
+import chromium.framework.lang.Lang;
+import chromium.net.WebSocketUrl;
+import chromium.net.eagler.EaglerQuery;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
-import chromium.client.platform.ClientPlatform;
-import chromium.framework.lang.Lang;
-import chromium.net.WebSocketUrl;
-import chromium.net.eagler.EaglerQuery;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

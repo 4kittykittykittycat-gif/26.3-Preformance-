@@ -1,11 +1,11 @@
 package chromium.client.net;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.ui.EditedScreen;
 import chromium.client.ui.Theme;
 import chromium.framework.lang.Lang;
 import chromium.net.WebSocketUrl;
 import chromium.net.wisp.WispAddress;
+import com.mojang.logging.LogUtils;
 import java.net.InetSocketAddress;
 import java.nio.file.Path;
 import java.util.Optional;

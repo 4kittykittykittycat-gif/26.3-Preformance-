@@ -1,10 +1,10 @@
 package chromium.client.skins;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.blaze3d.platform.NativeImage;
 import chromium.net.eagler.EaglerMessages;
 import chromium.net.eagler.EaglerSession;
 import chromium.net.eagler.EaglerTextures;
+import com.mojang.authlib.GameProfile;
+import com.mojang.blaze3d.platform.NativeImage;
 import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;

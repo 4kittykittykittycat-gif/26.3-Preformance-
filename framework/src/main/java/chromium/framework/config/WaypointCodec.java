@@ -1,12 +1,12 @@
 package chromium.framework.config;
 
+import chromium.framework.hud.Shape;
+import chromium.framework.waypoint.Waypoint;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
-import chromium.framework.hud.Shape;
-import chromium.framework.waypoint.Waypoint;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

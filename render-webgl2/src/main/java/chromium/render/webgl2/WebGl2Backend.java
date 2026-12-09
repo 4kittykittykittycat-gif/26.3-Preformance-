@@ -1,11 +1,11 @@
 package chromium.render.webgl2;
 
+import chromium.render.webgl2.shaders.ShaderManifest;
 import com.mojang.renderpearl.api.device.BackendCreationException;
 import com.mojang.renderpearl.api.device.GpuBackend;
 import com.mojang.renderpearl.api.device.GpuDebugOptions;
 import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.renderpearl.frontend.FrontendGpuDevice;
-import chromium.render.webgl2.shaders.ShaderManifest;
 import org.jspecify.annotations.Nullable;
 import org.teavm.jso.webgl.WebGL2RenderingContext;
 

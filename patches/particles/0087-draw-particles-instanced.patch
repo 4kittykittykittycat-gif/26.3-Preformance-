@@ -5,7 +5,7 @@ Subject: [PATCH] particles: Draw particles instanced
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java b/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
-index de0109be355920bb3563b30470839ecc23f6d03b..345a6f7028c86d63d1f00cde4b15d94ae22ac220 100644
+index de0109be355920bb3563b30470839ecc23f6d03b..9f275ec198ce9f000230aff262b658f896ef76b6 100644
 --- a/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
 +++ b/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
 @@ -43,2 +43,5 @@
@@ -35,7 +35,7 @@ index de0109be355920bb3563b30470839ecc23f6d03b..345a6f7028c86d63d1f00cde4b15d94a
 +        // Chromium end
          this.groups.clear();
 diff --git a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
-index dd79477da9d3cf253931b479d35439e0fa128e8c..d194c3a779977661e14815c4045d1b3f8522d476 100644
+index 6cba7176a494baf78a2c8427de516fd0ee9d2566..027675809ef48d2c4d6e6955d01414d56769025c 100644
 --- a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
 +++ b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
 @@ -63,2 +63,11 @@

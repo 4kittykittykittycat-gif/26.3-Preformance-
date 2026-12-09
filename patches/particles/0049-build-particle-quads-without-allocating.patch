@@ -5,7 +5,7 @@ Subject: [PATCH] particles: Build particle quads without allocating
 
 
 diff --git a/src/main/java/net/minecraft/client/particle/SingleQuadParticle.java b/src/main/java/net/minecraft/client/particle/SingleQuadParticle.java
-index 3e5b08028b6db397e3793680fabad6dd15b866bd..8afdcf28f0d55f85b4d0b17b6a1d3157191dd486 100644
+index 3e5b08028b6db397e3793680fabad6dd15b866bd..9087c3fd669b59bf82ca4b92a851fe39b511a125 100644
 --- a/src/main/java/net/minecraft/client/particle/SingleQuadParticle.java
 +++ b/src/main/java/net/minecraft/client/particle/SingleQuadParticle.java
 @@ -53,3 +53,5 @@
@@ -16,7 +16,7 @@ index 3e5b08028b6db397e3793680fabad6dd15b866bd..8afdcf28f0d55f85b4d0b17b6a1d3157
 +        // Chromium end
          this.getFacingCameraMode().setRotation(rotation, camera, partialTickTime);
 diff --git a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
-index 6e20369a36bacb09bafe56d176b4919f63d5647e..dd79477da9d3cf253931b479d35439e0fa128e8c 100644
+index 6e20369a36bacb09bafe56d176b4919f63d5647e..6cba7176a494baf78a2c8427de516fd0ee9d2566 100644
 --- a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
 +++ b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
 @@ -84,7 +84,5 @@

@@ -6,7 +6,7 @@ Subject: [PATCH] datafix: Build the data fixer only when something needs
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index c0930e25a53e269be049791132b8474bb46ac957..6f5ea75963b2e5ed81624d44cf57a5eadaa6b3e5 100644
+index 8acd768f392a0b01cec8470e6f17d41a5b2a0fa0..9f6988e3ae090d65b3b8597d491df66999813000 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -424,3 +424,5 @@
@@ -17,7 +17,7 @@ index c0930e25a53e269be049791132b8474bb46ac957..6f5ea75963b2e5ed81624d44cf57a5ea
 +        // Chromium end
          this.gameThread = Thread.currentThread();
 diff --git a/src/main/java/net/minecraft/client/main/Main.java b/src/main/java/net/minecraft/client/main/Main.java
-index 13b612664ea48508907f8dfc2c444a68e354477c..690942c2f4929e7438a9f0d83c75103725f57db0 100644
+index 723d7a9297d544338ab7280c4acc4f286a3924d4..990fba6d013cff811b5dcb457692186b950bc481 100644
 --- a/src/main/java/net/minecraft/client/main/Main.java
 +++ b/src/main/java/net/minecraft/client/main/Main.java
 @@ -156,3 +156,5 @@

@@ -1,8 +1,8 @@
 package chromium.client.render.mesher;
 
+import chromium.mesher.Snapshot;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import chromium.mesher.Snapshot;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Iterator;

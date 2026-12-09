@@ -6,7 +6,7 @@ Subject: [PATCH] worldgen: Build a chunk's terrain in a helper worker when
 
 
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/Beardifier.java b/src/main/java/net/minecraft/world/level/levelgen/Beardifier.java
-index 7041d673e6f6b7b629d325fee770e640f75725a1..33856a03f3c7a80dda8e1ff9a959256125c08f33 100644
+index 7041d673e6f6b7b629d325fee770e640f75725a1..4ceaa995d711d62381e4260617bd9e78beeac55e 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/Beardifier.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/Beardifier.java
 @@ -110,2 +110,16 @@
@@ -27,7 +27,7 @@ index 7041d673e6f6b7b629d325fee770e640f75725a1..33856a03f3c7a80dda8e1ff9a9592561
 +
      @Override
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java b/src/main/java/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
-index d49cbc488d2ce0908bd60c11f902bac3fe0c9005..4ec1e02327beaeb29df4bde3df510ca393e37944 100644
+index d49cbc488d2ce0908bd60c11f902bac3fe0c9005..1c00e3effdb2137dabd43143b6585f554f504031 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java
 @@ -105,3 +105,3 @@

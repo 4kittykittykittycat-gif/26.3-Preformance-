@@ -1,9 +1,5 @@
 package chromium.framework.config;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonNull;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
 import chromium.framework.Module;
 import chromium.framework.hud.HudElement;
 import chromium.framework.setting.ActionSetting;
@@ -18,6 +14,10 @@ import chromium.framework.setting.KeySetting;
 import chromium.framework.setting.Setting;
 import chromium.framework.setting.SettingVisitor;
 import chromium.framework.setting.Settings;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;

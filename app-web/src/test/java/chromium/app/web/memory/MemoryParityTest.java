@@ -2,10 +2,10 @@ package chromium.app.web.memory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
 import chromium.platform.api.Platform;
 import chromium.platform.api.Platforms;
 import chromium.platform.api.threads.PlatformThreads;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import java.lang.reflect.Proxy;
 import java.util.Map;
 import java.util.Set;

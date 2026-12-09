@@ -8,7 +8,7 @@ Discord button. Chromium's ServerPauseMenu adds them below the row of icon
 buttons.
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
-index 8a9c67674a1c3d9f33f0968937f3ad3bdc381429..7340db62e184cf426fa0b20a70aa16bbfc8f598a 100644
+index 8a9c67674a1c3d9f33f0968937f3ad3bdc381429..86424e7abd1b6ddfac33e55d99f33142c08df032 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 @@ -156,2 +156,5 @@

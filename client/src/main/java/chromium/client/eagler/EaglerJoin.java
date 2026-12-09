@@ -1,11 +1,11 @@
 package chromium.client.eagler;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.skins.EaglerSkins;
 import chromium.client.skins.OwnSkin;
 import chromium.net.eagler.EaglerMessages;
 import chromium.net.eagler.EaglerPauseMenu;
 import chromium.net.eagler.EaglerSession;
+import com.mojang.logging.LogUtils;
 import io.netty.buffer.ByteBuf;
 import java.nio.file.Path;
 import java.util.UUID;

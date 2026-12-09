@@ -5,7 +5,7 @@ Subject: [PATCH] gui: Auto GUI scale is one step below the largest that fits
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 1af3075eb4e53f07f9bee00d43d64e8a53e62e02..abb6acfaedc57d0ccd563944948091f90a594f0e 100644
+index b316bd37775390ce582242f705d67117b8ed8ee8..dddaa40ad887a91ff1bd9fda63d1dfab9db50636 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1454,3 +1454,5 @@

@@ -1,5 +1,6 @@
 package chromium.client.gui;
 
+import chromium.client.tier.DeviceTier;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -12,7 +13,6 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import chromium.client.tier.DeviceTier;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import net.minecraft.client.Minecraft;
@@ -162,7 +162,8 @@ public final class HudCache {
             if (kept != null) {
                 kept.destroyBuffers();
             }
-            kept = new TextureTarget("Chromium HUD", main.width, main.height, GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
+            kept = new TextureTarget(
+                    "Chromium HUD", main.width, main.height, GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
             target = kept;
             cleared = false;
         }

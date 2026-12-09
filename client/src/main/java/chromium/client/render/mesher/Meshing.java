@@ -1,11 +1,5 @@
 package chromium.client.render.mesher;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.CompactVectorArray;
-import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.blaze3d.vertex.VertexSorting;
-import com.mojang.renderpearl.api.pipeline.IndexType;
 import chromium.client.render.AnimatedSprites;
 import chromium.client.render.TerrainVertexFormat;
 import chromium.mesher.Bytes;
@@ -18,6 +12,12 @@ import chromium.platform.api.Platforms;
 import chromium.platform.api.threads.WorkerException;
 import chromium.platform.api.threads.WorkerJob;
 import chromium.platform.api.threads.WorkerPool;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.CompactVectorArray;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexSorting;
+import com.mojang.renderpearl.api.pipeline.IndexType;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;

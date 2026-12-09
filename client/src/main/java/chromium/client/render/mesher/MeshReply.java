@@ -1,13 +1,13 @@
 package chromium.client.render.mesher;
 
+import chromium.client.render.terrain.SectionDraws;
+import chromium.mesher.Facings;
+import chromium.mesher.MeshTables;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.CompactVectorArray;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.renderpearl.api.pipeline.IndexType;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import chromium.client.render.terrain.SectionDraws;
-import chromium.mesher.Facings;
-import chromium.mesher.MeshTables;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;

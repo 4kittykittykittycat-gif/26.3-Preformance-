@@ -5,7 +5,7 @@ Subject: [PATCH] textures: Animate only the block sprites something draws
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
-index d9ab9090b545c4513a5517f2ec4570b16c8b1aac..475ecb570a34405a471c46fdc9549ca630f50d87 100644
+index 7ab6db6f6f968b359b7be2da9cc1e4a04a5f3f88..02821de5cc5eabe9dd6f71122f074ecf752bc197 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
 @@ -378,2 +378,8 @@
@@ -18,7 +18,7 @@ index d9ab9090b545c4513a5517f2ec4570b16c8b1aac..475ecb570a34405a471c46fdc9549ca6
 +
          public void drawToAtlas(final RenderPass renderPass, final GpuBufferSlice ubo) {
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
-index ecc446aa05c36f9ab3c52b85a7d77fc731d8ccd6..e972301bfdea564c798f73e516e5fa182be915df 100644
+index ecc446aa05c36f9ab3c52b85a7d77fc731d8ccd6..c52a9058a77faa544cfb38ce1179460a6d3aa664 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
 @@ -132,2 +132,5 @@
@@ -41,7 +41,7 @@ index ecc446aa05c36f9ab3c52b85a7d77fc731d8ccd6..e972301bfdea564c798f73e516e5fa18
 +        // Chromium end
          this.texturesByName = Map.of();
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
-index dadf4974ded93b48bf2def353c530100dad59d78..ac2104b25a0a358616b9ddc1cfce2e87d83121f1 100644
+index dadf4974ded93b48bf2def353c530100dad59d78..b0872514da0596ae0dc67b33bbb87167d27df6a1 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
 @@ -37,2 +37,6 @@

@@ -2,10 +2,10 @@ package chromium.client.audio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mojang.blaze3d.audio.SoundBuffer;
 import chromium.platform.api.audio.AudioDecoder;
 import chromium.platform.api.audio.AudioException;
 import chromium.platform.api.audio.DecodedAudio;
+import com.mojang.blaze3d.audio.SoundBuffer;
 import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;

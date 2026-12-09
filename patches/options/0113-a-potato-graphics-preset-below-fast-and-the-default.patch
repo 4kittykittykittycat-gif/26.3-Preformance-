@@ -8,7 +8,7 @@ render distance 4, no clouds, minimal particles, no mip levels, no menu
 blur. The preset's values live in Chromium's PotatoGraphics.
 
 diff --git a/src/main/java/net/minecraft/client/GraphicsPreset.java b/src/main/java/net/minecraft/client/GraphicsPreset.java
-index aba39c429dd04961ebf89b8694fc0305f874f12e..714b43b8a9dd953fffe4f1a99ace69c900fd43e0 100644
+index aba39c429dd04961ebf89b8694fc0305f874f12e..b31ed5073b62253be54e09e63c9ea9f45e998835 100644
 --- a/src/main/java/net/minecraft/client/GraphicsPreset.java
 +++ b/src/main/java/net/minecraft/client/GraphicsPreset.java
 @@ -11,2 +11,5 @@
@@ -26,7 +26,7 @@ index aba39c429dd04961ebf89b8694fc0305f874f12e..714b43b8a9dd953fffe4f1a99ace69c9
 +            // Chromium end
              case FAST: {
 diff --git a/src/main/java/net/minecraft/client/Options.java b/src/main/java/net/minecraft/client/Options.java
-index 788fde49f4ca324c5f5bbca470ecda26c243f971..4213b649e6b55f0308015ec7de8a4dd7fa480b18 100644
+index 788fde49f4ca324c5f5bbca470ecda26c243f971..068f219e003b850499aaf9a70db6c00e7863a15d 100644
 --- a/src/main/java/net/minecraft/client/Options.java
 +++ b/src/main/java/net/minecraft/client/Options.java
 @@ -163,3 +163,5 @@

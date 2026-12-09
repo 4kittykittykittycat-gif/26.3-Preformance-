@@ -1,8 +1,8 @@
 package chromium.render.webgl2;
 
+import chromium.render.webgl2.shaders.TranslatedStage;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 import com.mojang.renderpearl.api.vertex.VertexFormatElement;
-import chromium.render.webgl2.shaders.TranslatedStage;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

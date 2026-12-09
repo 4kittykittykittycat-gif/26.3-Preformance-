@@ -5,7 +5,7 @@ Subject: [PATCH] ticks: Spread catch-up ticks over the next frames
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 076faaba9b350141a7596687721b21ab638d5995..c5a5c4b7b7c56b6eeaa680b913bba16f05967d51 100644
+index fb008d0d4b7ac883190a55028c5854149de42165..b0ff44eef1d8291ee4fa91e2838c7183033530c7 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1182,2 +1182,5 @@

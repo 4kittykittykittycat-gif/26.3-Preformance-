@@ -5,7 +5,7 @@ Subject: [PATCH] entities: Draw all-or-nothing-alpha skins in the solid phase
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java b/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
-index 88dc48572d853934f57e271ddc3ac0dc1ff3529b..6ad8fb722aaa55218e6f83b1ad8089c199760a85 100644
+index 88dc48572d853934f57e271ddc3ac0dc1ff3529b..0d5919431bd7f2be0234a8f32f4f0a424000b8f6 100644
 --- a/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
 +++ b/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
 @@ -256,3 +256,4 @@
@@ -15,7 +15,7 @@ index 88dc48572d853934f57e271ddc3ac0dc1ff3529b..6ad8fb722aaa55218e6f83b1ad8089c1
 +                && !chromium.client.render.entity.OpaqueSkins.drawsAsSolid(renderType, tintedColor)) { // Chromium: all-or-nothing alpha draws as solid (ADR 0027)
                  this.translucentModels.submit(submit);
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java b/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
-index e39e28ccaea233f2d221080b91a9011966fbecf8..ec2ab8212d78200d1744067bad645ebc8caf4c3a 100644
+index e39e28ccaea233f2d221080b91a9011966fbecf8..2e2f6a6b88244cb266150dd85d71cad7dacdbed4 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
 @@ -51,2 +51,3 @@
@@ -23,7 +23,7 @@ index e39e28ccaea233f2d221080b91a9011966fbecf8..ec2ab8212d78200d1744067bad645ebc
 +            chromium.client.render.entity.OpaqueSkins.uploaded(this.texture, this.pixels); // Chromium: note all-or-nothing alpha (ADR 0027)
          } else {
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java b/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
-index cd27b085c839cd107927d38741ed9d6edc46dac3..ce94a9ecb3af16bfde2efb9e687558b26ab5f18f 100644
+index cd27b085c839cd107927d38741ed9d6edc46dac3..a5ec5ca5888dda07404b94300f8992364381b7f9 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
 @@ -43,2 +43,3 @@

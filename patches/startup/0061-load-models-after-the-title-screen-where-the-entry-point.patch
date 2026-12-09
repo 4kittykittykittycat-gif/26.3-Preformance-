@@ -6,7 +6,7 @@ Subject: [PATCH] startup: Load models after the title screen where the entry
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 6f5ea75963b2e5ed81624d44cf57a5eadaa6b3e5..9924f88e5165ba139550c1637b05ebc1d683246a 100644
+index 9f6988e3ae090d65b3b8597d491df66999813000..a4c43698cf4fbc5346a50b8acbb825b7e02ae249 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -2049,2 +2049,5 @@
@@ -16,7 +16,7 @@ index 6f5ea75963b2e5ed81624d44cf57a5eadaa6b3e5..9924f88e5165ba139550c1637b05ebc1
 +        // Chromium end
          this.disconnectWithProgressScreen();
 diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
-index 4626640c9473381233d6108bda1347490cf0d640..1ea183bd658d6f881860a5647d23826d4100c168 100644
+index b0f5a74b604df77bcf374434f0f738c3805afdc5..689bf90b9ecaeeb0e42517fa77ddbdab1951422d 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 @@ -62,2 +62,5 @@
@@ -26,7 +26,7 @@ index 4626640c9473381233d6108bda1347490cf0d640..1ea183bd658d6f881860a5647d23826d
 +        // Chromium end
          if (minecraft.gui.screen() instanceof ConnectScreen) {
 diff --git a/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java b/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
-index 2bccd6a2ade7e5d2bda6f031202700f9811b8f01..df84b122856a8ef2f424e1d355cbe83167981fd1 100644
+index 2bccd6a2ade7e5d2bda6f031202700f9811b8f01..1ba28df9a604a2b0ac87063db9d804a2977ddf88 100644
 --- a/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
 +++ b/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
 @@ -47,3 +47,5 @@

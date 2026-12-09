@@ -5,7 +5,7 @@ Subject: [PATCH] gui: Worlds dropped on the world list are imported
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/worldselection/SelectWorldScreen.java b/src/main/java/net/minecraft/client/gui/screens/worldselection/SelectWorldScreen.java
-index f28d5f8272380dff4a5bacf86d694a7afd178c35..3fdb1e9ecca465755c657d371b37127b4659a4aa 100644
+index f28d5f8272380dff4a5bacf86d694a7afd178c35..45fca6405415d67a193f29a80d0e77ea50fe0dfa 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/worldselection/SelectWorldScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/worldselection/SelectWorldScreen.java
 @@ -161,2 +161,9 @@

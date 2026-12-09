@@ -1,10 +1,10 @@
 package chromium.app.web;
 
+import chromium.client.audio.RemoteSounds;
+import chromium.client.resources.RemoteAssets;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import chromium.client.audio.RemoteSounds;
-import chromium.client.resources.RemoteAssets;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;

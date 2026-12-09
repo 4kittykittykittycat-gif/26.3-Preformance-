@@ -5,7 +5,7 @@ Subject: [PATCH] textures: Cap atlas sizes by the device's tier
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/SpriteLoader.java b/src/main/java/net/minecraft/client/renderer/texture/SpriteLoader.java
-index be3e9cfac371fde4c875493521d13b7afb907cd8..1c4de0d15b194dacd5381c11b11dc6a59108e260 100644
+index be3e9cfac371fde4c875493521d13b7afb907cd8..ab8e1e4c82a5113f590783dddc7b15e1c4342460 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/SpriteLoader.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteLoader.java
 @@ -47,3 +47,5 @@
@@ -23,7 +23,7 @@ index be3e9cfac371fde4c875493521d13b7afb907cd8..1c4de0d15b194dacd5381c11b11dc6a5
 +            // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
-index 6f0204fca659a316dba8d04b8df3de2dc0aa4d03..ccb90e67d981d154c838efc4019c3d0a703d0cc8 100644
+index 6f0204fca659a316dba8d04b8df3de2dc0aa4d03..5081ce968cc479581115e3cc305e3ac9df6915cf 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
 @@ -67,3 +67,5 @@

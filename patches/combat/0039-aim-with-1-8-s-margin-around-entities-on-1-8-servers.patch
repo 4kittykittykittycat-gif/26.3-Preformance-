@@ -5,7 +5,7 @@ Subject: [PATCH] combat: Aim with 1.8's margin around entities on 1.8 servers
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/Entity.java b/src/main/java/net/minecraft/world/entity/Entity.java
-index 4404c17761f3db3634e3b8c70c5ac8595c5ea7e4..4a8fc2a9f4ebdebdd241c68f58ad79c97d28c546 100644
+index c0010f5d8976cb90dbe731ef15f58f6a82d5de4a..546fc866732288e2ddeb2049e808c50811efe928 100644
 --- a/src/main/java/net/minecraft/world/entity/Entity.java
 +++ b/src/main/java/net/minecraft/world/entity/Entity.java
 @@ -2659,3 +2659,5 @@

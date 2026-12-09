@@ -1,8 +1,8 @@
 package chromium.client.account;
 
-import com.mojang.logging.LogUtils;
 import chromium.net.msa.MicrosoftAccount;
 import chromium.net.msa.ProfileCertificates;
+import com.mojang.logging.LogUtils;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;

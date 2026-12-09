@@ -5,7 +5,7 @@ Subject: [PATCH] threads: Read finished futures without join
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/font/FontManager.java b/src/main/java/net/minecraft/client/gui/font/FontManager.java
-index 9ae1d0028f26a1016046b491143bf0cb71a39a87..b31679c89987457073c5c6c2bd63441c1c47de62 100644
+index 9ae1d0028f26a1016046b491143bf0cb71a39a87..1d9b64be22289078c908dd828b0e2fc08bc343c5 100644
 --- a/src/main/java/net/minecraft/client/gui/font/FontManager.java
 +++ b/src/main/java/net/minecraft/client/gui/font/FontManager.java
 @@ -297,3 +297,5 @@
@@ -16,7 +16,7 @@ index 9ae1d0028f26a1016046b491143bf0cb71a39a87..b31679c89987457073c5c6c2bd63441c
 +                    // Chromium end
                      reference -> {
 diff --git a/src/main/java/net/minecraft/util/Util.java b/src/main/java/net/minecraft/util/Util.java
-index 60d1eb2e431ef9395924897dda3cf1d71a4626f8..151fbbc4c7a0828fca6631791368be396097802e 100644
+index 95f99d4495b3dda2021f572f8892cbfb4a0bd84d..c9e8a71a545d8051d5583762617ffab290d5f071 100644
 --- a/src/main/java/net/minecraft/util/Util.java
 +++ b/src/main/java/net/minecraft/util/Util.java
 @@ -670,3 +670,5 @@

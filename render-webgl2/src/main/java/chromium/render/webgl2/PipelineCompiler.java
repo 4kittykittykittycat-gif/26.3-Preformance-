@@ -1,5 +1,9 @@
 package chromium.render.webgl2;
 
+import chromium.render.webgl2.shaders.ShaderManifest;
+import chromium.render.webgl2.shaders.ShaderStageKey;
+import chromium.render.webgl2.shaders.SourceHash;
+import chromium.render.webgl2.shaders.TranslatedStage;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.api.pipeline.PolygonMode;
@@ -8,10 +12,6 @@ import com.mojang.renderpearl.api.pipeline.ShaderSource;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 import com.mojang.renderpearl.frontend.FrontendRenderPipeline;
-import chromium.render.webgl2.shaders.ShaderManifest;
-import chromium.render.webgl2.shaders.ShaderStageKey;
-import chromium.render.webgl2.shaders.SourceHash;
-import chromium.render.webgl2.shaders.TranslatedStage;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;

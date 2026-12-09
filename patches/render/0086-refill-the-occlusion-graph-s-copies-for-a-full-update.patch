@@ -5,7 +5,7 @@ Subject: [PATCH] render: Refill the occlusion graph's copies for a full update
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/SectionOcclusionGraph.java b/src/main/java/net/minecraft/client/renderer/SectionOcclusionGraph.java
-index cfe81efcc6f4fcbc6fcf78e9893bfe2b5a39cc47..1809107f9a97a722d3b4c8e3f0b00ba61a1afb31 100644
+index 66f9009806c1c6dc30f60ebdb60d315116519115..df41d7ba518697b1e7100a16e0c9d8725c189a97 100644
 --- a/src/main/java/net/minecraft/client/renderer/SectionOcclusionGraph.java
 +++ b/src/main/java/net/minecraft/client/renderer/SectionOcclusionGraph.java
 @@ -161,4 +161,6 @@

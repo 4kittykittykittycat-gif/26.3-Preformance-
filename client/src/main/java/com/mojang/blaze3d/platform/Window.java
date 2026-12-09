@@ -1,15 +1,15 @@
 package com.mojang.blaze3d.platform;
 
-import com.mojang.blaze3d.platform.cursor.CursorType;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.logging.LogUtils;
-import com.mojang.renderpearl.api.device.GpuBackend;
 import chromium.client.platform.ClientPlatform;
 import chromium.client.platform.DisplayModes;
 import chromium.platform.api.window.DisplayMode;
 import chromium.platform.api.window.IconImage;
 import chromium.platform.api.window.PlatformWindow;
 import chromium.platform.api.window.WindowSpec;
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.logging.LogUtils;
+import com.mojang.renderpearl.api.device.GpuBackend;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 package chromium.client.net;
 
-import com.mojang.logging.LogUtils;
 import chromium.via.ChromiumVia;
+import com.mojang.logging.LogUtils;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;

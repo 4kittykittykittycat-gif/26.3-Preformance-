@@ -29,7 +29,8 @@ class BoundaryTest {
 
     @BeforeAll
     static void importClasses() throws IOException {
-        Path manifest = Path.of(System.getProperty("chromium.repoRoot", "../..")).resolve("patches/classes.txt");
+        Path manifest =
+                Path.of(System.getProperty("chromium.repoRoot", "../..")).resolve("patches/classes.txt");
         replacedClasses = Files.readAllLines(manifest).stream()
                 .map(line -> line.replaceAll("#.*", "").strip())
                 .filter(line -> line.startsWith("replace "))
@@ -51,7 +52,8 @@ class BoundaryTest {
                 .that(chromiumCode)
                 .should()
                 .dependOnClassesThat()
-                .resideInAnyPackage("org.lwjgl..", "org.teavm..", "chromium.platform.desktop..", "chromium.platform.web..")
+                .resideInAnyPackage(
+                        "org.lwjgl..", "org.teavm..", "chromium.platform.desktop..", "chromium.platform.web..")
                 .check(classes);
     }
 

@@ -9,7 +9,7 @@ the list entry but not the Via version, so every edit reset it to Auto.
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
-index 20f35b106b9e06fb030b78ad3321d927c1f26730..37251f6a34d8e8e9df484c26c0bc3dab4b193b6d 100644
+index 20f35b106b9e06fb030b78ad3321d927c1f26730..008c62dcce746f97177610d4c6fc6836fc5f9fa7 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 @@ -194,2 +194,5 @@

@@ -1,14 +1,14 @@
 package chromium.client.singleplayer;
 
-import com.mojang.blaze3d.platform.SDLEventHandler;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.logging.LogUtils;
 import chromium.client.net.PlatformEventLoopGroupHolder;
 import chromium.client.net.PlatformSocketChannel;
 import chromium.client.platform.ClientPlatform;
 import chromium.framework.lang.Lang;
 import chromium.platform.api.storage.PlatformStorage;
 import chromium.platform.api.threads.PlatformChannel;
+import com.mojang.blaze3d.platform.SDLEventHandler;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.logging.LogUtils;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;

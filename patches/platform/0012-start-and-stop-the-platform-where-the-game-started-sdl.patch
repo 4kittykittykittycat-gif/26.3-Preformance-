@@ -6,7 +6,7 @@ Subject: [PATCH] platform: Start and stop the platform where the game started
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java b/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
-index 5bd55b32473701e1f40472fff4adfb101c715e93..fdeff68214d6520994cf14103767f8f50c8a1dcb 100644
+index 5bd55b32473701e1f40472fff4adfb101c715e93..b74f81875405e946f1f6503f7841e99dd2d37c6c 100644
 --- a/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
 +++ b/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
 @@ -6,3 +6,2 @@
@@ -46,7 +46,7 @@ index 5bd55b32473701e1f40472fff4adfb101c715e93..fdeff68214d6520994cf14103767f8f5
 +        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..35571cc31b3e18bb5d0e3643681b25fc81045081 100644
+index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..d5814ca0fd2fd864276049824efc9320c5df5759 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -261,3 +261,2 @@

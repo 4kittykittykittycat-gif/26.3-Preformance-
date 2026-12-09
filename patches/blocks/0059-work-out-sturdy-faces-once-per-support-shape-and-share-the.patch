@@ -6,7 +6,7 @@ Subject: [PATCH] blocks: Work out sturdy faces once per support shape, and
 
 
 diff --git a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
-index c3d583ea0aed5a432b55cf365c997302ee2e8be8..c184f3cd81cefa738f82d8ce9a9a70626f687665 100644
+index 4d42fadd420e3c6060d4c6fdbb4fb7250accdd01..92f0229a5723a182264273c885e1efc0df265c53 100644
 --- a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 @@ -980,3 +980,4 @@

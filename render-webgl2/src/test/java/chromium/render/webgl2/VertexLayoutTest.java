@@ -3,9 +3,9 @@ package chromium.render.webgl2;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import chromium.render.webgl2.shaders.TranslatedStage;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
-import chromium.render.webgl2.shaders.TranslatedStage;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Test;

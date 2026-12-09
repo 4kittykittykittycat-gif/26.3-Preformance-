@@ -6,7 +6,7 @@ Subject: [PATCH] realms: Skip the availability check where the platform has no
 
 
 diff --git a/src/main/java/com/mojang/realmsclient/RealmsAvailability.java b/src/main/java/com/mojang/realmsclient/RealmsAvailability.java
-index 4ba7e148cadc0430cc002122db67f3d306261472..2a3f6d2748d9343b05c24905c82ed901107589c3 100644
+index 4ba7e148cadc0430cc002122db67f3d306261472..e910072dbb383eb205d0fc92f45a5f3fd4e6438e 100644
 --- a/src/main/java/com/mojang/realmsclient/RealmsAvailability.java
 +++ b/src/main/java/com/mojang/realmsclient/RealmsAvailability.java
 @@ -36,3 +36,5 @@

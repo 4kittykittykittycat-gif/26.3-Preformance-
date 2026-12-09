@@ -5,7 +5,7 @@ Subject: [PATCH] movement: No swimming or crawling on servers before 1.13
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/Entity.java b/src/main/java/net/minecraft/world/entity/Entity.java
-index 54c72acd71b37ae70637833a7ddb6a414d2f8885..4404c17761f3db3634e3b8c70c5ac8595c5ea7e4 100644
+index 54c72acd71b37ae70637833a7ddb6a414d2f8885..c0010f5d8976cb90dbe731ef15f58f6a82d5de4a 100644
 --- a/src/main/java/net/minecraft/world/entity/Entity.java
 +++ b/src/main/java/net/minecraft/world/entity/Entity.java
 @@ -1676,2 +1676,5 @@
@@ -15,7 +15,7 @@ index 54c72acd71b37ae70637833a7ddb6a414d2f8885..4404c17761f3db3634e3b8c70c5ac859
 +        // Chromium end
          if (this.isSwimming()) {
 diff --git a/src/main/java/net/minecraft/world/entity/player/Player.java b/src/main/java/net/minecraft/world/entity/player/Player.java
-index b427ddc6ee22625162d14e9fbaa8de52dc79befb..deafd313710dd2f4ce55198ca04c504282efb1e4 100644
+index b427ddc6ee22625162d14e9fbaa8de52dc79befb..4b965a87ae267301fc0f9fead717d6823ead8345 100644
 --- a/src/main/java/net/minecraft/world/entity/player/Player.java
 +++ b/src/main/java/net/minecraft/world/entity/player/Player.java
 @@ -345,2 +345,5 @@

@@ -87,7 +87,8 @@ class TreeFileSystemTest {
         VirtualFile game = files.getFile("/chromium/game");
         assertThat(game.createDirectory("saves")).isTrue();
         assertThat(game.createDirectory("saves")).isFalse();
-        assertThat(files.getFile("/chromium/game/saves").createDirectory("World")).isTrue();
+        assertThat(files.getFile("/chromium/game/saves").createDirectory("World"))
+                .isTrue();
         assertThat(files.getFile("/chromium/game/saves").delete()).isFalse();
         assertThat(files.getFile("/chromium/game/saves/World").delete()).isTrue();
         assertThat(files.getFile("/chromium/game/saves").delete()).isTrue();
@@ -115,7 +116,8 @@ class TreeFileSystemTest {
 
         game.createDirectory("dir");
         files.getFile("/chromium/game/dir").createFile("inside");
-        assertThat(game.adopt(files.getFile("/chromium/game/servers.dat"), "dir")).isFalse();
+        assertThat(game.adopt(files.getFile("/chromium/game/servers.dat"), "dir"))
+                .isFalse();
         // A folder can't go inside itself.
         assertThat(files.getFile("/chromium/game/dir").adopt(files.getFile("/chromium/game/dir"), "again"))
                 .isFalse();

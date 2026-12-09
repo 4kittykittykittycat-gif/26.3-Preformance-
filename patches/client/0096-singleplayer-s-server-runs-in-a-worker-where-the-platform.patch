@@ -6,7 +6,7 @@ Subject: [PATCH] client: Singleplayer's server runs in a worker where the
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index c5a5c4b7b7c56b6eeaa680b913bba16f05967d51..44a4026b5257eb23b588eb0c564aec9efb760760 100644
+index b0ff44eef1d8291ee4fa91e2838c7183033530c7..261ba4673163dd93a50a1bedf9963678e58af618 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1241,3 +1241,6 @@

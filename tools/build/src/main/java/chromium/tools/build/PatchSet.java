@@ -44,8 +44,9 @@ public final class PatchSet {
                 Path relative = patchesDir.relativize(file);
                 Matcher name = FILE_NAME.matcher(file.getFileName().toString());
                 if (relative.getNameCount() != 2 || !name.matches()) {
-                    throw new CliException("Unexpected patch file " + relative
-                            + " (expected <subsystem>/<NNNN>-<slug>.patch; run ./chromium rebuild to regenerate names)");
+                    throw new CliException(
+                            "Unexpected patch file " + relative
+                                    + " (expected <subsystem>/<NNNN>-<slug>.patch; run ./chromium rebuild to regenerate names)");
                 }
                 patches.add(new PatchFile(
                         Integer.parseInt(name.group(1)), relative.getName(0).toString(), file));

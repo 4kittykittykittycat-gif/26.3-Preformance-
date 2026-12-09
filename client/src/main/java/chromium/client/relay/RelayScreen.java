@@ -1,10 +1,10 @@
 package chromium.client.relay;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
 import chromium.client.ui.EditedScreen;
 import chromium.framework.lang.Lang;
 import chromium.net.WebSocketUrl;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -150,7 +150,11 @@ public final class RelayScreen extends Screen {
     }
 
     private static Path relayFile() {
-        return Minecraft.getInstance().gameDirectory.toPath().resolve("chromium").resolve("relay.txt");
+        return Minecraft.getInstance()
+                .gameDirectory
+                .toPath()
+                .resolve("chromium")
+                .resolve("relay.txt");
     }
 
     private static String lastRelay() {

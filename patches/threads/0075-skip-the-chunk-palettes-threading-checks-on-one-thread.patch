@@ -6,7 +6,7 @@ Subject: [PATCH] threads: Skip the chunk palettes' threading checks on one
 
 
 diff --git a/src/main/java/net/minecraft/util/ThreadingDetector.java b/src/main/java/net/minecraft/util/ThreadingDetector.java
-index 7eb0de4f4abeba928eac78e564b724ea618f276c..b7527ea8edceca57cafcf46ae7dec6de52a638e2 100644
+index 7eb0de4f4abeba928eac78e564b724ea618f276c..d42b381b5565c45deeb31652a318d45317f5a014 100644
 --- a/src/main/java/net/minecraft/util/ThreadingDetector.java
 +++ b/src/main/java/net/minecraft/util/ThreadingDetector.java
 @@ -29,2 +29,5 @@

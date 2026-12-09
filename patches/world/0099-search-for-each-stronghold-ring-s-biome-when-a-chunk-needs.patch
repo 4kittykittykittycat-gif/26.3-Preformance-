@@ -6,7 +6,7 @@ Subject: [PATCH] world: Search for each stronghold ring's biome when a chunk
 
 
 diff --git a/src/main/java/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java b/src/main/java/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
-index d9f1691065998834ddbbdb06b67c57f20966cf0c..9890d9eec662db285efdea0e8125274781c84abf 100644
+index d9f1691065998834ddbbdb06b67c57f20966cf0c..cc36e57f19b31ba1ac1108515381a6e17dfb9d7b 100644
 --- a/src/main/java/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
 +++ b/src/main/java/net/minecraft/world/level/chunk/ChunkGeneratorStructureState.java
 @@ -118,2 +118,6 @@

@@ -5,7 +5,7 @@ Subject: [PATCH] text: Draw unchanged world text with last frame's layout
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 9924f88e5165ba139550c1637b05ebc1d683246a..0946d05bd9b4fa2993ffcc49081fc5f000b35434 100644
+index a4c43698cf4fbc5346a50b8acbb825b7e02ae249..6a4b102b8f66df2398f31c55229b85594586023f 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -951,2 +951,5 @@
@@ -15,7 +15,7 @@ index 9924f88e5165ba139550c1637b05ebc1d683246a..0946d05bd9b4fa2993ffcc49081fc5f0
 +        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/renderer/feature/TextFeatureRenderer.java b/src/main/java/net/minecraft/client/renderer/feature/TextFeatureRenderer.java
-index b48a8f5c74c0ed9c9b186e2f1e82ae7aefa57b98..c670c6681668b7b7cc0b8789bc68c9a514a328a9 100644
+index b48a8f5c74c0ed9c9b186e2f1e82ae7aefa57b98..e768f7f9f1a08509363f8bdba2363ba5fea57ceb 100644
 --- a/src/main/java/net/minecraft/client/renderer/feature/TextFeatureRenderer.java
 +++ b/src/main/java/net/minecraft/client/renderer/feature/TextFeatureRenderer.java
 @@ -46,5 +46,7 @@

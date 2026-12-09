@@ -1,13 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: incari-client <335801235+incari-client@users.noreply.github.com>
 Date: Wed, 4 Nov 2026 19:20:26 -0500
-Subject: [PATCH] multiplayer: Join online-mode servers with Chromium's Microsoft
- sign-in
+Subject: [PATCH] multiplayer: Join online-mode servers with Chromium's
+ Microsoft sign-in
 
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientHandshakePacketListenerImpl.java b/src/main/java/net/minecraft/client/multiplayer/ClientHandshakePacketListenerImpl.java
-index 35464dac357d57c552e385922952dc05c7a3fd14..7c855e7748a2260d25fd32f184ce3cac56f96625 100644
+index 35464dac357d57c552e385922952dc05c7a3fd14..6a841c13188d9fef03511377b002479e2042870d 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientHandshakePacketListenerImpl.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientHandshakePacketListenerImpl.java
 @@ -153,2 +153,5 @@

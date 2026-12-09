@@ -6,7 +6,7 @@ Subject: [PATCH] render: Let the mesher's snapshot read a section's light
 
 
 diff --git a/src/main/java/net/minecraft/world/level/lighting/LightEngine.java b/src/main/java/net/minecraft/world/level/lighting/LightEngine.java
-index 8c51a9317033b2ee031b8bb27e8462ef48d8ca71..61eb025c15d9d94caabce99a6f4afe224fcd29e5 100644
+index 8c51a9317033b2ee031b8bb27e8462ef48d8ca71..e183122aa76a5a8887b7931774f286eb9e667600 100644
 --- a/src/main/java/net/minecraft/world/level/lighting/LightEngine.java
 +++ b/src/main/java/net/minecraft/world/level/lighting/LightEngine.java
 @@ -210,2 +210,8 @@

@@ -5,7 +5,7 @@ Subject: [PATCH] net: Count servers Via can reach as compatible
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-index 4857c6eaf7fba61de51aa6ff6096ee75f7b8fffd..1fa99921cddf97590e119bd6ffaca16a16c090f6 100644
+index 4857c6eaf7fba61de51aa6ff6096ee75f7b8fffd..3eb2a1be08b3c924b916b81ee1ae910f73ec5005 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 @@ -285,3 +285,5 @@

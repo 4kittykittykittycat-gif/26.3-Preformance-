@@ -6,7 +6,7 @@ Subject: [PATCH] worldgen: Sample range choices' and lerps' sides only where
 
 
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/SamplerContext.java b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/SamplerContext.java
-index b4520b2b9942ce5e16eb7290b1aa79dfb9e46189..3ddb6dcae3276c6c6b222ce693573f16c44cbe83 100644
+index b4520b2b9942ce5e16eb7290b1aa79dfb9e46189..a7c8b690f830eb93cd5c324907c83d9795630042 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/SamplerContext.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/SamplerContext.java
 @@ -63,2 +63,14 @@
@@ -25,7 +25,7 @@ index b4520b2b9942ce5e16eb7290b1aa79dfb9e46189..3ddb6dcae3276c6c6b222ce693573f16
 +                // Chromium end
                  if (cell.buffer != null) {
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction.java b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction.java
-index 9eb77fed666fc692d2da205795e1486091209bdf..c1e8a93a7826ed77eef79a0979fb436ef12cd1c6 100644
+index 9eb77fed666fc692d2da205795e1486091209bdf..eb983fb47fa58769f915c2def9fdc2b0974cd1f3 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/LerpFunction.java
 @@ -133,2 +133,5 @@
@@ -35,7 +35,7 @@ index 9eb77fed666fc692d2da205795e1486091209bdf..c1e8a93a7826ed77eef79a0979fb436e
 +            // Chromium end
              this.alpha.sampleVolume(context, outputBuffer, volume);
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction.java b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction.java
-index ea54379dbdfce512a84578a4ae290804fafee72e..c4d5ea18bc2afb0f8918e6cc57db98205219eae2 100644
+index ea54379dbdfce512a84578a4ae290804fafee72e..11e4d8dfc3f0a03f2646c83525b8445d2633f6b1 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/densityfunction/op/RangeChoiceFunction.java
 @@ -89,2 +89,5 @@

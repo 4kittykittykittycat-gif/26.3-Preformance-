@@ -10,7 +10,7 @@ has Mojang's services off, it gets the offline one instead.
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index c2943e34b8b51ca87d440dd216e1024242cecc0e..fc33bb4a4f37f4c40ae89e25e1b1b209a62a47bc 100644
+index f136ecc66413f737003a4fe8e5e10ca7909f11f3..3543144d7a18384b27ba80e0b81b5ddcf24fb0e5 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -409,3 +409,5 @@

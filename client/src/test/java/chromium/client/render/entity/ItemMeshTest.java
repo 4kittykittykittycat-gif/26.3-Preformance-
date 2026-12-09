@@ -3,11 +3,11 @@ package chromium.client.render.entity;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
+import chromium.client.testing.TestPlatform;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import chromium.client.testing.TestPlatform;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;

@@ -5,7 +5,7 @@ Subject: [PATCH] net: Ping Eagler servers with their MOTD query
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
-index 6f87300e2f2796e124638c2929045b8e156ffc9c..c3d005c8ab6f17c5026b8a71216a7162775ce14c 100644
+index 6f87300e2f2796e124638c2929045b8e156ffc9c..d2075675a697e86a48495425a116ff9980a1e222 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
 @@ -56,2 +56,7 @@

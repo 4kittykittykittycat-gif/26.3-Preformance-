@@ -5,7 +5,7 @@ Subject: [PATCH] world: Look up natural mob spawn settings once per biome
 
 
 diff --git a/src/main/java/net/minecraft/world/level/NaturalSpawner.java b/src/main/java/net/minecraft/world/level/NaturalSpawner.java
-index 64f7e8ab533442e43a05e7907d6712d28e231ca8..b5d6ffa04ebdab3a6bcace2a70ef9aed8ba2bf64 100644
+index 64f7e8ab533442e43a05e7907d6712d28e231ca8..2fef2d1b6f40d9a460a1a0fcc21902021b5aa55f 100644
 --- a/src/main/java/net/minecraft/world/level/NaturalSpawner.java
 +++ b/src/main/java/net/minecraft/world/level/NaturalSpawner.java
 @@ -80,3 +80,5 @@

@@ -5,7 +5,7 @@ Subject: [PATCH] particles: Cap particle groups by the device's tier
 
 
 diff --git a/src/main/java/net/minecraft/client/particle/ParticleGroup.java b/src/main/java/net/minecraft/client/particle/ParticleGroup.java
-index 4b9e1ed2d19814482c3eb8bb09ef753fd969b26a..9a56daa5e56cb8bc9447171bea5c68d592f066bc 100644
+index 4b9e1ed2d19814482c3eb8bb09ef753fd969b26a..e9a2b39071cc6385137674d58c2549f863611a9e 100644
 --- a/src/main/java/net/minecraft/client/particle/ParticleGroup.java
 +++ b/src/main/java/net/minecraft/client/particle/ParticleGroup.java
 @@ -56,12 +56,7 @@

@@ -263,7 +263,11 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
     page.chromiumTimer = pageTimer;
   }
   if (page.chromiumBuild !== undefined) {
-    page.chromiumBuild.program = { runtime: versioned(manifest, target.runtime), module: moduleUrl, jspi: jspi !== null };
+    page.chromiumBuild.program = {
+      runtime: versioned(manifest, target.runtime),
+      module: moduleUrl,
+      jspi: jspi !== null,
+    };
   }
   const teavm = await withDownloadProgress(moduleUrl, sizeOf(manifest, target.module), "Downloading the game", () =>
     runtime.wasmGC.load(moduleUrl, {

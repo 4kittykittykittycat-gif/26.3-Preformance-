@@ -1,5 +1,7 @@
 package chromium.client.ui;
 
+import chromium.platform.api.Platforms;
+import chromium.platform.api.fonts.FontFace;
 import com.mojang.blaze3d.font.GlyphBitmap;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.font.GlyphProvider;
@@ -8,8 +10,6 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import com.mojang.renderpearl.api.textures.GpuTexture;
-import chromium.platform.api.Platforms;
-import chromium.platform.api.fonts.FontFace;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import java.io.IOException;
 import java.io.InputStream;

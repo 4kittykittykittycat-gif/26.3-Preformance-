@@ -5,7 +5,7 @@ Subject: [PATCH] render: Blend biome tints reusing the row's samples
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
-index e1d64b80ea9ce8b3c308081a6a2745c803633291..047d5f2550600cbd86ea0bdb9752df3547895a9c 100644
+index e1d64b80ea9ce8b3c308081a6a2745c803633291..ccf240fb1d4173e763c63627faaff65ee4b62755 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 @@ -503,2 +503,3 @@

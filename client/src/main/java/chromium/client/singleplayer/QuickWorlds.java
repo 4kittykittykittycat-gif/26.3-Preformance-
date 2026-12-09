@@ -1,7 +1,7 @@
 package chromium.client.singleplayer;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ClientLevel;

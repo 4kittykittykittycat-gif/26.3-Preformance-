@@ -56,7 +56,8 @@ public final class HttpsClient implements Https {
     public CompletableFuture<HttpResponse> send(HttpRequest request) {
         CompletableFuture<HttpResponse> result = new CompletableFuture<>();
         if (!hosts.contains(request.host())) {
-            result.completeExceptionally(new IOException("Chromium doesn't send sign-in requests to " + request.host()));
+            result.completeExceptionally(
+                    new IOException("Chromium doesn't send sign-in requests to " + request.host()));
             return result;
         }
         Exchange exchange = new Exchange(request, result);

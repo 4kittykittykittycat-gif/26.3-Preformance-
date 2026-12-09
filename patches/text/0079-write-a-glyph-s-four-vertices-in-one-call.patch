@@ -5,7 +5,7 @@ Subject: [PATCH] text: Write a glyph's four vertices in one call
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
-index 88ae09e0112ab2e0ea597c35ed03fe55bb665115..ce31815ec9e8361dd682214d8e5179a42ec62911 100644
+index a20e611013eac048e03543fc20f1a103cd515121..669824afec5aed4cbe5fa9d2929f590597e73a3b 100644
 --- a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 +++ b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 @@ -189,2 +189,15 @@
@@ -25,7 +25,7 @@ index 88ae09e0112ab2e0ea597c35ed03fe55bb665115..ce31815ec9e8361dd682214d8e5179a4
 +
      // Chromium start: write baked quads without five vectors each (items in the world)
 diff --git a/src/main/java/net/minecraft/client/gui/font/glyphs/BakedSheetGlyph.java b/src/main/java/net/minecraft/client/gui/font/glyphs/BakedSheetGlyph.java
-index ba382d15e8788b86750dd93247af17b4cfc76fc2..ef01df8b6d810dee1619cf3b339b2af9218a3eea 100644
+index ba382d15e8788b86750dd93247af17b4cfc76fc2..4d8a45bf4bbfb7460e4430d4c84cf9da9ac5cbdd 100644
 --- a/src/main/java/net/minecraft/client/gui/font/glyphs/BakedSheetGlyph.java
 +++ b/src/main/java/net/minecraft/client/gui/font/glyphs/BakedSheetGlyph.java
 @@ -133,2 +133,5 @@

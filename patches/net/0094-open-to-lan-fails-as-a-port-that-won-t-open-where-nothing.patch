@@ -6,7 +6,7 @@ Subject: [PATCH] net: Open to LAN fails as a port that won't open where
 
 
 diff --git a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
-index 830424a4313c82f4c63bba829081e6a27acfcbad..80afc45e0504b8bc3857e892c16953106fdab61f 100644
+index 830424a4313c82f4c63bba829081e6a27acfcbad..af97a4fa8d123df94d45543f75f42dbaa962b64e 100644
 --- a/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
 +++ b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
 @@ -58,2 +58,5 @@

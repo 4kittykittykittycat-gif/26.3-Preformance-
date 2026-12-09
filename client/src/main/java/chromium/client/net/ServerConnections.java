@@ -1,6 +1,5 @@
 package chromium.client.net;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.eagler.EaglerAuth;
 import chromium.client.eagler.EaglerCookies;
 import chromium.client.eagler.EaglerJoin;
@@ -21,6 +20,7 @@ import chromium.net.relay.RelayWorldAddress;
 import chromium.net.wisp.WispAddress;
 import chromium.via.ChromiumVia;
 import chromium.via.ViaPipeline;
+import com.mojang.logging.LogUtils;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFuture;

@@ -1,14 +1,14 @@
 package chromium.client.singleplayer;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
-import com.mojang.logging.LogUtils;
-import com.mojang.serialization.Dynamic;
 import chromium.client.net.PlatformEventLoopGroupHolder;
 import chromium.client.net.PlatformSocketChannel;
 import chromium.client.platform.ClientPlatform;
 import chromium.platform.api.storage.PlatformStorage;
 import chromium.platform.api.threads.PlatformChannel;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
+import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Dynamic;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;

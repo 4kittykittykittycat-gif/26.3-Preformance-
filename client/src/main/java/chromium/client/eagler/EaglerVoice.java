@@ -1,14 +1,14 @@
 package chromium.client.eagler;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
 import chromium.net.eagler.EaglerMessages;
 import chromium.platform.api.rtc.IceServer;
 import chromium.platform.api.rtc.Microphone;
 import chromium.platform.api.rtc.PlatformRtc;
 import chromium.platform.api.rtc.RtcPeer;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
 import io.netty.buffer.ByteBuf;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;

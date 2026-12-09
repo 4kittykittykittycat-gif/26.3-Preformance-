@@ -1,8 +1,8 @@
 package chromium.client.ui;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import chromium.framework.lang.Lang;
 import chromium.framework.setting.GridSetting;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;

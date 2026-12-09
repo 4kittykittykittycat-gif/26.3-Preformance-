@@ -1,6 +1,5 @@
 package chromium.app.web;
 
-import com.mojang.renderpearl.api.device.GpuBackend;
 import chromium.app.web.headless.HeadlessBackend;
 import chromium.classlib.concurrent.Waits;
 import chromium.classlib.resources.ClassPathResources;
@@ -59,6 +58,7 @@ import chromium.platform.web.WebPlatform;
 import chromium.platform.web.storage.WebFileSystem;
 import chromium.render.webgl2.WebGl2Backend;
 import chromium.render.webgl2.shaders.ShaderManifest;
+import com.mojang.renderpearl.api.device.GpuBackend;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

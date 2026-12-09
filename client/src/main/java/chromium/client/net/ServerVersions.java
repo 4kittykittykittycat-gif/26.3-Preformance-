@@ -183,10 +183,11 @@ public final class ServerVersions {
             if (editScreen != null) {
                 // Coming back lays the edit screen out again from the entry: what was typed goes in it first.
                 TypedServerFields.keep(editScreen, server);
-                minecraft.gui.setScreen(new VersionSelectScreen(editScreen, choices, server.chromiumVersion, protocol -> {
-                    server.chromiumVersion = protocol;
-                    pressed.setMessage(label(protocol));
-                }));
+                minecraft.gui.setScreen(
+                        new VersionSelectScreen(editScreen, choices, server.chromiumVersion, protocol -> {
+                            server.chromiumVersion = protocol;
+                            pressed.setMessage(label(protocol));
+                        }));
             }
         });
     }

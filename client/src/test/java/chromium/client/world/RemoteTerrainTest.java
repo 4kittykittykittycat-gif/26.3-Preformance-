@@ -2,8 +2,8 @@ package chromium.client.world;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mojang.serialization.DynamicOps;
 import chromium.client.testing.VanillaRegistries;
+import com.mojang.serialization.DynamicOps;
 import io.netty.buffer.Unpooled;
 import it.unimi.dsi.fastutil.shorts.ShortList;
 import java.util.HashMap;

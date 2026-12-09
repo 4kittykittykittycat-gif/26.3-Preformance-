@@ -6,7 +6,7 @@ Subject: [PATCH] platform: Build VideoMode from platform display modes, not
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/platform/VideoMode.java b/src/main/java/com/mojang/blaze3d/platform/VideoMode.java
-index 248664d64cf1cb439640ea322b27e1a94b56714c..3bd14611dae5dc8698f8e310b2c965d01d4841b3 100644
+index 248664d64cf1cb439640ea322b27e1a94b56714c..953797efd36dcf4173b5582eee50a7a2b14c0754 100644
 --- a/src/main/java/com/mojang/blaze3d/platform/VideoMode.java
 +++ b/src/main/java/com/mojang/blaze3d/platform/VideoMode.java
 @@ -13,5 +13,2 @@

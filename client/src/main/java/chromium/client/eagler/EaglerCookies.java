@@ -1,7 +1,7 @@
 package chromium.client.eagler;
 
-import com.mojang.logging.LogUtils;
 import chromium.net.WebSocketUrl;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

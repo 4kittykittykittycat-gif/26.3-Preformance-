@@ -1,7 +1,7 @@
 package chromium.tools.shaders;
 
-import com.mojang.renderpearl.api.pipeline.ShaderType;
 import chromium.render.webgl2.shaders.TranslatedStage;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.List;

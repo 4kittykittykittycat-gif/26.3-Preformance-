@@ -1,9 +1,9 @@
 package chromium.client.eagler;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.net.ServerVersions;
 import chromium.framework.lang.Lang;
 import chromium.net.WebSocketUrl;
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;

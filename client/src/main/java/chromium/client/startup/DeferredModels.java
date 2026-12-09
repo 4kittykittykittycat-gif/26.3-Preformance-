@@ -1,10 +1,10 @@
 package chromium.client.startup;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
 import chromium.client.render.SpriteCache;
 import chromium.client.render.TextLayouts;
 import chromium.client.resources.RemoteAssets;
+import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;

@@ -1,9 +1,9 @@
 package chromium.client.render;
 
+import chromium.client.render.mesher.MeshTableCache;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import chromium.client.render.mesher.MeshTableCache;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;

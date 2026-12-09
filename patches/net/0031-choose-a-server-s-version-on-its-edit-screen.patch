@@ -5,7 +5,7 @@ Subject: [PATCH] net: Choose a server's version on its edit screen
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/ManageServerScreen.java b/src/main/java/net/minecraft/client/gui/screens/ManageServerScreen.java
-index 7591bf0154dba2c637300b10e7d9e64c0c53580e..ba9e0662df110be4959febba256be93d885632ac 100644
+index 7591bf0154dba2c637300b10e7d9e64c0c53580e..befdb2bb298576342e2e06121d31833deccf208a 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/ManageServerScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/ManageServerScreen.java
 @@ -54,2 +54,5 @@

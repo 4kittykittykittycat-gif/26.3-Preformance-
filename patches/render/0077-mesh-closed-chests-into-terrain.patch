@@ -5,7 +5,7 @@ Subject: [PATCH] render: Mesh closed chests into terrain
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteSourceList.java b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteSourceList.java
-index 36a98bfe3c45b2d198a77256302bed473b920b2f..315e70797de343b759f7c6ec8a8a7bea25877e77 100644
+index 36a98bfe3c45b2d198a77256302bed473b920b2f..c0b597126486b3d9d52b40fd46f8dff42006712b 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteSourceList.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteSourceList.java
 @@ -77,2 +77,5 @@
@@ -15,7 +15,7 @@ index 36a98bfe3c45b2d198a77256302bed473b920b2f..315e70797de343b759f7c6ec8a8a7bea
 +        // Chromium end
          return new SpriteSourceList(loaders);
 diff --git a/src/main/java/net/minecraft/world/level/block/entity/ChestBlockEntity.java b/src/main/java/net/minecraft/world/level/block/entity/ChestBlockEntity.java
-index 2628ab13cd2aba60f38272db78bc6a324fec7082..517dfb35faf525a3efb0ecadb1ceb20e015b730d 100644
+index 2628ab13cd2aba60f38272db78bc6a324fec7082..dc7cef4cb87b013585b4a619cf75e7b46ce1ae93 100644
 --- a/src/main/java/net/minecraft/world/level/block/entity/ChestBlockEntity.java
 +++ b/src/main/java/net/minecraft/world/level/block/entity/ChestBlockEntity.java
 @@ -123,2 +123,5 @@
@@ -25,7 +25,7 @@ index 2628ab13cd2aba60f38272db78bc6a324fec7082..517dfb35faf525a3efb0ecadb1ceb20e
 +            // Chromium end
              return true;
 diff --git a/src/main/java/net/minecraft/world/level/block/entity/EnderChestBlockEntity.java b/src/main/java/net/minecraft/world/level/block/entity/EnderChestBlockEntity.java
-index da645bb50c9ad7b93a0520cbe7041338675624bd..093f0e78b89522d0383c2a24d847e338e6f15141 100644
+index da645bb50c9ad7b93a0520cbe7041338675624bd..84f2d39d36b9cb83201d29c0793c7f649b2f7315 100644
 --- a/src/main/java/net/minecraft/world/level/block/entity/EnderChestBlockEntity.java
 +++ b/src/main/java/net/minecraft/world/level/block/entity/EnderChestBlockEntity.java
 @@ -66,2 +66,5 @@

@@ -8,7 +8,7 @@ signed: the join's "can't be verified" toast and every message's
 not-secure mark warn about nothing the player can change.
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java b/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
-index ee6b7cfbbdaec9dc2156348d59ca82e70fc6ce67..33eca288c0364666a69c00099c060c06ac35e05d 100644
+index adfe27f41eb7a02ebc087c8232c810710c264048..09987a2b97383434cc8f5950a6ed794faf8f0b5a 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientPacketListener.java
 @@ -559,2 +559,5 @@
@@ -18,7 +18,7 @@ index ee6b7cfbbdaec9dc2156348d59ca82e70fc6ce67..33eca288c0364666a69c00099c060c06
 +        // Chromium end
          if (this.serverData != null && !this.seenInsecureChatWarning && !this.enforcesSecureChat()) {
 diff --git a/src/main/java/net/minecraft/client/multiplayer/chat/ChatListener.java b/src/main/java/net/minecraft/client/multiplayer/chat/ChatListener.java
-index e82aa07132f5402c6ca9bea3e8e96b7b276439ca..981b7f7e0036b053530345e9f9e0ddf71f7e47e5 100644
+index e82aa07132f5402c6ca9bea3e8e96b7b276439ca..3c000b6d1006a2b60d79cd200c328939e1d7a9e7 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/chat/ChatListener.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/chat/ChatListener.java
 @@ -168,3 +168,5 @@
@@ -29,7 +29,7 @@ index e82aa07132f5402c6ca9bea3e8e96b7b276439ca..981b7f7e0036b053530345e9f9e0ddf7
 +                // Chromium end
                  MessageSignature signature = message.signature();
 diff --git a/src/main/java/net/minecraft/client/multiplayer/chat/GuiMessageTag.java b/src/main/java/net/minecraft/client/multiplayer/chat/GuiMessageTag.java
-index 06b9e54bdb5dc0f29154dd9c753b9476b3095973..3d0b7c0ff9980a6d501601ad362b1c856c38d41b 100644
+index 06b9e54bdb5dc0f29154dd9c753b9476b3095973..b14fade51d67c1dc4e8ff3c4fb53c195943f7c2c 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/chat/GuiMessageTag.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/chat/GuiMessageTag.java
 @@ -24,3 +24,5 @@

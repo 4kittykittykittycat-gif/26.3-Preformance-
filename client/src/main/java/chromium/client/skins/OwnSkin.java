@@ -1,10 +1,10 @@
 package chromium.client.skins;
 
-import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.logging.LogUtils;
 import chromium.framework.lang.Lang;
 import chromium.net.eagler.EaglerLogin;
 import chromium.net.eagler.EaglerTextures;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;

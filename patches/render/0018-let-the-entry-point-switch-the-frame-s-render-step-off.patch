@@ -6,7 +6,7 @@ Subject: [PATCH] render: Let the entry point switch the frame's render step
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index a72fd1dd71a0d0b5c4af495a27424fc822bdf97c..e04f062322dd4263116352428c67399fddef2c5f 100644
+index 52c9ecbd29940afdee0a0cc4d5a322b13a50b57c..dcac6ea40a065519954244de893eb85b13d3e4c1 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1307,3 +1307,7 @@

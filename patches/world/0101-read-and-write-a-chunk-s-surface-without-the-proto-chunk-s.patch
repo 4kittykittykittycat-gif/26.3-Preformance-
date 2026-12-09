@@ -6,7 +6,7 @@ Subject: [PATCH] world: Read and write a chunk's surface without the
 
 
 diff --git a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
-index f3807cc7b5d2313051981683ff13eb147b569af3..5d8e5d71325a04afe02db99fb1ec525705cc2e5f 100644
+index f3807cc7b5d2313051981683ff13eb147b569af3..3201c538a1e7ccdc4d4e55034673e22c399424ca 100644
 --- a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
 +++ b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
 @@ -100,2 +100,5 @@

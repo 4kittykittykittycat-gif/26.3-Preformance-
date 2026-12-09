@@ -1,8 +1,8 @@
 package net.minecraft.client.multiplayer.resolver;
 
+import chromium.net.WebSocketUrl;
 import com.google.common.net.HostAndPort;
 import com.mojang.logging.LogUtils;
-import chromium.net.WebSocketUrl;
 import java.net.IDN;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;

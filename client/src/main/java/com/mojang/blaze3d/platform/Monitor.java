@@ -1,10 +1,10 @@
 package com.mojang.blaze3d.platform;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
 import chromium.client.platform.DisplayModes;
 import chromium.platform.api.window.DisplayInfo;
 import chromium.platform.api.window.DisplayMode;
+import com.mojang.logging.LogUtils;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;

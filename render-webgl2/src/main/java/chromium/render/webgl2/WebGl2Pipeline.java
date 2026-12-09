@@ -6,6 +6,7 @@ import static org.teavm.jso.webgl.WebGL2RenderingContext.INVALID_INDEX;
 import static org.teavm.jso.webgl.WebGL2RenderingContext.LINK_STATUS;
 import static org.teavm.jso.webgl.WebGL2RenderingContext.VERTEX_SHADER;
 
+import chromium.render.webgl2.shaders.TranslatedStage;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
@@ -14,7 +15,6 @@ import com.mojang.renderpearl.api.pipeline.PolygonMode;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.UniformType;
 import com.mojang.renderpearl.backend.api.BackendRenderPipeline;
-import chromium.render.webgl2.shaders.TranslatedStage;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 import org.teavm.jso.webgl.WebGL2RenderingContext;

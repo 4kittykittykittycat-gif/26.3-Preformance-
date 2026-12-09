@@ -6,7 +6,7 @@ Subject: [PATCH] render: Write baked quads without allocating on the render
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
-index b5e22d99bbcd123c671af1b6f9e7b545295b46b1..88ae09e0112ab2e0ea597c35ed03fe55bb665115 100644
+index 6dd2eb3203fe3b2f1d7cdb22d488fe9b57847aa8..a20e611013eac048e03543fc20f1a103cd515121 100644
 --- a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 +++ b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 @@ -189,2 +189,9 @@

@@ -6,7 +6,7 @@ Subject: [PATCH] textures: Make vanilla sprites from the build's decoded
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
-index d3847e145302810fe6b32af20a345efc217379d2..d9ab9090b545c4513a5517f2ec4570b16c8b1aac 100644
+index d3847e145302810fe6b32af20a345efc217379d2..7ab6db6f6f968b359b7be2da9cc1e4a04a5f3f88 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
 @@ -85,2 +85,6 @@
@@ -17,7 +17,7 @@ index d3847e145302810fe6b32af20a345efc217379d2..d9ab9090b545c4513a5517f2ec4570b1
 +        // Chromium end
          try {
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
-index ccb90e67d981d154c838efc4019c3d0a703d0cc8..c4dcdbda98bd6907417a6e2b25b603f67dbb8f2d 100644
+index 5081ce968cc479581115e3cc305e3ac9df6915cf..d551cafcdc9699d775c95c595a70ad4dfe65a71e 100644
 --- a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
 +++ b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
 @@ -41,2 +41,6 @@

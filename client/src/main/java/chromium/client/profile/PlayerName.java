@@ -1,7 +1,7 @@
 package chromium.client.profile;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.account.MicrosoftAccounts;
+import com.mojang.logging.LogUtils;
 import java.io.File;
 import java.io.IOException;
 import java.io.Reader;

@@ -2,11 +2,11 @@ package chromium.client.render;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import chromium.client.testing.TestPlatform;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import chromium.client.testing.TestPlatform;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.model.geom.builders.UVPair;

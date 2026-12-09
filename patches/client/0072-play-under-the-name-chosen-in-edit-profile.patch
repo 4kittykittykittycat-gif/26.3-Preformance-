@@ -5,7 +5,7 @@ Subject: [PATCH] client: Play under the name chosen in Edit Profile
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 0946d05bd9b4fa2993ffcc49081fc5f000b35434..076faaba9b350141a7596687721b21ab638d5995 100644
+index 6a4b102b8f66df2398f31c55229b85594586023f..fb008d0d4b7ac883190a55028c5854149de42165 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -2626,3 +2626,5 @@

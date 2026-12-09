@@ -2,8 +2,8 @@ package chromium.tools.sprites;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import chromium.client.render.SpriteCache;
+import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;

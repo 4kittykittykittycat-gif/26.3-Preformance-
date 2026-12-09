@@ -2,10 +2,10 @@ package chromium.client.memory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import chromium.client.testing.TestPlatform;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.font.UnbakedGlyph;
 import com.mojang.serialization.JsonOps;
-import chromium.client.testing.TestPlatform;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
@@ -111,7 +111,8 @@ class PackedUnihexTest {
 
     @Test
     void theGamesUnicodeFontPacksExactly() throws Exception {
-        Assumptions.assumeTrue(Files.exists(UNIFONT), "The Unicode font isn't in work/cache/assets (./chromium assets)");
+        Assumptions.assumeTrue(
+                Files.exists(UNIFONT), "The Unicode font isn't in work/cache/assets (./chromium assets)");
         PackedUnihex.setEnabled(false);
         UnihexProvider game = load();
         PackedUnihex.setEnabled(true);

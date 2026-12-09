@@ -64,25 +64,26 @@ final class AudioJs {
      */
     @JSBody(
             params = "ctx",
-            script = "var a = globalThis.chromiumAudio; var events = ['pointerdown', 'mousedown', 'keydown', 'touchend'];"
-                    + " var prompt = null;"
-                    + " function startPending() { var p = a.pending; a.pending = [];"
-                    + "  for (var i = 0; i < p.length; i++) chromiumPlayMedia(p[i]); }"
-                    + " function done() { if (ctx.state !== 'running') return;"
-                    + "  if (prompt) { prompt.remove(); prompt = null; }"
-                    + "  for (var i = 0; i < events.length; i++) window.removeEventListener(events[i], gesture, true);"
-                    + "  a.unlocked = true; startPending(); }"
-                    + " function gesture() { a.unlockRequested = true; ctx.resume().then(done, function() {}); }"
-                    + " ctx.addEventListener('statechange', done);"
-                    + " if (ctx.state === 'running') { a.unlocked = true; return; }"
-                    + " a.unlocked = false;"
-                    + " prompt = document.createElement('div'); prompt.id = 'chromium-audio-unlock';"
-                    + " prompt.textContent = 'Click or press a key to turn on sound';"
-                    + " prompt.style.cssText = 'position:fixed;right:12px;bottom:12px;padding:6px 12px;"
-                    + "border-radius:14px;background:rgba(0,0,0,0.6);color:#eee;font:13px system-ui,sans-serif;"
-                    + "pointer-events:none;z-index:2147483647;user-select:none';"
-                    + " document.body.appendChild(prompt);"
-                    + " for (var i = 0; i < events.length; i++) window.addEventListener(events[i], gesture, true);")
+            script =
+                    "var a = globalThis.chromiumAudio; var events = ['pointerdown', 'mousedown', 'keydown', 'touchend'];"
+                            + " var prompt = null;"
+                            + " function startPending() { var p = a.pending; a.pending = [];"
+                            + "  for (var i = 0; i < p.length; i++) chromiumPlayMedia(p[i]); }"
+                            + " function done() { if (ctx.state !== 'running') return;"
+                            + "  if (prompt) { prompt.remove(); prompt = null; }"
+                            + "  for (var i = 0; i < events.length; i++) window.removeEventListener(events[i], gesture, true);"
+                            + "  a.unlocked = true; startPending(); }"
+                            + " function gesture() { a.unlockRequested = true; ctx.resume().then(done, function() {}); }"
+                            + " ctx.addEventListener('statechange', done);"
+                            + " if (ctx.state === 'running') { a.unlocked = true; return; }"
+                            + " a.unlocked = false;"
+                            + " prompt = document.createElement('div'); prompt.id = 'chromium-audio-unlock';"
+                            + " prompt.textContent = 'Click or press a key to turn on sound';"
+                            + " prompt.style.cssText = 'position:fixed;right:12px;bottom:12px;padding:6px 12px;"
+                            + "border-radius:14px;background:rgba(0,0,0,0.6);color:#eee;font:13px system-ui,sans-serif;"
+                            + "pointer-events:none;z-index:2147483647;user-select:none';"
+                            + " document.body.appendChild(prompt);"
+                            + " for (var i = 0; i < events.length; i++) window.addEventListener(events[i], gesture, true);")
     static native void installUnlock(JSObject ctx);
 
     /**

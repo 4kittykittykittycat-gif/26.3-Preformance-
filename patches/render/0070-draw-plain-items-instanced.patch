@@ -5,7 +5,7 @@ Subject: [PATCH] render: Draw plain items instanced
 
 
 diff --git a/src/main/java/net/minecraft/client/renderer/feature/ItemFeatureRenderer.java b/src/main/java/net/minecraft/client/renderer/feature/ItemFeatureRenderer.java
-index 99833587cb756821468b123411a90313ab7c23f6..08fd172150a945e20aae31f22d06e82fa3990509 100644
+index 99833587cb756821468b123411a90313ab7c23f6..bf88da9bf532c2297f7ae7a8b802dd247a225f4a 100644
 --- a/src/main/java/net/minecraft/client/renderer/feature/ItemFeatureRenderer.java
 +++ b/src/main/java/net/minecraft/client/renderer/feature/ItemFeatureRenderer.java
 @@ -22,2 +22,34 @@

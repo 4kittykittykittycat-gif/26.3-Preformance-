@@ -2,8 +2,8 @@ package chromium.client.render;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import chromium.client.testing.TestPlatform;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.List;
 import org.joml.Matrix4f;

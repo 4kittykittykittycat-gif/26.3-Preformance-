@@ -5,7 +5,7 @@ Subject: [PATCH] particles: Read each block's light once a frame
 
 
 diff --git a/src/main/java/net/minecraft/client/particle/Particle.java b/src/main/java/net/minecraft/client/particle/Particle.java
-index 916808027072f07e9d963b966528875789b72c84..60ae82da4872b00518b3c6aee54834b8706cb9bc 100644
+index 916808027072f07e9d963b966528875789b72c84..d6297e293f1b8d9dd65aeb6afb9f9702a5d814a3 100644
 --- a/src/main/java/net/minecraft/client/particle/Particle.java
 +++ b/src/main/java/net/minecraft/client/particle/Particle.java
 @@ -187,4 +187,5 @@

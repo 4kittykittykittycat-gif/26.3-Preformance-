@@ -5,7 +5,7 @@ Subject: [PATCH] platform: Let the entry point load the native libraries
 
 
 diff --git a/src/main/java/net/minecraft/client/main/Main.java b/src/main/java/net/minecraft/client/main/Main.java
-index 998dbcfc63e8830cdc489bda2c2454c0a2a4aa86..13b612664ea48508907f8dfc2c444a68e354477c 100644
+index 998dbcfc63e8830cdc489bda2c2454c0a2a4aa86..723d7a9297d544338ab7280c4acc4f286a3924d4 100644
 --- a/src/main/java/net/minecraft/client/main/Main.java
 +++ b/src/main/java/net/minecraft/client/main/Main.java
 @@ -126,3 +126,5 @@

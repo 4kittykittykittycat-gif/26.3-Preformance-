@@ -6,8 +6,8 @@ import static org.teavm.jso.webgl.WebGL2RenderingContext.TEXTURE_MAG_FILTER;
 import static org.teavm.jso.webgl.WebGL2RenderingContext.TEXTURE_MIN_FILTER;
 import static org.teavm.jso.webgl.WebGL2RenderingContext.UNPACK_ROW_LENGTH;
 
-import com.mojang.renderpearl.api.GpuFormat;
 import chromium.render.webgl2.shaders.TexelBuffers;
+import com.mojang.renderpearl.api.GpuFormat;
 import org.teavm.jso.webgl.WebGL2RenderingContext;
 import org.teavm.jso.webgl.WebGLTexture;
 

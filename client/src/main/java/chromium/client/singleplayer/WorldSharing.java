@@ -1,12 +1,12 @@
 package chromium.client.singleplayer;
 
-import com.mojang.logging.LogUtils;
 import chromium.client.platform.ClientPlatform;
 import chromium.client.settings.ClientSettings;
 import chromium.framework.lang.Lang;
 import chromium.net.relay.RelayHost;
 import chromium.platform.api.net.NetConnection;
 import chromium.platform.api.threads.PlatformChannel;
+import com.mojang.logging.LogUtils;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;

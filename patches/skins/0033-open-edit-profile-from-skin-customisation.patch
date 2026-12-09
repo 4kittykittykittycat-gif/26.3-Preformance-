@@ -5,7 +5,7 @@ Subject: [PATCH] skins: Open Edit Profile from skin customisation
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/options/SkinCustomizationScreen.java b/src/main/java/net/minecraft/client/gui/screens/options/SkinCustomizationScreen.java
-index 46a67070b0bf5bd2afac52d0ae105dfc16870abb..5274680e9246747e19aba1abd4428f85da788ea0 100644
+index 46a67070b0bf5bd2afac52d0ae105dfc16870abb..1da1c692dee125d9c276070a5367df472c0df3d6 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/options/SkinCustomizationScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/options/SkinCustomizationScreen.java
 @@ -30,2 +30,5 @@

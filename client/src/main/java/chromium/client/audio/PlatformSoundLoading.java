@@ -1,11 +1,11 @@
 package chromium.client.audio;
 
-import com.mojang.blaze3d.audio.SoundBuffer;
-import com.mojang.logging.LogUtils;
 import chromium.client.tier.DeviceTier;
 import chromium.platform.api.Platforms;
 import chromium.platform.api.audio.AudioDecoder;
 import chromium.platform.api.audio.AudioException;
+import com.mojang.blaze3d.audio.SoundBuffer;
+import com.mojang.logging.LogUtils;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;

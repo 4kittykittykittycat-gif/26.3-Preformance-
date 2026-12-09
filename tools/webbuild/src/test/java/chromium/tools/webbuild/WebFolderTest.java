@@ -3,9 +3,9 @@ package chromium.tools.webbuild;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import chromium.tools.build.CliException;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import chromium.tools.build.CliException;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

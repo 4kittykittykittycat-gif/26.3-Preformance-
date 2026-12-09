@@ -6,7 +6,7 @@ Subject: [PATCH] chat: Sign chat with the Microsoft account's key
 Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index abb6acfaedc57d0ccd563944948091f90a594f0e..c2943e34b8b51ca87d440dd216e1024242cecc0e 100644
+index dddaa40ad887a91ff1bd9fda63d1dfab9db50636..f136ecc66413f737003a4fe8e5e10ca7909f11f3 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -2056,3 +2056,5 @@

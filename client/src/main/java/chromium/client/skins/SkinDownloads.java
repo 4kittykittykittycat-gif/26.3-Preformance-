@@ -1,8 +1,8 @@
 package chromium.client.skins;
 
+import chromium.client.platform.ClientPlatform;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
-import chromium.client.platform.ClientPlatform;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

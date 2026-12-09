@@ -7,7 +7,7 @@ Subject: [PATCH] multiplayer: Join a server through a Wisp proxy (Wispcraft),
 Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
-index 1ea183bd658d6f881860a5647d23826d4100c168..258b97668ffec14afacfd6a0bd3915f4323116f8 100644
+index 689bf90b9ecaeeb0e42517fa77ddbdab1951422d..064aacbf2cea7618c101a4b3dd07aef6dc2556c8 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 @@ -103,2 +103,5 @@
@@ -17,7 +17,7 @@ index 1ea183bd658d6f881860a5647d23826d4100c168..258b97668ffec14afacfd6a0bd3915f4
 +                    // Chromium end
                      Optional<InetSocketAddress> resolvedAddress = ServerNameResolver.DEFAULT
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
-index d341e525944cc6a230b66473898a20b870d2835a..e1f287abc6d19e2569d0a596ddff5d696fc34355 100644
+index cf56b65c64960d5b9460236db9f3cd9c83497f1a..066070738211f984c452d4f04816d70ca6b2c14c 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 @@ -38,2 +38,5 @@
@@ -45,7 +45,7 @@ index d341e525944cc6a230b66473898a20b870d2835a..e1f287abc6d19e2569d0a596ddff5d69
 +        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
-index c3d005c8ab6f17c5026b8a71216a7162775ce14c..9aadd7483cec229d76da4de0b455de9ccad51e24 100644
+index d2075675a697e86a48495425a116ff9980a1e222..ae53bc612a09a0917ea572396ef1f0d927f28d97 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
 @@ -61,2 +61,5 @@
@@ -55,7 +55,7 @@ index c3d005c8ab6f17c5026b8a71216a7162775ce14c..9aadd7483cec229d76da4de0b455de9c
 +        // Chromium end
          Optional<InetSocketAddress> resolvedAddress = ServerNameResolver.DEFAULT.resolveAddress(rawAddress).map(ResolvedServerAddress::asInetSocketAddress);
 diff --git a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
-index 70f15022312422c2e14931ac1d38bd3bc4687d72..dc8103c83071e33d801fa702ab3bbf0b0cc798c1 100644
+index 2fcdf423e69d1948ac27103128d2132db2c1c7c1..0e7fbc0200086f930df61138d8fe7c5a1b19c186 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 @@ -26,2 +26,7 @@

@@ -5,7 +5,7 @@ Subject: [PATCH] ai: Goals' control flags as masks
 
 
 diff --git a/src/main/java/net/minecraft/world/entity/ai/goal/Goal.java b/src/main/java/net/minecraft/world/entity/ai/goal/Goal.java
-index c50e8aea838dd27e4925445e46e16aa2d80ef363..bc46baecf8787375db8986629cfb560b0465e7b4 100644
+index c50e8aea838dd27e4925445e46e16aa2d80ef363..e5d824569125ea9848a5bb530ba0b193c40d57cc 100644
 --- a/src/main/java/net/minecraft/world/entity/ai/goal/Goal.java
 +++ b/src/main/java/net/minecraft/world/entity/ai/goal/Goal.java
 @@ -10,2 +10,3 @@
@@ -26,7 +26,7 @@ index c50e8aea838dd27e4925445e46e16aa2d80ef363..bc46baecf8787375db8986629cfb560b
 +
      protected int adjustedTickDelay(final int ticks) {
 diff --git a/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java b/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java
-index 706a7ce383afef9d80197afafcb6e6dab138ae29..d2ce8bf9ab190817036b1dc7e44d2f42f3793bf0 100644
+index 706a7ce383afef9d80197afafcb6e6dab138ae29..bda4e86a263bd930e6c2cfabd92f5b145391df6c 100644
 --- a/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java
 +++ b/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java
 @@ -26,2 +26,3 @@

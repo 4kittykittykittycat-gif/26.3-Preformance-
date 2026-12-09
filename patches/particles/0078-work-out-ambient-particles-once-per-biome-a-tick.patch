@@ -5,7 +5,7 @@ Subject: [PATCH] particles: Work out ambient particles once per biome a tick
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
-index 047d5f2550600cbd86ea0bdb9752df3547895a9c..d7611718193851a0f5b2e02120fdf5f3ea1293a0 100644
+index ccf240fb1d4173e763c63627faaff65ee4b62755..1478de04a48fd6a3c3c12648c45fb66a39c40d33 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 @@ -565,2 +565,3 @@

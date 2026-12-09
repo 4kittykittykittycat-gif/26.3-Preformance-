@@ -1,15 +1,15 @@
 package chromium.client.render.terrain;
 
+import chromium.client.render.AnimatedSprites;
+import chromium.client.render.SectionLayers;
+import chromium.client.render.mesher.Layers;
+import chromium.mesher.Facings;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.pipeline.IndexType;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import chromium.client.render.AnimatedSprites;
-import chromium.client.render.SectionLayers;
-import chromium.client.render.mesher.Layers;
-import chromium.mesher.Facings;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;

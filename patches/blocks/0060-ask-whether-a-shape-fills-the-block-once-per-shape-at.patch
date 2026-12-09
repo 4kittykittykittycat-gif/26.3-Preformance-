@@ -6,7 +6,7 @@ Subject: [PATCH] blocks: Ask whether a shape fills the block once per shape at
 
 
 diff --git a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
-index c184f3cd81cefa738f82d8ce9a9a70626f687665..8541a39dac02e8b0432e7c9a74ad4dec9e7d46f3 100644
+index 92f0229a5723a182264273c885e1efc0df265c53..f9d8de3d9c87330607d6bb0f986a39b71221795a 100644
 --- a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 @@ -520,3 +520,5 @@

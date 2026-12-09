@@ -5,7 +5,7 @@ Subject: [PATCH] profiler: Time frames with Chromium's profiler
 
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index d3bbf18b8d7a7c171ce921de8d940a4f0cba9368..c0930e25a53e269be049791132b8474bb46ac957 100644
+index ce287077d5a3eaf95a89dec675f66c58ff35eb28..8acd768f392a0b01cec8470e6f17d41a5b2a0fa0 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -914,3 +914,5 @@

@@ -1,12 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: incari-client <335801235+incari-client@users.noreply.github.com>
 Date: Sat, 10 Oct 2026 10:08:46 -0400
-Subject: [PATCH] gui: Let Chromium move, add and remove a screen's widgets after
- each layout
+Subject: [PATCH] gui: Let Chromium move, add and remove a screen's widgets
+ after each layout
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/Screen.java b/src/main/java/net/minecraft/client/gui/screens/Screen.java
-index bf95d2376e54d4493349ef22d9ff72c2fee3326d..635d89be27cf57f261bca829a79ad3e15ca16f2c 100644
+index bf95d2376e54d4493349ef22d9ff72c2fee3326d..8a97fa41466f7ce1cc0686b6685d06c1576d7598 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/Screen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/Screen.java
 @@ -67,2 +67,9 @@

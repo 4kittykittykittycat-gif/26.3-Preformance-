@@ -5,7 +5,7 @@ Subject: [PATCH] startup: Let the loading screen fade out faster
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java b/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
-index 938cfd92435863ef37a63ad6bfb4a0d7c394d22e..735b1b5fff4a3c384e0621682256af42b4fda4c3 100644
+index 938cfd92435863ef37a63ad6bfb4a0d7c394d22e..053d827896e99a6b5aa0507eefd55bf55ef319b2 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
 @@ -72,3 +72,5 @@
