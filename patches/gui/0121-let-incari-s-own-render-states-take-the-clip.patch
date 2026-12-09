@@ -5,7 +5,7 @@ Subject: [PATCH] gui: Let Incari's own render states take the clip
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
-index 50c91a353014145fe0e38fa3d11ca6a2918bcdd7..f6f4c58e778226928dfa36d5ee0a4c418179c40e 100644
+index c663485dc4f2b23b4a37db4a14a5f954e3e57da5..fc82d1f61fce7f5da97dd260be5914234ba41de9 100644
 --- a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
 +++ b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
 @@ -157,2 +157,7 @@
