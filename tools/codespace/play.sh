@@ -4,7 +4,7 @@
 # stays in this Codespace: never publish it, and keep port 8080 private (the Codespace's default).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-command -v glslangValidator >/dev/null || sudo apt-get install -y --no-install-recommends glslang-tools
+command -v glslangValidator >/dev/null || { sudo apt-get update -q && sudo apt-get install -y --no-install-recommends glslang-tools; } || echo "No glslang: shaders aren't validated"
 [ -d work/client/.git ] || ./chromium setup
 [ -d node_modules ] || npm ci
 ./chromium assets
