@@ -1,6 +1,6 @@
 # render-webgl2
 
-- Only the game's render API (`com.mojang.renderpearl`), `incari.client.render`, TeaVM JSO and the
+- Only the game's render API (`com.mojang.renderpearl`), `chromium.client.render`, TeaVM JSO and the
   JDK (`BoundaryTest`). JavaScript goes in `WebGl.java` only.
 - Code here runs under TeaVM: no reflection, no blocking waits. The hot paths (`WebGl2RenderPass`,
   `GlState`, `Bindings`) don't allocate per draw.

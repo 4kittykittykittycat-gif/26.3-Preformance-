@@ -10,11 +10,11 @@ index d9ab9090b545c4513a5517f2ec4570b16c8b1aac..475ecb570a34405a471c46fdc9549ca6
 +++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
 @@ -378,2 +378,8 @@
  
-+        // Incari start: draw the current frame though it didn't change this tick (ADR 0030)
-+        public void incariRedraw() {
++        // Chromium start: draw the current frame though it didn't change this tick (ADR 0030)
++        public void chromiumRedraw() {
 +            this.isDirty = true;
 +        }
-+        // Incari end
++        // Chromium end
 +
          public void drawToAtlas(final RenderPass renderPass, final GpuBufferSlice ubo) {
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
@@ -23,22 +23,22 @@ index ecc446aa05c36f9ab3c52b85a7d77fc731d8ccd6..e972301bfdea564c798f73e516e5fa18
 +++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
 @@ -132,2 +132,5 @@
          }
-+        // Incari start: animate only the block sprites something draws (ADR 0030)
-+        incari.client.render.AnimatedSprites.atlasBuilt(this, this.sprites, this.animatedTexturesStates, this.mipViews);
-+        // Incari end
++        // Chromium start: animate only the block sprites something draws (ADR 0030)
++        chromium.client.render.AnimatedSprites.atlasBuilt(this, this.sprites, this.animatedTexturesStates, this.mipViews);
++        // Chromium end
  
 @@ -241,3 +244,5 @@
  
 -            this.uploadAnimationFrames();
-+            // Incari start: animate only the block sprites something draws (ADR 0030)
-+            if (!incari.client.render.AnimatedSprites.upload(this, this.animatedTexturesStates)) this.uploadAnimationFrames();
-+            // Incari end
++            // Chromium start: animate only the block sprites something draws (ADR 0030)
++            if (!chromium.client.render.AnimatedSprites.upload(this, this.animatedTexturesStates)) this.uploadAnimationFrames();
++            // Chromium end
          }
 @@ -286,2 +291,5 @@
          this.animatedTexturesStates = List.of();
-+        // Incari start: animate only the block sprites something draws (ADR 0030)
-+        incari.client.render.AnimatedSprites.atlasCleared(this);
-+        // Incari end
++        // Chromium start: animate only the block sprites something draws (ADR 0030)
++        chromium.client.render.AnimatedSprites.atlasCleared(this);
++        // Chromium end
          this.texturesByName = Map.of();
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
 index dadf4974ded93b48bf2def353c530100dad59d78..ac2104b25a0a358616b9ddc1cfce2e87d83121f1 100644
@@ -46,26 +46,26 @@ index dadf4974ded93b48bf2def353c530100dad59d78..ac2104b25a0a358616b9ddc1cfce2e87
 +++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
 @@ -37,2 +37,6 @@
  
-+    // Incari start: the blocks atlas's id for an animated sprite, else -1 (ADR 0030)
-+    public int incariAnimatedId = -1;
-+    // Incari end
++    // Chromium start: the blocks atlas's id for an animated sprite, else -1 (ADR 0030)
++    public int chromiumAnimatedId = -1;
++    // Chromium end
 +
      public int getX() {
 @@ -46,2 +50,5 @@
      public float getU0() {
-+        // Incari start: note an animated sprite as drawn (ADR 0030)
-+        if (this.incariAnimatedId >= 0) incari.client.render.AnimatedSprites.used(this.incariAnimatedId);
-+        // Incari end
++        // Chromium start: note an animated sprite as drawn (ADR 0030)
++        if (this.chromiumAnimatedId >= 0) chromium.client.render.AnimatedSprites.used(this.chromiumAnimatedId);
++        // Chromium end
          return this.u0;
 @@ -50,2 +57,5 @@
      public float getU1() {
-+        // Incari start: note an animated sprite as drawn (ADR 0030)
-+        if (this.incariAnimatedId >= 0) incari.client.render.AnimatedSprites.used(this.incariAnimatedId);
-+        // Incari end
++        // Chromium start: note an animated sprite as drawn (ADR 0030)
++        if (this.chromiumAnimatedId >= 0) chromium.client.render.AnimatedSprites.used(this.chromiumAnimatedId);
++        // Chromium end
          return this.u1;
 @@ -67,2 +77,5 @@
      public float getU(final float offset) {
-+        // Incari start: note an animated sprite as drawn (ADR 0030)
-+        if (this.incariAnimatedId >= 0) incari.client.render.AnimatedSprites.used(this.incariAnimatedId);
-+        // Incari end
++        // Chromium start: note an animated sprite as drawn (ADR 0030)
++        if (this.chromiumAnimatedId >= 0) chromium.client.render.AnimatedSprites.used(this.chromiumAnimatedId);
++        // Chromium end
          float diff = this.u1 - this.u0;

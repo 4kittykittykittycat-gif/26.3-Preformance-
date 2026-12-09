@@ -1,11 +1,11 @@
 package com.mojang.blaze3d.audio;
 
 import com.mojang.logging.LogUtils;
-import incari.platform.api.audio.AudioBuffer;
-import incari.platform.api.audio.AudioDevice;
-import incari.platform.api.audio.AudioException;
-import incari.platform.api.audio.DecodedAudio;
-import incari.platform.api.audio.PcmFormat;
+import chromium.platform.api.audio.AudioBuffer;
+import chromium.platform.api.audio.AudioDevice;
+import chromium.platform.api.audio.AudioException;
+import chromium.platform.api.audio.DecodedAudio;
+import chromium.platform.api.audio.PcmFormat;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 import javax.sound.sampled.AudioFormat;
@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari replacement: a fully decoded sound, uploaded to the device the first time a channel
+ * Chromium replacement: a fully decoded sound, uploaded to the device the first time a channel
  * plays it.
  *
  * <p>Decoding happens off the sound thread, before any device may be open, so the samples are

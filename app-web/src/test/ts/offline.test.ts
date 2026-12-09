@@ -119,11 +119,11 @@ describe("offline files: scripts", () => {
 
   it("gives an embedded script's Blob URL for loading, and any other URL back", () => {
     const realm = scope();
-    const files = installFiles(realm, setup({ "incari.wasm-runtime.js": script("var TeaVM = {};") }));
+    const files = installFiles(realm, setup({ "chromium.wasm-runtime.js": script("var TeaVM = {};") }));
 
-    assert.match(files.url(`${BASE}incari.wasm-runtime.js?v=1`), /^blob:/);
+    assert.match(files.url(`${BASE}chromium.wasm-runtime.js?v=1`), /^blob:/);
     assert.equal(files.url("https://example.com/x.js"), "https://example.com/x.js");
-    assert.equal(realm.incariFiles, files);
+    assert.equal(realm.chromiumFiles, files);
   });
 
   it("loads embedded scripts through importScripts from Blob URLs", () => {
@@ -165,7 +165,7 @@ describe("offline files: workers", () => {
   afterEach(() => {
     // Open ports keep Node running.
     for (const worker of made) {
-      (worker.posted[0]?.message as { incariFiles?: FileSetup } | undefined)?.incariFiles?.port?.close();
+      (worker.posted[0]?.message as { chromiumFiles?: FileSetup } | undefined)?.chromiumFiles?.port?.close();
     }
   });
 
@@ -182,18 +182,18 @@ describe("offline files: workers", () => {
   });
 
   function setupPosted(worker: MadeWorker | undefined): FileSetup {
-    const message = worker?.posted[0]?.message as { incariFiles?: FileSetup } | undefined;
-    assert.ok(message?.incariFiles !== undefined, "the shim's files are the first message");
-    return message.incariFiles;
+    const message = worker?.posted[0]?.message as { chromiumFiles?: FileSetup } | undefined;
+    assert.ok(message?.chromiumFiles !== undefined, "the shim's files are the first message");
+    return message.chromiumFiles;
   }
 
   it("starts an embedded module worker as a classic one that runs the shim, then the module", () => {
     installFiles(realm, setup({ "game-worker.js": script("export {};"), "client.jar": new Blob(["jar"]) }));
-    new (workerClass(realm))(new URL("game-worker.js", BASE), { type: "module", name: "incari-server" });
+    new (workerClass(realm))(new URL("game-worker.js", BASE), { type: "module", name: "chromium-server" });
 
     const worker = made[0];
     assert.match(worker?.url ?? "", /^blob:/);
-    assert.deepEqual(worker?.options, { name: "incari-server" });
+    assert.deepEqual(worker?.options, { name: "chromium-server" });
     const files = setupPosted(worker);
     assert.deepEqual(files.script === undefined ? null : { path: files.script.path, module: files.script.module }, {
       path: "game-worker.js",
@@ -208,7 +208,7 @@ describe("offline files: workers", () => {
     const source = script("onmessage = () => {};");
     const url = URL.createObjectURL(source);
 
-    new (workerClass(realm))(url, { name: "incari-storage" });
+    new (workerClass(realm))(url, { name: "chromium-storage" });
 
     const files = setupPosted(made[0]);
     assert.equal(files.script?.path, null);
@@ -225,8 +225,8 @@ describe("offline files: workers", () => {
   });
 
   it("answers a worker's request for a file it doesn't have yet", async () => {
-    installFiles(realm, setup({}, ["incari-fast.wasm", "program.js"]), (path) =>
-      Promise.resolve(path === "incari-fast.wasm" ? new Blob(["module"]) : script("")),
+    installFiles(realm, setup({}, ["chromium-fast.wasm", "program.js"]), (path) =>
+      Promise.resolve(path === "chromium-fast.wasm" ? new Blob(["module"]) : script("")),
     );
     await realm.fetch("program.js");
 
@@ -238,7 +238,7 @@ describe("offline files: workers", () => {
         resolve(event.data);
       };
     });
-    port.postMessage({ id: 7, path: "incari-fast.wasm" });
+    port.postMessage({ id: 7, path: "chromium-fast.wasm" });
 
     const answer = await reply;
     assert.equal(answer.id, 7);
@@ -263,7 +263,7 @@ class FakeWorkerScope extends EventTarget {
 
 function init(files: Partial<FileSetup>): MessageEvent {
   return new MessageEvent("message", {
-    data: { incariFiles: { base: BASE, paths: [], blobs: {}, shim: "", ...files } },
+    data: { chromiumFiles: { base: BASE, paths: [], blobs: {}, shim: "", ...files } },
   });
 }
 
@@ -299,7 +299,7 @@ describe("offline files: a worker's start", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     assert.equal(worker.imported.length, 1);
-    assert.equal(typeof (worker as unknown as FileScope).incariFiles?.url, "function");
+    assert.equal(typeof (worker as unknown as FileScope).chromiumFiles?.url, "function");
     const response = await worker.fetch("runtime.js");
     assert.equal(response.headers.get("content-type"), "text/javascript");
   });

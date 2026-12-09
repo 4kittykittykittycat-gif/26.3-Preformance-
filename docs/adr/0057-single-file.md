@@ -1,4 +1,4 @@
-# ADR 0057: One HTML file (`./incari build --html`)
+# ADR 0057: One HTML file (`./chromium build --html`)
 
 - Status: accepted
 - Date: 2026-10-11
@@ -19,9 +19,9 @@ and its terrain helpers), each fetching by URL.
 
 ## Decision
 
-- **`./incari build --html [--out <file>]`** writes the web folder (without sound files) and
-  `:app-web:singleFile` (`SingleFile`) packs it into one file, default `dist/incari.html`.
-- **Every file is a `<script type="application/x-incari-file">`** with path, type and base64
+- **`./chromium build --html [--out <file>]`** writes the web folder (without sound files) and
+  `:app-web:singleFile` (`SingleFile`) packs it into one file, default `dist/chromium.html`.
+- **Every file is a `<script type="application/x-chromium-file">`** with path, type and base64
   contents (gzipped where it saves a tenth). Service worker, `.htaccess` and `README.txt` stay out.
 - **A file shim in every realm** (`offline.ts`): `fetch` of an embedded file answers from a Blob;
   `importScripts` and `new Worker` of embedded scripts start classic workers from the shim's own
@@ -31,7 +31,7 @@ and its terrain helpers), each fetching by URL.
 - **Lazy decoding:** scripts are decoded at once; everything else on first fetch, so the unpicked
   build and unused languages are never decoded. Workers ask the page for files they lack.
 - **Two hooks** where scripts load without `fetch` (`boot.ts` and `game-worker.ts` use
-  `incariFiles.url`). The game's Java code is unchanged.
+  `chromiumFiles.url`). The game's Java code is unchanged.
 - **The notice travels with the file:** a comment at the top says never to share it; `SingleFile`
   only overwrites its own files; the build refuses an output git would track.
 - **`browserCheck -Pbrowser.html=<file>`** runs checks against a file.

@@ -25,7 +25,7 @@ game classes (`RenderSystem`, `Minecraft`, `MouseHandler`, `InputConstants`, `In
   rule, modifier bits are `SDL_Keymod` values, key actions press/release/repeat. That's what the
   game's key handling already reads, so the desktop passes events through untouched and the
   browser maps `KeyboardEvent.code` onto the same ids.
-- **Glue classes are replaced whole** (`patches/classes.txt`) by Incari sources in
+- **Glue classes are replaced whole** (`patches/classes.txt`) by Chromium sources in
   `client/src/main/java` that keep the game-facing API and delegate to the platform. A replacement
   is written fresh (copycheck holds it to that) and carries the full quality gates; a patch that
   deleted the same SDL code would republish it as `-` lines. Classes that are mostly game logic
@@ -61,12 +61,12 @@ game classes (`RenderSystem`, `Minecraft`, `MouseHandler`, `InputConstants`, `In
   and conflicts on every drop that touches these classes.
 - **A platform API in game types** (taking `Window`, `VideoMode`): would tie `platform-desktop` and
   `platform-web` to the vendor tree and break the module boundary.
-- **Replacing Netty's pipeline with Incari's own protocol stack**: far more code, and the Via
+- **Replacing Netty's pipeline with Chromium's own protocol stack**: far more code, and the Via
   integration (ADR 0017) expects Netty.
 
 ## Consequences
 
-- A new drop that changes a replaced class isn't a patch conflict; `./incari setup` still copies
+- A new drop that changes a replaced class isn't a patch conflict; `./chromium setup` still copies
   the replacement. Each drop needs a check that the replacements' API still matches (the compile
   catches most of it) and a smoke-test run.
 - `platform-web` implements the same interfaces (ADRs 0006–0015).

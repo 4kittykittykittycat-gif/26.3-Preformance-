@@ -2,13 +2,13 @@ package net.minecraft.client.multiplayer.resolver;
 
 import com.google.common.net.HostAndPort;
 import com.mojang.logging.LogUtils;
-import incari.net.WebSocketUrl;
+import chromium.net.WebSocketUrl;
 import java.net.IDN;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari's replacement for the game's server address (patches/classes.txt): what a player types
+ * Chromium's replacement for the game's server address (patches/classes.txt): what a player types
  * in the server list, either {@code host[:port]} for a TCP server, as in vanilla, or a {@code
  * ws://} / {@code wss://} URL for a server reached through a WebSocket (ADR 0009), which is the
  * only kind a browser can join. The game's API is unchanged; {@link #webSocketUrl} is new.

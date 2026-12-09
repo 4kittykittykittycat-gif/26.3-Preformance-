@@ -18,8 +18,8 @@
 ## Checklist
 
 - [ ] `./gradlew check` and `npm run check` pass locally
-- [ ] `./incari rebuild --check` and `./incari copycheck` pass (if Java or patches changed)
-- [ ] Patches are one- or two-line hooks into Incari modules, marked `// Incari start: <reason>` / `// Incari end`
+- [ ] `./chromium rebuild --check` and `./chromium copycheck` pass (if Java or patches changed)
+- [ ] Patches are one- or two-line hooks into Chromium modules, marked `// Chromium start: <reason>` / `// Chromium end`
 - [ ] No Mojang content, builds or links to playable builds; nothing copied from the decompiled game
 - [ ] Tests cover the change, and the module README still describes it
 - [ ] Every commit is signed off (`git commit -s`)

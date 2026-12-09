@@ -7,14 +7,14 @@
 
 EaglerXServer customizes its clients' pause menu (`pause_menu.yml`): a "server info" button (a
 store, rules, a web page), a Discord button, and small icons beside the menu's buttons and title.
-It sends this only to clients that ask for the `PAUSE_MENU` capability at login, which Incari
+It sends this only to clients that ask for the `PAUSE_MENU` capability at login, which Chromium
 didn't, so servers' buttons were missing. Voice chat (ADR 0019) was a "Voice Chat..." button in the
 pause menu that opened a settings screen; Eagler's 1.8 client puts the channel switch in the pause
 menu's top right corner, one click away.
 
 ## Decision
 
-- **The pause menu message.** Incari asks for `PAUSE_MENU` (capability bit 4) and reads V5 message
+- **The pause menu message.** Chromium asks for `PAUSE_MENU` (capability bit 4) and reads V5 message
   `0x18` (`EaglerPauseMenu` in `net`): the two buttons, their modes and addresses, and the icons
   (16-bit images up to 64×64, each named by a key such as `icon_discord_L`). `ServerPauseMenu`
   keeps it for the connection, uploads each image once, and releases them when the connection
@@ -52,4 +52,4 @@ player beside the main buttons, on the right (`TitleProfile`): their model in 3D
 their head on a faint plate like a name tag, and an "Edit Profile" button below. A click on the
 model opens Edit Profile too. The model waits for the entity models, which load just after the
 title screen first shows (ADR 0026). A screen too narrow to fit it keeps the corner link. The
-patch is ADR 0029's title screen hook, which now adds Incari's widgets itself.
+patch is ADR 0029's title screen hook, which now adds Chromium's widgets itself.

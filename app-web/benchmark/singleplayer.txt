@@ -25,7 +25,7 @@ setup
     rcon:gamemode spectator @s
     # The fly-through's engine, as in benchmark.txt: each tick, the camera moves 0.55 blocks east.
     rcon:forceload add 0 0
-    rcon:setblock 0 318 0 minecraft:repeating_command_block{auto:1b,Command:"execute as @e[tag=incari_camera] at @s run tp @s ~0.55 ~ ~"}
+    rcon:setblock 0 318 0 minecraft:repeating_command_block{auto:1b,Command:"execute as @e[tag=chromium_camera] at @s run tp @s ~0.55 ~ ~"}
     sleep:10000
 
 # Where the world put the player: its spawn area, generated when the world was created.
@@ -40,14 +40,14 @@ scenario flythrough  A straight flight east at 11 blocks a second, over terrain 
     rconwait:execute if loaded 96 64 0 => passed
     rcon:gamerule send_command_feedback false
     sleep:5000
-    rcon:kill @e[tag=incari_camera]
-    rcon:summon minecraft:armor_stand 0.5 140 0.5 {Tags:["incari_camera"],Invisible:1b,Marker:1b,NoGravity:1b,Rotation:[-90f,25f]}
-    rcon:spectate @e[tag=incari_camera,limit=1] @s
+    rcon:kill @e[tag=chromium_camera]
+    rcon:summon minecraft:armor_stand 0.5 140 0.5 {Tags:["chromium_camera"],Invisible:1b,Marker:1b,NoGravity:1b,Rotation:[-90f,25f]}
+    rcon:spectate @e[tag=chromium_camera,limit=1] @s
     sleep:3000
     measure:55
     # A teleport ends the spectating.
     rcon:tp @s 0.5 212 -2026 0 35
-    rcon:kill @e[tag=incari_camera]
+    rcon:kill @e[tag=chromium_camera]
 
 scenario combat  Iron golems against waves of vindicators, pillagers and husks in an arena, the server running their AI beside the page
     rcon:tp @s 0.5 212 -2026 0 35
@@ -59,22 +59,22 @@ scenario combat  Iron golems against waves of vindicators, pillagers and husks i
     rcon:gamerule send_command_feedback false
     rcon:fill -17 199 -2017 17 204 -1983 minecraft:barrier outline
     rcon:fill -16 199 -2016 16 199 -1984 minecraft:smooth_stone
-    rcon:summon minecraft:armor_stand 0.5 212 -2026 {Tags:["incari_watch"],Invisible:1b,Marker:1b,NoGravity:1b,Rotation:[0f,35f]}
-    rcon:spectate @e[tag=incari_watch,limit=1] @s
-    rcon*10:summon minecraft:iron_golem 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon:spreadplayers 0 -2000 2 14 under 203 false @e[tag=incari_fighter]
+    rcon:summon minecraft:armor_stand 0.5 212 -2026 {Tags:["chromium_watch"],Invisible:1b,Marker:1b,NoGravity:1b,Rotation:[0f,35f]}
+    rcon:spectate @e[tag=chromium_watch,limit=1] @s
+    rcon*10:summon minecraft:iron_golem 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon:spreadplayers 0 -2000 2 14 under 203 false @e[tag=chromium_fighter]
     sleep:5000
     measure:10
-    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
+    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
     measure:10
-    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
-    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["incari_fighter"],PersistenceRequired:1b}
+    rcon*4:summon minecraft:vindicator 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:pillager 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
+    rcon*3:summon minecraft:husk 0 200 -2000 {Tags:["chromium_fighter"],PersistenceRequired:1b}
     measure:10
-    rcon:kill @e[tag=incari_fighter]
-    rcon:kill @e[tag=incari_watch]
+    rcon:kill @e[tag=chromium_fighter]
+    rcon:kill @e[tag=chromium_watch]

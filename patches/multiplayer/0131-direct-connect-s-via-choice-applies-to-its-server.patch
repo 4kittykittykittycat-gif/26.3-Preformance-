@@ -12,7 +12,7 @@ index af67b8a9d3bf14f2470f862a43f586567b389dee..0b79fd1de51ab42e90a60949b6e2f913
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 @@ -230,2 +230,5 @@
              ServerData serverData = this.servers.get(this.editingServer.ip);
-+            // Incari start: the Via choice made on Direct Connect
-+            if (incari.client.net.DirectJoinVia.apply(serverData != null ? serverData : this.editingServer) && serverData != null) this.servers.save();
-+            // Incari end
++            // Chromium start: the Via choice made on Direct Connect
++            if (chromium.client.net.DirectJoinVia.apply(serverData != null ? serverData : this.editingServer) && serverData != null) this.servers.save();
++            // Chromium end
              if (serverData == null) {

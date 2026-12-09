@@ -2,18 +2,18 @@
 <!--
   A stand-in for an Eagler player sharing a world through a relay (ADR 0019), for
   relay-join.steps: opened in headless Chromium beside the game's page, it shares a "world" on the
-  relay given as ?relay=ws://..., prints its join code to the console ("incari-relay-code: ..."),
+  relay given as ?relay=ws://..., prints its join code to the console ("chromium-relay-code: ..."),
   accepts one client over WebRTC, answers its login as a shared world's host does (1.8, with
   Eagler's login changes), sends the join and a chat message, and keeps the connection alive.
   Nothing of a game runs here: just enough packets for the client to reach the world and show chat.
 -->
 <meta charset="utf-8">
-<title>Incari relay host (test)</title>
+<title>Chromium relay host (test)</title>
 <script>
 'use strict';
 const params = new URLSearchParams(location.search);
 const relayUrl = params.get('relay') || 'ws://127.0.0.1:6699/';
-const log = (...a) => console.log('incari-relay-host:', ...a);
+const log = (...a) => console.log('chromium-relay-host:', ...a);
 
 // --- Relay messages ------------------------------------------------------------------------
 const ascii8 = (s) => [s.length, ...Array.from(s, (c) => c.charCodeAt(0))];
@@ -70,7 +70,7 @@ function onPacket(b) {
     channel.send(packet(0x05, [0, 0, 0, 1, 0, 0, 0, 0])); // spawn position 0,64,0: y sits at bit 26
     channel.send(packet(0x08, [...f64(0.5), ...f64(64), ...f64(0.5), ...f32(0), ...f32(0), 0]));
     setTimeout(() => {
-      channel.send(packet(0x02, [...str('{"text":"incari-relay-check"}'), 0]));
+      channel.send(packet(0x02, [...str('{"text":"chromium-relay-check"}'), 0]));
       log('sent chat');
     }, 3000);
     setInterval(() => channel.send(packet(0x00, varint(Date.now() & 0xffff))), 5000);
@@ -82,11 +82,11 @@ let iceServers = [];
 const peers = new Map();
 const ws = new WebSocket(relayUrl);
 ws.binaryType = 'arraybuffer';
-ws.onopen = () => ws.send(new Uint8Array([0x00, 0x01, 0x01, ...ascii8('Incari check;0')]));
+ws.onopen = () => ws.send(new Uint8Array([0x00, 0x01, 0x01, ...ascii8('Chromium check;0')]));
 ws.onclose = (e) => log('relay closed', e.code);
 ws.onmessage = (e) => {
   const m = readRelay(e.data);
-  if (m.id === 0) { log('incari-relay-code:', m.code); console.log('incari-relay-code: ' + m.code); }
+  if (m.id === 0) { log('chromium-relay-code:', m.code); console.log('chromium-relay-code: ' + m.code); }
   else if (m.id === 1) { iceServers = []; log('ICE servers', m.servers.length); }
   else if (m.id === 2) { newClient(m.client); }
   else if (m.id === 4) { const p = peers.get(m.peer); if (p) p.description(m.text); }

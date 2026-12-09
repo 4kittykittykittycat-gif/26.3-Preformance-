@@ -1,11 +1,11 @@
 package com.mojang.blaze3d.platform.cursor;
 
-import incari.client.platform.ClientPlatform;
-import incari.platform.api.window.PlatformWindow;
-import incari.platform.api.window.SystemCursor;
+import chromium.client.platform.ClientPlatform;
+import chromium.platform.api.window.PlatformWindow;
+import chromium.platform.api.window.SystemCursor;
 
 /**
- * Incari's replacement for Mojang's cursor type (patches/classes.txt). A cursor is one of the
+ * Chromium's replacement for Mojang's cursor type (patches/classes.txt). A cursor is one of the
  * platform's standard shapes; the platform creates the native cursor when it's first shown.
  */
 public class CursorType {

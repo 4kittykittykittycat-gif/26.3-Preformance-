@@ -1,11 +1,11 @@
 package com.mojang.blaze3d.audio;
 
-import incari.platform.api.audio.AudioListener;
+import chromium.platform.api.audio.AudioListener;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari replacement: the player's ears, forwarded to the open device's {@link AudioListener}.
+ * Chromium replacement: the player's ears, forwarded to the open device's {@link AudioListener}.
  *
  * <p>The game creates this once, before any device is open, and keeps it across device changes.
  * So it remembers the transform itself, and {@link Library} points it at each new device's

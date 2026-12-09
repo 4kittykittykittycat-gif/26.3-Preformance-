@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): ReferenceQueue.supply, which the
+ *  Modified for Chromium (tools/teavm-patches/README.md): ReferenceQueue.supply, which the
  *  finalization callback hands every collected reference to, got only WeakReference itself as
  *  its argument's type, not the subclasses actually made with a queue. The analysis then took
  *  poll()'s results for plain WeakReferences and left the subclasses' own methods out where
@@ -34,7 +34,7 @@ import org.teavm.model.MethodReference;
 
 public class WasmGCReferenceQueueDependency extends AbstractDependencyListener {
     private DependencyNode valueNode;
-    // Incari: the classes of references made with a queue, for supply()'s argument.
+    // Chromium: the classes of references made with a queue, for supply()'s argument.
     private DependencyNode queuedReferenceNode;
     private boolean supplyLinked;
     private boolean refQueuePassedToRef;

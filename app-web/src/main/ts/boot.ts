@@ -3,7 +3,7 @@
  * browser has JSPI and Compatible elsewhere (ADR 0036), with no choice to make, streams the build with
  * a progress bar, registers the service worker that caches it, and starts the game. The Rust build has
  * a page of its own, rust.html. The game then reports its start-up steps through
- * `window.incariLoader` until its first frame, when the loading screen goes.
+ * `window.chromiumLoader` until its first frame, when the loading screen goes.
  *
  * Loaded by `index.html` as a module; `:app-web:pageScripts` strips the types.
  */
@@ -36,7 +36,7 @@ import {
   type WasmTarget,
 } from "./loader.ts";
 
-/** What the game's code calls while it starts (`incari.app.web.LoaderPage`, platform-web's first frame). */
+/** What the game's code calls while it starts (`chromium.app.web.LoaderPage`, platform-web's first frame). */
 export interface LoaderHooks {
   /** A start-up step, shown under the bar. */
   status(text: string): void;
@@ -44,7 +44,7 @@ export interface LoaderHooks {
   done(): void;
 }
 
-/** TeaVM's WebAssembly GC loader, which `incari.wasm-runtime.js` defines. */
+/** TeaVM's WebAssembly GC loader, which `chromium.wasm-runtime.js` defines. */
 interface TeaVmRuntime {
   wasmGC: {
     load(
@@ -57,10 +57,10 @@ interface TeaVmRuntime {
   };
 }
 
-interface IncariWindow {
-  incariLoader?: LoaderHooks;
-  /** What the game reads about its build (`incari.app.web.LoaderPage`). */
-  incariBuild?: {
+interface ChromiumWindow {
+  chromiumLoader?: LoaderHooks;
+  /** What the game reads about its build (`chromium.app.web.LoaderPage`). */
+  chromiumBuild?: {
     id: string;
     game: string;
     release: boolean;
@@ -74,25 +74,25 @@ interface IncariWindow {
    * A timer a hidden page still gets on time (wakeups.ts): platform-web's frames and background
    * pool fall back on it while the page is hidden.
    */
-  incariTimer?: PageTimer;
+  chromiumTimer?: PageTimer;
   /**
    * Calls `wake`, then runs the thread wake-ups it caused (wakeups.ts, `runWoken`): platform-web's
    * network wake calls it rather than leave them to timers the browser runs late in play.
    */
-  incariRunWoken?: (wake: () => void) => void;
+  chromiumRunWoken?: (wake: () => void) => void;
   /** The single-file page's embedded files (offline.ts): where a script of theirs loads from. */
-  incariFiles?: { base: string; url(href: string): string };
+  chromiumFiles?: { base: string; url(href: string): string };
 }
 
-const page = window as unknown as IncariWindow & Window;
+const page = window as unknown as ChromiumWindow & Window;
 const options = new URLSearchParams(location.search);
 /** What page-relative URLs resolve against: the single-file page's folder, whose own URL may have none. */
-const pageUrl = page.incariFiles?.base ?? location.href;
+const pageUrl = page.chromiumFiles?.base ?? location.href;
 
-const screen = element("incari-loader");
-const bar = element("incari-bar");
-const statusLine = element("incari-status");
-const detailLine = element("incari-detail");
+const screen = element("chromium-loader");
+const bar = element("chromium-bar");
+const statusLine = element("chromium-status");
+const detailLine = element("chromium-detail");
 
 function element(id: string): HTMLElement {
   const found = document.getElementById(id);
@@ -128,7 +128,7 @@ function fail(error: unknown): void {
   show("The game couldn't start", text);
   // One line, so log readers that split on newlines still get the whole stack.
   const stack = error instanceof Error && error.stack !== undefined ? error.stack : text;
-  console.error("[Incari] Crashed: " + stack.replace(/\n\s*/g, " | "));
+  console.error("[Chromium] Crashed: " + stack.replace(/\n\s*/g, " | "));
 }
 
 async function readManifest(): Promise<BuildManifest> {
@@ -149,7 +149,7 @@ async function readManifest(): Promise<BuildManifest> {
 async function registerWorker(manifest: BuildManifest): Promise<void> {
   const workers = navigator.serviceWorker as ServiceWorkerContainer | undefined;
   // The single-file page holds every file itself, and a page opened from the disk can't have one.
-  if (workers === undefined || page.incariFiles !== undefined) {
+  if (workers === undefined || page.chromiumFiles !== undefined) {
     return;
   }
   if (options.get("sw") === "off") {
@@ -166,7 +166,7 @@ async function registerWorker(manifest: BuildManifest): Promise<void> {
     }
   } catch (error) {
     // Older browsers have no module workers: the game runs, uncached.
-    console.warn("[Incari] No service worker, so nothing is cached between visits: " + String(error));
+    console.warn("[Chromium] No service worker, so nothing is cached between visits: " + String(error));
   }
 }
 
@@ -174,7 +174,7 @@ function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
     // A script element fetches without `fetch`, so the single-file page's shim can't answer it.
-    script.src = page.incariFiles?.url(src) ?? src;
+    script.src = page.chromiumFiles?.url(src) ?? src;
     script.onload = () => {
       resolve();
     };
@@ -260,10 +260,10 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
   const timerWorker = options.get("wakeups") === "timers" ? null : startTimerWorker();
   const pageTimer = timerWorker === null ? null : createPageTimer(timerWorker);
   if (pageTimer !== null) {
-    page.incariTimer = pageTimer;
+    page.chromiumTimer = pageTimer;
   }
-  if (page.incariBuild !== undefined) {
-    page.incariBuild.program = { runtime: versioned(manifest, target.runtime), module: moduleUrl, jspi: jspi !== null };
+  if (page.chromiumBuild !== undefined) {
+    page.chromiumBuild.program = { runtime: versioned(manifest, target.runtime), module: moduleUrl, jspi: jspi !== null };
   }
   const teavm = await withDownloadProgress(moduleUrl, sizeOf(manifest, target.module), "Downloading the game", () =>
     runtime.wasmGC.load(moduleUrl, {
@@ -283,7 +283,7 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
           // A server message's connection thread runs as the message comes (ADR 0075);
           // `?netwake=timers` leaves it to TeaVM's timer, which play delays ~35 ms.
           if (options.get("netwake") !== "timers") {
-            page.incariRunWoken = (wake) => {
+            page.chromiumRunWoken = (wake) => {
               pageImports.runWoken(wake);
             };
           }
@@ -298,7 +298,7 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
     // the back/forward cache keeps, whose game can't run again: it reloads if it comes back.
     window.addEventListener("pagehide", (event) => {
       console.log(
-        `[Incari] Loader: page hidden${event.persisted ? " into the back/forward cache" : ""}; ending its threads`,
+        `[Chromium] Loader: page hidden${event.persisted ? " into the back/forward cache" : ""}; ending its threads`,
       );
       jspi.terminate();
     });
@@ -321,7 +321,7 @@ async function boot(): Promise<void> {
   // Not one from a browser extension's script, which isn't the game's to end.
   window.addEventListener("error", (event) => {
     if (/^(chrome|moz|safari(-web)?)-extension:/.test(event.filename)) {
-      console.warn(`[Incari] Ignored an extension's error: ${event.message}`);
+      console.warn(`[Chromium] Ignored an extension's error: ${event.message}`);
       return;
     }
     fail(event.error ?? event.message);
@@ -329,7 +329,7 @@ async function boot(): Promise<void> {
   window.addEventListener("unhandledrejection", (event) => {
     fail(event.reason);
   });
-  page.incariLoader = {
+  page.chromiumLoader = {
     status: (text) => {
       if (!failed) {
         progress(null);
@@ -365,7 +365,7 @@ async function boot(): Promise<void> {
   if (choice.kind === "unsupported" || choice.kind === "rust") {
     throw new Error(choice.kind === "unsupported" ? choice.reason : "The Rust build runs from rust.html.");
   }
-  page.incariBuild = {
+  page.chromiumBuild = {
     id: manifest.id,
     game: manifest.game,
     release: manifest.release,
@@ -380,14 +380,14 @@ async function boot(): Promise<void> {
   };
   const why = requested !== null ? "asked for in the address" : "the best that runs here";
   console.log(
-    `[Incari] Loader: build ${manifest.id.slice(0, 12)} (${manifest.release ? "release" : "development"}), running ${buildName(
+    `[Chromium] Loader: build ${manifest.id.slice(0, 12)} (${manifest.release ? "release" : "development"}), running ${buildName(
       choice.kind,
     )} (${why}); JSPI ${features.jspi ? "yes" : "no"}, cross-origin isolated ${features.crossOriginIsolated ? "yes" : "no"}`,
   );
   await registerWorker(manifest);
   const started = performance.now();
   await startBuild(manifest, choice.kind, choice.target);
-  console.log(`[Incari] Loader: build loaded and started in ${String(Math.round(performance.now() - started))} ms`);
+  console.log(`[Chromium] Loader: build loaded and started in ${String(Math.round(performance.now() - started))} ms`);
 }
 
 boot().catch(fail);

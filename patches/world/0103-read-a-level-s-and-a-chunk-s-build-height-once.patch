@@ -10,29 +10,29 @@ index 8558d22ef726392ca784128fbe6135eaf08a9aae..8c4eac77220f01d20598603aea64ec81
 +++ b/src/main/java/net/minecraft/world/level/Level.java
 @@ -124,2 +124,5 @@
      private final Holder<DimensionType> dimensionTypeRegistration;
-+    // Incari start: the dimension's height read once
-+    private final incari.client.world.Heights incariHeights;
-+    // Incari end
++    // Chromium start: the dimension's height read once
++    private final chromium.client.world.Heights chromiumHeights;
++    // Chromium end
      protected final WritableLevelData levelData;
 @@ -145,2 +148,5 @@
          this.dimensionTypeRegistration = dimensionTypeRegistration;
-+        // Incari start: the dimension's height read once
-+        this.incariHeights = incari.client.world.Heights.of(dimensionTypeRegistration);
-+        // Incari end
++        // Chromium start: the dimension's height read once
++        this.chromiumHeights = chromium.client.world.Heights.of(dimensionTypeRegistration);
++        // Chromium end
          this.dimension = dimension;
 @@ -1049,2 +1055,14 @@
  
-+    // Incari start: the dimension's height read once
++    // Chromium start: the dimension's height read once
 +    @Override
 +    public int getMinY() {
-+        return this.incariHeights.minY();
++        return this.chromiumHeights.minY();
 +    }
 +
 +    @Override
 +    public int getHeight() {
-+        return this.incariHeights.height();
++        return this.chromiumHeights.height();
 +    }
-+    // Incari end
++    // Chromium end
 +
      public Holder<DimensionType> dimensionTypeRegistration() {
 diff --git a/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java b/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java
@@ -41,27 +41,27 @@ index d25d0044f221ec67cbc825f06a3e1e4efa24ef2e..fedc0d10d9f3030a6c19e4804b4c5cd5
 +++ b/src/main/java/net/minecraft/world/level/chunk/ChunkAccess.java
 @@ -78,2 +78,5 @@
      protected final LevelHeightAccessor levelHeightAccessor;
-+    // Incari start: the level's height read once
-+    private final incari.client.world.Heights incariHeights;
-+    // Incari end
++    // Chromium start: the level's height read once
++    private final chromium.client.world.Heights chromiumHeights;
++    // Chromium end
      protected final LevelChunkSection[] sections;
 @@ -92,2 +95,5 @@
          this.levelHeightAccessor = levelHeightAccessor;
-+        // Incari start: the level's height read once
-+        this.incariHeights = incari.client.world.Heights.of(levelHeightAccessor);
-+        // Incari end
++        // Chromium start: the level's height read once
++        this.chromiumHeights = chromium.client.world.Heights.of(levelHeightAccessor);
++        // Chromium end
          this.sections = new LevelChunkSection[levelHeightAccessor.getSectionsCount()];
 @@ -398,3 +404,5 @@
      public int getMinY() {
 -        return this.levelHeightAccessor.getMinY();
-+        // Incari start: the level's height read once
-+        return this.incariHeights.minY();
-+        // Incari end
++        // Chromium start: the level's height read once
++        return this.chromiumHeights.minY();
++        // Chromium end
      }
 @@ -403,3 +411,5 @@
      public int getHeight() {
 -        return this.levelHeightAccessor.getHeight();
-+        // Incari start: the level's height read once
-+        return this.incariHeights.height();
-+        // Incari end
++        // Chromium start: the level's height read once
++        return this.chromiumHeights.height();
++        // Chromium end
      }

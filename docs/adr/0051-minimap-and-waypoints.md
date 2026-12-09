@@ -20,8 +20,8 @@ would lag.
 
 - **Player position:** `PlayerView.x/y/z()` (interpolated), `heading()`, `dimension()`, `isDead()`;
   `Game.world()` names the world stably (`server/<address>`, `world/<folder>`).
-- **Waypoints belong to the framework** (`incari.framework.waypoint`), since minimap and waypoints are
-  separate features. One file per world, `incari/modules/waypoints/<world>-<hash>.json`, saved a
+- **Waypoints belong to the framework** (`chromium.framework.waypoint`), since minimap and waypoints are
+  separate features. One file per world, `chromium/modules/waypoints/<world>-<hash>.json`, saved a
   second after a change, independent of profiles. `ModuleSystem.waypoints()`.
 - **Drawing:** `HudCanvas.shape`, `disc`, `ring`, `terrain` (the minimap), the `EDGE` tone, fractional `push`.
 - **Live HUD elements** (`HudElement.isLive()`): drawn every frame with the crosshair, not with HUD refreshes.
@@ -54,7 +54,7 @@ would lag.
   comes into view; up to 48 kept while open.
 - **Remembered map** (`MapMemory`): every chunk the minimap draws is kept as its 256 colours, by
   32×32-chunk region, per world and dimension. With **Remember explored map** on (default), regions
-  are saved to `incari/map/<world>/<dimension>/<x>.<z>.map` (deflated RGB, 100–250 KB a full
+  are saved to `chromium/map/<world>/<dimension>/<x>.<z>.map` (deflated RGB, 100–250 KB a full
   region). Only top-down colours are kept: chunks would be tens of times larger.
 
 ### Patches

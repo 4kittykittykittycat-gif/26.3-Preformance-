@@ -4,17 +4,17 @@
 # A line here names the class and contains no Mojang code at all.
 #
 #   delete  <fully.qualified.ClassName>
-#   replace <fully.qualified.ClassName>  <repo-relative path to Incari's replacement source>  <stamp>
+#   replace <fully.qualified.ClassName>  <repo-relative path to Chromium's replacement source>  <stamp>
 #
 # The stamp (<version>@<vendor blob>) names the Mojang original each replacement was last checked
-# against. `./incari apply` warns and `./incari rebuild --check` fails when that original changes
-# (a new Minecraft version): bring the replacement in line, then `./incari classes --stamp`.
+# against. `./chromium apply` warns and `./chromium rebuild --check` fails when that original changes
+# (a new Minecraft version): bring the replacement in line, then `./chromium classes --stamp`.
 #
 # Only top-level classes; nested classes go with their outer class. Patches may not touch
 # a class listed here: edit the replacement source instead.
 
 # Window, input, displays and the shell over the Platform interfaces. The replacements are
-# Incari code in client/: they keep the game's API and delegate to incari.platform.api.
+# Chromium code in client/: they keep the game's API and delegate to chromium.platform.api.
 replace com.mojang.blaze3d.Blaze3D                          client/src/main/java/com/mojang/blaze3d/Blaze3D.java                                    26.3@477574a0bbe9
 replace com.mojang.blaze3d.platform.ClipboardManager        client/src/main/java/com/mojang/blaze3d/platform/ClipboardManager.java                  26.3@7d220af4f689
 replace com.mojang.blaze3d.platform.MacosUtil               client/src/main/java/com/mojang/blaze3d/platform/MacosUtil.java                         26.3@2a8d41c7c0f5

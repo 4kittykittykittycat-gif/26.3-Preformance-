@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): estimateSize() asked the source stream,
+ *  Modified for Chromium (tools/teavm-patches/README.md): estimateSize() asked the source stream,
  *  which the constructor has already drained; a spliterator that counts what's left (fastutil's)
  *  then said 0, and toArray() behind a limit() overflowed a zero-length array.
  */
@@ -47,7 +47,7 @@ public class TSortedStreamImpl<T> extends TSimpleStreamImpl<T> {
 
     @Override
     protected int estimateSize() {
-        // Incari: the elements are all in the array; was sourceStream.estimateSize().
+        // Chromium: the elements are all in the array; was sourceStream.estimateSize().
         return array.length - index;
     }
 

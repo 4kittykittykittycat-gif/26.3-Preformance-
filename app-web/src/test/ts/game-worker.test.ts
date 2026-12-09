@@ -45,7 +45,7 @@ describe("game-worker serve", () => {
     serve(scope);
 
     scope.onmessage?.({ data: envelope(7) });
-    const parent = scope.__incariParent;
+    const parent = scope.__chromiumParent;
     assert.ok(parent !== undefined);
 
     assert.equal((await parent.next())?.kind, 7);
@@ -94,7 +94,7 @@ describe("game-worker startChild", () => {
     const build = { runtime: "r.js", module: "m.wasm", jspi: true, role: "server", query: "?x=1" };
     const channel = startChild({ console }, build, "terrain", factory, new URL("https://h/game-worker.js"));
 
-    assert.deepEqual(made, { url: "https://h/game-worker.js", name: "incari-terrain" });
+    assert.deepEqual(made, { url: "https://h/game-worker.js", name: "chromium-terrain" });
     assert.deepEqual(posted[0], { start: { ...build, role: "terrain" }, storage: null });
 
     channel.send(4, new ArrayBuffer(4));

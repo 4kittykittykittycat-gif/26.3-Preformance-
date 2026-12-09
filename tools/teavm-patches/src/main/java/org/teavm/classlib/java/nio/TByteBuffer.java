@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the absolute bulk put(int, ByteBuffer, int,
+ *  Modified for Chromium (tools/teavm-patches/README.md): the absolute bulk put(int, ByteBuffer, int,
  *  int) returned without copying when the source had nothing remaining after its position, which
  *  an absolute put doesn't read; it now returns early only for an empty range.
  */
@@ -175,7 +175,7 @@ public abstract class TByteBuffer extends TBuffer implements TComparable<TByteBu
     }
 
     public TByteBuffer put(int index, TByteBuffer src, int offset, int length) {
-        // Incari: an absolute put copies the range it's given, whatever the source's position.
+        // Chromium: an absolute put copies the range it's given, whatever the source's position.
         if (length == 0) {
             return this;
         }

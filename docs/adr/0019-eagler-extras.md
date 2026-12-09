@@ -25,7 +25,7 @@ protocol. Local test doubles (an auth plugin, the relay jar) live under `run/` a
   refusal for a missing password shows the password screen, which joins again (`JoinFailures`).
   Passwords stay in memory for the session, by server URL; never on disk.
 - **Cookies** (`EaglerCookies`): a server's cookie (≤ 255 bytes, ≤ a week) is sent with the next
-  login to the same URL. The server chooses whether it's saved (`incari/eagler-cookies.txt`).
+  login to the same URL. The server chooses whether it's saved (`chromium/eagler-cookies.txt`).
 - **Redirects:** a redirect to a `ws://`/`wss://` address joins it with "Auto"; others are refused.
 - **Voice chat** (`EaglerVoice`, `Platform.rtc()`; browser only): the server only signals (who has
   voice on, pairing, offers, answers, ICE). Each peer gets an audio transceiver up front and the mic
@@ -33,7 +33,7 @@ protocol. Local test doubles (an auth plugin, the relay jar) live under `run/` a
   through the game's audio context with a gain and stereo pan set each tick (proximity: linear fade
   and direction; global: fixed). Push to talk on B. Voice starts off; choosing a channel shares the
   microphone. Controls are in the pause menu's voice panel (ADR 0045); the HUD lists who's talking.
-- **Joining shared worlds** (`incari.net.relay`, `RelayScreen`): "Shared..." on the multiplayer screen
+- **Joining shared worlds** (`chromium.net.relay`, `RelayScreen`): "Shared..." on the multiplayer screen
   takes a relay URL and code. `RelayJoin` negotiates a WebRTC data channel through the relay, which
   becomes the game's connection with Eagler's LAN framing (`LanFraming`) and login (`LanLogin`), under
   Via at 1.8, since Eaglercraft hosts are 1.8. Hosting came later (ADR 0062).

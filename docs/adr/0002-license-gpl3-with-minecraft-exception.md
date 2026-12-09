@@ -5,8 +5,8 @@
 
 ## Decision
 
-- Incari's own code is licensed **GPL-3.0-or-later** (`LICENSE`) with an **additional permission
-  under GPL section 7** (`LICENSE-EXCEPTION.txt`). It lets anyone convey Incari combined with
+- Chromium's own code is licensed **GPL-3.0-or-later** (`LICENSE`) with an **additional permission
+  under GPL section 7** (`LICENSE-EXCEPTION.txt`). It lets anyone convey Chromium combined with
   Minecraft: Java Edition without having to provide Minecraft's source.
 - Contributors certify the **Developer Certificate of Origin** (`DCO.txt`) with a `Signed-off-by`
   line on every commit. Signing off licenses the contribution under the project license, exception
@@ -18,5 +18,5 @@
 ## Consequences
 
 - The published source must keep `LICENSE`, `LICENSE-EXCEPTION.txt` and `DCO.txt` at the root.
-- Third-party code copied into Incari must be GPL-3.0-compatible, and must allow the exception.
-  Code under a license that forbids adding permissions can't be merged into Incari modules.
+- Third-party code copied into Chromium must be GPL-3.0-compatible, and must allow the exception.
+  Code under a license that forbids adding permissions can't be merged into Chromium modules.

@@ -4,7 +4,7 @@ Date: Fri, 9 Oct 2026 20:10:42 -0400
 Subject: [PATCH] eagler: Show an Eagler server's pause menu buttons
 
 EaglerXServer's pause_menu.yml gives the menu a server info button and a
-Discord button. Incari's ServerPauseMenu adds them below the row of icon
+Discord button. Chromium's ServerPauseMenu adds them below the row of icon
 buttons.
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
@@ -13,7 +13,7 @@ index 8a9c67674a1c3d9f33f0968937f3ad3bdc381429..7340db62e184cf426fa0b20a70aa16bb
 +++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 @@ -156,2 +156,5 @@
          helper.addChild(iconButtonRow, 2, gridLayout.newCellSettings().alignHorizontallyCenter());
-+        // Incari start: an Eagler server's own buttons (its pause_menu.yml)
-+        incari.client.eagler.PauseMenuHooks.addButtons(helper);
-+        // Incari end
++        // Chromium start: an Eagler server's own buttons (its pause_menu.yml)
++        chromium.client.eagler.PauseMenuHooks.addButtons(helper);
++        // Chromium end
          Optional<? extends Holder<Dialog>> additions = this.getCustomAdditions();

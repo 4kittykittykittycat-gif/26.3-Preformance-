@@ -15,9 +15,9 @@ export type Strategy = "build" | "immutable" | "page" | "pass";
 
 /** The worker's caches. A new layout gets a new name; the worker deletes names it doesn't know. */
 export const CACHES = {
-  build: "incari-build-v1",
-  immutable: "incari-assets-v1",
-  page: "incari-page-v1",
+  build: "chromium-build-v1",
+  immutable: "chromium-assets-v1",
+  page: "chromium-page-v1",
 } as const;
 
 /** Files the page starts from, kept for offline starts. */

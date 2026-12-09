@@ -11,9 +11,9 @@ index 9ae1d0028f26a1016046b491143bf0cb71a39a87..b31679c89987457073c5c6c2bd63441c
 @@ -297,3 +297,5 @@
                  .map(
 -                    provider -> provider.join().map(p -> List.of(new GlyphProvider.Conditional(p, this.filter))),
-+                    // Incari start: resolved only after every provider has loaded, so read it without join: a blocking call in this Function made every Function.apply a coroutine (ADR 0027)
++                    // Chromium start: resolved only after every provider has loaded, so read it without join: a blocking call in this Function made every Function.apply a coroutine (ADR 0027)
 +                    provider -> provider.resultNow().map(p -> List.of(new GlyphProvider.Conditional(p, this.filter))),
-+                    // Incari end
++                    // Chromium end
                      reference -> {
 diff --git a/src/main/java/net/minecraft/util/Util.java b/src/main/java/net/minecraft/util/Util.java
 index 60d1eb2e431ef9395924897dda3cf1d71a4626f8..151fbbc4c7a0828fca6631791368be396097802e 100644
@@ -22,7 +22,7 @@ index 60d1eb2e431ef9395924897dda3cf1d71a4626f8..151fbbc4c7a0828fca6631791368be39
 @@ -670,3 +670,5 @@
          CompletableFuture<Void> all = CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
 -        return all.thenApply(ignored -> futures.stream().map(CompletableFuture::join).toList());
-+        // Incari start: every future has completed normally here, so read it without join: a blocking call in this Function made every Function.apply a coroutine (ADR 0027)
++        // Chromium start: every future has completed normally here, so read it without join: a blocking call in this Function made every Function.apply a coroutine (ADR 0027)
 +        return all.thenApply(ignored -> futures.stream().map(CompletableFuture::resultNow).toList());
-+        // Incari end
++        // Chromium end
      }

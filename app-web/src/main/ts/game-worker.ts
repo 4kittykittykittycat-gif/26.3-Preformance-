@@ -4,7 +4,7 @@
  * this loads TeaVM's runtime and that module, with the Fast build's JSPI imports (jspi.ts), and
  * starts the program in the role it was given.
  *
- * The page and the program here talk through `__incariParent`, the same four calls the page's side
+ * The page and the program here talk through `__chromiumParent`, the same four calls the page's side
  * offers: `send` a numbered message of bytes (the buffer is handed over), `take` the next one if any,
  * `next` for a promise of it, `close`. A message only queues here: Java waits for it on a thread of
  * its own. The worker's console lines show in the page's DevTools (and the browser checks) as they
@@ -49,13 +49,13 @@ export interface WorkerScope {
   close(): void;
   console: Console;
   TeaVM?: TeaVmRuntime;
-  __incariParent?: ParentChannel;
+  __chromiumParent?: ParentChannel;
   /** The page's storage worker, for the program's file changes (platform-web's BrowserStore). */
-  __incariStorage?: MessagePort | null;
+  __chromiumStorage?: MessagePort | null;
   /** Starts another copy of the program, in a worker of this one's (platform-web's JsChannel). */
-  __incariStartWorker?: (role: string) => ParentChannel | null;
+  __chromiumStartWorker?: (role: string) => ParentChannel | null;
   /** The single-file page's embedded files (offline.ts): where a script of theirs loads from. */
-  incariFiles?: { url(href: string): string };
+  chromiumFiles?: { url(href: string): string };
 }
 
 /** A worker of this one's, as `startChild` uses it. */
@@ -102,7 +102,7 @@ export function startChild(
   scriptUrl: URL,
 ): ParentChannel {
   const inbox = createInbox();
-  const worker = createWorker(scriptUrl, { type: "module", name: `incari-${role}` });
+  const worker = createWorker(scriptUrl, { type: "module", name: `chromium-${role}` });
   worker.listen(
     (message) => {
       const data = message as Partial<Envelope>;
@@ -113,7 +113,7 @@ export function startChild(
       }
     },
     (error) => {
-      scope.console.error(`[Incari] The ${role} worker failed: ${error}`);
+      scope.console.error(`[Chromium] The ${role} worker failed: ${error}`);
       inbox.push(null);
     },
   );
@@ -187,7 +187,7 @@ export function serve(scope: WorkerScope): void {
   let unwind = (): void => undefined;
   let role = "";
 
-  scope.__incariParent = {
+  scope.__chromiumParent = {
     send(kind, data) {
       scope.postMessage({ kind, data }, [data]);
     },
@@ -202,14 +202,14 @@ export function serve(scope: WorkerScope): void {
 
   async function start(message: StartMessage["start"]): Promise<void> {
     // An import fetches without `fetch`, so the single-file page's shim can't answer it.
-    await import(scope.incariFiles?.url(message.runtime) ?? message.runtime);
+    await import(scope.chromiumFiles?.url(message.runtime) ?? message.runtime);
     const runtime = scope.TeaVM;
     if (runtime === undefined) {
       throw new Error(`${message.runtime} didn't define TeaVM's loader`);
     }
     const jspi = message.jspi
       ? createJspiImports((error) => {
-          scope.console.error("[Incari] Worker:", error);
+          scope.console.error("[Chromium] Worker:", error);
         })
       : null;
     const teavm = await runtime.wasmGC.load(message.module, {
@@ -225,7 +225,7 @@ export function serve(scope: WorkerScope): void {
     unwind = () => {
       jspi?.terminate();
     };
-    scope.__incariStartWorker = (role) =>
+    scope.__chromiumStartWorker = (role) =>
       typeof Worker === "undefined"
         ? null
         : startChild(scope, message, role, browserWorker, new URL("game-worker.js", import.meta.url));
@@ -236,10 +236,10 @@ export function serve(scope: WorkerScope): void {
   scope.onmessage = (event) => {
     const data = event.data as Partial<StartMessage> & Partial<Envelope>;
     if (data.start !== undefined) {
-      scope.__incariStorage = data.storage ?? null;
+      scope.__chromiumStorage = data.storage ?? null;
       role = data.start.role;
       start(data.start).catch((error: unknown) => {
-        scope.console.error("[Incari] Worker: couldn't start the program:", error);
+        scope.console.error("[Chromium] Worker: couldn't start the program:", error);
         scope.postMessage({ kind: -1, data: new ArrayBuffer(0) });
       });
     } else if (data.kind === -1) {

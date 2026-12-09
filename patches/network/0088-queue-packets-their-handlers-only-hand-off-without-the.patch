@@ -11,12 +11,12 @@ index 8022d63a8589af65e5d030c7c442a13666dea5b6..a03cfeb079892c8b5c52021c0fe5e9c9
 +++ b/src/main/java/net/minecraft/network/Connection.java
 @@ -152,4 +152,10 @@
                  try {
-+                    // Incari start: a packet its handler only hands to the game's thread is queued without the round trip (ADR 0033)
-+                    if (!incari.client.net.PacketHandoff.handOff(packet, packetListener))
-+                    // Incari end
++                    // Chromium start: a packet its handler only hands to the game's thread is queued without the round trip (ADR 0033)
++                    if (!chromium.client.net.PacketHandoff.handOff(packet, packetListener))
++                    // Chromium end
                      genericsFtw(packet, packetListener);
                  } catch (RunningOnDifferentThreadException var5) {
-+                    // Incari start
-+                    incari.client.net.PacketHandoff.handedOff(packet, packetListener);
-+                    // Incari end
++                    // Chromium start
++                    chromium.client.net.PacketHandoff.handedOff(packet, packetListener);
++                    // Chromium end
                  } catch (RejectedExecutionException ignored) {

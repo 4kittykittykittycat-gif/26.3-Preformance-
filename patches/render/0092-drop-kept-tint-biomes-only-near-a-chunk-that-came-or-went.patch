@@ -11,11 +11,11 @@ index d7611718193851a0f5b2e02120fdf5f3ea1293a0..0dc59b287c2c223a9dc7ea21aa97fd52
 +++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
 @@ -503,3 +503,3 @@
      public void unload(final LevelChunk levelChunk) {
--        incari.client.render.TintBlend.changed(); // Incari: the biomes held changed (ADR 0027)
-+        incari.client.render.TintBlend.chunkChanged(levelChunk.getPos().x(), levelChunk.getPos().z()); // Incari: the biomes held changed (ADR 0027, 0034)
+-        chromium.client.render.TintBlend.changed(); // Chromium: the biomes held changed (ADR 0027)
++        chromium.client.render.TintBlend.chunkChanged(levelChunk.getPos().x(), levelChunk.getPos().z()); // Chromium: the biomes held changed (ADR 0027, 0034)
          levelChunk.clearAllBlockEntities();
 @@ -510,3 +510,3 @@
      public void onChunkLoaded(final ChunkPos pos) {
--        incari.client.render.TintBlend.changed(); // Incari: the biomes held changed (ADR 0027)
-+        incari.client.render.TintBlend.chunkChanged(pos.x(), pos.z()); // Incari: the biomes held changed (ADR 0027, 0034)
+-        chromium.client.render.TintBlend.changed(); // Chromium: the biomes held changed (ADR 0027)
++        chromium.client.render.TintBlend.chunkChanged(pos.x(), pos.z()); // Chromium: the biomes held changed (ADR 0027, 0034)
          this.tintCaches.forEach((resolver, cache) -> cache.invalidateForChunk(pos.x(), pos.z()));

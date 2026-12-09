@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: incari-client <335801235+incari-client@users.noreply.github.com>
 Date: Sat, 10 Oct 2026 11:56:07 -0400
-Subject: [PATCH] client: Incari's own resource pack
+Subject: [PATCH] client: Chromium's own resource pack
 
-Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
 index 44a4026b5257eb23b588eb0c564aec9efb760760..1af3075eb4e53f07f9bee00d43d64e8a53e62e02 100644
@@ -16,8 +16,8 @@ index 44a4026b5257eb23b588eb0c564aec9efb760760..1af3075eb4e53f07f9bee00d43d64e8a
 +            clientPackSource,
 +            this.downloadedPackSource.createRepositorySource(),
 +            directoryPacks,
-+            // Incari start: Incari's own pack (its font), always on top
-+            incari.client.ui.IncariPack.SOURCE
-+            // Incari end
++            // Chromium start: Chromium's own pack (its font), always on top
++            chromium.client.ui.ChromiumPack.SOURCE
++            // Chromium end
 +        );
          this.vanillaPackResources = clientPackSource.getVanillaPack();

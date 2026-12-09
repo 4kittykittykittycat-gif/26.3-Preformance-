@@ -24,7 +24,7 @@ of the program into coroutines (ADR 0006), and the page's thread may not block o
 - **A storage worker keeps the durable copy** (`storage-worker.js`, run from a Blob URL). OPFS with
   sync access handles, writing only changed bytes off the page's thread; `createWritable` where sync
   handles are missing; IndexedDB without OPFS (plain-http pages, older browsers); nothing, with a
-  console note, if neither exists. It loads `/incari` at start-up and hands it to the page.
+  console note, if neither exists. It loads `/chromium` at start-up and hands it to the page.
 - **One tab writes:** a Web Lock; a second tab keeps its changes to itself and tells the player
   (`PlatformNotice`, a toast), as it does when there's no storage. The page asks for persistent storage.
 - **A change the store couldn't keep is sent again whole** (2026-11): the worker stores the rest of
@@ -32,10 +32,10 @@ of the program into coroutines (ADR 0006), and the page's thread may not block o
   range never leaves a file damaged. A failed save is told to the player once until saving works again.
 - **Leaving saves singleplayer** (2026-11): the page's own hidden, `beforeunload` and `pagehide`
   listeners post a save to the world's worker, and in a world the page asks before closing.
-- **The client jar is cached whole and mounted** read-only at `/incari/classpath` (`ZipArchive`),
+- **The client jar is cached whole and mounted** read-only at `/chromium/classpath` (`ZipArchive`),
   each entry inflated when opened: one read instead of 22,844, and a 40 MB buffer outside the heap
   instead of 86 MB in it.
-- **Not kept:** dropped files, the mounted jar, anything outside `/incari`.
+- **Not kept:** dropped files, the mounted jar, anything outside `/chromium`.
 - **Files reach the player through the shell:** `PlatformShell.openPath` downloads a file (F2's
   screenshot link) or opens the file picker for a folder (the pack screens' "Open Pack Folder" becomes import).
 - **Screenshots encode in the page** (`PngEncoder` behind LWJGL's `STBImageWrite`).

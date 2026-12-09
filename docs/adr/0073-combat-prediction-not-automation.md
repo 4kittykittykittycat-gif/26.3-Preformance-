@@ -28,4 +28,4 @@ and hit crystals by themselves (CrystalAura, AutoCrystal).
 - Auto-place, auto-hit and similar requests are refused under this ADR.
 - The Rust build has it as a mod (`rust/mods/fastcrystal`) on the fork's prediction hooks
   (`object_attacked`, `block_used`, `native_take_crystal`, `native_predict_air`: fragment
-  `incari_fast_crystal`), which keep to the same rule.
+  `chromium_fast_crystal`), which keep to the same rule.

@@ -11,7 +11,7 @@ on typical crappy school Chromebooks. Performance work is always on; nothing new
 that vanilla doesn't, except the title screen's "made by maz_35".
 
 - **Patch-only:** the game is downloaded and decompiled into `work/` (git-ignored); the repo holds
-  Incari's code and `patches/` (ADR 0001).
+  Chromium's code and `patches/` (ADR 0001).
 - **Target:** Minecraft 26.3 (unobfuscated, Java 25).
 - **Compiler:** TeaVM 0.17.0, WebAssembly GC, two builds: Fast (JSPI) and Compatible (coroutines)
   (ADR 0036). Vineflower 1.12.0 decompiles. Both pinned exactly.
@@ -31,8 +31,8 @@ that vanilla doesn't, except the title screen's "made by maz_35".
 - **Never commit Mojang files or anything from `work/`**: jars, decompiled source, textures,
   sounds, models, language files, shaders (translated too), data dumps.
 - **Never commit or publish a build**, or link to a hosted one.
-- **Never copy decompiled code into an Incari module.** `./incari copycheck` checks.
-- **Never hand-edit `patches/`.** Commit in `work/client`, then `./incari rebuild`.
+- **Never copy decompiled code into an Chromium module.** `./chromium copycheck` checks.
+- **Never hand-edit `patches/`.** Commit in `work/client`, then `./chromium rebuild`.
 - **Never reformat vendor code** or edit it to silence a warning.
 - **Never commit secrets.** Use environment variables.
 - **Run the module's tests before finishing**, and say what you ran.
@@ -42,25 +42,25 @@ that vanilla doesn't, except the title screen's "made by maz_35".
 Needs JDK 25+, git and Node 24+.
 
 ```sh
-./incari setup                 # fresh clone -> patched tree in work/client
+./chromium setup                 # fresh clone -> patched tree in work/client
 ./gradlew check                # all Java gates and tests, plus the client build
 ./gradlew :<module>:check      # one module
 ./gradlew spotlessApply        # format Java
 npm ci && npm run check        # TypeScript
-./incari rebuild [--check]     # work/client commits -> patches/ (--check: fail if stale)
-./incari classes [--stamp]     # replaced classes whose Mojang original changed (--stamp: reviewed)
-./incari copycheck             # nothing copied from the game
+./chromium rebuild [--check]     # work/client commits -> patches/ (--check: fail if stale)
+./chromium classes [--stamp]     # replaced classes whose Mojang original changed (--stamp: reviewed)
+./chromium copycheck             # nothing copied from the game
 tools/ci/check-patch-budget.sh # patch size against patches/budget.properties
 
-./incari assets                # once: the game's sounds and languages
+./chromium assets                # once: the game's sounds and languages
 ./gradlew :app-desktop:run     # play on the desktop
 ./gradlew :app-web:teavm       # browser build, ~30 minutes, ~20 GB memory
 ./gradlew :app-web:serve       # serve it on localhost
 ./gradlew :app-web:browserCheck    # run it headless until the game loop ticks
-./incari build --only rust     # the Rust build on Horizon, no mods (rust/README.md)
+./chromium build --only rust     # the Rust build on Horizon, no mods (rust/README.md)
 ```
 
-- `./incari survey` must run on exactly JDK 25.
+- `./chromium survey` must run on exactly JDK 25.
 
 ## Where you can run what
 
@@ -72,10 +72,10 @@ tools/ci/check-patch-budget.sh # patch size against patches/budget.properties
 
 ## Changing game code
 
-1. Edit `work/client/src/main/java`: a one- or two-line hook into an Incari module, marked
-   `// Incari start: <reason>` and `// Incari end`.
+1. Edit `work/client/src/main/java`: a one- or two-line hook into an Chromium module, marked
+   `// Chromium start: <reason>` and `// Chromium end`.
 2. Commit in `work/client`, one concern each, subject `<subsystem>: <summary>`.
-3. `./incari rebuild`, then commit `patches/` here.
+3. `./chromium rebuild`, then commit `patches/` here.
 
 Whole-class deletes or replacements go in `patches/classes.txt`.
 
@@ -89,7 +89,7 @@ Whole-class deletes or replacements go in `patches/classes.txt`.
 - Player-facing text is plain words, fitted to its box (`Ui.fit`, `Ui.wrap`). Screens fit 320x240
   GUI units.
 - Player-facing text is translated where it's shown: `Lang.tr("English")`, `Lang.format("%s joined",
-  name)`, never pieces glued together; add new strings to every `assets/incari/lang/*.json`.
+  name)`, never pieces glued together; add new strings to every `assets/chromium/lang/*.json`.
   Players' and servers' text is never translated.
 
 ## Docs

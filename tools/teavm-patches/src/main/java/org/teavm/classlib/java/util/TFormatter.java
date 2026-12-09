@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): %d of Long.MIN_VALUE or
+ *  Modified for Chromium (tools/teavm-patches/README.md): %d of Long.MIN_VALUE or
  *  Integer.MIN_VALUE no longer prints two minus signs.
  */
 package org.teavm.classlib.java.util;

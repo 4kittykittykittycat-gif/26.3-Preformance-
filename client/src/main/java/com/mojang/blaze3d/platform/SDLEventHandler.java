@@ -1,11 +1,11 @@
 package com.mojang.blaze3d.platform;
 
-import incari.client.platform.ClientPlatform;
-import incari.client.platform.PlatformNotices;
-import incari.platform.api.PlatformNotice;
-import incari.platform.api.input.KeyAction;
-import incari.platform.api.input.KeyModifiers;
-import incari.platform.api.window.PlatformEventListener;
+import chromium.client.platform.ClientPlatform;
+import chromium.client.platform.PlatformNotices;
+import chromium.platform.api.PlatformNotice;
+import chromium.platform.api.input.KeyAction;
+import chromium.platform.api.input.KeyModifiers;
+import chromium.platform.api.window.PlatformEventListener;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
@@ -17,7 +17,7 @@ import net.minecraft.client.server.IntegratedServer;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari's replacement for Mojang's SDL event pump (patches/classes.txt). The name stays because
+ * Chromium's replacement for Mojang's SDL event pump (patches/classes.txt). The name stays because
  * the game refers to it; the events now come from the platform, and go to the same handlers.
  *
  * <p>Window events update the {@link Window} at once. Input events are handed to the game through
@@ -36,7 +36,7 @@ public class SDLEventHandler implements PlatformEventListener {
     /** The game loop has run a pass, so frames have begun ({@link #pumpEvents}). */
     private boolean looping;
 
-    /** The game's one handler, for Incari's own wait loops (singleplayer's server in a worker). */
+    /** The game's one handler, for Chromium's own wait loops (singleplayer's server in a worker). */
     private static @Nullable SDLEventHandler current;
 
     public SDLEventHandler(final Minecraft minecraft, final Window window) {

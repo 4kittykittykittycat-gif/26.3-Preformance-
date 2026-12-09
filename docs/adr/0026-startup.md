@@ -30,7 +30,7 @@ The benchmark now splits a warm start: to the first frame, to the end of the fir
 - **Models load after the title screen** (`DeferredModels`): the first resource reload skips the
   model manager and entity/block-entity dispatchers; a second reload runs them once the title is up.
   Joining while they load shows "Loading Minecraft" until done. A later reload runs everything
-  together, as the game does. Page only (`-Pincari.browserStartup` tries it on the desktop).
+  together, as the game does. Page only (`-Pchromium.browserStartup` tries it on the desktop).
 - **Vanilla sprites decoded at build time** (`tools/sprites`, `SpriteCache`): 3142 sprites with their
   mip levels, ~1.06 MB in the asset pack, kept in OPFS. The page uses them instead of decoding PNGs;
   pack and animated sprites go the game's way. `SpritesTest` compares every byte.

@@ -7,7 +7,7 @@ Minecraft builds an online discovery service, which starts fetching
 from Mojang (and retrying) the moment it's made. Where the platform
 has Mojang's services off, it gets the offline one instead.
 
-Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
 index c2943e34b8b51ca87d440dd216e1024242cecc0e..fc33bb4a4f37f4c40ae89e25e1b1b209a62a47bc 100644
@@ -16,7 +16,7 @@ index c2943e34b8b51ca87d440dd216e1024242cecc0e..fc33bb4a4f37f4c40ae89e25e1b1b209
 @@ -409,3 +409,5 @@
          this.offlineDeveloperMode = gameConfig.game.offlineDeveloperMode;
 -        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode);
-+        // Incari start: the browser build never calls Mojang's services
-+        MinecraftServicesDiscoveryService discoveryService = incari.client.platform.OnlineServices.discovery(this.proxy, !this.offlineDeveloperMode);
-+        // Incari end
++        // Chromium start: the browser build never calls Mojang's services
++        MinecraftServicesDiscoveryService discoveryService = chromium.client.platform.OnlineServices.discovery(this.proxy, !this.offlineDeveloperMode);
++        // Chromium end
          this.services = Services.create(discoveryService, this.gameDirectory);

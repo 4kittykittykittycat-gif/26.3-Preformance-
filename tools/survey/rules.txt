@@ -1,4 +1,4 @@
-# TeaVM survey policy. Read by `./incari survey`; see tools/survey/README.md.
+# TeaVM survey policy. Read by `./chromium survey`; see tools/survey/README.md.
 #
 # Two kinds of lines:
 #   library <maven coordinate prefix> <keep|replace|delete> <reason>
@@ -88,7 +88,7 @@ delete  symbol=org.lwjgl.sdl.SDLVulkan                      Vulkan backend (the 
 delete  caller=com.mojang.realmsclient.**                   Realms (Mojang's hosting service and its HTTP client)
 delete  caller=net.minecraft.server.dedicated.**            Dedicated server code the client reaches (watchdog, properties)
 delete  caller=net.minecraft.server.chase.**                Debug tool that mirrors a player between servers
-delete  caller=com.viaversion.viaversion.libs.snakeyaml.**  Via's bundled YAML parser: Incari keeps Via's settings in memory (ADR 0017)
+delete  caller=com.viaversion.viaversion.libs.snakeyaml.**  Via's bundled YAML parser: Chromium keeps Via's settings in memory (ADR 0017)
 delete  symbol=io.netty.channel.epoll.**                    Native socket transports (epoll, kqueue)
 delete  symbol=io.netty.channel.kqueue.**                   Native socket transports (epoll, kqueue)
 delete  symbol=java.net.DatagramSocket                      LAN world discovery and hosting (UDP multicast, server sockets)

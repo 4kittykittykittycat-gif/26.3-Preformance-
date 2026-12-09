@@ -17,27 +17,27 @@ click:0.5,0.945
 wait:.*Joining ws://[^ ]+ as .* through Via.*
 
 # --- Joined: the server lists the player, and a system message reaches the client's chat ---
-rconwait:list => IncariWeb
+rconwait:list => ChromiumWeb
 sleep:3000
-rcon:tellraw IncariWeb "incari-check-chat"
-wait:.*\[CHAT\] incari-check-chat.*
+rcon:tellraw ChromiumWeb "chromium-check-chat"
+wait:.*\[CHAT\] chromium-check-chat.*
 shot:build/browser-checks/version-joined.png
 
 # --- Idle for 20 s: a 1.8 server wants a movement packet every tick, which Via sends ---
 sleep:20000
-rconwait:list => IncariWeb
-rcon:tellraw IncariWeb "incari-check-still-here"
-wait:.*\[CHAT\] incari-check-still-here.*
+rconwait:list => ChromiumWeb
+rcon:tellraw ChromiumWeb "chromium-check-still-here"
+wait:.*\[CHAT\] chromium-check-still-here.*
 
 # --- Kicked, then back through a reload of the page (quick play again) ---
-rcon:kick IncariWeb incari-check-kick
-wait:.*Client disconnected with reason: incari-check-kick.*
+rcon:kick ChromiumWeb chromium-check-kick
+wait:.*Client disconnected with reason: chromium-check-kick.*
 sleep:1000
 reload:
 # The accessibility screen was answered and saved: quick play connects straight away.
 wait:.*Joining ws://[^ ]+ as .* through Via.*
-rconwait:list => IncariWeb
+rconwait:list => ChromiumWeb
 sleep:3000
-rcon:tellraw IncariWeb "incari-check-rejoined"
-wait:.*\[CHAT\] incari-check-rejoined.*
+rcon:tellraw ChromiumWeb "chromium-check-rejoined"
+wait:.*\[CHAT\] chromium-check-rejoined.*
 shot:build/browser-checks/version-rejoined.png

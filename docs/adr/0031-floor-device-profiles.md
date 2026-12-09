@@ -65,7 +65,7 @@ Both hold 60 fps at the median either way. Memory and start-up don't move. Scree
 
 ## Consequences
 
-- Five more vendor patches; the glyph one is largest, since Incari code can't reach LWJGL's memory
+- Five more vendor patches; the glyph one is largest, since Chromium code can't reach LWJGL's memory
   functions.
 - Items with per-quad tint changes within one layer (none in 26.3) would need the game's way.
 - Ambient particles assume the biome is the only positional layer, as in 26.3.

@@ -25,5 +25,5 @@ type:CODE
 shot:build/browser-checks/relay-filled.png
 # Join.
 click:0.42,0.553
-wait:.*\[CHAT\] incari-relay-check.*
+wait:.*\[CHAT\] chromium-relay-check.*
 shot:build/browser-checks/relay-joined.png

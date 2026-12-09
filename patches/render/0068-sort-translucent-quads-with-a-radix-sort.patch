@@ -11,5 +11,5 @@ index 2af62659ba56c612455aa9c72c1d98374302542f..5f6c331bfc7c4e9fd9cb97f7c28abaf6
 @@ -29,3 +29,3 @@
  
 -            IntArrays.mergeSort(indices, (o1, o2) -> Floats.compare(keys[o2], keys[o1]));
-+            incari.client.render.QuadSort.sortDescending(keys, indices); // Incari: the same order by a radix sort (ADR 0027)
++            chromium.client.render.QuadSort.sortDescending(keys, indices); // Chromium: the same order by a radix sort (ADR 0027)
              return indices;

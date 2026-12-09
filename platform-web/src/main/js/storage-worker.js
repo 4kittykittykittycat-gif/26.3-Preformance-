@@ -1,5 +1,5 @@
 // @ts-check
-// Incari's storage worker (ADR 0011). The page keeps its file system in memory; this worker
+// Chromium's storage worker (ADR 0011). The page keeps its file system in memory; this worker
 // keeps the durable copy: in the origin private file system (OPFS) where the browser has it,
 // written with synchronous access handles (which only workers get), or in IndexedDB where it
 // doesn't (insecure origins, older browsers). It also caches the client jar.
@@ -118,7 +118,7 @@ function pathsOf(ops) {
  */
 
 /** Where the client jar is cached in OPFS: beside the file system's folder, never loaded with it. */
-const CACHE_FOLDER = ".incari-cache";
+const CACHE_FOLDER = ".chromium-cache";
 
 /**
  * Whether `error` is a DOMException (or error) of this name. By shape, not by class: the
@@ -145,7 +145,7 @@ function parts(path) {
 
 /**
  * The store in the origin private file system: a folder per folder, a file per file, under the
- * same paths as the page's (so "/incari/game/options.txt" is incari/game/options.txt there).
+ * same paths as the page's (so "/chromium/game/options.txt" is chromium/game/options.txt there).
  * @param {DirectoryHandle} root
  * @returns {Backend}
  */
@@ -439,7 +439,7 @@ function committed(transaction) {
  * @returns {Promise<Backend>}
  */
 async function indexedDbBackend(factory, keyRange) {
-  const open = factory.open("incari-storage", 1);
+  const open = factory.open("chromium-storage", 1);
   open.onupgradeneeded = () => {
     open.result.createObjectStore("files", { keyPath: "path" });
     open.result.createObjectStore("cache");

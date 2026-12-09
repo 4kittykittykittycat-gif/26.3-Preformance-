@@ -1,4 +1,4 @@
-# ADR 0023: Terrain meshed in Web Workers by Incari's own mesher
+# ADR 0023: Terrain meshed in Web Workers by Chromium's own mesher
 
 - Status: accepted
 - Date: 2026-09-30
@@ -16,7 +16,7 @@ objects, and the picture must not change.
 
 ## Decision
 
-### An exact mesher of Incari's own
+### An exact mesher of Chromium's own
 
 - **`:mesher`** has no dependencies. A `Snapshot` (block ids, light, tints, per-position shapes for a
   section and two blocks around it) plus `MeshTables` (every state and model) go into `SectionMesher`,
@@ -27,7 +27,7 @@ objects, and the picture must not change.
   rules, fluid heights, plant offsets and every baked quad. How a model picks parts is discovered by
   running it with a recording random source. States that don't fit are marked unsupported (none in
   26.3). The mesher's copies of the game's hash, random and table trig are checked against the game's.
-- **Checked byte for byte:** `-Dincari.mesher=verify` meshes every section both ways; `smokeMesher`
+- **Checked byte for byte:** `-Dchromium.mesher=verify` meshes every section both ways; `smokeMesher`
   covers ten overworld places, the Nether, the End and the debug world, with smooth lighting and
   cutout leaves on and off: 17,763 sections, none different.
 
@@ -73,4 +73,4 @@ loads no terrain.
   check fails loudly.
 - Building the tables takes ~2 s in the page per world or reload: joins take about a second longer
   (until ADR 0032 kept them).
-- The desktop meshes with the game's compiler unless asked (`-Dincari.mesher=incari`).
+- The desktop meshes with the game's compiler unless asked (`-Dchromium.mesher=chromium`).

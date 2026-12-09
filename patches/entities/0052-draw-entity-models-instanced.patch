@@ -10,8 +10,8 @@ index 3e3446626ea959ebb8f9de704a1913ef4b1dd7f8..b90fee1cdcb7c13cc8396e11769a4159
 +++ b/src/main/java/net/minecraft/client/renderer/feature/ModelFeatureRenderer.java
 @@ -16,2 +16,34 @@
      private final PoseStack poseStack = new PoseStack();
-+    // Incari start: entity models drawn instanced
-+    private final incari.client.render.entity.ModelBatches instanced = new incari.client.render.entity.ModelBatches();
++    // Chromium start: entity models drawn instanced
++    private final chromium.client.render.entity.ModelBatches instanced = new chromium.client.render.entity.ModelBatches();
 +
 +    @Override
 +    public void finishPrepare(final FeatureFrameContext context) {
@@ -41,17 +41,17 @@ index 3e3446626ea959ebb8f9de704a1913ef4b1dd7f8..b90fee1cdcb7c13cc8396e11769a4159
 +    public void close() {
 +        this.instanced.close();
 +    }
-+    // Incari end
++    // Chromium end
  
 @@ -19,2 +51,3 @@
      protected void buildGroup(final FeatureFrameContext context, final List<ModelFeatureRenderer.Submit<?>> submits) {
-+        this.instanced.beginGroup(); // Incari: entity models drawn instanced
++        this.instanced.beginGroup(); // Chromium: entity models drawn instanced
          for (ModelFeatureRenderer.Submit<?> submit : submits) {
 @@ -25,2 +58,7 @@
      private <S> void prepareModel(final ModelFeatureRenderer.Submit<S> submit) {
-+        // Incari start: entity models drawn instanced
++        // Chromium start: entity models drawn instanced
 +        if (this.instanced.take(submit)) {
 +            return;
 +        }
-+        // Incari end
++        // Chromium end
          this.poseStack.last().set(submit.pose());

@@ -16,7 +16,7 @@ wrong guesses, extra logins, and wrong versions remembered for multi-version ser
   edit-server screen's button reads "Via: Off" and opens the list, with Off first.
 - **Off joins as the game's own version**: no ping, probe, retry or learned version. The server list
   marks other versions incompatible, as the game does.
-- **Saved as `incariVia`**, not `incariVersion`. Older builds saved "Auto" as their default, so their
+- **Saved as `chromiumVia`**, not `chromiumVersion`. Older builds saved "Auto" as their default, so their
   choices are left unread and every existing server starts with Via off.
 - **A hint on refusal**: with Via off, a join refused for its version ("Outdated server!",
   "Incompatible client!") or dropped during an Eagler login shows the server's reason with a line

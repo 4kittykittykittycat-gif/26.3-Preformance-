@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md):
+ *  Modified for Chromium (tools/teavm-patches/README.md):
  *  - Never moves a null check. The nullness builder's own check of a non-null value counted as
  *    loop-invariant; moving it out was undone by NullnessInformation.dispose() and reported as a
  *    change every round, so a release build of the game never finished optimizing
@@ -113,7 +113,7 @@ public class LoopInvariantMotion implements NullnessAwareOptimization {
                 if (analyzer.sideEffect) {
                     continue;
                 }
-                // Incari: never move a null check. One that can throw has a side effect (above); one that
+                // Chromium: never move a null check. One that can throw has a side effect (above); one that
                 // can't is NullnessInformation's own, which dispose() puts back, so moving it changed
                 // nothing and NullnessBasedOptimizations never stopped (Transformation.ensureDecomposed).
                 if (insn instanceof org.teavm.model.instructions.NullCheckInstruction) {

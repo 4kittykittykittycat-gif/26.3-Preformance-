@@ -269,7 +269,7 @@ class Worker {
   }
 
   open(inPlace?: { within: string; suffixes: string[] }[]): Promise<Message> {
-    return this.request({ type: "open", root: "/incari", lock: "incari-storage", inPlace });
+    return this.request({ type: "open", root: "/chromium", lock: "chromium-storage", inPlace });
   }
 }
 
@@ -344,17 +344,17 @@ function listing(reply: Message): string[] {
 }
 
 const changes: Message[] = [
-  { op: "mkdir", path: "/incari/game", mtime: 1 },
-  { op: "write", path: "/incari/game/options.txt", size: 7, at: 0, data: bytes("fov:0.5"), mtime: 2 },
-  { op: "write", path: "/incari/game/servers.dat", size: 3, at: 0, data: bytes("abc"), mtime: 3 },
-  { op: "mkdir", path: "/incari/game/resourcepacks", mtime: 4 },
-  { op: "write", path: "/incari/game/resourcepacks/p.zip", size: 2, at: 0, data: bytes("PK"), mtime: 5 },
+  { op: "mkdir", path: "/chromium/game", mtime: 1 },
+  { op: "write", path: "/chromium/game/options.txt", size: 7, at: 0, data: bytes("fov:0.5"), mtime: 2 },
+  { op: "write", path: "/chromium/game/servers.dat", size: 3, at: 0, data: bytes("abc"), mtime: 3 },
+  { op: "mkdir", path: "/chromium/game/resourcepacks", mtime: 4 },
+  { op: "write", path: "/chromium/game/resourcepacks/p.zip", size: 2, at: 0, data: bytes("PK"), mtime: 5 },
   // Part of a file: bytes 1-2 of servers.dat, which also grows to 5 bytes.
-  { op: "write", path: "/incari/game/servers.dat", size: 5, at: 1, data: bytes("XY"), mtime: 6 },
-  { op: "delete", path: "/incari/game/resourcepacks" },
+  { op: "write", path: "/chromium/game/servers.dat", size: 5, at: 1, data: bytes("XY"), mtime: 6 },
+  { op: "delete", path: "/chromium/game/resourcepacks" },
 ];
 
-const afterChanges = ["/incari/game", "/incari/game/options.txt=fov:0.5", "/incari/game/servers.dat=aXY\0\0"];
+const afterChanges = ["/chromium/game", "/chromium/game/options.txt=fov:0.5", "/chromium/game/servers.dat=aXY\0\0"];
 
 describe("the storage worker", () => {
   for (const withSyncHandles of [true, false]) {
@@ -367,17 +367,17 @@ describe("the storage worker", () => {
       assert.deepEqual(opened.entries, []);
       const applied = await first.apply(changes);
       assert.equal(applied.error, undefined);
-      assert.equal(textAt(opfs, "/incari/game/options.txt"), "fov:0.5");
+      assert.equal(textAt(opfs, "/chromium/game/options.txt"), "fov:0.5");
 
       // The next page load.
       const second = new Worker({ opfs });
       assert.deepEqual(listing(await second.open()), afterChanges);
-      const read = await second.request({ type: "read", path: "/incari/game/options.txt" });
+      const read = await second.request({ type: "read", path: "/chromium/game/options.txt" });
       assert.equal(new TextDecoder().decode(read.data as ArrayBuffer), "fov:0.5");
-      assert.equal((await second.request({ type: "read", path: "/incari/nothing" })).data, null);
-      assert.deepEqual((await second.request({ type: "list", path: "/incari/game" })).paths, [
-        "/incari/game/options.txt",
-        "/incari/game/servers.dat",
+      assert.equal((await second.request({ type: "read", path: "/chromium/nothing" })).data, null);
+      assert.deepEqual((await second.request({ type: "list", path: "/chromium/game" })).paths, [
+        "/chromium/game/options.txt",
+        "/chromium/game/servers.dat",
       ]);
     });
   }
@@ -386,14 +386,14 @@ describe("the storage worker", () => {
     const opfs = new FakeDirectory();
     const first = new Worker({ opfs });
     await first.open();
-    const region = "/incari/game/saves/World/region/r.0.0.mca";
-    const replay = "/incari/game/replays/2026-12-08 World.ireplay";
+    const region = "/chromium/game/saves/World/region/r.0.0.mca";
+    const replay = "/chromium/game/replays/2026-12-08 World.ireplay";
     await first.apply([
       { op: "write", path: region, size: 5, at: 0, data: bytes("chunk"), mtime: 1 },
-      { op: "write", path: "/incari/game/saves/World/level.dat", size: 1, at: 0, data: bytes("L"), mtime: 1 },
-      { op: "write", path: "/incari/game/r.0.0.mca", size: 3, at: 0, data: bytes("not"), mtime: 1 },
+      { op: "write", path: "/chromium/game/saves/World/level.dat", size: 1, at: 0, data: bytes("L"), mtime: 1 },
+      { op: "write", path: "/chromium/game/r.0.0.mca", size: 3, at: 0, data: bytes("not"), mtime: 1 },
       { op: "write", path: replay, size: 10, at: 0, data: bytes("0123456789"), mtime: 1 },
-      { op: "write", path: "/incari/game/replays/notes.txt", size: 1, at: 0, data: bytes("n"), mtime: 1 },
+      { op: "write", path: "/chromium/game/replays/notes.txt", size: 1, at: 0, data: bytes("n"), mtime: 1 },
     ]);
     const reads = fileAt(opfs, region)?.reads ?? -1;
 
@@ -407,12 +407,12 @@ describe("the storage worker", () => {
     assert.deepEqual([stored?.stored, stored?.size, stored?.data], [true, 5, null]);
     assert.equal(fileAt(opfs, region)?.reads, reads);
     // Only inside a saves folder.
-    assert.equal(entries.find((entry) => entry.path === "/incari/game/r.0.0.mca")?.stored, undefined);
-    assert.ok(listing(opened).includes("/incari/game/saves/World/level.dat=L"));
+    assert.equal(entries.find((entry) => entry.path === "/chromium/game/r.0.0.mca")?.stored, undefined);
+    assert.ok(listing(opened).includes("/chromium/game/saves/World/level.dat=L"));
     // A second rule: replays too, but nothing else in their folder.
     const storedReplay = entries.find((entry) => entry.path === replay);
     assert.deepEqual([storedReplay?.stored, storedReplay?.size, storedReplay?.data], [true, 10, null]);
-    assert.ok(listing(opened).includes("/incari/game/replays/notes.txt=n"));
+    assert.ok(listing(opened).includes("/chromium/game/replays/notes.txt=n"));
 
     // A range of a file, read as a slice: never the whole file. Past the end, fewer bytes.
     const wholeReads = fileAt(opfs, replay)?.reads ?? -1;
@@ -423,44 +423,44 @@ describe("the storage worker", () => {
     assert.equal(fileAt(opfs, replay)?.reads, wholeReads);
     assert.equal(fileAt(opfs, replay)?.sliceReads, 2);
 
-    const stat = await second.request({ type: "stat", path: "/incari/game/saves/World" });
+    const stat = await second.request({ type: "stat", path: "/chromium/game/saves/World" });
     const sizes = (stat.entries as { path: string; size?: number }[])
       .filter((entry) => entry.size !== undefined)
       .map((entry) => `${entry.path}:${String(entry.size)}`)
       .sort();
-    assert.deepEqual(sizes, ["/incari/game/saves/World/level.dat:1", `${region}:5`]);
+    assert.deepEqual(sizes, ["/chromium/game/saves/World/level.dat:1", `${region}:5`]);
   });
 
   it("stores the rest of a batch when one change fails, and names the one that did", async () => {
     const opfs = new FakeDirectory();
     const worker = new Worker({ opfs });
     await worker.open();
-    await worker.apply([{ op: "write", path: "/incari/held", size: 1, at: 0, data: bytes("h"), mtime: 1 }]);
-    const held = (opfs.children.get("incari") as FakeDirectory).children.get("held") as FakeFile;
+    await worker.apply([{ op: "write", path: "/chromium/held", size: 1, at: 0, data: bytes("h"), mtime: 1 }]);
+    const held = (opfs.children.get("chromium") as FakeDirectory).children.get("held") as FakeFile;
     held.openHandles = 1;
     const applied = await worker.apply([
-      { op: "write", path: "/incari/held", size: 2, at: 1, data: bytes("2"), mtime: 2 },
-      { op: "write", path: "/incari/fine", size: 1, at: 0, data: bytes("f"), mtime: 2 },
+      { op: "write", path: "/chromium/held", size: 2, at: 1, data: bytes("2"), mtime: 2 },
+      { op: "write", path: "/chromium/fine", size: 1, at: 0, data: bytes("f"), mtime: 2 },
     ]);
     assert.match(String(applied.error), /NoModificationAllowedError/);
-    assert.deepEqual(applied.failed, ["/incari/held"]);
-    assert.equal(textAt(opfs, "/incari/fine"), "f");
-    assert.equal(textAt(opfs, "/incari/held"), "h");
+    assert.deepEqual(applied.failed, ["/chromium/held"]);
+    assert.equal(textAt(opfs, "/chromium/fine"), "f");
+    assert.equal(textAt(opfs, "/chromium/held"), "h");
   });
 
   it("writes a file's ranges through one handle, in order", async () => {
     const opfs = new FakeDirectory();
     const worker = new Worker({ opfs });
     await worker.open();
-    await worker.apply([{ op: "write", path: "/incari/r.mca", size: 10, at: 0, data: bytes("0123456789"), mtime: 1 }]);
+    await worker.apply([{ op: "write", path: "/chromium/r.mca", size: 10, at: 0, data: bytes("0123456789"), mtime: 1 }]);
     const applied = await worker.apply([
-      { op: "write", path: "/incari/r.mca", size: 12, at: 1, data: bytes("ab"), mtime: 2 },
-      { op: "write", path: "/incari/r.mca", size: 12, at: 9, data: bytes("XYZ"), mtime: 2 },
-      { op: "write", path: "/incari/other", size: 1, at: 0, data: bytes("o"), mtime: 2 },
+      { op: "write", path: "/chromium/r.mca", size: 12, at: 1, data: bytes("ab"), mtime: 2 },
+      { op: "write", path: "/chromium/r.mca", size: 12, at: 9, data: bytes("XYZ"), mtime: 2 },
+      { op: "write", path: "/chromium/other", size: 1, at: 0, data: bytes("o"), mtime: 2 },
     ]);
     assert.equal(applied.error, undefined);
-    assert.equal(textAt(opfs, "/incari/r.mca"), "0ab345678XYZ");
-    assert.equal(textAt(opfs, "/incari/other"), "o");
+    assert.equal(textAt(opfs, "/chromium/r.mca"), "0ab345678XYZ");
+    assert.equal(textAt(opfs, "/chromium/other"), "o");
   });
 
   it("takes changes from a port, in the page's queue, and answers there", async () => {
@@ -472,12 +472,12 @@ describe("the storage worker", () => {
     const applied = await port.ask(
       {
         type: "apply",
-        ops: [{ op: "write", path: "/incari/game/saves/W/level.dat", size: 1, at: 0, data: bytes("1"), mtime: 1 }],
+        ops: [{ op: "write", path: "/chromium/game/saves/W/level.dat", size: 1, at: 0, data: bytes("1"), mtime: 1 }],
       },
       (reply) => reply.type === "applied",
     );
     assert.equal(applied.error, undefined);
-    assert.equal(textAt(opfs, "/incari/game/saves/W/level.dat"), "1");
+    assert.equal(textAt(opfs, "/chromium/game/saves/W/level.dat"), "1");
     const synced = await port.ask({ type: "sync", id: 7 }, (reply) => reply.id === 7);
     assert.equal(synced.error, undefined);
     // The page's own requests still answer the page.
@@ -490,15 +490,15 @@ describe("the storage worker", () => {
     const worker = new Worker({ opfs });
     await worker.open();
     await worker.apply([
-      { op: "write", path: "/incari/a", size: 1, at: 0, data: bytes("1"), mtime: 1 },
-      { op: "mkdir", path: "/incari/b/c", mtime: 1 },
+      { op: "write", path: "/chromium/a", size: 1, at: 0, data: bytes("1"), mtime: 1 },
+      { op: "mkdir", path: "/chromium/b/c", mtime: 1 },
     ]);
     await worker.apply([
-      { op: "mkdir", path: "/incari/a", mtime: 2 },
-      { op: "write", path: "/incari/b", size: 1, at: 0, data: bytes("2"), mtime: 2 },
-      { op: "delete", path: "/incari/never-there" },
+      { op: "mkdir", path: "/chromium/a", mtime: 2 },
+      { op: "write", path: "/chromium/b", size: 1, at: 0, data: bytes("2"), mtime: 2 },
+      { op: "delete", path: "/chromium/never-there" },
     ]);
-    assert.deepEqual(listing(await new Worker({ opfs }).open()), ["/incari/a", "/incari/b=2"]);
+    assert.deepEqual(listing(await new Worker({ opfs }).open()), ["/chromium/a", "/chromium/b=2"]);
   });
 
   it("falls back to IndexedDB where there's no origin private file system", async () => {
@@ -511,7 +511,7 @@ describe("the storage worker", () => {
     assert.equal(applied.error, undefined);
     const second = new Worker({ opfs: null, indexedDB });
     assert.deepEqual(listing(await second.open()), afterChanges);
-    const part = await second.request({ type: "read", path: "/incari/game/options.txt", at: 4, length: 3 });
+    const part = await second.request({ type: "read", path: "/chromium/game/options.txt", at: 4, length: 3 });
     assert.equal(new TextDecoder().decode(part.data as ArrayBuffer), "0.5");
   });
 
@@ -529,7 +529,7 @@ describe("the storage worker", () => {
     assert.equal(opened.readOnly, true);
     assert.equal(opened.locked, false);
     worker.send({ type: "apply", ops: changes });
-    await worker.request({ type: "read", path: "/incari/game/options.txt" });
+    await worker.request({ type: "read", path: "/chromium/game/options.txt" });
     assert.equal(opfs.children.size, 0);
   });
 
@@ -577,9 +577,9 @@ describe("the storage worker", () => {
       const first = new Worker({ opfs, indexedDB, fetch });
       await first.open();
       await first.request({ type: "jar", url: "http://localhost/client.jar", key: "client-26.3.jar" });
-      await first.request({ type: "jar", url: "http://localhost/incari.pack?v=1", key: "pack-1" });
+      await first.request({ type: "jar", url: "http://localhost/chromium.pack?v=1", key: "pack-1" });
       // A new build's pack replaces the old pack, and only it.
-      await first.request({ type: "jar", url: "http://localhost/incari.pack?v=2", key: "pack-2" });
+      await first.request({ type: "jar", url: "http://localhost/chromium.pack?v=2", key: "pack-2" });
 
       const second = new Worker({ opfs, indexedDB, fetch });
       await second.open();
@@ -588,11 +588,11 @@ describe("the storage worker", () => {
         true,
       );
       assert.equal(
-        (await second.request({ type: "jar", url: "http://localhost/incari.pack?v=2", key: "pack-2" })).cached,
+        (await second.request({ type: "jar", url: "http://localhost/chromium.pack?v=2", key: "pack-2" })).cached,
         true,
       );
       assert.equal(
-        (await second.request({ type: "jar", url: "http://localhost/incari.pack?v=1", key: "pack-1" })).cached,
+        (await second.request({ type: "jar", url: "http://localhost/chromium.pack?v=1", key: "pack-1" })).cached,
         false,
       );
       assert.equal(downloads, 4);

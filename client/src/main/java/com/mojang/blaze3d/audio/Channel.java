@@ -1,12 +1,12 @@
 package com.mojang.blaze3d.audio;
 
 import com.mojang.logging.LogUtils;
-import incari.client.audio.CompressedSoundStream;
-import incari.platform.api.audio.AudioBuffer;
-import incari.platform.api.audio.AudioDevice;
-import incari.platform.api.audio.AudioException;
-import incari.platform.api.audio.AudioSource;
-import incari.platform.api.audio.PcmFormat;
+import chromium.client.audio.CompressedSoundStream;
+import chromium.platform.api.audio.AudioBuffer;
+import chromium.platform.api.audio.AudioDevice;
+import chromium.platform.api.audio.AudioException;
+import chromium.platform.api.audio.AudioSource;
+import chromium.platform.api.audio.PcmFormat;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari replacement: one playing sound, over a platform {@link AudioSource}.
+ * Chromium replacement: one playing sound, over a platform {@link AudioSource}.
  *
  * <p>It plays either a whole decoded {@link SoundBuffer} or an {@link AudioStream} (music, long
  * records), which is decoded a second at a time into a short queue of buffers and topped up by

@@ -13,7 +13,7 @@ all in the framework's terms, no game types.
 
 ## Decision
 
-### Framework additions (`incari.framework.game`)
+### Framework additions (`chromium.framework.game`)
 
 - **`Game`** (`ModuleSystem.game()`): the local player (`PlayerView`), a sample player for the HUD
   editor, and game options. `Game.NONE` outside a game; `TestGame` with a `FakePlayer` in tests.

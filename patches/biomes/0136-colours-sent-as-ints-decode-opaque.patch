@@ -18,7 +18,7 @@ index ec82f8c31c2f1e2ef2914be65dd12601807a82df..30fb302f3cc805ea42029d5a05997e79
 @@ -143,3 +143,5 @@
      public static final Codec<Vector4fc> ARGB_COLOR_VEC4_CODEC = Codec.withAlternative(VECTOR4F, Codec.INT, ARGB::vector4fFromARGB32);
 -    public static final Codec<Integer> STRING_RGB_COLOR = Codec.withAlternative(hexColor(6).xmap(ARGB::opaque, ARGB::transparent), RGB_COLOR_CODEC);
-+    // Incari start: a biome colour sent as an int (old servers through Via) has no alpha byte: opaque, as the hex form is
++    // Chromium start: a biome colour sent as an int (old servers through Via) has no alpha byte: opaque, as the hex form is
 +    public static final Codec<Integer> STRING_RGB_COLOR = Codec.withAlternative(hexColor(6).xmap(ARGB::opaque, ARGB::transparent), RGB_COLOR_CODEC.xmap(ARGB::opaque, ARGB::transparent));
-+    // Incari end
++    // Chromium end
      public static final Codec<Integer> STRING_ARGB_COLOR = Codec.withAlternative(hexColor(8), ARGB_COLOR_CODEC);

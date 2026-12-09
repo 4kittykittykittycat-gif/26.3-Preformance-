@@ -6,7 +6,7 @@ types: the window and its events, input, audio, the graphics surface, files, cli
 
 ## Code map
 
-- `Platform` (package `incari.platform.api`): lifecycle, the clock, event polling, and access to
+- `Platform` (package `chromium.platform.api`): lifecycle, the clock, event polling, and access to
   everything below. `Platforms` holds the one installed platform.
 - `window`: `PlatformWindow`, `PlatformDisplays`, `PlatformEventListener` (window and input
   events), display modes, cursors, icons.

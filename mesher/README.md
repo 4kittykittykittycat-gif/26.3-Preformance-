@@ -14,7 +14,7 @@ needed at once, it runs in the game.
 - `MeshTables` and its `Builder`: the tables, as the game's side fills them.
 - `MeshJobs`: a worker's side of the conversation (tables, meshes, re-sorts).
 - `GameMath`: the game's position hash, random and table trigonometry, which meshes depend on.
-- `VertexFormats`: the game's 28-byte block vertex and Incari's 16-byte compact one.
+- `VertexFormats`: the game's 28-byte block vertex and Chromium's 16-byte compact one.
 
 ## Invariants
 

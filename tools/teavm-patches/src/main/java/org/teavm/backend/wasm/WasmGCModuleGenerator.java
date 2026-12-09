@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the start function, teavm@initializer,
+ *  Modified for Chromium (tools/teavm-patches/README.md): the start function, teavm@initializer,
  *  is split where its operand stack is empty into functions of about CHUNK_INSTRUCTIONS
  *  instructions each, which it calls in turn (5 MB of code in the game's build, run once by each
  *  instance; V8 sent it to its optimizing compiler once enough instances had, which took gigabytes

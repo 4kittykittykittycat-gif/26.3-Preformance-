@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): 0.16.0's test of a method's analysis, which
+ *  Modified for Chromium (tools/teavm-patches/README.md): 0.16.0's test of a method's analysis, which
  *  counts every initializer as dynamic, so each class is initialized on first use, as in Java.
  *  0.17.0 corrected it, and a release build then ran 1,122 initializers from the entry point's,
  *  before main: of classes the game never uses (Netty's Unsafe-based JCTools queues, whose field
@@ -150,7 +150,7 @@ public class ClassInitializerAnalysis implements ClassInitializerInfo {
     }
 
     private boolean isDynamicInitializer(MethodInfo methodInfo, String className) {
-        // Incari: 0.16.0's condition (see the header).
+        // Chromium: 0.16.0's condition (see the header).
         if (methodInfo.anyFieldModified || methodInfo.complete) {
             return true;
         }
@@ -323,7 +323,7 @@ public class ClassInitializerAnalysis implements ClassInitializerInfo {
                 return;
             }
 
-            // Incari: 0.16.0's condition (see the header).
+            // Chromium: 0.16.0's condition (see the header).
             if (calledMethod.anyFieldModified || calledMethod.complete) {
                 methodInfo.anyFieldModified = true;
                 methodInfo.classesWithModifiedFields = null;

@@ -13,9 +13,9 @@ index ed78adea68fdc5111e43d12f1acd60eb9f92d484..853196c80929298d23b20d0ecd561ff8
 @@ -48,3 +48,5 @@
          this.layout.addChild(new StringWidget(this.title, this.font));
 -        this.layout.addChild(new MultiLineTextWidget(this.details.reason(), this.font).setMaxWidth(this.width - 50).setCentered(true));
-+        // Incari start: a version refusal with Via off says how to turn it on
-+        this.layout.addChild(new MultiLineTextWidget(incari.client.net.ViaHint.reason(this.details.reason()), this.font).setMaxWidth(this.width - 50).setCentered(true));
-+        // Incari end
++        // Chromium start: a version refusal with Via off says how to turn it on
++        this.layout.addChild(new MultiLineTextWidget(chromium.client.net.ViaHint.reason(this.details.reason()), this.font).setMaxWidth(this.width - 50).setCentered(true));
++        // Chromium end
          this.layout.defaultCellSetting().padding(2);
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 index 1fa99921cddf97590e119bd6ffaca16a16c090f6..c0777a08c65edd7f862d6ee6d0f224d287690605 100644
@@ -23,19 +23,19 @@ index 1fa99921cddf97590e119bd6ffaca16a16c090f6..c0777a08c65edd7f862d6ee6d0f224d2
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 @@ -285,4 +285,4 @@
                                                  .setState(
--                                                    // Incari start: servers Via can translate for are compatible
--                                                    incari.client.net.ServerVersions.isCompatible(this.serverData.protocol)
-+                                                    // Incari start: servers Via can translate for are compatible, with Via on
-+                                                    incari.client.net.ServerVersions.isCompatible(this.serverData)
-                                                     // Incari end
+-                                                    // Chromium start: servers Via can translate for are compatible
+-                                                    chromium.client.net.ServerVersions.isCompatible(this.serverData.protocol)
++                                                    // Chromium start: servers Via can translate for are compatible, with Via on
++                                                    chromium.client.net.ServerVersions.isCompatible(this.serverData)
+                                                     // Chromium end
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 index e1f287abc6d19e2569d0a596ddff5d696fc34355..e2cb6c86fffebbb321b783920e7c87df15ec77ae 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 @@ -35,4 +35,4 @@
      private ServerData.State state = ServerData.State.INITIAL;
--    // Incari start: the version the player chose for this server (Via), saved with it
--    public int incariVersion = incari.client.net.ServerVersions.AUTO;
-+    // Incari start: the version the player chose for this server (Via, off by default), saved with it
-+    public int incariVersion = incari.client.net.ServerVersions.OFF;
-     // Incari end
+-    // Chromium start: the version the player chose for this server (Via), saved with it
+-    public int chromiumVersion = chromium.client.net.ServerVersions.AUTO;
++    // Chromium start: the version the player chose for this server (Via, off by default), saved with it
++    public int chromiumVersion = chromium.client.net.ServerVersions.OFF;
+     // Chromium end

@@ -27,7 +27,7 @@ Version translation is `:via`'s job.
 
 ## Invariants
 
-- **No game types**, only `platform-api` and Netty (`BoundaryTest`). `client`'s `incari.client.net`
+- **No game types**, only `platform-api` and Netty (`BoundaryTest`). `client`'s `chromium.client.net`
   is the game-facing half.
 - **The game's handler names survive**, so everything added relative to "splitter" and
   "prepender" works on both transports.
@@ -41,7 +41,7 @@ Version translation is `:via`'s job.
 
 ```sh
 ./gradlew :net:check
-INCARI_LIVE=1 ./gradlew :net:test --tests '*LiveEndpointsTest'   # the real hosts' TLS; signs nobody in
+CHROMIUM_LIVE=1 ./gradlew :net:test --tests '*LiveEndpointsTest'   # the real hosts' TLS; signs nobody in
 ```
 
 `TlsConnectionTest` runs real handshakes against the JDK's TLS server on localhost. A whole
@@ -53,10 +53,10 @@ End to end against a local vanilla server behind `tools/wsbridge` (a stand-in Ea
 ```sh
 java -jar server.jar nogui        # server-port=25581, online-mode=false, player opped
 ./gradlew :tools:wsbridge:run --args="--listen 8816 --target 127.0.0.1:25581"
-./gradlew :app-desktop:smokeServer -Pincari.server=ws://127.0.0.1:8816
+./gradlew :app-desktop:smokeServer -Pchromium.server=ws://127.0.0.1:8816
 ```
 
-The report (`run/smoke-server/incari-smoke/report.txt`) covers ping, join, chat, the Nether and
+The report (`run/smoke-server/chromium-smoke/report.txt`) covers ping, join, chat, the Nether and
 back, and reconnecting. Against a real EaglerXServer, use its address; `smokeSkinA` with
 `smokeSkinB` checks skins both ways (setup in ADR 0016). In the browser: `server-join.steps`.
 
@@ -64,5 +64,5 @@ The same server through a Wisp proxy (ADR 0065), with `@mercuryworkshop/wisp-js`
 
 ```sh
 wisp-js-server --port 6001 -O '{"allow_private_ips":true,"allow_loopback_ips":true}'
-./gradlew :app-desktop:smokeServer -Pincari.server=127.0.0.1:25581 -Pincari.wisp=ws://127.0.0.1:6001/
+./gradlew :app-desktop:smokeServer -Pchromium.server=127.0.0.1:25581 -Pchromium.wisp=ws://127.0.0.1:6001/
 ```

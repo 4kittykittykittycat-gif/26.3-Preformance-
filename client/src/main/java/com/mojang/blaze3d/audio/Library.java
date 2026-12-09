@@ -1,10 +1,10 @@
 package com.mojang.blaze3d.audio;
 
 import com.mojang.logging.LogUtils;
-import incari.platform.api.Platforms;
-import incari.platform.api.audio.AudioDevice;
-import incari.platform.api.audio.AudioException;
-import incari.platform.api.audio.PlatformAudio;
+import chromium.platform.api.Platforms;
+import chromium.platform.api.audio.AudioDevice;
+import chromium.platform.api.audio.AudioException;
+import chromium.platform.api.audio.PlatformAudio;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari replacement: the sound engine's output, over the platform's {@link PlatformAudio}.
+ * Chromium replacement: the sound engine's output, over the platform's {@link PlatformAudio}.
  *
  * <p>It owns the open device and hands out {@link Channel}s from two pools, so that a burst of
  * short sounds can never take the sources music and records need: most sources go to

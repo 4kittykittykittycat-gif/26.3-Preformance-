@@ -11,6 +11,6 @@
 - The entry point sets library properties before anything reads them (`LibraryDefaults`: Netty in
   heap mode, JOML); keep new ones there.
 - Test: `npm run check`, and `./gradlew :app-web:test` (`MemoryParityTest`: the game's vertex and
-  image bytes over web-classlib's memory against LWJGL's; needs `./incari setup`).
+  image bytes over web-classlib's memory against LWJGL's; needs `./chromium setup`).
 - `@Async` methods complete with a value that says they failed and throw in Java, never through
   `AsyncCallback.error`, which crashes the page (`platform-web/AGENTS.md`, `probes/FetchFailureProbe`).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Puts TitleLine.TEXT where the title screen draws the game's version (bottom left), as one commit
-in work/client. Run by .github/workflows/strip.yml after ./incari setup; does nothing if the tree
+in work/client. Run by .github/workflows/strip.yml after ./chromium setup; does nothing if the tree
 already has it. Prints the screen's code and fails if it can't find the line."""
 import re
 import subprocess
@@ -9,7 +9,7 @@ from pathlib import Path
 
 TREE = Path(sys.argv[1] if len(sys.argv) > 1 else "work/client")
 FILE = TREE / "src/main/java/net/minecraft/client/gui/screens/TitleScreen.java"
-HOOK = "incari.client.TitleLine.TEXT"
+HOOK = "chromium.client.TitleLine.TEXT"
 
 text = FILE.read_text(encoding="utf-8")
 if HOOK in text:
@@ -39,9 +39,9 @@ if use is None:
 indent = re.match(r"\s*", lines[use]).group(0)
 lines[use] = re.sub(r"\b" + re.escape(name) + r"\b", HOOK, lines[use], count=1)
 lines[use : use + 1] = [
-    indent + "// Incari start: the bottom-left line says who made this copy",
+    indent + "// Chromium start: the bottom-left line says who made this copy",
     lines[use],
-    indent + "// Incari end",
+    indent + "// Chromium end",
 ]
 FILE.write_text("\n".join(lines), encoding="utf-8")
 subprocess.run(["git", "-C", str(TREE), "add", str(FILE.relative_to(TREE))], check=True)

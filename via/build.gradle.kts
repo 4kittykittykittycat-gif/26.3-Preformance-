@@ -2,7 +2,7 @@ plugins {
     `java-library`
 }
 
-// The Via stack in the client (ADR 0017): ViaVersion and ViaBackwards under a small Incari
+// The Via stack in the client (ADR 0017): ViaVersion and ViaBackwards under a small Chromium
 // platform, as a stage of the game's Netty pipeline. No game types.
 
 dependencies {

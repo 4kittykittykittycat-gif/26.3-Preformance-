@@ -2,7 +2,7 @@
 # with the desktop game (Mojang's OpenGL backend) and the browser build (WebGL2), and compares the
 # pairs by SSIM. The format is tools/webbuild's SceneScript; ADR 0012 explains the threshold.
 #
-# Each game joins its own fresh world from server.properties' seed as IncariShot, with
+# Each game joins its own fresh world from server.properties' seed as ChromiumShot, with
 # options.txt's options. The harness freezes each world as soon as its server is up, so the only
 # ticks either world runs are the ones the harness and these scenes step (tick step): the same in
 # both, so clouds, animated textures and the like line up. Loading chunks takes ticks, so a
@@ -20,14 +20,14 @@ setup
     rcon:gamerule advance_time false
     rcon:gamerule advance_weather false
     rcon:gamerule spawn_mobs false
-    rcon:gamemode spectator IncariShot
+    rcon:gamemode spectator ChromiumShot
     # Hide the HUD and the hand: the scenes are about the world.
     key:F1
 
 scene terrain  Overworld terrain at noon: solid, cutout and translucent terrain, grass, fog, sky
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot 0 100 0 45 20
+    rcon:tp ChromiumShot 0 100 0 45 20
     sleep:3000
     settle
     shot:terrain
@@ -35,7 +35,7 @@ scene terrain  Overworld terrain at noon: solid, cutout and translucent terrain,
 scene translucency  Water, stained glass, ice, slime and honey, with regular and improved (OIT) transparency
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot 20.5 154 34.5 0 25
+    rcon:tp ChromiumShot 20.5 154 34.5 0 25
     sleep:2000
     rcon:fill 13 149 39 27 149 53 minecraft:smooth_stone
     rcon:fill 14 150 40 19 153 45 minecraft:glass hollow
@@ -63,7 +63,7 @@ scene translucency  Water, stained glass, ice, slime and honey, with regular and
 scene entities  Mobs, an armor stand, a dropped item, block entities, shadows and a glowing outline
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot -23.5 154 35.5 0 25
+    rcon:tp ChromiumShot -23.5 154 35.5 0 25
     sleep:2000
     rcon:tp @e[type=!minecraft:player] 0 250 -400
     rcon:fill -32 149 38 -15 149 54 minecraft:grass_block
@@ -74,7 +74,7 @@ scene entities  Mobs, an armor stand, a dropped item, block entities, shadows an
     rcon:summon minecraft:armor_stand -21.5 150 47.5 {ShowArms:1b,Rotation:[200f,0f],equipment:{head:{id:"minecraft:diamond_helmet"},chest:{id:"minecraft:golden_chestplate"},mainhand:{id:"minecraft:iron_sword"}}}
     rcon:summon minecraft:item -18.5 150 42.5 {Item:{id:"minecraft:diamond",count:1},PickupDelay:32767,Age:-32768}
     rcon:setblock -29 150 50 minecraft:chest[facing=north]
-    rcon:setblock -28 150 50 minecraft:oak_sign[rotation=8]{front_text:{messages:["Incari","Scene","",""]}}
+    rcon:setblock -28 150 50 minecraft:oak_sign[rotation=8]{front_text:{messages:["Chromium","Scene","",""]}}
     rcon:setblock -27 150 50 minecraft:white_banner[rotation=8]
     rcon:setblock -26 150 50 minecraft:enchanting_table
     rcon:setblock -25 150 50 minecraft:purple_shulker_box
@@ -90,7 +90,7 @@ scene entities  Mobs, an armor stand, a dropped item, block entities, shadows an
 scene particles  Particles of several kinds, fixed in place by the frozen world
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot -23.5 154 75.5 0 20
+    rcon:tp ChromiumShot -23.5 154 75.5 0 20
     sleep:2000
     rcon:fill -32 149 80 -15 149 92 minecraft:stone
     rcon:particle minecraft:flame -27.5 151 83.5 0 0 0 0 1 force
@@ -110,12 +110,12 @@ scene particles  Particles of several kinds, fixed in place by the frozen world
 scene sky  Sunrise and midnight: sun, moon, stars, clouds, the sky's colors
     rcon:weather clear
     rcon:time set 23600
-    rcon:tp IncariShot 0 110 0 -90 -10
+    rcon:tp ChromiumShot 0 110 0 -90 -10
     sleep:2000
     settle
     shot:sky_sunrise
     rcon:time set 18000
-    rcon:tp IncariShot 0 110 0 0 -60
+    rcon:tp ChromiumShot 0 110 0 0 -60
     sleep:2000
     settle
     shot:sky_midnight
@@ -125,17 +125,17 @@ scene gui  The creative inventory: items, block items, text, and an enchanted it
     rcon:time set 6000
     # Players tick in a frozen world, and a creative player falls: stand them on a platform.
     rcon:fill -2 149 -2 2 149 2 minecraft:smooth_stone
-    rcon:tp IncariShot 0 150 0 45 20
-    rcon:gamemode creative IncariShot
-    rcon:item replace entity IncariShot hotbar.0 with minecraft:diamond_sword
-    rcon:item replace entity IncariShot hotbar.1 with minecraft:grass_block
-    rcon:item replace entity IncariShot hotbar.2 with minecraft:oak_log
-    rcon:item replace entity IncariShot hotbar.3 with minecraft:bow
-    rcon:item replace entity IncariShot hotbar.4 with minecraft:enchanted_golden_apple
-    rcon:item replace entity IncariShot hotbar.5 with minecraft:water_bucket
-    rcon:item replace entity IncariShot hotbar.6 with minecraft:torch
-    rcon:item replace entity IncariShot hotbar.7 with minecraft:shield
-    rcon:item replace entity IncariShot hotbar.8 with minecraft:red_bed
+    rcon:tp ChromiumShot 0 150 0 45 20
+    rcon:gamemode creative ChromiumShot
+    rcon:item replace entity ChromiumShot hotbar.0 with minecraft:diamond_sword
+    rcon:item replace entity ChromiumShot hotbar.1 with minecraft:grass_block
+    rcon:item replace entity ChromiumShot hotbar.2 with minecraft:oak_log
+    rcon:item replace entity ChromiumShot hotbar.3 with minecraft:bow
+    rcon:item replace entity ChromiumShot hotbar.4 with minecraft:enchanted_golden_apple
+    rcon:item replace entity ChromiumShot hotbar.5 with minecraft:water_bucket
+    rcon:item replace entity ChromiumShot hotbar.6 with minecraft:torch
+    rcon:item replace entity ChromiumShot hotbar.7 with minecraft:shield
+    rcon:item replace entity ChromiumShot hotbar.8 with minecraft:red_bed
     sleep:2000
     key:KeyE
     move:0.02,0.02
@@ -149,27 +149,27 @@ scene gui  The creative inventory: items, block items, text, and an enchanted it
     settle
     shot:gui_hud
     key:F1
-    rcon:gamemode spectator IncariShot
+    rcon:gamemode spectator ChromiumShot
     sleep:1000
 
 scene distant_terrain  A wide floor seen at a grazing angle: mipmaps and texture filtering
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot 0.5 185 90.5 0 30
+    rcon:tp ChromiumShot 0.5 185 90.5 0 30
     rcon:tick step 100
     sleep:7000
     rcon:fill -90 180 0 90 180 180 minecraft:bricks
-    rcon:tp IncariShot 0.5 181.7 1.5 0 4
+    rcon:tp ChromiumShot 0.5 181.7 1.5 0 4
     sleep:3000
     settle
     shot:distant_terrain
-    rcon:tp IncariShot 0 100 0 45 20
+    rcon:tp ChromiumShot 0 100 0 45 20
     rcon:fill -90 180 0 90 180 180 minecraft:air
 
 scene post_effects  Post effects: the pause menu's blur, and a creeper's view
     rcon:weather clear
     rcon:time set 6000
-    rcon:tp IncariShot 0 100 0 45 20
+    rcon:tp ChromiumShot 0 100 0 45 20
     sleep:2000
     settle
     key:Escape
@@ -181,12 +181,12 @@ scene post_effects  Post effects: the pause menu's blur, and a creeper's view
     sleep:1000
     rcon:tp @e[type=minecraft:creeper] 0 250 -400
     rcon:summon minecraft:creeper 2.5 101 2.5 {NoAI:1b,NoGravity:1b,Rotation:[45f,20f]}
-    rcon:spectate @e[type=minecraft:creeper,limit=1] IncariShot
+    rcon:spectate @e[type=minecraft:creeper,limit=1] ChromiumShot
     sleep:2000
     settle
     shot:post_creeper
     # A teleport ends spectating; only then may the creeper leave (a spectator follows its target).
-    rcon:tp IncariShot 0 100 0 45 20
+    rcon:tp ChromiumShot 0 100 0 45 20
     sleep:1000
     rcon:tp @e[type=minecraft:creeper] 0 250 -400
     sleep:1000
@@ -194,7 +194,7 @@ scene post_effects  Post effects: the pause menu's blur, and a creeper's view
 scene weather  Rain over the terrain: the weather pass and its darker sky
     rcon:weather rain
     rcon:time set 6000
-    rcon:tp IncariShot 0 100 0 45 20
+    rcon:tp ChromiumShot 0 100 0 45 20
     # Rain fades in over a few seconds of ticks.
     rcon:tick step 200
     sleep:12000
@@ -203,17 +203,17 @@ scene weather  Rain over the terrain: the weather pass and its darker sky
     rcon:weather clear
 
 scene dimensions  The Nether and the End: their fog, sky and terrain
-    rcon:execute in minecraft:the_nether run tp IncariShot 0 80 0 45 10
+    rcon:execute in minecraft:the_nether run tp ChromiumShot 0 80 0 45 10
     rcon:tick step 200
     sleep:12000
     settle
     shot:nether
-    rcon:execute in minecraft:the_end run tp IncariShot 40 80 40 135 15
+    rcon:execute in minecraft:the_end run tp ChromiumShot 40 80 40 135 15
     rcon:tick step 200
     sleep:12000
     rcon:execute in minecraft:the_end run tp @e[type=minecraft:ender_dragon] 0 250 -400
     settle
     shot:the_end
-    rcon:execute in minecraft:overworld run tp IncariShot 0 100 0 45 20
+    rcon:execute in minecraft:overworld run tp ChromiumShot 0 100 0 45 20
     rcon:tick step 200
     sleep:12000

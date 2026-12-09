@@ -10,7 +10,7 @@ index ae02e6148e01471b7647a481199ce32faf307296..49ed5ad6c44c159ff73946abbd41f2bb
 +++ b/src/main/java/net/minecraft/world/level/BlockCollisions.java
 @@ -89,2 +89,5 @@
                      BlockState blockState = chunk.getBlockState(this.pos);
-+                    // Incari start: air has no collision shape in any context
-+                    if (incari.client.world.Collisions.passOver(blockState)) continue;
-+                    // Incari end
++                    // Chromium start: air has no collision shape in any context
++                    if (chromium.client.world.Collisions.passOver(blockState)) continue;
++                    // Chromium end
                      if ((!this.onlySuffocatingBlocks || blockState.isSuffocating(chunk, this.pos))

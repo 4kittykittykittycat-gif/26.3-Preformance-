@@ -15,7 +15,7 @@ CI report per pull request that fails on regressions.
 ### Measuring a frame
 
 - **The game's own profiler zones are the timers.** One hook (`Minecraft.run`) wraps the game's
-  `ProfilerFiller` with Incari's `FrameProfiler` while collecting; it times the two outer zone levels
+  `ProfilerFiller` with Chromium's `FrameProfiler` while collecting; it times the two outer zone levels
   and allocates nothing. Nothing collecting: the frame is untouched.
 - **Split:** *tick*, *extract* (`update`, `extract`), *render* (handing the frame to the backend:
   every WebGL call), and *GPU*.
@@ -24,7 +24,7 @@ CI report per pull request that fails on regressions.
   (`GpuFrameStats`). The desktop's Mojang backends report these as unknown.
 - **`PlatformProfiling`:** memory (JVM heap on the desktop; JavaScript heap and linear memory in the
   browser), each frame, and start-up marks. The page keeps the last 16384 frames in
-  `window.__incariFrames`.
+  `window.__chromiumFrames`.
 - **1% low** is the frame rate over the slowest 1% of frames (their mean), so stutters show.
 
 ### The overlay
@@ -43,7 +43,7 @@ frame-time graph. Text rebuilt 4x a second.
   sections, mesh queue, memory, GC pauses from a DevTools trace. Chromium runs with precise memory info.
 - **Gate** (`PerfBaseline`, `baseline.properties`): per machine, per figure, a direction and an
   allowed worsening (percentage *and* absolute). Past it fails. `-Pbenchmark.updateBaseline` records.
-- **Report:** Markdown and JSON, plus history in `~/.incari/benchmark-history.jsonl` and trend charts.
+- **Report:** Markdown and JSON, plus history in `~/.chromium/benchmark-history.jsonl` and trend charts.
 
 ### Real Chromebooks
 
@@ -55,14 +55,14 @@ stock Chromebook either, and `tools/webbuild` already has a DevTools client.
 ### Every pull request
 
 Hosted runners can't compile the browser build (20 GB heap) and their software GPU gives meaningless
-times, so CI's `perf` job runs on a self-hosted runner labelled `incari-perf` once
-`INCARI_PERF_RUNNER` is set. It compiles, measures, and writes the report to the job summary; a
+times, so CI's `perf` job runs on a self-hosted runner labelled `chromium-perf` once
+`CHROMIUM_PERF_RUNNER` is set. It compiles, measures, and writes the report to the job summary; a
 regression fails. Nothing is uploaded. Never for fork pull requests.
 
 ## Consequences
 
-- Two three-line hooks (`Minecraft.run`, `Gui`); the rest is `incari.client.profiler` and
-  `incari.platform.api.profile`.
+- Two three-line hooks (`Minecraft.run`, `Gui`); the rest is `chromium.client.profiler` and
+  `chromium.platform.api.profile`.
 - Figures are per machine. Until a Chromebook is recorded, the gate protects the desktop's figures:
   it catches regressions in work done, not the floor device's margins.
 - On SwiftShader GPU time is unknown, but draw counts still gate.

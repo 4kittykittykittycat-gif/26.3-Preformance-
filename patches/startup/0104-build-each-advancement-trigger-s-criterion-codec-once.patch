@@ -12,9 +12,9 @@ index 67cc1d6c46cd47feb254a5c124a61a66ecc43558..87e6aaa6e8ad9a44e529af7c40bd21a0
 @@ -14,3 +14,7 @@
      private static <T extends CriterionTriggerInstance> Codec<Criterion<T>> criterionCodec(final CriterionTrigger<T> trigger) {
 -        return trigger.codec().xmap(instance -> new Criterion<>(trigger, (T)instance), Criterion::triggerInstance);
-+        // Incari start: one codec per trigger, built once
-+        return incari.client.startup.CriterionCodecs.forTrigger(
++        // Chromium start: one codec per trigger, built once
++        return chromium.client.startup.CriterionCodecs.forTrigger(
 +            trigger, () -> trigger.codec().xmap(instance -> new Criterion<>(trigger, (T)instance), Criterion::triggerInstance)
 +        );
-+        // Incari end
++        // Chromium end
      }

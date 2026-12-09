@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): coroutines check the fiber with its
+ *  Modified for Chromium (tools/teavm-patches/README.md): coroutines check the fiber with its
  *  instance methods isResuming() and isSuspending() again, as in TeaVM 0.15, not 0.16's static
  *  isPresentAndResuming(fiber) and isPresentAndSuspending(fiber). Those also accept a null fiber,
  *  which takes a test and a branch: twice the code in a function that every coroutine calls after
@@ -176,7 +176,7 @@ class CoroutineFunctions {
 
     WasmFunction isResuming() {
         if (isResumingCache == null) {
-            // Incari: the instance check, as in TeaVM 0.15 (see the header). Hot path.
+            // Chromium: the instance check, as in TeaVM 0.15 (see the header). Hot path.
             isResumingCache = functions.forInstanceMethod(new MethodReference(Fiber.class, "isResuming",
                     boolean.class));
         }
@@ -185,7 +185,7 @@ class CoroutineFunctions {
 
     WasmFunction isSuspending() {
         if (isSuspendingCache == null) {
-            // Incari: the instance check, as in TeaVM 0.15 (see the header). Hot path.
+            // Chromium: the instance check, as in TeaVM 0.15 (see the header). Hot path.
             isSuspendingCache = functions.forInstanceMethod(new MethodReference(Fiber.class, "isSuspending",
                     boolean.class));
         }

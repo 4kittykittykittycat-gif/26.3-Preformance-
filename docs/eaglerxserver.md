@@ -1,6 +1,6 @@
 # EaglerXServer notes
 
-How Incari joins EaglerXServer, and what a future Incari server add-on could hook into. Researched
+How Chromium joins EaglerXServer, and what a future Chromium server add-on could hook into. Researched
 from EaglerXServer 1.1.1's source (2026-09-27). The client side is ADR 0016.
 
 ## Joining needs no add-on
@@ -22,14 +22,14 @@ How EaglerXServer takes a connection:
 
 So the client's Eagler stage runs the V5 exchange, then plays the vanilla login locally: it
 swallows the game's handshake, Login Start and Login Acknowledged, answers with a Login Success from
-`ALLOW_LOGIN`'s name and UUID, and routes `0xEE` messages to Incari.
+`ALLOW_LOGIN`'s name and UUID, and routes `0xEE` messages to Chromium.
 
 Limits: the protocol number must fit 16 bits, no online mode, no compression, and the proxy must
 support the game's version (or Via handles it, ADR 0017).
 
 ## For a future add-on (`server-plugin`)
 
-Useful only for Incari-only features (plugin channels, letting servers switch modules off).
+Useful only for Chromium-only features (plugin channels, letting servers switch modules off).
 
 - **Rewind API** (`IEaglerXRewindService.registerLegacyProtocol`): for a `02 <byte>` first message,
   it can inject Netty handlers and emulate the Eagler handshake with any protocol number. Public API.
@@ -48,6 +48,6 @@ Useful only for Incari-only features (plugin channels, letting servers switch mo
 
 ## Testing
 
-- Desktop: `./gradlew :app-desktop:smokeServer -Pincari.server=ws://<eaglerxserver>` (see `net`'s README).
+- Desktop: `./gradlew :app-desktop:smokeServer -Pchromium.server=ws://<eaglerxserver>` (see `net`'s README).
 - Without EaglerXServer: `tools/wsbridge` runs Eagler's handshake in front of any vanilla server.
 - Browser: `app-web/browser-checks/README.md` has the BungeeCord + EaglerXServer setup.

@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): adds Fiber.Jspi, fibers on WebAssembly
+ *  Modified for Chromium (tools/teavm-patches/README.md): adds Fiber.Jspi, fibers on WebAssembly
  *  JavaScript Promise Integration for builds that compile no coroutines.
  */
 package org.teavm.runtime;
@@ -422,8 +422,8 @@ public final class Fiber {
     public static class PlatformException {
     }
 
-    // Incari: fibers on WebAssembly JavaScript Promise Integration (JSPI). A build with the
-    // system property incari.jspi set compiles no method as a coroutine (AsyncMethodFinder), and
+    // Chromium: fibers on WebAssembly JavaScript Promise Integration (JSPI). A build with the
+    // system property chromium.jspi set compiles no method as a coroutine (AsyncMethodFinder), and
     // routes suspend and start here (tools/webbuild's JspiTransformer). Each fiber runs in its own
     // call of the module's "teavm.jspi.run" export through WebAssembly.promising, and suspends by
     // calling the "teavmJspi.await" import, wrapped in WebAssembly.Suspending, which hands the

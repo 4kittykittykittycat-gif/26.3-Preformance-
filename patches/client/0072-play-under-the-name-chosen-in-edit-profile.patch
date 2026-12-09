@@ -11,14 +11,14 @@ index 0946d05bd9b4fa2993ffcc49081fc5f000b35434..076faaba9b350141a7596687721b21ab
 @@ -2626,3 +2626,5 @@
      public User getUser() {
 -        return this.user;
-+        // Incari start: offline, the player plays under the name they chose in Edit Profile
-+        return incari.client.profile.PlayerName.user(this.user, this.gameDirectory);
-+        // Incari end
++        // Chromium start: offline, the player plays under the name they chose in Edit Profile
++        return chromium.client.profile.PlayerName.user(this.user, this.gameDirectory);
++        // Chromium end
      }
 @@ -2635,3 +2637,5 @@
          ProfileResult profileResult = this.profileFuture.join();
 -        return profileResult != null ? profileResult.profile() : new GameProfile(this.user.getProfileId(), this.user.getName());
-+        // Incari start: offline, the player plays under the name they chose in Edit Profile
++        // Chromium start: offline, the player plays under the name they chose in Edit Profile
 +        return profileResult != null ? profileResult.profile() : new GameProfile(this.getUser().getProfileId(), this.getUser().getName());
-+        // Incari end
++        // Chromium end
      }

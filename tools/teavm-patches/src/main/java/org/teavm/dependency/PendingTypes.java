@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): a large set is a hash set of its indices,
+ *  Modified for Chromium (tools/teavm-patches/README.md): a large set is a hash set of its indices,
  *  as in TeaVM 0.16, not a bit set as long as the highest index. The game has tens of thousands of
  *  types, so each transition with more than 16 pending types held kilobytes, and the points-to
  *  analysis ran out of a 20 GB heap.
@@ -32,7 +32,7 @@ final class PendingTypes {
 
     private int[] small = new int[INITIAL_SIZE];
     private int size;
-    // Incari: a hash set, sized by its elements, not by the highest index.
+    // Chromium: a hash set, sized by its elements, not by the highest index.
     private IntHashSet bits;
 
     boolean contains(int index) {

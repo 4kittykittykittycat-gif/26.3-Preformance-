@@ -4,7 +4,7 @@
 // (platform-web's WebWorkerPool), so the page needs no extra file; the page's first message says
 // where the program's loader and module are.
 //
-// The program's Java side installs `__incariProgram` on the worker's scope: `input(n)` gives a view
+// The program's Java side installs `__chromiumProgram` on the worker's scope: `input(n)` gives a view
 // of n bytes of its memory to copy a message into, `handle(n)` takes the message and answers with
 // the length of its reply (or -1 for none), and `output(n)` views the reply.
 //
@@ -41,7 +41,7 @@
  *   onmessage: ((event: {data: Job | {kind: "start", runtime: string, module: string}}) => void) | null,
  *   importScripts(url: string): void,
  *   TeaVM?: TeaVm,
- *   __incariProgram?: Program}} Scope
+ *   __chromiumProgram?: Program}} Scope
  */
 
 /**
@@ -93,7 +93,7 @@ function serve(scope) {
       }
       const loaded = await teavm.wasmGC.load(module);
       loaded.exports.main([]);
-      const installed = scope.__incariProgram;
+      const installed = scope.__chromiumProgram;
       if (!installed) {
         throw new Error("The program didn't install its handlers");
       }

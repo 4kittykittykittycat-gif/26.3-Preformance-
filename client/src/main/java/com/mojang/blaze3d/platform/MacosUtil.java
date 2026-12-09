@@ -1,12 +1,12 @@
 package com.mojang.blaze3d.platform;
 
-import incari.client.platform.ClientPlatform;
-import incari.platform.api.window.PlatformWindow;
-import incari.platform.api.window.SystemBehavior;
+import chromium.client.platform.ClientPlatform;
+import chromium.platform.api.window.PlatformWindow;
+import chromium.platform.api.window.SystemBehavior;
 import net.minecraft.util.Util;
 
 /**
- * Incari's replacement for Mojang's macOS helpers (patches/classes.txt). The two options the
+ * Chromium's replacement for Mojang's macOS helpers (patches/classes.txt). The two options the
  * player controls go to the platform window; elsewhere they do nothing.
  */
 public final class MacosUtil {
@@ -17,7 +17,7 @@ public final class MacosUtil {
 
     /**
      * Mojang hides the "Close Window" menu item, which would close the game without saving.
-     * Incari's desktop runtime doesn't drive the macOS menu (it would need the Objective-C bridge
+     * Chromium's desktop runtime doesn't drive the macOS menu (it would need the Objective-C bridge
      * the browser build leaves out), so the item stays; Command+W then asks the game to close,
      * which saves as usual.
      */

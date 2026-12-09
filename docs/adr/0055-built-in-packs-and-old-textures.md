@@ -13,10 +13,10 @@ pack screen.
 ## Decision
 
 - **Fetched at start** (`WebAssets`, 0.7 MB, before the game starts, since the repository lists them
-  before the first reload) and **copied by `./incari build`**. Mojang's files on the builder's machine,
+  before the first reload) and **copied by `./chromium build`**. Mojang's files on the builder's machine,
   as with sounds; nothing committed. A failed fetch leaves them out.
 - **`Game.packSelected(id)` / `selectPack(id, on)`:** select as the Resource Packs screen does (at
-  the pack's default place, under Incari's fixed pack), then save and reload. No patch.
+  the pack's default place, under Chromium's fixed pack), then save and reload. No patch.
 - **`Module.followPack(id)`:** on turns the pack on, off turns it off; each tick the module's switch
   follows the game's pack, so the pack screen moves the module too. At start the game's choice wins
   (no extra reload).

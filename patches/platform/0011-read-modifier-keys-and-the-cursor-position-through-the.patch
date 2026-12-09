@@ -32,11 +32,11 @@ index 07751df566499d9c3b6b9c3573af21e489c83506..2fd7b4bb27d63fd16221421c8844086e
 -                    this.ypos = y.get(0);
 -                }
 -            }
-+            // Incari start: the cursor position comes from the platform
-+            double[] position = incari.client.platform.PlatformInputHooks.cursorPosition(this.minecraft.getWindow());
++            // Chromium start: the cursor position comes from the platform
++            double[] position = chromium.client.platform.PlatformInputHooks.cursorPosition(this.minecraft.getWindow());
 +            this.xpos = position[0];
 +            this.ypos = position[1];
-+            // Incari end
++            // Chromium end
          }
 diff --git a/src/main/java/net/minecraft/client/input/InputQuirks.java b/src/main/java/net/minecraft/client/input/InputQuirks.java
 index e9182b3c01a7fff28abc6b227921cc87f692e2db..6dc7b5ca723b0a3f307eb76f1f7397ad8ef4a9ee 100644
@@ -49,7 +49,7 @@ index e9182b3c01a7fff28abc6b227921cc87f692e2db..6dc7b5ca723b0a3f307eb76f1f7397ad
 @@ -19,3 +18,5 @@
      public static boolean isQuitShortcutDown() {
 -        int modifiers = SDLKeyboard.SDL_GetModState();
-+        // Incari start: modifier state from the platform
-+        int modifiers = incari.client.platform.PlatformInputHooks.modifiers();
-+        // Incari end
++        // Chromium start: modifier state from the platform
++        int modifiers = chromium.client.platform.PlatformInputHooks.modifiers();
++        // Chromium end
          return ON_OSX ? (modifiers & 3072) != 0 && InputConstants.isKeyDown(20) : (modifiers & 768) != 0 && InputConstants.isKeyDown(61);

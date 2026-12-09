@@ -12,9 +12,9 @@ index a72fd1dd71a0d0b5c4af495a27424fc822bdf97c..e04f062322dd4263116352428c67399f
 @@ -1307,3 +1307,7 @@
                  profiler.pop();
 -                this.gameRenderer.render();
-+                // Incari start: rendering can be switched off (the browser build can boot headless)
-+                if (incari.client.platform.GraphicsBackends.isRendering()) {
++                // Chromium start: rendering can be switched off (the browser build can boot headless)
++                if (chromium.client.platform.GraphicsBackends.isRendering()) {
 +                    this.gameRenderer.render();
 +                }
-+                // Incari end
++                // Chromium end
              }

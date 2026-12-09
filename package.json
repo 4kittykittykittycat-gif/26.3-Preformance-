@@ -1,11 +1,11 @@
 {
-  "name": "incari",
+  "name": "chromium",
   "private": true,
-  "description": "Tooling for Incari's TypeScript and JavaScript: the browser host page (app-web/src/main/ts) and the storage worker (platform-web/src/main/js).",
+  "description": "Tooling for Chromium's TypeScript and JavaScript: the browser host page (app-web/src/main/ts) and the storage worker (platform-web/src/main/js).",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/incari-client/incari-client.git"
+    "url": "git+https://github.com/chromium-client/chromium-client.git"
   },
   "type": "module",
   "engines": {

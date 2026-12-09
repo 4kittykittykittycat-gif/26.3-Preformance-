@@ -11,10 +11,10 @@ index 5d8e5d71325a04afe02db99fb1ec525705cc2e5f..eaa5ebc7308ae4a39cc19d99737809f0
 +++ b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
 @@ -139,5 +139,7 @@
          );
-+        // Incari start: a block's biome without the blur's hashing where its cells agree
++        // Chromium start: a block's biome without the blur's hashing where its cells agree
          MaterialRuleContext context = new MaterialRuleContext(
 -            this, randomState, narrowedVolume, noiseChunk.cachingSamplers(), biomeManager::getBiome, generationContext, possibleBiomes
-+            this, randomState, narrowedVolume, noiseChunk.cachingSamplers(), incari.client.world.BiomeCells.forChunk(biomeManager, minBlockX, minY, minBlockZ, maxY), generationContext, possibleBiomes
++            this, randomState, narrowedVolume, noiseChunk.cachingSamplers(), chromium.client.world.BiomeCells.forChunk(biomeManager, minBlockX, minY, minBlockZ, maxY), generationContext, possibleBiomes
          );
-+        // Incari end
++        // Chromium end
          RuleEvaluator rule = ruleSource.compile(context);

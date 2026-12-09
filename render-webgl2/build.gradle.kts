@@ -6,7 +6,7 @@ plugins {
 // Only the shaders package runs on a normal JVM too (tools/shaders writes the manifest it reads).
 
 dependencies {
-    // The game's render API (com.mojang.renderpearl) and the Incari hooks its patches call.
+    // The game's render API (com.mojang.renderpearl) and the Chromium hooks its patches call.
     api(project(":client"))
 
     // TeaVM's JavaScript interop: WebGL2 and the typed arrays that carry data to it.

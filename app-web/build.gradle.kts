@@ -34,7 +34,7 @@ dependencies {
 val testNativeJars = run {
     val root = rootProject.layout.projectDirectory.asFile
     val version = Properties().apply {
-        rootProject.layout.projectDirectory.file("incari.properties").asFile.reader().use { load(it) }
+        rootProject.layout.projectDirectory.file("chromium.properties").asFile.reader().use { load(it) }
     }.getProperty("minecraft.version")
     providers.fileContents(rootProject.layout.projectDirectory.file("work/cache/versions/$version/natives.txt"))
         .asText.map { text -> text.lines().filter { it.isNotBlank() }.map { root.resolve(it.trim()) } }
@@ -68,14 +68,14 @@ dependencies {
 
 val repoRoot = rootProject.layout.projectDirectory
 
-// The client jar `./incari setup` downloaded. The dev server hands it to the page, which unpacks the
+// The client jar `./chromium setup` downloaded. The dev server hands it to the page, which unpacks the
 // game's resources from it (the build compiles classes only); it is never copied into the build.
-val minecraftVersion = providers.fileContents(repoRoot.file("incari.properties")).asText.map { text ->
+val minecraftVersion = providers.fileContents(repoRoot.file("chromium.properties")).asText.map { text ->
     Properties().apply { load(text.reader()) }.getProperty("minecraft.version")
 }
 val clientJar = minecraftVersion.map { repoRoot.file("work/cache/versions/$it/client.jar").asFile.path }
 
-// The asset index `./incari assets` downloaded, and its objects (ADR 0013): the page lists the
+// The asset index `./chromium assets` downloaded, and its objects (ADR 0013): the page lists the
 // sounds from the index and fetches each one the first time it plays. Mojang's files, served from
 // work/ by the dev server, never copied into the build. Without them the page runs silent.
 val assetServerArgs: Provider<List<String>> = minecraftVersion.map { version ->
@@ -101,7 +101,7 @@ tasks.register<JavaExec>("shaders") {
     group = "build"
     description = "Translates the game's shaders for WebGL2 into build/web-shaders/shaders.json."
     classpath = shaderTool
-    mainClass = "incari.tools.shaders.Main"
+    mainClass = "chromium.tools.shaders.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val jar = clientJar.get()
     val version = minecraftVersion.get()
@@ -132,7 +132,7 @@ tasks.register<JavaExec>("sprites") {
     group = "build"
     description = "Decodes the vanilla sprites and their mip levels into build/web-sprites/sprites.bin."
     classpath = spriteTool
-    mainClass = "incari.tools.sprites.Main"
+    mainClass = "chromium.tools.sprites.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val jar = clientJar.get()
     val file = spriteFile
@@ -162,18 +162,18 @@ tasks.register<JavaExec>("teavm") {
     group = "build"
     description = "Compiles the Compatible build with TeaVM into build/teavm/ (-Pteavm.fast: Fast, into build/teavm-fast/)."
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.Main"
+    mainClass = "chromium.tools.webbuild.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     maxHeapSize = "20g"
     val libraries = repoRoot.dir("work/cache/libraries").asFile
-    // Incari's classes and the game as :client compiled it; the tool adds the Mojang libraries
+    // Chromium's classes and the game as :client compiled it; the tool adds the Mojang libraries
     // tools/survey/rules.txt keeps. Mojang's other jars (LWJGL, JNA...) stay out on purpose.
     val appClasspath = sourceSets.main.get().runtimeClasspath.filter { !it.startsWith(libraries) }
     // As an input, the classpath also makes Gradle build the jars on it first.
     inputs.files(appClasspath)
     // For experiments: `-Pteavm.main=<class> -Pteavm.classpath=<dir>` compiles a small program
     // against the same class library in seconds, instead of the game in minutes.
-    val mainClass = providers.gradleProperty("teavm.main").orElse("incari.app.web.WebMain")
+    val mainClass = providers.gradleProperty("teavm.main").orElse("chromium.app.web.WebMain")
     val extraClasspath = providers.gradleProperty("teavm.classpath").orElse("")
     // `-Pteavm.release`: TeaVM's ADVANCED optimizations, obfuscated, no debug information.
     // `-Pteavm.names` (with release): Java names kept in the module, for readable CPU profiles.
@@ -217,22 +217,22 @@ tasks.register<JavaExec>("teavm") {
             (if (wasmOpt) listOf("--wasm-opt") else emptyList()) +
             (if (jspi) listOf("--jspi") else emptyList())
     })
-    systemProperty("incari.cwd", repoRoot.asFile.path)
+    systemProperty("chromium.cwd", repoRoot.asFile.path)
     // `-Pteavm.explainAsync=<method prefix>,...`: explain in async.txt why methods suspend.
-    systemProperty("incari.explainAsync", providers.gradleProperty("teavm.explainAsync").orElse("").get())
+    systemProperty("chromium.explainAsync", providers.gradleProperty("teavm.explainAsync").orElse("").get())
     // `-Pteavm.throwCensus`: count every throw by site and thread, logged every 10 s (ADR 0033).
     val throwCensus = providers.gradleProperty("teavm.throwCensus").isPresent
     inputs.property("throwCensus", throwCensus)
-    systemProperty("incari.throwCensus", throwCensus.toString())
+    systemProperty("chromium.throwCensus", throwCensus.toString())
     // `-Pteavm.noJsoIntrinsics`: ints to JavaScript through TeaVM's import again (tools/webbuild's
     // JsoIntrinsics), to compare.
     val jsoIntrinsics = !providers.gradleProperty("teavm.noJsoIntrinsics").isPresent
     inputs.property("jsoIntrinsics", jsoIntrinsics)
-    systemProperty("incari.jsoIntrinsics", jsoIntrinsics.toString())
+    systemProperty("chromium.jsoIntrinsics", jsoIntrinsics.toString())
 }
 
 // ---- The mesher workers' program ------------------------------------------------------------
-// Incari's terrain mesher on its own (incari.app.web.mesher.MesherWorker and the :mesher module, no
+// Chromium's terrain mesher on its own (chromium.app.web.mesher.MesherWorker and the :mesher module, no
 // game code), compiled by TeaVM into build/teavm-mesher/mesher.wasm with its loader beside it. The
 // page's mesher workers load it (ADR 0023). Seconds to compile, not minutes.
 val mesherOutput = layout.buildDirectory.dir("teavm-mesher")
@@ -241,7 +241,7 @@ val teavmMesher = tasks.register<JavaExec>("teavmMesher") {
     group = "build"
     description = "Compiles the mesher workers' program with TeaVM into build/teavm-mesher/."
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.Main"
+    mainClass = "chromium.tools.webbuild.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     maxHeapSize = "4g"
     val libraries = repoRoot.dir("work/cache/libraries").asFile
@@ -253,13 +253,13 @@ val teavmMesher = tasks.register<JavaExec>("teavmMesher") {
     outputs.dir(output)
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(
-            "--main", "incari.app.web.mesher.MesherWorker",
+            "--main", "chromium.app.web.mesher.MesherWorker",
             "--classpath", appClasspath.files.joinToString(File.pathSeparator) { it.path },
             "--out", output.get().asFile.path,
             "--name", "mesher",
         ) + (if (release) listOf("--release") else emptyList())
     })
-    systemProperty("incari.cwd", repoRoot.asFile.path)
+    systemProperty("chromium.cwd", repoRoot.asFile.path)
 }
 
 // ---- The loader page, the asset pack and the build manifest ---------------------------------
@@ -314,7 +314,7 @@ val viaJars = configurations.runtimeClasspath.map { classpath ->
 
 tasks.register<Zip>("assetPack") {
     group = "build"
-    description = "Packs the build-time data the page mounts (translated shaders, decoded sprites, Via's data, Incari's pack) into build/page/incari.pack."
+    description = "Packs the build-time data the page mounts (translated shaders, decoded sprites, Via's data, Chromium's pack) into build/page/chromium.pack."
     dependsOn("shaders", "sprites", writePackManifest)
     from(packManifest)
     from(shaderManifest)
@@ -323,27 +323,27 @@ tasks.register<Zip>("assetPack") {
         include("assets/viaversion/data/**", "assets/viabackwards/data/**")
         into("classpath")
     }
-    // Incari's own resource pack (its font), which the client reads from the class path.
+    // Chromium's own resource pack (its font), which the client reads from the class path.
     from(rootProject.file("client/src/main/resources")) {
-        include("incari-pack/**")
+        include("chromium-pack/**")
         into("classpath")
     }
-    archiveFileName = "incari.pack"
+    archiveFileName = "chromium.pack"
     destinationDirectory = pageDir
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
 }
 
 // The game's builds by the names the page fetches them by (tools/webbuild BuildManifest.BUILDS):
-// Compatible's module as incari.wasm, Fast's as incari-fast.wasm, with their debugging files, and
+// Compatible's module as chromium.wasm, Fast's as chromium-fast.wasm, with their debugging files, and
 // TeaVM's loader (one for both) from the build being compiled. Whichever are built are offered.
 val gameModuleFiles: List<String> = run {
     val compatibleDir = layout.buildDirectory.dir("teavm").get().asFile
     val fastDir = layout.buildDirectory.dir("teavm-fast").get().asFile
     val suffixes = listOf("", "-deobfuscator.wasm", ".teadbg")
-    listOf("incari.wasm-runtime.js=${layout.buildDirectory.dir(gameBuildDir).get().asFile.resolve("incari.wasm-runtime.js")}") +
-        suffixes.map { "incari.wasm$it=${compatibleDir.resolve("incari.wasm$it")}" } +
-        suffixes.map { "incari-fast.wasm$it=${fastDir.resolve("incari.wasm$it")}" }
+    listOf("chromium.wasm-runtime.js=${layout.buildDirectory.dir(gameBuildDir).get().asFile.resolve("chromium.wasm-runtime.js")}") +
+        suffixes.map { "chromium.wasm$it=${compatibleDir.resolve("chromium.wasm$it")}" } +
+        suffixes.map { "chromium-fast.wasm$it=${fastDir.resolve("chromium.wasm$it")}" }
 }
 
 // What the page loads, by the name it loads it by: the builds' files, the mesher, and the asset pack.
@@ -351,11 +351,11 @@ val buildFiles: List<String> = run {
     val mesherDir = layout.buildDirectory.dir("teavm-mesher").get().asFile
     gameModuleFiles +
         listOf("mesher.wasm", "mesher.wasm-runtime.js").map { "$it=${mesherDir.resolve(it)}" } +
-        "incari.pack=${pageDir.get().file("incari.pack").asFile}"
+        "chromium.pack=${pageDir.get().file("chromium.pack").asFile}"
 }
 
 // The experimental Rust build (ADR 0068): Horizon's browser port, its own page and files, which
-// `./incari build` writes here (tools/build Horizon). Offered when it's there.
+// `./chromium build` writes here (tools/build Horizon). Offered when it's there.
 val rustDir = layout.buildDirectory.dir("rust").get().asFile
 
 tasks.register<JavaExec>("buildManifest") {
@@ -366,7 +366,7 @@ tasks.register<JavaExec>("buildManifest") {
     // the page a manifest for the last build, and a cold start that never reached its first frame.
     mustRunAfter("teavm")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.BuildManifest"
+    mainClass = "chromium.tools.webbuild.BuildManifest"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val out = pageDir.get().file("build.json").asFile
     val version = minecraftVersion.get()
@@ -394,7 +394,7 @@ fun pageServerArgs(experiment: Boolean): List<String> {
             "--file", "mesher.wasm=${mesherOutput.get().file("mesher.wasm").asFile}",
             "--file", "mesher.wasm-runtime.js=${mesherOutput.get().file("mesher.wasm-runtime.js").asFile}",
             "--file", "build.json=${pageDir.get().file("build.json").asFile}",
-            "--file", "incari.pack=${pageDir.get().file("incari.pack").asFile}") +
+            "--file", "chromium.pack=${pageDir.get().file("chromium.pack").asFile}") +
             gameModuleFiles.flatMap { listOf("--file", it) } +
             listOf("--dir", "rust=${rustDir.path}"))
 }
@@ -404,7 +404,7 @@ tasks.register<JavaExec>("serve") {
     description = "Serves the game's builds on http://localhost:8080/ for development (never publish a build)."
     dependsOn("shaders", pageScripts, "buildManifest")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.Serve"
+    mainClass = "chromium.tools.webbuild.Serve"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val output = layout.buildDirectory.dir(gameBuildDir)
     val port = providers.gradleProperty("port").orElse("8080")
@@ -422,7 +422,7 @@ tasks.register<JavaExec>("serve") {
 // ---- The web folder --------------------------------------------------------------------------
 // `./gradlew :app-web:webFolder -Pteavm.release` writes what `serve` serves into one folder any static
 // web server can serve (tools/webbuild WebFolder, ADR 0028), with its own build.json, an .htaccess and
-// a README.txt that says it must not be shared. `./incari build` runs it. Options: `-Pweb.out=<dir>`
+// a README.txt that says it must not be shared. `./chromium build` runs it. Options: `-Pweb.out=<dir>`
 // (default build/web/), `-Pweb.builds=fast,compatible` (the builds to put in, both by default; ADR
 // 0036: each must be compiled, Fast with -Pteavm.fast, and both release builds; `rust` adds
 // build/rust/, ADR 0068), `-Pweb.noSounds`
@@ -436,7 +436,7 @@ tasks.register<JavaExec>("webFolder") {
     }
     dependsOn("assetPack", teavmMesher, pageScripts)
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.WebFolder"
+    mainClass = "chromium.tools.webbuild.WebFolder"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val out = providers.gradleProperty("web.out").map { File(it).absolutePath }
         .orElse(layout.buildDirectory.dir("web").get().asFile.path)
@@ -465,7 +465,7 @@ tasks.register<JavaExec>("webFolder") {
     val rust = rustDir
     val page = layout.projectDirectory.file("src/main/web/index.html").asFile
     val scripts = pageDir.get().dir("scripts").asFile
-    val pack = pageDir.get().file("incari.pack").asFile
+    val pack = pageDir.get().file("chromium.pack").asFile
     // Always: it copies whatever build is there, which Gradle doesn't track between the tasks.
     outputs.upToDateWhen { false }
     argumentProviders.add(CommandLineArgumentProvider {
@@ -488,7 +488,7 @@ tasks.register<JavaExec>("webFolder") {
 
 // `./gradlew :app-web:webFolder :app-web:singleFile -Pteavm.release -Pweb.smallSounds -Pweb.html=<file>`
 // packs the folder webFolder wrote (-Pweb.out) into one HTML file that plays from the disk (tools/webbuild
-// SingleFile, ADR 0057); `./incari build --html` runs it. -Pweb.smallSounds keeps the languages, the
+// SingleFile, ADR 0057); `./chromium build --html` runs it. -Pweb.smallSounds keeps the languages, the
 // Unicode font and every sound but the music, encoded smaller with ffmpeg (~38 MB of 377;
 // tools/webbuild SmallSounds); -Pweb.coreSounds ~10 MB of common sounds as they are (CoreSounds);
 // -Pweb.noSoundFiles none of the sounds. Like the folder, never published.
@@ -498,12 +498,12 @@ tasks.register<JavaExec>("singleFile") {
     dependsOn(pageScripts)
     mustRunAfter("webFolder")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.SingleFile"
+    mainClass = "chromium.tools.webbuild.SingleFile"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val folder = providers.gradleProperty("web.out").map { File(it).absolutePath }
         .orElse(layout.buildDirectory.dir("web").get().asFile.path)
     val html = providers.gradleProperty("web.html").map { File(it).absolutePath }
-        .orElse(layout.buildDirectory.file("incari.html").get().asFile.path)
+        .orElse(layout.buildDirectory.file("chromium.html").get().asFile.path)
     val script = pageDir.get().dir("scripts").file("offline.js").asFile
     outputs.upToDateWhen { false }
     argumentProviders.add(CommandLineArgumentProvider {
@@ -525,9 +525,9 @@ tasks.register<JavaExec>("browserCheck") {
         dependsOn("buildManifest")
     }
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.BrowserCheck"
+    mainClass = "chromium.tools.webbuild.BrowserCheck"
     // The build the page runs (PageQuery); none for an experiment's, which has one module.
-    systemProperty("incari.build", if (providers.gradleProperty("teavm.main").isPresent) "" else gameBuild)
+    systemProperty("chromium.build", if (providers.gradleProperty("teavm.main").isPresent) "" else gameBuild)
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val output = layout.buildDirectory.dir(
         providers.gradleProperty("teavm.main").map { "teavm-experiment" }.orElse(gameBuildDir))
@@ -545,7 +545,7 @@ tasks.register<JavaExec>("browserCheck") {
     val projectDir = layout.projectDirectory
     val stepNames ="sleep|wait|shot|move|click|drag|hold|type|eval|init|key|down|up|assert|waitfor|holds|until|resize|clipboard|compose|insert|drop|rcon|rconwait|reload|choose|downloads|download|pack|profile"
     // `-Pbrowser.rcon=127.0.0.1:25592`: the game server's remote console, for `rcon:` steps;
-    // the password comes from INCARI_RCON_PASSWORD.
+    // the password comes from CHROMIUM_RCON_PASSWORD.
     val rcon = providers.gradleProperty("browser.rcon")
     // `-Pbrowser.gpu=gl` (or vulkan): WebGL on this machine's GPU instead of SwiftShader, for
     // timing frames; `webgpu`: Vulkan with WebGPU on the GPU too (probes/WebGpuCallProbe).
@@ -588,9 +588,9 @@ tasks.register<JavaExec>("screenshotDiff") {
     }
     dependsOn("shaders", ":app-desktop:sceneLaunch", pageScripts, "buildManifest")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.ScreenshotDiff"
+    mainClass = "chromium.tools.webbuild.ScreenshotDiff"
     // The build the page runs (PageQuery, ADR 0036).
-    systemProperty("incari.build", gameBuild)
+    systemProperty("chromium.build", gameBuild)
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val scenes = layout.projectDirectory.dir("screenshot-scenes")
     val output = layout.buildDirectory.dir(gameBuildDir)
@@ -643,7 +643,7 @@ tasks.register<JavaExec>("screenshotDiff") {
 // Chromium window instead of headless), `-Pbenchmark.connect=<host>:<port> -Pbenchmark.pageHost=<address>`
 // (a Chrome reachable over DevTools, a Chromebook's: docs/benchmark.md), `-Pbenchmark.skipBuild`
 // (use build/teavm/ as it is), `-Pbenchmark.port=18310` (five ports up from it: server, RCON, bridge,
-// page, DevTools), `-Pbenchmark.history=<file>` (default ~/.incari/benchmark-history.jsonl: the runs the
+// page, DevTools), `-Pbenchmark.history=<file>` (default ~/.chromium/benchmark-history.jsonl: the runs the
 // report's trend charts come from, kept on this machine only), `-Pbenchmark.cpuThrottle=<rate>` (the
 // page's CPU that many times slower: a Chromebook stand-in, under its own machine name),
 // `-Pbenchmark.singleplayer` (benchmark/singleplayer.txt in a world the page creates and runs itself,
@@ -658,9 +658,9 @@ tasks.register<JavaExec>("benchmark") {
     }
     dependsOn("shaders", pageScripts, "buildManifest")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.Benchmark"
+    mainClass = "chromium.tools.webbuild.Benchmark"
     // The build the page runs (PageQuery, ADR 0036).
-    systemProperty("incari.build", gameBuild)
+    systemProperty("chromium.build", gameBuild)
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val dir = layout.projectDirectory.dir("benchmark")
     val output = layout.buildDirectory.dir(gameBuildDir)
@@ -708,7 +708,7 @@ tasks.register<JavaExec>("benchmark") {
     val script = providers.gradleProperty("benchmark.script")
     val history = providers.gradleProperty("benchmark.history")
         .orElse(
-            System.getProperty("user.home") + "/.incari/benchmark-" +
+            System.getProperty("user.home") + "/.chromium/benchmark-" +
                 (if (singleplayer) "singleplayer-" else "") + "history.jsonl",
         )
     // Always runs: its inputs include a GPU, a server and a browser.
@@ -768,7 +768,7 @@ tasks.register<JavaExec>("checkDownloadSize") {
     }
     dependsOn(pageScripts, "buildManifest")
     classpath = webbuildTool
-    mainClass = "incari.tools.webbuild.DownloadSize"
+    mainClass = "chromium.tools.webbuild.DownloadSize"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     val budget = layout.projectDirectory.file("download-budget.properties")
     val output = layout.buildDirectory.dir(gameBuildDir)
@@ -781,7 +781,7 @@ tasks.register<JavaExec>("checkDownloadSize") {
     // The loader page: its scripts, the build manifest and the asset pack.
     val scripts = pageDir.get().dir("scripts").asFile
     val pageFiles = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker").map { "$it.js=${scripts.resolve("$it.js")}" } +
-        listOf("build.json=${pageDir.get().file("build.json").asFile}", "incari.pack=${pageDir.get().file("incari.pack").asFile}")
+        listOf("build.json=${pageDir.get().file("build.json").asFile}", "chromium.pack=${pageDir.get().file("chromium.pack").asFile}")
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(
             "--budget", budget.asFile.path,

@@ -1,5 +1,5 @@
 # F2 (2026-10-12): the menus as the browser draws their text, to look for text drawn over text.
-# Title, Multiplayer (the featured server), Options, the module menu, Incari Settings. No server.
+# Title, Multiplayer (the featured server), Options, the module menu, Chromium Settings. No server.
 sleep:4000
 click:0.5,0.945
 sleep:3000
@@ -24,4 +24,4 @@ key:Escape
 sleep:1500
 click:0.3,0.657
 sleep:2000
-shot:build/browser-checks/menus-incari-settings.png
+shot:build/browser-checks/menus-chromium-settings.png

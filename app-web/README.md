@@ -11,7 +11,7 @@ game's own `Main`. `tools/webbuild` compiles it with TeaVM into two builds (ADR 
 
 `-Pteavm.fast` also makes `browserCheck`, `screenshotDiff` and `benchmark` use Fast. The page offers
 the builds that are compiled; delete a build's folder to leave it out. Rust isn't a TeaVM build:
-`./incari build --only rust` writes it, and the page opens its own page, `rust/index.html`, with its
+`./chromium build --only rust` writes it, and the page opens its own page, `rust/index.html`, with its
 own files and service worker.
 
 ## Tasks
@@ -71,7 +71,7 @@ scripts and the checklist for what needs a real browser are in [`browser-checks/
 | Where | What |
 | --- | --- |
 | `WebMain` | Entry point and page options |
-| `WebStorage` | The game's files under `/incari`, kept by `platform-web` (ADR 0011) |
+| `WebStorage` | The game's files under `/chromium`, kept by `platform-web` (ADR 0011) |
 | `ClientJar` | Mounts the client jar's resources read-only; the storage worker downloads it once |
 | `WebAssets` | Sound list and pack metadata from the asset index; sounds fetched when first played (ADR 0013, 0037) |
 | `WebShaders`, `AssetPack` | The build's translated shaders and asset pack (ADR 0014) |
@@ -83,8 +83,8 @@ scripts and the checklist for what needs a real browser are in [`browser-checks/
 ## Packaging
 
 - `build.json` lists every file with size and SHA-256, so the service worker keeps each file until
-  it changes. `incari.pack` holds build-time data (shaders, sprites, Via mappings). See ADR 0014.
-- `./incari build` writes a folder for a static web server (ADR 0028); `--html` writes one HTML
+  it changes. `chromium.pack` holds build-time data (shaders, sprites, Via mappings). See ADR 0014.
+- `./chromium build` writes a folder for a static web server (ADR 0028); `--html` writes one HTML
   file (ADR 0057). Neither may be shared ([`docs/self-hosting.md`](../docs/self-hosting.md)).
 
 ## Download budget
@@ -137,5 +137,5 @@ app-web/probes/run.sh <Name> [-Pteavm.fast]
 
 ```sh
 npm ci && npm run check
-./gradlew :app-web:browserCheck   # needs Chromium (Playwright's, or INCARI_CHROME)
+./gradlew :app-web:browserCheck   # needs Chromium (Playwright's, or CHROMIUM_CHROME)
 ```

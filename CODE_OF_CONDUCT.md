@@ -1,6 +1,6 @@
 # Code of conduct
 
-Incari is made by volunteers. In the project's issues,
+Chromium is made by volunteers. In the project's issues,
 discussions, pull requests and other spaces, we ask everyone to:
 
 - be respectful and patient, even when you disagree;

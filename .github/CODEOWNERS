@@ -2,18 +2,18 @@
 # open pull requests that touch these paths, but a person approves them.
 
 # Patches into Mojang code and the manifest of replaced classes.
-/patches/                  @incari-client
+/patches/                  @chromium-client
 # Graphics and networking.
-/render-*/                 @incari-client
-/tools/shaders/            @incari-client
-/net/                      @incari-client
+/render-*/                 @chromium-client
+/tools/shaders/            @chromium-client
+/net/                      @chromium-client
 # Licensing, and the guards and workflow that keep the repo legal.
-/LICENSE                   @incari-client
-/LICENSE-EXCEPTION.txt     @incari-client
-/DCO.txt                   @incari-client
-/docs/adr/0002-*           @incari-client
-/.github/                  @incari-client
-/tools/ci/                 @incari-client
-/tools/copycheck/          @incari-client
+/LICENSE                   @chromium-client
+/LICENSE-EXCEPTION.txt     @chromium-client
+/DCO.txt                   @chromium-client
+/docs/adr/0002-*           @chromium-client
+/.github/                  @chromium-client
+/tools/ci/                 @chromium-client
+/tools/copycheck/          @chromium-client
 # The architecture's allowed dependencies.
-/gradle/module-boundaries.txt  @incari-client
+/gradle/module-boundaries.txt  @chromium-client

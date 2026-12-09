@@ -11,11 +11,11 @@ index f0552281f421b4da1e1c078943b4e5385713430e..60d1eb2e431ef9395924897dda3cf1d7
 @@ -200,3 +200,9 @@
      private static TracingExecutor makeExecutor(final String name) {
 -        int threads = maxAllowedExecutorThreads();
-+        // Incari start: the platform runs the pool itself (the browser: between frames), or decides how many threads it has (0 runs tasks inline)
-+        ExecutorService platformPool = incari.client.platform.ClientPlatform.get().threads().backgroundExecutor(name);
++        // Chromium start: the platform runs the pool itself (the browser: between frames), or decides how many threads it has (0 runs tasks inline)
++        ExecutorService platformPool = chromium.client.platform.ClientPlatform.get().threads().backgroundExecutor(name);
 +        if (platformPool != null) {
 +            return new TracingExecutor(platformPool);
 +        }
-+        int threads = incari.client.platform.ClientPlatform.get().threads().backgroundThreads(maxAllowedExecutorThreads());
-+        // Incari end
++        int threads = chromium.client.platform.ClientPlatform.get().threads().backgroundThreads(maxAllowedExecutorThreads());
++        // Chromium end
          ExecutorService executor;

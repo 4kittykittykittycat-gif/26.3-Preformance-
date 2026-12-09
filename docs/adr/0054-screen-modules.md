@@ -35,7 +35,7 @@ from the panel colour, readable text on the accent). Frost's own values are rest
 | --- | --- |
 | Shulker Tooltips | A container item's tooltip shows its slots nine across with counts, on the box's dye colour, in place of the first five names; optionally only with Shift |
 | Screenshot Manager | A gallery (`ScreenshotsScreen`): thumbnails sorted by date or name; a viewer with arrows; rename, delete (confirmed), download or copy; select several to download as one zip. "Copy to clipboard" for each F2 |
-| Theme Editor | Presets (Frost, Midnight, Ember, Mint, Rose, Mono) or custom colours, opacity and rounding, applied next tick; copy and paste theme codes (`incari-theme:…`) |
+| Theme Editor | Presets (Frost, Midnight, Ember, Mint, Rose, Mono) or custom colours, opacity and rounding, applied next tick; copy and paste theme codes (`chromium-theme:…`) |
 
 Thumbnails are made one a frame as they scroll into view (a full PNG decode costs tens of ms on a
 Chromebook). The gallery works on the screenshots folder, kept in OPFS.

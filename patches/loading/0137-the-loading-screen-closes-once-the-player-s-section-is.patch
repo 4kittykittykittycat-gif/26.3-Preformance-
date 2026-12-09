@@ -12,7 +12,7 @@ index 1cab59c8fb172f0fed7e6b5794e65c3f49d14428..899157718aca0faeca87fe3ef1f2f544
 +++ b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
 @@ -316,2 +316,5 @@
              long chunkFadeDuration = Util.toMillis(this.optionsRenderState.chunkSectionFadeInTime);
-+            // Incari start: the loading screen closes once the player's section is uploaded, not a third into its fade (server switches wait 0.25 s less)
++            // Chromium start: the loading screen closes once the player's section is uploaded, not a third into its fade (server switches wait 0.25 s less)
 +            chunkFadeDuration = 0L;
-+            // Incari end
++            // Chromium end
              if (this.isSectionCompiledAndVisible(this.levelRenderState.cameraRenderState.blockPos, chunkFadeDuration)) {

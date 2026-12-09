@@ -1,12 +1,12 @@
 package com.mojang.blaze3d.audio;
 
-import incari.platform.api.Platforms;
-import incari.platform.api.audio.AudioDeviceList;
+import chromium.platform.api.Platforms;
+import chromium.platform.api.audio.AudioDeviceList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari replacement: the output devices the platform offers, in the game's own type. The options
+ * Chromium replacement: the output devices the platform offers, in the game's own type. The options
  * screen lists {@link #allDevices}; the sound engine compares snapshots to notice changes, which
  * is why this stays a record (value equality).
  */

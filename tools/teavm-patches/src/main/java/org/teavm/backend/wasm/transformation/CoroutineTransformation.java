@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the blocks this transformation creates
+ *  Modified for Chromium (tools/teavm-patches/README.md): the blocks this transformation creates
  *  declare their types with nullable references, as its save and restore blocks already did, since
  *  a value restored after a suspension is nullable even where the original was not. Non-nullable
  *  locals (other than parameters) become nullable, since the save and restore code reads them where
@@ -96,7 +96,7 @@ public class CoroutineTransformation {
         collector = new SuspensionPointCollector();
         collector.visitMany(function.getBody());
         var originalLocals = function.getLocalVariables().size();
-        // Incari: the epilogue saves every local after the blocks that set them, and the prologue
+        // Chromium: the epilogue saves every local after the blocks that set them, and the prologue
         // restores them inside a conditional. WebAssembly only lets a non-nullable local be read
         // where a set of it dominates within the same block, so such a local (the reflection
         // caller's argsData) failed validation ("uninitialized local"). Make them nullable;
@@ -282,7 +282,7 @@ public class CoroutineTransformation {
             var outputTypes = List.copyOf(typeInference.typeStack);
             moveAllPreviousTo(block, block.getBody());
             process(start);
-            // Incari: a block that takes the list's inputs needs a type even when it leaves nothing.
+            // Chromium: a block that takes the list's inputs needs a type even when it leaves nothing.
             if (!outputTypes.isEmpty() || !inputTypes.isEmpty()) {
                 block.setType(functionTypes.get(new WasmSignature(mapToNullableTypes(outputTypes),
                         mapToNullableTypes(inputTypes))).asBlock());
@@ -306,7 +306,7 @@ public class CoroutineTransformation {
                 outputTypes.addAll(conditional.getType().getOutputTypes());
             }
             var wrapper = new WasmBlock(false);
-            // Incari: as in processOptimizedBlock, inputs alone need a type.
+            // Chromium: as in processOptimizedBlock, inputs alone need a type.
             if (!outputTypes.isEmpty() || !inputTypes.isEmpty()) {
                 wrapper.setType(functionTypes.get(new WasmSignature(mapToNullableTypes(outputTypes),
                         mapToNullableTypes(inputTypes)))
@@ -353,7 +353,7 @@ public class CoroutineTransformation {
                 minDepth = backupMinDepth;
                 process(thenWrapper.getNext());
 
-                // Incari: a break to the conditional, from either arm, leaves all of it. thenWrapper's
+                // Chromium: a break to the conditional, from either arm, leaves all of it. thenWrapper's
                 // end is where the else arm starts, so a break from the then arm must not go there.
                 var replacement = new BreakTargetReplacement(target -> {
                     if (target == conditional.getThenBlock()) {
@@ -560,7 +560,7 @@ public class CoroutineTransformation {
             thenWrapper.setType(functionTypes.get(new WasmSignature(Collections.emptyList(),
                     mapToNullableTypes(inputTypes))).asBlock());
             thenWrapper.getBody().add(new WasmIntUnary(WasmIntType.INT32, WasmIntUnaryOperation.EQZ));
-            // Incari: the condition's false case goes to the else arm, at thenWrapper's end.
+            // Chromium: the condition's false case goes to the else arm, at thenWrapper's end.
             thenWrapper.getBody().add(new WasmBranch(thenWrapper.getBody()));
             thenWrapper.getBody().transferFrom(conditional.getThenBlock());
             var splitter = new ListSplitter(inputTypes, outputTypes, wrapper.getBody());
@@ -578,7 +578,7 @@ public class CoroutineTransformation {
             }
             splitter.process(wrapper.getBody().getFirst().getNext());
 
-            // Incari: as in ListSplitter.processOptimizedConditional, a break to the conditional leaves it.
+            // Chromium: as in ListSplitter.processOptimizedConditional, a break to the conditional leaves it.
             var replacement = new BreakTargetReplacement(target -> {
                 if (target == conditional.getThenBlock()) {
                     return wrapper.getBody();

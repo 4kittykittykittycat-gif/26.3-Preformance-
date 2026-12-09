@@ -10,5 +10,5 @@ index 7927775092ae78195b77f937223626e7b6de0f24..1f49f9350d45dacf189177e662dcc633
 +++ b/src/main/java/net/minecraft/client/renderer/extract/LevelExtractor.java
 @@ -596,2 +596,3 @@
      private void setSectionDirty(final int sectionX, final int sectionY, final int sectionZ, final boolean playerChanged) {
-+        incari.client.particle.ParticleLight.changed(); // Incari: particle light kept until a block or light changes (ADR 0031)
++        chromium.client.particle.ParticleLight.changed(); // Chromium: particle light kept until a block or light changes (ADR 0031)
          this.sectionUpdateTracker.setDirty(sectionX, sectionY, sectionZ, playerChanged);

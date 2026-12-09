@@ -6,7 +6,7 @@
 
 ## Context
 
-ADR 0058 made cosmetics belong to an Incari account, and its lookups already carry cosmetic ids.
+ADR 0058 made cosmetics belong to an Chromium account, and its lookups already carry cosmetic ids.
 This ADR decides what they are, how they're drawn and picked, and how the service learns what's worn.
 
 Asked for: capes (animated too), hats, wings and back items, name tag colours, trails, emotes, saved
@@ -53,14 +53,14 @@ WebSocket, no HTTP.
   the right. Hover tries on; click wears; click again (or None) takes off. The preview turns to show
   capes and wings and can be dragged.
 - **Outfits:** up to 12 saved per device; **Take Off All**.
-- **Under the preview:** "Incari players see these" or "Only you see these" with Sign In, and the
+- **Under the preview:** "Chromium players see these" or "Only you see these" with Sign In, and the
   **Show others' cosmetics** switch (per device).
-- **Opens from** the title card's Cosmetics button, Incari Settings, and the module menu.
+- **Opens from** the title card's Cosmetics button, Chromium Settings, and the module menu.
 - **Emote wheel:** hold **G** in a world.
 
 ### Service sync
 
-- `:online`'s `Wardrobe` keeps worn, owned, outfits and the switch in `incari/online/wardrobe.json`.
+- `:online`'s `Wardrobe` keeps worn, owned, outfits and the switch in `chromium/online/wardrobe.json`.
   Everything works without an account (you see your own).
 - Changes apply at once; `equip` is sent once clicking stops (≤ 1/s), and after a reconnect.
 - On sign-in the account's wardrobe wins, unless it wears nothing and the device does: then the

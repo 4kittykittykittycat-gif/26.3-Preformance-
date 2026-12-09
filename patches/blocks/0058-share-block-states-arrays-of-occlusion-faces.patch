@@ -10,9 +10,9 @@ index bb709f69cdc3615528568a98dab97ec8493b8026..801f5ada3e1426c033dd783f101a0932
 +++ b/src/main/java/net/minecraft/world/level/block/Blocks.java
 @@ -5945,2 +5945,5 @@
          });
-+        // Incari start: what the states share is settled
-+        incari.client.memory.BlockStateSharing.done();
-+        // Incari end
++        // Chromium start: what the states share is settled
++        chromium.client.memory.BlockStateSharing.done();
++        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 index dcdeef5b5d58e0ba1ef8b69734d057e634fce0c6..c3d583ea0aed5a432b55cf365c997302ee2e8be8 100644
@@ -20,7 +20,7 @@ index dcdeef5b5d58e0ba1ef8b69734d057e634fce0c6..c3d583ea0aed5a432b55cf365c997302
 +++ b/src/main/java/net/minecraft/world/level/block/state/BlockBehaviour.java
 @@ -531,2 +531,5 @@
                  }
-+                // Incari start: states with the same faces share one array of them
-+                this.occlusionShapesByFace = incari.client.memory.BlockStateSharing.faces(this.occlusionShapesByFace);
-+                // Incari end
++                // Chromium start: states with the same faces share one array of them
++                this.occlusionShapesByFace = chromium.client.memory.BlockStateSharing.faces(this.occlusionShapesByFace);
++                // Chromium end
              }

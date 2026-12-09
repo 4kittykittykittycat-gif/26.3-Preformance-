@@ -1,8 +1,8 @@
 # framework
 
 - No game, platform or TeaVM types (`BoundaryTest`): features see the game only through this
-  module. A new capability is defined here in Incari's terms and filled in by `:client`'s
-  `incari.client.modules`.
+  module. A new capability is defined here in Chromium's terms and filled in by `:client`'s
+  `chromium.client.modules`.
 - Compiled into the browser build: no reflection, no blocking, nothing TeaVM's class library lacks.
 - Firing events and drawing the HUD are hot paths: don't allocate there. A channel nobody listens
   to must cost no more than a length check.

@@ -26,10 +26,10 @@ Rights Reserved: written from the wire protocol only.
 - **Eagler's own messages** (`0xEE`, bundled `0xEE 0xFF`) go to an `EaglerSession`.
 - **Server list MOTD:** WebSockets gain text messages. A hook in `ServerStatusPinger.pingServer`
   sends `Accept: motd` (`EaglerPings`) and fills the entry: MOTD, counts, names, and the 64×64 icon.
-  An Incari extension field `data.protocol` is read when present; otherwise the server is taken as 1.8.
+  An Chromium extension field `data.protocol` is read when present; otherwise the server is taken as 1.8.
 - **Skins:** the player's own is sent at login (`skin_v2`, `cape_v1`; chosen on Edit Profile since
   ADR 0029). Others' are asked for by UUID the first time they're drawn (`EaglerSkins`, a hook in
-  `PlayerInfo`), registered as `incari:eagler/...` textures, released on disconnect. Invalidations and
+  `PlayerInfo`), registered as `chromium:eagler/...` textures, released on disconnect. Invalidations and
   forced skins are honoured.
 - **Formats** (`EaglerTextures`): skins 64×64 at 3 bytes a pixel (alpha as one bit), capes a 22×17
   region plus 11 pixels. Checked byte for byte against EaglerXServer's converters with a local
@@ -45,7 +45,7 @@ Rights Reserved: written from the wire protocol only.
 - **An EaglerXServer add-on:** needs each server's operator.
 - **Eagler only for marked addresses:** no WebSocket Minecraft server isn't Eagler.
 - **Answering the login before the game asks:** the game's login listener isn't ready yet.
-- **Drawing Eagler's preset skins:** not Incari's art to ship.
+- **Drawing Eagler's preset skins:** not Chromium's art to ship.
 
 ## Verified
 

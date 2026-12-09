@@ -6,7 +6,7 @@ plugins {
 
 // Fixes to TeaVM classes, shadowing TeaVM's own on the web build's class path (README.md).
 // TeaVM's code (Apache License 2.0), kept in its own style: not reformatted, not linted.
-// The tests are Incari code and follow the usual rules.
+// The tests are Chromium code and follow the usual rules.
 
 dependencies {
     compileOnly(libs.teavm.core)

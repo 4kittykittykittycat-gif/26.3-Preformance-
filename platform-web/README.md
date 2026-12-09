@@ -16,7 +16,7 @@ Audio and WebRTC. Designs: input ADR 0010, networking ADR 0009, storage ADR 0011
 | `WebSocketNetwork` | Server connections; callbacks queue events, delivered on the game's thread at each frame and as a message comes (it wakes the frame wait, ADR 0075). `details()` gives the close code, bytes left unsent, whether the browser was online, and the longest an event waited for the game |
 | `WebFetch` | `PlatformNetwork.fetch` over the browser's `fetch`; the calling thread suspends until the body is in |
 | `rtc/WebRtc` | Peer connections, data channels and the microphone, for voice and shared worlds (ADR 0019) |
-| `WebProfiling` | Memory figures and per-frame rows in `window.__incariFrames` for the benchmark (ADR 0021) |
+| `WebProfiling` | Memory figures and per-frame rows in `window.__chromiumFrames` for the benchmark (ADR 0021) |
 | `storage/` | `WebFileSystem` (flushes once a frame; a change the store couldn't keep is sent again whole 5 s later; read-only, no-storage and failed saves become `PlatformNotice`s), `TreeFileSystem` (the in-memory tree, JVM-tested; region files and replays stay in the store, ADR 0041: a replay is read in 256 KiB blocks (`StreamedFileAccessor`) and `release` lets go of one once stored), `BrowserStore` and `src/main/js/storage-worker.js` (the worker that writes OPFS or IndexedDB, and names the paths it couldn't) |
 | `JsChannel` | A game worker's channel; `sendWhenLeaving` has the page's own listeners (hidden, `beforeunload`, `pagehide`) post a message, so singleplayer's server saves with no game frame to come |
 
@@ -32,7 +32,7 @@ Audio and WebRTC. Designs: input ADR 0010, networking ADR 0009, storage ADR 0011
 - **The page sizes the canvas with CSS.** The platform sets the backing store to CSS size × device
   pixel ratio.
 - **A hidden page keeps answering servers.** Its frames' quarter-second fallback, and the background
-  pool's, use the page's worker timer (`window.incariTimer`, app-web's `wakeups.ts`) while hidden:
+  pool's, use the page's worker timer (`window.chromiumTimer`, app-web's `wakeups.ts`) while hidden:
   the page's own timers are held to one wake-up a minute after five minutes hidden.
 
 ## How to test

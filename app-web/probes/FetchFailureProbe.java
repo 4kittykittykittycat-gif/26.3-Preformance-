@@ -12,7 +12,7 @@ import org.teavm.jso.JSObject;
  * <p>Reporting it through {@code AsyncCallback.error} crashes the page: TeaVM's WebAssembly GC
  * runtime resumes the caller, which catches the exception, and then also rethrows it out of the
  * JavaScript callback, where it's an unhandled rejection. The page crashed this way on a missing
- * asset index (in the screenshot harness). So {@code incari.app.web.Fetch} and
+ * asset index (in the screenshot harness). So {@code chromium.app.web.Fetch} and
  * {@code WebAudioDecoder} complete with a value that says it failed and throw in Java, as this
  * probe does; set {@link #USE_ERROR} to see TeaVM's behavior.
  */

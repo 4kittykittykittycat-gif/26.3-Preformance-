@@ -1,11 +1,11 @@
-// ESLint for Incari's TypeScript. Warnings fail the build (--max-warnings 0), `any` is an error,
+// ESLint for Chromium's TypeScript. Warnings fail the build (--max-warnings 0), `any` is an error,
 // and every eslint-disable comment has to say why.
 import js from "@eslint/js";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  // run/ holds local game and server directories (test servers, their plugins): never Incari code.
+  // run/ holds local game and server directories (test servers, their plugins): never Chromium code.
   // tools/onlinedev/peer.mjs is a development script for the online service, never shipped.
   { ignores: ["work/", "run/", "dist/", "**/build/", "node_modules/", "eslint.config.js", "tools/onlinedev/"] },
   js.configs.recommended,

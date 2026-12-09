@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the classes' reflection metadata is built
+ *  Modified for Chromium (tools/teavm-patches/README.md): the classes' reflection metadata is built
  *  in functions of at most about CHUNK_INSTRUCTIONS instructions each, which teavm@initReflection
  *  calls in turn, where it was all one function (559 KB of code in the game's build). Each
  *  instance runs it once; V8 sent it to its optimizing compiler once enough instances had, whose

@@ -49,24 +49,24 @@ platform layer).
 | `tools/*` | Build CLI, TeaVM compile, shader and sprite translation, dev servers ([`tools/README.md`](tools/README.md)) | see `module-boundaries.txt` |
 | `rust/` | Not a Gradle module: the Rust build is Horizon as it comes, with the title line edited ([`rust/README.md`](rust/README.md)) | - |
 
-**Why `client` is one compilation:** patches call Incari code that uses game types, so the two can't
+**Why `client` is one compilation:** patches call Chromium code that uses game types, so the two can't
 be compiled separately. The vendor half is compiled without lint, and `strictCompile` rechecks
-Incari's half with the same gates as every other module. Put logic in the strict modules and keep
+Chromium's half with the same gates as every other module. Put logic in the strict modules and keep
 `client`'s own code a thin adapter.
 
 ## The vendor tree
 
-The repo never contains Mojang code ([ADR 0001](docs/adr/0001-patch-only-repo.md)). `./incari setup`
+The repo never contains Mojang code ([ADR 0001](docs/adr/0001-patch-only-repo.md)). `./chromium setup`
 downloads the pinned jar, decompiles it with Vineflower, and builds `work/client`: a git repo of the
 vendor commit, then `patches/classes.txt`, then one commit per patch.
 
 - **Decompile fixes** (`patches/decompile/`) make the tree compile and change no behaviour (ADR 0004).
-- **Incari patches** are one- or two-line hooks, wrapped in `// Incari start: <reason>` and `// Incari end`.
+- **Chromium patches** are one- or two-line hooks, wrapped in `// Chromium start: <reason>` and `// Chromium end`.
 - **Whole-class replacements** go in `patches/classes.txt`, so no Mojang file is republished in a diff.
 
 ## Platform layer
 
-`platform-api` describes what the game needs in Incari's own terms, with no game or library types.
+`platform-api` describes what the game needs in Chromium's own terms, with no game or library types.
 The game reaches it through replacement classes (Mojang's window, event pump and audio, rewritten)
 and small hooks (ADR 0005).
 

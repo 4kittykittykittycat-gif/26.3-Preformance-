@@ -33,7 +33,7 @@ game's picture; the HUD texture and meshed chests differ slightly, which was acc
   re-read only when `UberGpuBuffer` moves its allocation. The frame's list is written straight into
   two reused buffers, same groups and order as the game's, with no object per section. The desktop
   uses it too.
-- **Facing culling** (`incari.mesher.Facings`): the mesher groups solid and cutout quads by the
+- **Facing culling** (`chromium.mesher.Facings`): the mesher groups solid and cutout quads by the
   axis-aligned direction they face (others unassigned). The draw list skips runs the camera can't
   see the front of (with a 3-block margin) and merges neighbours. The pipelines cull back faces
   anyway, so the picture is identical. `smokeMesher` checks the grouping (18,120 sections, none differ).

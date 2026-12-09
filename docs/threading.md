@@ -21,7 +21,7 @@ This is the audit of every blocking call (ADR 0015 has the decisions). Each buil
 | **Woken threads skip the 4 ms timer clamp** | The server worker schedules through a `MessageChannel` (`wakeups.ts`, ADR 0040) |
 | **The page paces frames, not sleeps** | The frame limiter's sleep is replaced by waiting for animation frames (`Platform.limitFrameRate`) |
 | **A hidden page keeps time in a worker** | Hidden, its threads wake and its frames come from a worker's timer, not the page's throttled ones (`wakeups.ts`, ADR 0072) |
-| **Stalls are counted** | The frame monitor (`window.__incariFrames`) counts frames where the render thread waited; `Waits` prints the stack of any wait of 50 ms or more |
+| **Stalls are counted** | The frame monitor (`window.__chromiumFrames`) counts frames where the render thread waited; `Waits` prints the stack of any wait of 50 ms or more |
 | **The gate** | `browser-checks/soak.steps`: 30 minutes over fresh terrain with no render-thread wait of 50 ms |
 
 ## On the render thread
@@ -50,7 +50,7 @@ This is the audit of every blocking call (ADR 0015 has the decisions). Each buil
 | Call | Thread |
 | --- | --- |
 | `SectionRenderDispatcher` compile and resort (`onSpinWait`) | pool; yields so the render thread can upload |
-| `SoundEngineExecutor`, `SoundLoader` | sound thread, Incari's sound loader |
+| `SoundEngineExecutor`, `SoundLoader` | sound thread, Chromium's sound loader |
 | Netty event loops, timers and promises | the connection's own threads |
 | Guava futures | whoever calls them |
 | The integrated server (`MinecraftServer`, `ChunkMap`, `IOWorker`, …) | its own thread (below) |

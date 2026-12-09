@@ -1,4 +1,4 @@
-# CI for the Incari repo. It builds and tests, and never publishes anything: every Incari build
+# CI for the Chromium repo. It builds and tests, and never publishes anything: every Chromium build
 # contains Mojang code (CONTRIBUTING.md). tools/ci/check-no-publishing.sh enforces that on this file.
 name: CI
 
@@ -79,9 +79,9 @@ jobs:
       # Downloads the pinned jar from Mojang and decompiles it inside the runner. The result stays
       # in work/ on the runner and is never cached or uploaded.
       - name: Fresh clone to patched tree
-        run: ./incari setup
+        run: ./chromium setup
       - name: Patches round-trip (and replaced classes stamped)
-        run: ./incari rebuild --check
+        run: ./chromium rebuild --check
       - name: Library pins match Minecraft's
         run: tools/ci/check-mojang-pins.sh
       # Formatting, Error Prone and NullAway, module boundaries, ArchUnit and unit tests, and the
@@ -98,22 +98,22 @@ jobs:
         run: sudo apt-get install -y --no-install-recommends glslang-tools
       - name: Shaders translate for WebGL2
         run: ./gradlew :app-web:shaders
-      - name: No Incari code copied from the game
-        run: ./incari copycheck
+      - name: No Chromium code copied from the game
+        run: ./chromium copycheck
 
   # The performance report (ADR 0021). The browser build needs more memory (a 20 GB heap)
-  # and a GPU than a hosted runner has, so this runs on a self-hosted runner labelled incari-perf
+  # and a GPU than a hosted runner has, so this runs on a self-hosted runner labelled chromium-perf
   # (docs/benchmark.md sets one up), and only once the repository variable
-  # INCARI_PERF_RUNNER is 'true'. Never for pull requests from forks, whose code would run on that
+  # CHROMIUM_PERF_RUNNER is 'true'. Never for pull requests from forks, whose code would run on that
   # machine. The build, the world and every render stay on the runner; only the figures reach the
   # job summary, which is the pull request's performance report. A figure that regressed past its
   # rule against the runner's baseline (app-web/benchmark/baseline.properties) fails the job.
   perf:
     name: Performance report
     if: >-
-      vars.INCARI_PERF_RUNNER == 'true' &&
+      vars.CHROMIUM_PERF_RUNNER == 'true' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: [self-hosted, incari-perf]
+    runs-on: [self-hosted, chromium-perf]
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
@@ -127,9 +127,9 @@ jobs:
           node-version: 26
       # The game, decompiled and patched, and its asset index, in work/ on the runner only.
       - name: Fresh clone to patched tree
-        run: ./incari setup
+        run: ./chromium setup
       - name: Asset index
-        run: ./incari assets
+        run: ./chromium assets
       # Compiles the browser build (build/teavm/, never uploaded) and measures the download. The
       # release build: what players get, and what the budgets are about (ADR 0025).
       - name: Download size
@@ -137,4 +137,4 @@ jobs:
       - name: Benchmark
         run: >-
           ./gradlew :app-web:benchmark -Pbenchmark.skipBuild -Pteavm.release
-          -Pbenchmark.machine=${{ vars.INCARI_PERF_MACHINE || 'desktop' }}
+          -Pbenchmark.machine=${{ vars.CHROMIUM_PERF_MACHINE || 'desktop' }}

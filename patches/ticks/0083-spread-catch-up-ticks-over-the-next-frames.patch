@@ -10,7 +10,7 @@ index 076faaba9b350141a7596687721b21ab638d5995..c5a5c4b7b7c56b6eeaa680b913bba16f
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -1182,2 +1182,5 @@
          int ticksToDo = advanceGameTime ? this.deltaTracker.advanceGameTime(Util.getMillis()) : 0;
-+        // Incari start: catch-up ticks spread over the next frames, not run back to back (ADR 0032)
-+        ticksToDo = incari.client.TickPacing.ticksToRun(ticksToDo, advanceGameTime);
-+        // Incari end
++        // Chromium start: catch-up ticks spread over the next frames, not run back to back (ADR 0032)
++        ticksToDo = chromium.client.TickPacing.ticksToRun(ticksToDo, advanceGameTime);
++        // Chromium end
          ProfilerFiller profiler = Profiler.get();

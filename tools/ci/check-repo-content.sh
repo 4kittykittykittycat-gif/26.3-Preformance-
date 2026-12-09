@@ -16,7 +16,7 @@ violations=$(git ls-files -z | tr '\0' '\n' | awk '
   /(^|\/)assets\/minecraft\//                { print "Minecraft assets:     " $0; next }
   /(^|\/)data\/minecraft\//                  { print "Minecraft data:       " $0; next }
   /\.(ogg|nbt|mca|mcmeta)$/                  { print "game asset format:    " $0; next }
-  # Mojang core shaders, translated copies included (Incari shaders use .vert/.frag/.comp).
+  # Mojang core shaders, translated copies included (Chromium shaders use .vert/.frag/.comp).
   /\.(vsh|fsh)$/                             { print "Mojang shader format: " $0; next }
   /(^|\/)shaders\/core\//                     { print "Mojang core shaders:  " $0; next }
 ')

@@ -11,7 +11,7 @@ index eda8f52cdd638a7c4b2e03405dca889cee8bb406..ee6b7cfbbdaec9dc2156348d59ca82e7
 @@ -2572,3 +2572,5 @@
                  lightEngine.queueSectionData(
 -                    layer, SectionPos.of(chunkX, sectionY, chunkZ), haveData ? new DataLayer((byte[])updates.next().clone()) : new DataLayer()
-+                    // Incari start: a remote server's light kept as it arrives, not copied again (ADR 0032)
-+                    layer, SectionPos.of(chunkX, sectionY, chunkZ), haveData ? new DataLayer(incari.client.memory.LightCopies.received(updates.next(), this.connection.isMemoryConnection())) : new DataLayer()
-+                    // Incari end
++                    // Chromium start: a remote server's light kept as it arrives, not copied again (ADR 0032)
++                    layer, SectionPos.of(chunkX, sectionY, chunkZ), haveData ? new DataLayer(chromium.client.memory.LightCopies.received(updates.next(), this.connection.isMemoryConnection())) : new DataLayer()
++                    // Chromium end
                  );

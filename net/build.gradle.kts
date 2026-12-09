@@ -14,7 +14,7 @@ dependencies {
     compileOnly(libs.netty.transport)
     compileOnly(libs.netty.codec.base)
 
-    // TLS for Microsoft sign-in (incari.net.tls, ADR 0070): Bouncy Castle's lightweight TLS client,
+    // TLS for Microsoft sign-in (chromium.net.tls, ADR 0070): Bouncy Castle's lightweight TLS client,
     // which runs over any NetConnection, a Wisp stream included. Ships in both builds.
     implementation(libs.bctls)
     implementation(libs.bcutil)

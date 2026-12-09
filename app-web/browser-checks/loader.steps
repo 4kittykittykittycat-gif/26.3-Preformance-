@@ -5,22 +5,22 @@
 #   ./gradlew :app-web:browserCheck -Pbrowser.steps=@browser-checks/loader.steps
 
 # (The check waits for the game's loop before the first step, so the loader's own lines are past.)
-until:window.incariBuild !== undefined && /^[0-9a-f]{64}$/.test(window.incariBuild.id) && window.incariBuild.pack !== null
+until:window.chromiumBuild !== undefined && /^[0-9a-f]{64}$/.test(window.chromiumBuild.id) && window.chromiumBuild.pack !== null
 # The first frame is drawn: the screen has gone.
-until:document.getElementById('incari-loader').hidden === true
+until:document.getElementById('chromium-loader').hidden === true
 # The service worker controls the page, and the module went through it.
 until:navigator.serviceWorker.controller !== null
-holds:performance.getEntriesByType('resource').some(e => e.name.includes('incari.wasm?v=') && e.workerStart > 0)
+holds:performance.getEntriesByType('resource').some(e => e.name.includes('chromium.wasm?v=') && e.workerStart > 0)
 # It's cached under its version (stored while the page compiled it; 157 MB can take a moment).
 sleep:5000
-until:caches.open('incari-build-v1').then(c => c.keys()).then(k => k.some(r => r.url.includes('incari.wasm?v=')))
-until:caches.open('incari-build-v1').then(c => c.keys()).then(k => k.some(r => r.url.includes('incari.pack?v=')))
+until:caches.open('chromium-build-v1').then(c => c.keys()).then(k => k.some(r => r.url.includes('chromium.wasm?v=')))
+until:caches.open('chromium-build-v1').then(c => c.keys()).then(k => k.some(r => r.url.includes('chromium.pack?v=')))
 
 # A returning player: the module comes from the service worker's cache.
 reload
-wait:\[Incari\] Loader: build [0-9a-f]+ .*
-wait:\[Incari\] Asset pack: 2 files, from storage.*
-wait:\[Incari\] Main loop running.*
-holds:performance.getEntriesByType('resource').some(e => e.name.includes('incari.wasm?v=') && e.workerStart > 0)
-until:document.getElementById('incari-loader').hidden === true
+wait:\[Chromium\] Loader: build [0-9a-f]+ .*
+wait:\[Chromium\] Asset pack: 2 files, from storage.*
+wait:\[Chromium\] Main loop running.*
+holds:performance.getEntriesByType('resource').some(e => e.name.includes('chromium.wasm?v=') && e.workerStart > 0)
+until:document.getElementById('chromium-loader').hidden === true
 shot:build/browser-checks/loader.png

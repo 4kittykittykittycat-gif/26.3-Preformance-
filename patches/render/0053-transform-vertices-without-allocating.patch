@@ -10,16 +10,16 @@ index e33ea5d54bd6856ce4abf158445860d40f091e0a..b5e22d99bbcd123c671af1b6f9e7b545
 +++ b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 @@ -177,2 +177,14 @@
  
-+    // Incari start: transform without allocating a vector per vertex (text in the world and the GUI, hot)
++    // Chromium start: transform without allocating a vector per vertex (text in the world and the GUI, hot)
 +    @Override
 +    public VertexConsumer addVertex(final org.joml.Matrix4fc pose, final float x, final float y, final float z) {
-+        return incari.client.render.VertexMath.addVertex(this, pose, x, y, z);
++        return chromium.client.render.VertexMath.addVertex(this, pose, x, y, z);
 +    }
 +
 +    @Override
 +    public VertexConsumer addVertexWith2DPose(final org.joml.Matrix3x2fc pose, final float x, final float y) {
-+        return incari.client.render.VertexMath.addVertexWith2DPose(this, pose, x, y);
++        return chromium.client.render.VertexMath.addVertexWith2DPose(this, pose, x, y);
 +    }
-+    // Incari end
++    // Chromium end
 +
      @Override

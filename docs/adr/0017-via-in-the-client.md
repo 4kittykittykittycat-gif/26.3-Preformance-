@@ -17,7 +17,7 @@ override, and 1.8, 1.12, 1.20 and 26.3 servers joining and playing.
 - **ViaVersion covers every older server** (1.8–26.2): "a newer client on an older server" is its
   job. **ViaBackwards** only for servers newer than the game, loaded on first need. **No ViaRewind**
   (for old *clients* on new servers). Pre-1.8 would need ViaLegacy; left until needed.
-- **The platform** (`IncariVia`): a version provider per connection. Settings live in memory (no
+- **The platform** (`ChromiumVia`): a version provider per connection. Settings live in memory (no
   update checks, 1.8 idle movement packets, no rate limits); no YAML. Via starts on the first join
   that needs it, on the connector thread, never blocking the network thread.
 - **The pipeline** (`ViaPipeline`): `via-decoder` after "splitter", `via-encoder` after
@@ -31,7 +31,7 @@ override, and 1.8, 1.12, 1.20 and 26.3 servers joining and playing.
 - **In the browser:** Via compiles in like any library; its mappings (0.3 MB compressed) ride in
   the asset pack. Build help: Via's bundled `TypeToken` joins `TypeCaptures`, `PipelineUtil` is
   substituted, SnakeYAML is stripped, `Collections.unmodifiableSortedSet` added (probes for each).
-- **Licensing is open:** Via is GPLv3 without Incari's Minecraft exception (ADR 0002). The repo
+- **Licensing is open:** Via is GPLv3 without Chromium's Minecraft exception (ADR 0002). The repo
   holds no Via code, and building locally distributes nothing; the project distributes no build
   with Via until it's settled.
 

@@ -1,7 +1,7 @@
 # The single HTML file's sounds (ADR 0062: all but music, smaller): opened from the disk, a quick world's block
-# breaks play their sounds from the file. Build it first (./incari build --html --only fast), then:
+# breaks play their sounds from the file. Build it first (./chromium build --html --only fast), then:
 #
-#   ./gradlew :app-web:browserCheck -Pteavm.fast -Pbrowser.html=$PWD/dist/incari.html -Pbrowser.gpu=gl \
+#   ./gradlew :app-web:browserCheck -Pteavm.fast -Pbrowser.html=$PWD/dist/chromium.html -Pbrowser.gpu=gl \
 #       -Pbrowser.seconds=300 "-Pbrowser.query=name=Player&world=Html&seed=1" \
 #       -Pbrowser.steps=@browser-checks/html-sounds.steps
 
@@ -10,7 +10,7 @@ sleep:6000
 click:0.5,0.945
 wait:.*logged in with entity id.*
 sleep:6000
-eval:globalThis.before = incariAudio.buffersStarted
+eval:globalThis.before = chromiumAudio.buffersStarted
 
 key:KeyT
 sleep:800
@@ -38,4 +38,4 @@ click:0.5,0.5
 sleep:1500
 click:0.5,0.5
 sleep:3000
-eval:'buffers started: ' + (incariAudio.buffersStarted - before)
+eval:'buffers started: ' + (chromiumAudio.buffersStarted - before)

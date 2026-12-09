@@ -10,7 +10,7 @@ index 3eadecbf7e8e8e2c40731ccb2779656774c32d24..ed78adea68fdc5111e43d12f1acd60eb
 +++ b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
 @@ -43,2 +43,5 @@
      protected void init() {
-+        // Incari start: a join Incari can recover (a version refusal, a password, a redirect) goes on
-+        if (incari.client.net.JoinFailures.handle(this.minecraft, this.parent, this.details.reason())) return;
-+        // Incari end
++        // Chromium start: a join Chromium can recover (a version refusal, a password, a redirect) goes on
++        if (chromium.client.net.JoinFailures.handle(this.minecraft, this.parent, this.details.reason())) return;
++        // Chromium end
          this.layout.defaultCellSetting().alignHorizontallyCenter().padding(10);

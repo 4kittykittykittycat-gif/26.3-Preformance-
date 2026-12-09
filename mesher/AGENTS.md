@@ -5,7 +5,7 @@
   `BoundaryTest` fails otherwise.
 - Worker-side code: no game objects, nothing but the flat formats defined here (`MeshTables`,
   `Snapshot`, `MeshResult`, `MeshJobs`' messages). A change to a format changes both sides:
-  `client`'s `incari.client.render.mesher` fills and reads them.
+  `client`'s `chromium.client.render.mesher` fills and reads them.
 - The mesher writes exactly what the game's section compiler writes, vertex for vertex. A change
   to what it writes must still pass `./gradlew :app-desktop:smokeMesher` (a display and the game's
   assets: every section meshed both ways and compared, the debug world's every block state

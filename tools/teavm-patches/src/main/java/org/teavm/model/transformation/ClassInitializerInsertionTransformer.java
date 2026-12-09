@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): a class's static initializer now first
+ *  Modified for Chromium (tools/teavm-patches/README.md): a class's static initializer now first
  *  initializes its superclass (the nearest one with a dynamic initializer), as the JLS requires
  *  (12.4.2, step 7). TeaVM only initialized a class at the entry of its own constructors and static
  *  members, so "new Sub()" ran Sub's static initializer before its superclass's.
@@ -47,7 +47,7 @@ public class ClassInitializerInsertionTransformer {
         ClassReader cls = classes.get(method.getOwnerName());
         if (method.getName().equals("<clinit>") && method.hasModifier(ElementModifier.STATIC)
                 && !cls.hasModifier(ElementModifier.INTERFACE)) {
-            // Incari: the superclass first. Its own initializer does the same for its superclass.
+            // Chromium: the superclass first. Its own initializer does the same for its superclass.
             String superclass = nearestDynamicInitializer(cls.getParent());
             if (superclass != null) {
                 InitClassInstruction initInsn = new InitClassInstruction();
@@ -65,7 +65,7 @@ public class ClassInitializerInsertionTransformer {
         }
     }
 
-    // Incari: the nearest class from className up whose static initializer runs at run time.
+    // Chromium: the nearest class from className up whose static initializer runs at run time.
     private String nearestDynamicInitializer(String className) {
         while (className != null) {
             ClassReader cls = classes.get(className);

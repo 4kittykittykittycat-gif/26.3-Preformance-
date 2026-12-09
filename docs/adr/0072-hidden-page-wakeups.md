@@ -15,7 +15,7 @@ server's keep-alive went unanswered and players came back to "Timed out".
 
 - While the page is hidden, every TeaVM wakeup and both quarter-second fallbacks (frames,
   background pool) go to a small Blob worker's `setTimeout`, which answers with a message
-  (`wakeups.ts`: `createPageTimer`, `createPageAsyncImports`; `window.incariTimer`).
+  (`wakeups.ts`: `createPageTimer`, `createPageAsyncImports`; `window.chromiumTimer`).
 - While visible, nothing changes: TeaVM's own `setTimeout`, and animation frames.
 - Not the `MessageChannel` wakeups of ADR 0040: on the page they once hung singleplayer at spawn
   (ADR 0043), and a spinning wait would busy a hidden tab's core.

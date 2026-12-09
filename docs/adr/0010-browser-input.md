@@ -33,7 +33,7 @@ into the game (a coroutine can't start from a JavaScript callback).
   with Escape gives the game the Escape it missed, so it pauses.
 - **Fullscreen is the canvas's**, always borderless; leaving it from the browser updates the game's option.
 - **A hidden tab counts as lost focus:** held keys release, pause-on-focus-loss applies.
-- **Dropped files are copied into `/incari/dropped/<id>/`** and their paths handed to the game's drop
+- **Dropped files are copied into `/chromium/dropped/<id>/`** and their paths handed to the game's drop
   handler, so pack screens take them as on the desktop.
 
 ## Consequences

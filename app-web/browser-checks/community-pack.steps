@@ -19,7 +19,7 @@ drop:0.5,0.5,build/community-packs/pack.zip
 sleep:4000
 click:0.38,0.585
 sleep:3000
-waitfor:window.incariStorage.list('/incari/game/resourcepacks').then(p => p.includes('/incari/game/resourcepacks/pack.zip'))
+waitfor:window.chromiumStorage.list('/chromium/game/resourcepacks').then(p => p.includes('/chromium/game/resourcepacks/pack.zip'))
 move:0.19,0.277
 sleep:300
 click:0.19,0.277
@@ -28,14 +28,14 @@ shot:build/browser-checks/community-pack-selected.png
 # Done: the game reloads its resources with the pack, which must finish without errors.
 click:0.623,0.945
 wait:.*Reloading ResourceManager.*file/pack\.zip.*
-wait:\[Incari\] Main loop running.*
+wait:\[Chromium\] Main loop running.*
 sleep:3000
 shot:build/browser-checks/community-pack-title.png
-waitfor:window.incariStorage.pending() === 0
+waitfor:window.chromiumStorage.pending() === 0
 # After a reload the game starts with it.
 reload
-wait:\[Incari\] Client jar: .* from storage.*
+wait:\[Chromium\] Client jar: .* from storage.*
 wait:.*Reloading ResourceManager.*file/pack\.zip.*
-wait:\[Incari\] Main loop running.*
+wait:\[Chromium\] Main loop running.*
 sleep:4000
 shot:build/browser-checks/community-pack-after-reload.png

@@ -3,7 +3,7 @@
 # the same server (disconnecting and reconnecting by itself), is kicked, and joins again through
 # the multiplayer screen. Each check reads the page's console, the clipboard (F3+C copies the
 # client's own position and dimension), or the server's answer over RCON. The page runs with
-# ?server=ws://127.0.0.1:8817&name=IncariWeb; README.md ("Server join") has the setup and command.
+# ?server=ws://127.0.0.1:8817&name=ChromiumWeb; README.md ("Server join") has the setup and command.
 
 # A fresh 26.3 server has its whitelist on; and on a server that has run a while, night falls and
 # mobs can kill the player mid-check.
@@ -17,41 +17,41 @@ click:0.5,0.945
 wait:.*Connecting to 127\.0\.0\.1, 8817.*
 
 # --- Joined: the server lists the player, and a system message reaches the client's chat ---
-rconwait:list => IncariWeb
+rconwait:list => ChromiumWeb
 # The teleports below land in rock, lava or the air: in creative nothing there can kill the player,
 # which would otherwise be saved dead and fail the next run's teleports.
-rcon:gamemode creative IncariWeb
+rcon:gamemode creative ChromiumWeb
 sleep:3000
-rcon:tellraw IncariWeb "incari-check-chat"
-wait:.*\[CHAT\] incari-check-chat.*
+rcon:tellraw ChromiumWeb "chromium-check-chat"
+wait:.*\[CHAT\] chromium-check-chat.*
 shot:build/browser-checks/server-joined.png
 
 # --- To the Nether and back, as the client itself sees it ---
 clipboard:-
-rcon:execute in minecraft:the_nether run tp IncariWeb 0 100 0
-rconwait:data get entity IncariWeb Dimension => the_nether
+rcon:execute in minecraft:the_nether run tp ChromiumWeb 0 100 0
+rconwait:data get entity ChromiumWeb Dimension => the_nether
 sleep:4000
 key:F3+KeyC
 waitfor:navigator.clipboard.readText().then(text => text.startsWith('/execute in minecraft:the_nether '))
 shot:build/browser-checks/server-nether.png
-rcon:execute in minecraft:overworld run tp IncariWeb 0 -60 0
-rconwait:data get entity IncariWeb Dimension => overworld
+rcon:execute in minecraft:overworld run tp ChromiumWeb 0 -60 0
+rconwait:data get entity ChromiumWeb Dimension => overworld
 sleep:4000
 key:F3+KeyC
 waitfor:navigator.clipboard.readText().then(text => text.startsWith('/execute in minecraft:overworld '))
 
 # --- Transfer: the server names a ws:// address; the client disconnects and reconnects itself ---
-rcon:transfer "ws://127.0.0.1:8817" 25565 IncariWeb
+rcon:transfer "ws://127.0.0.1:8817" 25565 ChromiumWeb
 wait:.*Client disconnected with reason: Transferred to another server.*
 wait:.*Connecting to 127\.0\.0\.1, 8817.*
-rconwait:list => IncariWeb
+rconwait:list => ChromiumWeb
 sleep:3000
-rcon:tellraw IncariWeb "incari-check-transferred"
-wait:.*\[CHAT\] incari-check-transferred.*
+rcon:tellraw ChromiumWeb "chromium-check-transferred"
+wait:.*\[CHAT\] chromium-check-transferred.*
 
 # --- Disconnect and reconnect: kicked, back to the server list, Direct Connection ---
-rcon:kick IncariWeb incari-check-kick
-wait:.*Client disconnected with reason: incari-check-kick.*
+rcon:kick ChromiumWeb chromium-check-kick
+wait:.*Client disconnected with reason: chromium-check-kick.*
 rconwait:list => There are 0
 sleep:1000
 shot:build/browser-checks/server-kicked.png
@@ -64,8 +64,8 @@ sleep:1500
 type:ws://127.0.0.1:8817
 key:Enter
 wait:.*Connecting to 127\.0\.0\.1, 8817.*
-rconwait:list => IncariWeb
+rconwait:list => ChromiumWeb
 sleep:3000
-rcon:tellraw IncariWeb "incari-check-rejoined"
-wait:.*\[CHAT\] incari-check-rejoined.*
+rcon:tellraw ChromiumWeb "chromium-check-rejoined"
+wait:.*\[CHAT\] chromium-check-rejoined.*
 shot:build/browser-checks/server-rejoined.png

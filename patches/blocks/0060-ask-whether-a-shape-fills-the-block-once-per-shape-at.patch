@@ -12,14 +12,14 @@ index c184f3cd81cefa738f82d8ce9a9a70626f687665..8541a39dac02e8b0432e7c9a74ad4dec
 @@ -520,3 +520,5 @@
              this.occlusionShape = this.canOcclude ? this.owner.getOcclusionShape(this.asState()) : Shapes.empty();
 -            this.solidRender = Block.isShapeFullBlock(this.occlusionShape);
-+            // Incari start: asked once per shape at bootstrap
-+            this.solidRender = incari.client.memory.BlockStateSharing.isFullBlock(this.occlusionShape);
-+            // Incari end
++            // Chromium start: asked once per shape at bootstrap
++            this.solidRender = chromium.client.memory.BlockStateSharing.isFullBlock(this.occlusionShape);
++            // Chromium end
              if (this.occlusionShape.isEmpty()) {
 @@ -992,3 +994,5 @@
  
 -                this.isCollisionShapeFullBlock = Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
-+                // Incari start: asked once per shape at bootstrap
-+                this.isCollisionShapeFullBlock = incari.client.memory.BlockStateSharing.isFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
-+                // Incari end
++                // Chromium start: asked once per shape at bootstrap
++                this.isCollisionShapeFullBlock = chromium.client.memory.BlockStateSharing.isFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
++                // Chromium end
              }

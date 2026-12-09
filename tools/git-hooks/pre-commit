@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Incari's pre-commit hook: the fast checks CI would fail on. `./incari setup` installs it
+# Chromium's pre-commit hook: the fast checks CI would fail on. `./chromium setup` installs it
 # (git config core.hooksPath tools/git-hooks). Skip once with `git commit --no-verify`.
 set -euo pipefail
 
@@ -14,7 +14,7 @@ if echo "$staged" | grep -qE '\.(java|kts)$'; then
   ./gradlew --quiet spotlessCheck checkModuleBoundaries
 fi
 if echo "$staged" | grep -qE '\.java$' && [ -d work/decompiled ]; then
-  ./incari copycheck
+  ./chromium copycheck
 fi
 if echo "$staged" | grep -qE '\.(ts|json)$|eslint\.config\.js$' && [ -d node_modules ]; then
   npm run --silent typecheck
@@ -27,6 +27,6 @@ fi
 if echo "$staged" | grep -qE '^patches/'; then
   tools/ci/check-patch-budget.sh
   if [ -d work/client/.git ]; then
-    ./incari rebuild --check
+    ./chromium rebuild --check
   fi
 fi

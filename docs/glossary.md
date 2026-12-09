@@ -1,18 +1,18 @@
 # Glossary
 
-Incari uses Mojang's official names for game concepts (since 26.1 the game ships unobfuscated),
-so a name in Incari code means what it means in the game. These are the project's own terms.
+Chromium uses Mojang's official names for game concepts (since 26.1 the game ships unobfuscated),
+so a name in Chromium code means what it means in the game. These are the project's own terms.
 
 | Term | Meaning |
 | --- | --- |
-| **Drop** | A Minecraft release Incari follows (26.3 now). Each drop means re-pinning `incari.properties`, re-fixing decompile errors and rebasing patches. |
+| **Drop** | A Minecraft release Chromium follows (26.3 now). Each drop means re-pinning `chromium.properties`, re-fixing decompile errors and rebasing patches. |
 | **Vendor tree** | The decompiled, patched game source in `work/client`. Generated, never tracked. |
 | **Vendor code** | Mojang's code, in the vendor tree. Touched minimally, never reformatted. |
-| **Incari code** | Everything in this repo's modules. Held to the full quality gates. |
+| **Chromium code** | Everything in this repo's modules. Held to the full quality gates. |
 | **Patch** | One commit in `work/client` after the `base` tag, saved as a file in `patches/<subsystem>/`. |
 | **Decompile fix** | A patch in `patches/decompile/` that makes the decompiled source compile without changing behavior. |
-| **Hook** | The one- or two-line call a patch adds into an Incari module. |
-| **Class manifest** | `patches/classes.txt`: whole vendor classes deleted, or replaced by an Incari source file. |
+| **Hook** | The one- or two-line call a patch adds into an Chromium module. |
+| **Class manifest** | `patches/classes.txt`: whole vendor classes deleted, or replaced by an Chromium source file. |
 | **Platform** | One implementation of `platform-api`: desktop (LWJGL) or web (browser APIs). |
 | **Backend** | A Mojang `GpuBackend`: the graphics API under the renderer. OpenGL on the desktop, WebGL2 in the browser, later WebGPU. |
 | **Section** | Mojang's 16×16×16 block unit of a chunk, the unit the renderer meshes. |

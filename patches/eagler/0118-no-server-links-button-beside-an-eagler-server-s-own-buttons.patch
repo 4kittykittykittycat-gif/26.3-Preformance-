@@ -13,9 +13,9 @@ index 7340db62e184cf426fa0b20a70aa16bbfc8f598a..eb1902f21f9f78bcbf4daf9b9663cae0
 +++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 @@ -200,2 +200,7 @@
          ServerLinks serverLinks = this.minecraft.player.connection.serverLinks();
-+        // Incari start: no Server Links button where an Eagler server's own buttons take its place
-+        if (incari.client.eagler.PauseMenuHooks.replacesServerLinks()) {
++        // Chromium start: no Server Links button where an Eagler server's own buttons take its place
++        if (chromium.client.eagler.PauseMenuHooks.replacesServerLinks()) {
 +            return Optional.empty();
 +        }
-+        // Incari end
++        // Chromium end
          return !serverLinks.isEmpty() ? dialogRegistry.get(Dialogs.SERVER_LINKS) : Optional.empty();

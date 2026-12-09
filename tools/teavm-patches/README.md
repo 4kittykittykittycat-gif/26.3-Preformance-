@@ -44,7 +44,7 @@ Not a fix, but a second way to run threads (ADR 0036). TeaVM compiles 81% of thi
 coroutines, which run about 1.5x slower (`CoroutineCostProbe`). JSPI lets the browser keep the
 suspended stack instead.
 
-- `AsyncMethodFinder`: with `incari.jspi` set (only in a `--jspi` build), finds no async methods,
+- `AsyncMethodFinder`: with `chromium.jspi` set (only in a `--jspi` build), finds no async methods,
   so nothing is compiled as a coroutine.
 - `Fiber`: adds `Fiber.Jspi`. Each fiber runs through `WebAssembly.promising`; `suspend` awaits a
   promise through a `WebAssembly.Suspending` import (`app-web`'s `jspi.ts`). `tools/webbuild`'s

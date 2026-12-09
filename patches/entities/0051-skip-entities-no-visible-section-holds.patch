@@ -12,7 +12,7 @@ index cbe0fe2ba0dec60231785618161a044548fb0b25..7927775092ae78195b77f937223626e7
              BlockPos blockPos = entity.blockPosition();
 -            return this.level.isOutsideBuildHeight(blockPos.getY()) || this.levelRenderer.isSectionCompiledAndVisible(blockPos, chunkFadeDuration);
 +            return (this.level.isOutsideBuildHeight(blockPos.getY()) || this.levelRenderer.isSectionCompiledAndVisible(blockPos, chunkFadeDuration))
-+                // Incari start: skip entities no visible section holds (occlusion culling)
-+                && incari.client.render.EntityOcclusion.visible(entity, this.levelRenderer, partialTicks);
-+                // Incari end
++                // Chromium start: skip entities no visible section holds (occlusion culling)
++                && chromium.client.render.EntityOcclusion.visible(entity, this.levelRenderer, partialTicks);
++                // Chromium end
          } else {

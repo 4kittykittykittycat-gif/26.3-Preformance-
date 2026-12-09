@@ -11,7 +11,7 @@ index 830424a4313c82f4c63bba829081e6a27acfcbad..80afc45e0504b8bc3857e892c1695310
 +++ b/src/main/java/net/minecraft/server/network/ServerConnectionListener.java
 @@ -58,2 +58,5 @@
      public void startTcpServerListener(final @Nullable InetAddress address, final int port) throws IOException {
-+        // Incari start: a page can't listen for connections; fail as a port that won't open does
-+        incari.client.net.LanHosting.checkCanListen();
-+        // Incari end
++        // Chromium start: a page can't listen for connections; fail as a port that won't open does
++        chromium.client.net.LanHosting.checkCanListen();
++        // Chromium end
          synchronized (this.channels) {

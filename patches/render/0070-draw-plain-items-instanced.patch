@@ -10,8 +10,8 @@ index 99833587cb756821468b123411a90313ab7c23f6..08fd172150a945e20aae31f22d06e82f
 +++ b/src/main/java/net/minecraft/client/renderer/feature/ItemFeatureRenderer.java
 @@ -22,2 +22,34 @@
      private final QuadInstance quadInstance = new QuadInstance();
-+    // Incari start: plain items drawn instanced (ADR 0027)
-+    private final incari.client.render.entity.ModelBatches instanced = new incari.client.render.entity.ModelBatches();
++    // Chromium start: plain items drawn instanced (ADR 0027)
++    private final chromium.client.render.entity.ModelBatches instanced = new chromium.client.render.entity.ModelBatches();
 +
 +    @Override
 +    public void finishPrepare(final FeatureFrameContext context) {
@@ -41,17 +41,17 @@ index 99833587cb756821468b123411a90313ab7c23f6..08fd172150a945e20aae31f22d06e82f
 +    public void close() {
 +        this.instanced.close();
 +    }
-+    // Incari end
++    // Chromium end
  
 @@ -25,2 +57,3 @@
      protected void buildGroup(final FeatureFrameContext context, final List<ItemFeatureRenderer.Submit> submits) {
-+        this.instanced.beginGroup(); // Incari: plain items drawn instanced (ADR 0027)
++        this.instanced.beginGroup(); // Chromium: plain items drawn instanced (ADR 0027)
          for (ItemFeatureRenderer.Submit submit : submits) {
 @@ -31,2 +64,7 @@
      private void prepareSubmit(final ItemFeatureRenderer.Submit submit) {
-+        // Incari start: plain items drawn instanced (ADR 0027)
++        // Chromium start: plain items drawn instanced (ADR 0027)
 +        if (this.instanced.takeItem(submit)) {
 +            return;
 +        }
-+        // Incari end
++        // Chromium end
          if (submit.outlineColor() != 0) {

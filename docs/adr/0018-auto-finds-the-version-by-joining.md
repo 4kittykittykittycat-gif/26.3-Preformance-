@@ -15,7 +15,7 @@ What servers do say, reliably, is why they refuse, in words: "Outdated server! I
 ## Decision
 
 - **"Auto" joins as**, in order: the player's choice; the version that last reached the world at
-  this address (`incari/learned-versions.txt`); the version the server reports; else the game's own.
+  this address (`chromium/learned-versions.txt`); the version the server reports; else the game's own.
 - **Refusals are read** (`VersionRetry`, one hook in `DisconnectedScreen.init`): release numbers in
   the text and its translation arguments map to protocols through Via. The newest version below the
   refused one is tried next (older only if nothing older is named), never one already tried. Only

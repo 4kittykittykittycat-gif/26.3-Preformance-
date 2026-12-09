@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): after the forward iterator's remove()
+ *  Modified for Chromium (tools/teavm-patches/README.md): after the forward iterator's remove()
  *  shifts the later elements left, the next element is at the removed slot; the iterator stepped
  *  past it instead, skipping one element and reading past the end (null) at the last.
  *  And removeAt() shifts with System.arraycopy rather than a loop: the particle engine removes
@@ -236,7 +236,7 @@ public class TArrayDeque<E> extends TAbstractCollection<E> implements TDeque<E>,
     }
 
     private boolean removeAt(int index) {
-        // Incari: the shifts are one System.arraycopy each (overlapping ranges copy as if through
+        // Chromium: the shifts are one System.arraycopy each (overlapping ranges copy as if through
         // a temporary array), not a loop of element stores.
         if (head < tail) {
             if (tail - index < index - head) {
@@ -306,7 +306,7 @@ public class TArrayDeque<E> extends TAbstractCollection<E> implements TDeque<E>,
                 }
                 boolean toLeft = removeAt(lastIndex);
                 if (toLeft) {
-                    // Incari: the next element moved into the removed slot; was modInc.
+                    // Chromium: the next element moved into the removed slot; was modInc.
                     index = modDec(index, array.length);
                 }
                 lastIndex = -1;

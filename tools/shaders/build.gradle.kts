@@ -21,11 +21,11 @@ dependencies {
 
 val repoRoot = rootProject.layout.projectDirectory
 val minecraftVersion: String = Properties().run {
-    repoRoot.file("incari.properties").asFile.reader().use { load(it) }
+    repoRoot.file("chromium.properties").asFile.reader().use { load(it) }
     getProperty("minecraft.version")
 }
 
-/** This machine's LWJGL natives (shaderc and SPIRV-Cross among them), as `incari fetch` got them. */
+/** This machine's LWJGL natives (shaderc and SPIRV-Cross among them), as `chromium fetch` got them. */
 val nativeJars = run {
     val root = repoRoot.asFile
     providers.fileContents(repoRoot.file("work/cache/versions/$minecraftVersion/natives.txt")).asText.map { text ->
@@ -38,8 +38,8 @@ dependencies {
 }
 
 application {
-    applicationName = "incari-shaders"
-    mainClass = "incari.tools.shaders.Main"
+    applicationName = "chromium-shaders"
+    mainClass = "chromium.tools.shaders.Main"
     applicationDefaultJvmArgs = listOf(
         "--enable-native-access=ALL-UNNAMED",
         "-Dorg.lwjgl.system.SharedLibraryExtractPath=${repoRoot.dir("work/natives/lwjgl").asFile}",

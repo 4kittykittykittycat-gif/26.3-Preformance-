@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): resolve() made a relative path absolute
+ *  Modified for Chromium (tools/teavm-patches/README.md): resolve() made a relative path absolute
  *  when this path was empty, and doubled the separator after the root.
  */
 package org.teavm.classlib.java.nio.file.impl;

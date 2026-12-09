@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): only a static call proves its class
+ *  Modified for Chromium (tools/teavm-patches/README.md): only a static call proves its class
  *  initialized (an instance call through an interface doesn't initialize the interface).
  */
 package org.teavm.model.optimization;
@@ -63,7 +63,7 @@ public class ClassInitElimination implements MethodOptimization {
                     }
                     if (insn instanceof InvokeInstruction) {
                         InvokeInstruction invoke = (InvokeInstruction) insn;
-                        // Incari: only a static call proves its class initialized; an instance call
+                        // Chromium: only a static call proves its class initialized; an instance call
                         // through an interface doesn't initialize the interface.
                         if (invoke.getInstance() == null) {
                             step.initializedClasses.add(invoke.getMethod().getClassName());

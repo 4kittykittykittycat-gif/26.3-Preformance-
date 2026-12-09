@@ -8,7 +8,7 @@ The browser build has no URLConnection, so every texture a profile
 names (custom heads such as Slimefun's items, players' Mojang skins
 and capes) failed and stayed the default.
 
-Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/renderer/texture/SkinTextureDownloader.java b/src/main/java/net/minecraft/client/renderer/texture/SkinTextureDownloader.java
 index bfd934b88617d08a7e7378fdf294a93a4ac4b858..b7a12d99b21b55987bef6232f39d34a250aec672 100644
@@ -17,7 +17,7 @@ index bfd934b88617d08a7e7378fdf294a93a4ac4b858..b7a12d99b21b55987bef6232f39d34a2
 @@ -43,3 +43,5 @@
              try {
 -                loadedSkin = this.downloadSkin(localCopy, texture.url());
-+                // Incari start: fetched through the platform (the browser build has no URLConnection)
-+                loadedSkin = incari.client.skins.SkinDownloads.read(localCopy, texture.url());
-+                // Incari end
++                // Chromium start: fetched through the platform (the browser build has no URLConnection)
++                loadedSkin = chromium.client.skins.SkinDownloads.read(localCopy, texture.url());
++                // Chromium end
              } catch (IOException e) {

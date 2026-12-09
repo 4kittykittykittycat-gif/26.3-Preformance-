@@ -11,8 +11,8 @@ index 4b9e1ed2d19814482c3eb8bb09ef753fd969b26a..9a56daa5e56cb8bc9447171bea5c68d5
 @@ -56,12 +56,7 @@
          int currentSize = this.particles.size();
 -        if (currentSize >= 16384) {
-+        // Incari start: the cap of the device's tier, in the game's scheme
-+        if (!incari.client.particle.ParticleBudget.admit(currentSize, this.engine.getRandom())) {
++        // Chromium start: the cap of the device's tier, in the game's scheme
++        if (!chromium.client.particle.ParticleBudget.admit(currentSize, this.engine.getRandom())) {
              return false;
          }
 -
@@ -22,5 +22,5 @@ index 4b9e1ed2d19814482c3eb8bb09ef753fd969b26a..9a56daa5e56cb8bc9447171bea5c68d5
 -                return false;
 -            }
 -        }
-+        // Incari end
++        // Chromium end
  

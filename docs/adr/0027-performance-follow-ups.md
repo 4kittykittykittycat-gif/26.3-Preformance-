@@ -21,7 +21,7 @@ exact and has an off switch.
 | Backend | Re-sorted translucent indices are copied in place, not appended | — |
 | Backend | Uploads use kept views of linear memory, not a new typed array each (`Staging`, `WebWorkerPool`) | — |
 | Game | Translucent quads sorted by radix sort, same permutation as the game's stable sort (`QuadSort`) | `?sort=game` |
-| Game | Snapshots read light a section at a time (`SnapshotLight`) | `-Dincari.mesher.lightByBlock` |
+| Game | Snapshots read light a section at a time (`SnapshotLight`) | `-Dchromium.mesher.lightByBlock` |
 | Game | Biome tints reuse the row's previous samples, bit-exact (`TintBlend`, page only) | `?tint=game` |
 | Instancing | Plain items drawn instanced (`ModelBatches.takeItem`) | `?items=game` |
 | Instancing | Skins with all-or-nothing alpha and an opaque tint draw in the solid phase, so instancing takes them (`OpaqueSkins`, page only) | `?skins=game` |

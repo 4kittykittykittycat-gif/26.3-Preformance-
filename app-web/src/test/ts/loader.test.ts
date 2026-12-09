@@ -35,11 +35,11 @@ const manifest: BuildManifest = {
   id: "abc",
   game: "26.3",
   release: true,
-  fast: { runtime: "incari.wasm-runtime.js", module: "incari-fast.wasm" },
-  compatible: { runtime: "incari.wasm-runtime.js", module: "incari.wasm" },
+  fast: { runtime: "chromium.wasm-runtime.js", module: "chromium-fast.wasm" },
+  compatible: { runtime: "chromium.wasm-runtime.js", module: "chromium.wasm" },
   files: [
-    { path: "incari.wasm", size: 1000, sha256: "0123456789abcdef0123456789abcdef" },
-    { path: "incari-fast.wasm", size: 2000, sha256: "fedcba9876543210fedcba9876543210" },
+    { path: "chromium.wasm", size: 1000, sha256: "0123456789abcdef0123456789abcdef" },
+    { path: "chromium-fast.wasm", size: 2000, sha256: "fedcba9876543210fedcba9876543210" },
   ],
 };
 
@@ -144,8 +144,8 @@ describe("buildName", () => {
 describe("rustPage", () => {
   it("opens Rust's page beside this one, keeping the address options but ?build", () => {
     assert.equal(
-      rustPage({ page: "rust/index.html" }, "https://example.test/incari/?build=rust&args=--world%20T"),
-      "https://example.test/incari/rust/index.html?args=--world+T",
+      rustPage({ page: "rust/index.html" }, "https://example.test/chromium/?build=rust&args=--world%20T"),
+      "https://example.test/chromium/rust/index.html?args=--world+T",
     );
     assert.equal(
       rustPage({ page: "rust/index.html" }, "https://example.test/"),
@@ -178,13 +178,13 @@ describe("parseManifest", () => {
 
 describe("versioned", () => {
   it("adds the file's hash as its version", () => {
-    assert.equal(versioned(manifest, "incari.wasm"), "incari.wasm?v=0123456789abcdef");
+    assert.equal(versioned(manifest, "chromium.wasm"), "chromium.wasm?v=0123456789abcdef");
   });
 
   it("leaves a file the manifest doesn't list as it is", () => {
-    assert.equal(versioned(DEFAULT_MANIFEST, "incari.wasm"), "incari.wasm");
-    assert.equal(sizeOf(DEFAULT_MANIFEST, "incari.wasm"), 0);
-    assert.equal(sizeOf(manifest, "incari-fast.wasm"), 2000);
+    assert.equal(versioned(DEFAULT_MANIFEST, "chromium.wasm"), "chromium.wasm");
+    assert.equal(sizeOf(DEFAULT_MANIFEST, "chromium.wasm"), 0);
+    assert.equal(sizeOf(manifest, "chromium-fast.wasm"), 2000);
   });
 });
 

@@ -11,7 +11,7 @@ index 998dbcfc63e8830cdc489bda2c2454c0a2a4aa86..13b612664ea48508907f8dfc2c444a68
 @@ -126,3 +126,5 @@
          try {
 -            NativeLibrariesBootstrap.loadLibraries();
-+            // Incari start: the entry point loads native libraries (desktop has them, a page doesn't)
-+            incari.client.platform.PlatformLifecycle.loadNativeLibraries();
-+            // Incari end
++            // Chromium start: the entry point loads native libraries (desktop has them, a page doesn't)
++            chromium.client.platform.PlatformLifecycle.loadNativeLibraries();
++            // Chromium end
          } catch (Throwable t) {

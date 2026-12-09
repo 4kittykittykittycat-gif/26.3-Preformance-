@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validates every GLSL shader Incari tracks with glslang. Incari shaders are named by stage
+# Validates every GLSL shader Chromium tracks with glslang. Chromium shaders are named by stage
 # (.vert, .frag, .comp) so glslang never has to guess; shared .glsl includes are checked through
 # the shaders that include them. Translated GLSL ES output is validated where it's generated, in
 # the render-webgl2 build.
@@ -9,7 +9,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 shaders=$(git ls-files --cached --others --exclude-standard -- '*.vert' '*.frag' '*.comp' | grep -v '^work/' || true)
 if [ -z "$shaders" ]; then
-  echo "GLSL check passed: no Incari shaders yet."
+  echo "GLSL check passed: no Chromium shaders yet."
   exit 0
 fi
 

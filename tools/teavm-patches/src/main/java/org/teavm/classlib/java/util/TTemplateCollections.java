@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the sets and maps of more than two elements (Set.of, Set.copyOf, Map.of,
+ *  Modified for Chromium (tools/teavm-patches/README.md): the sets and maps of more than two elements (Set.of, Set.copyOf, Map.of,
  *  Map.copyOf) weren't hashed for lookups. Their tables had a slot per element and no free slot to
  *  end a search, and Set.copyOf's packed its elements together, so contains(), containsKey() and
  *  get() compared every element whenever the one asked for was missing. The game's tag checks

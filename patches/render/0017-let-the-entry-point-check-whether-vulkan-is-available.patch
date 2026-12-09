@@ -11,7 +11,7 @@ index 35571cc31b3e18bb5d0e3643681b25fc81045081..a72fd1dd71a0d0b5c4af495a27424fc8
 @@ -476,3 +476,5 @@
          if (preferredGraphicsBackend == PreferredGraphicsApi.DEFAULT) {
 -            this.backendCreationException = VulkanBackend.checkBackendAvailable();
-+            // Incari start: the entry point supplies the Vulkan check (the browser build has no Vulkan)
-+            this.backendCreationException = incari.client.platform.GraphicsBackends.checkVulkanAvailable();
-+            // Incari end
++            // Chromium start: the entry point supplies the Vulkan check (the browser build has no Vulkan)
++            this.backendCreationException = chromium.client.platform.GraphicsBackends.checkVulkanAvailable();
++            // Chromium end
          }

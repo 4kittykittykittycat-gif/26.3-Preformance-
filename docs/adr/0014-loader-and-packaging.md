@@ -18,7 +18,7 @@ project), **Mojang's files** (client jar, asset index, sounds), and **the page**
 - **The page is a loader** (`index.html`, `boot.ts`): a loading screen with a progress bar and the
   current step. It checks the browser (`features.ts`), reads the manifest, picks a build, registers
   the service worker, downloads with byte counts, and starts the game, which reports its own steps
-  through `window.incariLoader`. Failures stop with a sentence the player can act on.
+  through `window.chromiumLoader`. Failures stop with a sentence the player can act on.
 - **TypeScript compiled by stripping types** (Node's `stripTypeScriptTypes`, `:app-web:pageScripts`):
   erasable syntax only, no bundler.
 - **`build.json`** lists the game version, release flag, targets, the asset pack, and every file's
@@ -28,8 +28,8 @@ project), **Mojang's files** (client jar, asset index, sounds), and **the page**
   returning player downloads only what changed. The page and its starting files come from the network
   with a cached fallback, so play works offline. The client jar passes through (the storage worker
   keeps it). `?sw=off` unregisters it.
-- **The asset pack** (`incari.pack`): build-time data for the game (shaders, later sprites and Via's
-  mappings), mounted read-only at `/incari-pack` like the jar. Never published.
+- **The asset pack** (`chromium.pack`): build-time data for the game (shaders, later sprites and Via's
+  mappings), mounted read-only at `/chromium-pack` like the jar. Never published.
 - **Release builds:** `-Pteavm.release` (TeaVM ADVANCED, obfuscated, no debug data). Strict null
   checks stay on: the game catches `NullPointerException`, and without them a null dereference traps.
 - **The dev server serves the page by name**, so editing it needs no recompile.

@@ -30,7 +30,7 @@ while playing.
 ## Rejected
 
 - **The Replay Mod's `.mcpr`.** It records from a different point (no login reply, no camera of
-  its own) and needs its own protocol tables. Incari's file plays only in the game version that
+  its own) and needs its own protocol tables. Chromium's file plays only in the game version that
   recorded it, as packets are the game's own.
 - **Re-encoding decoded packets.** Encoding every chunk again costs a Chromebook CPU it doesn't
   have. The bytes are already there: a copy is cheaper. Only the few packets that change are encoded.

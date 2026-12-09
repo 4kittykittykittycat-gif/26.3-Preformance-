@@ -26,8 +26,8 @@ dependencies {
 // (src/main/js/program-worker.js) run from Blob URLs, so the page needs no extra files: their
 // sources become string constants the platform hands to the page.
 val workerScripts = mapOf(
-    "storage-worker.js" to "incari/platform/web/storage/StorageWorkerSource",
-    "program-worker.js" to "incari/platform/web/ProgramWorkerSource",
+    "storage-worker.js" to "chromium/platform/web/storage/StorageWorkerSource",
+    "program-worker.js" to "chromium/platform/web/ProgramWorkerSource",
 )
 val workerSourceDir = layout.buildDirectory.dir("generated/sources/workers/java")
 val generateWorkerSources = tasks.register("generateWorkerSources") {

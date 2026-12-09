@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     // Reuses the build tool's workspace layout and version pin, so the survey always reads
-    // the same jars `incari fetch` downloaded.
+    // the same jars `chromium fetch` downloaded.
     implementation(project(":tools:build"))
     implementation(libs.teavm.tooling)
     implementation(libs.teavm.core)
@@ -19,11 +19,11 @@ dependencies {
 }
 
 application {
-    applicationName = "incari-survey"
-    mainClass = "incari.tools.survey.Main"
+    applicationName = "chromium-survey"
+    mainClass = "chromium.tools.survey.Main"
     // TeaVM's dependency analysis over the whole client plus its libraries is memory-hungry.
-    // Override with INCARI_SURVEY_OPTS="-Xmx..." on smaller machines.
-    applicationDefaultJvmArgs = listOf("-Xmx12g", "-Dincari.teavm.version=${libs.versions.teavm.get()}")
+    // Override with CHROMIUM_SURVEY_OPTS="-Xmx..." on smaller machines.
+    applicationDefaultJvmArgs = listOf("-Xmx12g", "-Dchromium.teavm.version=${libs.versions.teavm.get()}")
 }
 
 tasks.test {

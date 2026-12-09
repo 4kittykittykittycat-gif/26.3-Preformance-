@@ -21,8 +21,8 @@ dependencies {
 }
 
 application {
-    applicationName = "incari-wsbridge"
-    mainClass = "incari.tools.wsbridge.Main"
+    applicationName = "chromium-wsbridge"
+    mainClass = "chromium.tools.wsbridge.Main"
 }
 
 tasks.named<JavaExec>("run") {

@@ -21,12 +21,12 @@ dependencies {
 
 val repoRoot = rootProject.layout.projectDirectory
 val minecraftVersion: String = Properties().run {
-    repoRoot.file("incari.properties").asFile.reader().use { load(it) }
+    repoRoot.file("chromium.properties").asFile.reader().use { load(it) }
     getProperty("minecraft.version")
 }
 val versionDir = repoRoot.dir("work/cache/versions/$minecraftVersion")
 
-/** This machine's LWJGL natives, as `incari fetch` downloaded them. */
+/** This machine's LWJGL natives, as `chromium fetch` downloaded them. */
 val nativeJars = run {
     val root = repoRoot.asFile
     providers.fileContents(versionDir.file("natives.txt")).asText.map { text ->
@@ -34,15 +34,15 @@ val nativeJars = run {
     }.orElse(emptyList())
 }
 
-/** The asset index id from the version JSON; `./incari assets` downloads it. */
+/** The asset index id from the version JSON; `./chromium assets` downloads it. */
 val assetIndex = providers.fileContents(versionDir.file("$minecraftVersion.json")).asText.map { text ->
     @Suppress("UNCHECKED_CAST")
     ((JsonSlurper().parseText(text) as Map<String, Any>)["assetIndex"] as Map<String, Any>)["id"] as String
 }
 
 application {
-    applicationName = "incari-desktop"
-    mainClass = "incari.app.desktop.DesktopMain"
+    applicationName = "chromium-desktop"
+    mainClass = "chromium.app.desktop.DesktopMain"
 }
 
 /** The launcher's JVM arguments for this version, with this machine's natives. */
@@ -54,7 +54,7 @@ val gameJvmArgs = repoRoot.dir("work/natives").asFile.let { natives ->
         "--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED",
         "-Dorg.lwjgl.system.SharedLibraryExtractPath=${natives.resolve("lwjgl")}",
         "-Dio.netty.native.workdir=${natives.resolve("netty")}",
-        "-Dminecraft.launcher.brand=incari-dev",
+        "-Dminecraft.launcher.brand=chromium-dev",
     ) + if (System.getProperty("os.name").lowercase().startsWith("mac")) {
         listOf("-XstartOnFirstThread")
     } else emptyList()
@@ -70,24 +70,24 @@ fun JavaExec.runsGame(gameDir: File, username: Provider<String>, smoke: String?)
     val version = minecraftVersion
     val index = assetIndex
     classpath = sourceSets.main.get().runtimeClasspath + files(nativeJars)
-    mainClass = "incari.app.desktop.DesktopMain"
+    mainClass = "chromium.app.desktop.DesktopMain"
     workingDir = gameDir
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     jvmArgs(gameJvmArgs)
-    // `-Pincari.browserStartup`: the browser build's start-up on the desktop, to try it with a
+    // `-Pchromium.browserStartup`: the browser build's start-up on the desktop, to try it with a
     // debugger: the data fixer built only when needed, and models loaded after the title.
-    if (providers.gradleProperty("incari.browserStartup").isPresent) {
-        systemProperty("incari.browserStartup", "true")
+    if (providers.gradleProperty("chromium.browserStartup").isPresent) {
+        systemProperty("chromium.browserStartup", "true")
     }
     if (smoke != null) {
-        systemProperty("incari.smoke", smoke)
+        systemProperty("chromium.smoke", smoke)
         // A backstop behind the smoke test's own watchdog.
         timeout = Duration.ofMinutes(15)
     }
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(
             "--version", version,
-            "--versionType", "incari-dev",
+            "--versionType", "chromium-dev",
             "--gameDir", gameDir.path,
             "--assetsDir", assetsDir.path,
             "--assetIndex", index.get(),
@@ -98,20 +98,20 @@ fun JavaExec.runsGame(gameDir: File, username: Provider<String>, smoke: String?)
     doFirst {
         gameDir.mkdirs()
         if (!assetsDir.resolve("indexes/${index.get()}.json").isFile) {
-            throw GradleException("The game's assets aren't downloaded yet. Run: ./incari assets")
+            throw GradleException("The game's assets aren't downloaded yet. Run: ./chromium assets")
         }
     }
 }
 
 tasks.named<JavaExec>("run") {
     description = "Runs the game on the desktop platform, offline, in run/."
-    runsGame(repoRoot.dir("run").asFile, providers.gradleProperty("incari.username").orElse("Dev"), null)
+    runsGame(repoRoot.dir("run").asFile, providers.gradleProperty("chromium.username").orElse("Dev"), null)
     // A name given here stands; without one, Edit Profile opens first and its saved name is used.
-    if (providers.gradleProperty("incari.username").isPresent) {
-        systemProperty("incari.fixedName", "true")
+    if (providers.gradleProperty("chromium.username").isPresent) {
+        systemProperty("chromium.fixedName", "true")
     }
-    // `-Pincari.sceneAgent=<port>`: remote control over a loopback port (SceneAgent), for scripted looks.
-    providers.gradleProperty("incari.sceneAgent").orNull?.let { systemProperty("incari.sceneAgent", it) }
+    // `-Pchromium.sceneAgent=<port>`: remote control over a loopback port (SceneAgent), for scripted looks.
+    providers.gradleProperty("chromium.sceneAgent").orNull?.let { systemProperty("chromium.sceneAgent", it) }
 }
 
 // How the screenshot-diff harness (tools/webbuild's ScreenshotDiff, `:app-web:screenshotDiff`)
@@ -135,8 +135,8 @@ tasks.register("sceneLaunch") {
         val lines = mutableListOf("java " + launcher.get().executablePath.asFile.path)
         jvm.forEach { lines.add("jvm $it") }
         classpath.files.forEach { lines.add("classpath " + it.path) }
-        lines.add("main incari.app.desktop.DesktopMain")
-        listOf("--version", version, "--versionType", "incari-dev", "--assetsDir", assetsDir.path,
+        lines.add("main chromium.app.desktop.DesktopMain")
+        listOf("--version", version, "--versionType", "chromium-dev", "--assetsDir", assetsDir.path,
             "--assetIndex", index.get(), "--accessToken", "0").forEach { lines.add("arg $it") }
         output.get().asFile.writeText(lines.joinToString("\n", postfix = "\n"))
     }
@@ -151,16 +151,16 @@ tasks.register<JavaExec>("worldgenServer") {
     val mode = providers.gradleProperty("worldgen").orElse("off")
     val serverDir = mode.map { repoRoot.dir("run/worldgen-$it").asFile }
     classpath = sourceSets.main.get().runtimeClasspath + files(nativeJars)
-    mainClass = "incari.app.desktop.smoke.WorldgenServer"
+    mainClass = "chromium.app.desktop.smoke.WorldgenServer"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     jvmArgs(gameJvmArgs)
-    systemProperty("incari.worldgen", mode.get())
-    systemProperty("incari.worldgen.script", repoRoot.file("tools/worldgen/script.txt").asFile.path)
+    systemProperty("chromium.worldgen", mode.get())
+    systemProperty("chromium.worldgen.script", repoRoot.file("tools/worldgen/script.txt").asFile.path)
     // One background thread (-Pworldgen.threads=1): chunks generate in one order, so the features
     // one chunk places in its neighbours land the same way each run.
     providers.gradleProperty("worldgen.threads").orNull?.let { systemProperty("max.bg.threads", it) }
     if (providers.gradleProperty("worldgen.verify").isPresent) {
-        systemProperty("incari.worldgen.verify", "true")
+        systemProperty("chromium.worldgen.verify", "true")
     }
     val dir = serverDir.get()
     val properties = repoRoot.file("tools/worldgen/server.properties").asFile

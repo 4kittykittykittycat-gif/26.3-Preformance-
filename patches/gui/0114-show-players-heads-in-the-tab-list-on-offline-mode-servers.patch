@@ -4,7 +4,7 @@ Date: Fri, 9 Oct 2026 19:21:12 -0400
 Subject: [PATCH] gui: Show players' heads in the tab list on offline-mode
  servers
 
-The game shows them only where the server is in online mode. Incari's
+The game shows them only where the server is in online mode. Chromium's
 servers are offline-mode Eagler servers, whose skins come by Eagler's
 own messages, and Eagler clients show heads there.
 
@@ -15,7 +15,7 @@ index b60868f6232b8fb859239efd676cfe46fe81fe7f..c8fc2a5567e21cbdf471684aeb232046
 @@ -144,3 +144,5 @@
  
 -        boolean showHead = this.minecraft.getConnection().onlineMode();
-+        // Incari start: heads on offline-mode servers too, as Eagler clients show them
++        // Chromium start: heads on offline-mode servers too, as Eagler clients show them
 +        boolean showHead = true;
-+        // Incari end
++        // Chromium end
          int widthForScore;

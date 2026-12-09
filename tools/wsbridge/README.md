@@ -8,7 +8,7 @@ dropped.
 
 ```sh
 ./gradlew :tools:wsbridge:run --args="--listen 8816 --target 127.0.0.1:25581"
-./gradlew :tools:wsbridge:installDist      # build/install/incari-wsbridge/bin/incari-wsbridge
+./gradlew :tools:wsbridge:installDist      # build/install/chromium-wsbridge/bin/chromium-wsbridge
 ```
 
 `--bind` defaults to `127.0.0.1`; any URL path works. `WebSocketBridge` is the server,

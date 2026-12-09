@@ -41,9 +41,9 @@ index 5bd55b32473701e1f40472fff4adfb101c715e93..fdeff68214d6520994cf14103767f8f5
 -        } else {
 -            return SDLTimer::SDL_GetTicksNS;
 -        }
-+        // Incari start: the platform starts the window system and provides the clock
-+        return incari.client.platform.PlatformLifecycle.start();
-+        // Incari end
++        // Chromium start: the platform starts the window system and provides the clock
++        return chromium.client.platform.PlatformLifecycle.start();
++        // Chromium end
      }
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
 index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..35571cc31b3e18bb5d0e3643681b25fc81045081 100644
@@ -56,7 +56,7 @@ index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..35571cc31b3e18bb5d0e3643681b25fc
 @@ -1153,3 +1152,5 @@
              RenderSystem.unloadTrackedBackendLibrary();
 -            SDLInit.SDL_Quit();
-+            // Incari start: stop the platform instead of SDL directly
-+            incari.client.platform.PlatformLifecycle.stop();
-+            // Incari end
++            // Chromium start: stop the platform instead of SDL directly
++            chromium.client.platform.PlatformLifecycle.stop();
++            // Chromium end
              Util.shutdownExecutors();

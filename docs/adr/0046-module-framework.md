@@ -17,9 +17,9 @@ Chromebook, a feature that's off must cost nothing, and one that's on must not a
 - **`:framework`**, a strict module with no game types: `Module`, `ModuleSystem`, the event bus,
   settings, HUD elements, profiles. Only the JDK, JSpecify and Gson's tree API (`BoundaryTest`).
 - **Features are `features/<name>` projects** depending on `:framework` only. `:client` lists them
-  in `incari.client.modules.Features`: no reflection or service loading (the browser's closed world
+  in `chromium.client.modules.Features`: no reflection or service loading (the browser's closed world
   can't see them). Toggle Sprint is the first.
-- **Adapters in `incari.client.modules`** are the only code seeing both sides: hooks fire events,
+- **Adapters in `chromium.client.modules`** are the only code seeing both sides: hooks fire events,
   `ModuleHud` draws, `GameKeys` reads binds.
 - **A module declares; the framework runs it:** settings as fields, HUD elements and listeners in
   the constructor. Listeners are subscribed only while enabled.
@@ -38,11 +38,11 @@ Chromebook, a feature that's off must cost nothing, and one that's on must not a
   they're drawn into the HUD's cached texture (ADR 0030).
 - **Colours are tones** (`Tone`: text, muted, accent, positive, warning, negative, background) that
   the theme resolves. Player-picked `ColorSetting`s are drawn as given.
-- **Profiles:** named JSON sets of module states and settings in `incari/modules/profiles/`. A new
+- **Profiles:** named JSON sets of module states and settings in `chromium/modules/profiles/`. A new
   one copies the active one. Saved a second after the last change, or at once on closing a module
   screen or leaving a world. Reading is forgiving: bad values keep defaults, broken files aren't
   overwritten until something changes, unknown modules keep their entries.
-- **The UI is generated through one seam:** `incari.client.ui` (`Theme`, `Ui`, `ControlList`,
+- **The UI is generated through one seam:** `chromium.client.ui` (`Theme`, `Ui`, `ControlList`,
   `ListScreen`, `SettingControls`) builds the module menu, settings screens and profiles screen. The
   restyle replaces `Theme` and `Ui`, and every screen follows.
 - **Two patches:** `KeyboardInput.tick` (keys to `ModuleInput`) and `Hud.extractRenderState`

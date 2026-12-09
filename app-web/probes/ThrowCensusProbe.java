@@ -1,7 +1,7 @@
 /**
  * Checks the throw census (`-Pteavm.throwCensus`, ADR 0033): throws a known number of times on the
  * main thread and on another, across one census report, then prints "probe passed". Run with the
- * census on and read the "[Incari] Throws" lines: the main thread's site counts 1000 on it, the
+ * census on and read the "[Chromium] Throws" lines: the main thread's site counts 1000 on it, the
  * other thread's 3000 off it.
  */
 public final class ThrowCensusProbe {

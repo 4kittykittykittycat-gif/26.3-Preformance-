@@ -3,13 +3,13 @@ import { describe, it } from "node:test";
 
 import { staleBuildEntries, strategyFor } from "../../main/ts/cache-policy.ts";
 
-const scope = new URL("https://example.test/incari/");
+const scope = new URL("https://example.test/chromium/");
 const at = (path: string) => new URL(path, scope);
 
 describe("strategyFor", () => {
   it("keeps versioned build files until their version changes", () => {
-    assert.equal(strategyFor(at("incari.wasm?v=0123456789abcdef"), scope), "build");
-    assert.equal(strategyFor(at("incari.pack?v=0123456789abcdef"), scope), "build");
+    assert.equal(strategyFor(at("chromium.wasm?v=0123456789abcdef"), scope), "build");
+    assert.equal(strategyFor(at("chromium.pack?v=0123456789abcdef"), scope), "build");
   });
 
   it("keeps game assets named by their content hash", () => {
@@ -26,7 +26,7 @@ describe("strategyFor", () => {
   it("leaves the client jar to the storage worker, and anything else alone", () => {
     assert.equal(strategyFor(at("client.jar"), scope), "pass");
     assert.equal(strategyFor(at("shaders.json"), scope), "pass");
-    assert.equal(strategyFor(new URL("https://elsewhere.test/incari/boot.js"), scope), "pass");
+    assert.equal(strategyFor(new URL("https://elsewhere.test/chromium/boot.js"), scope), "pass");
     assert.equal(strategyFor(new URL("https://example.test/other/boot.js"), scope), "pass");
     assert.equal(strategyFor(at("build.json"), scope, "POST"), "pass");
   });
@@ -39,9 +39,9 @@ describe("strategyFor", () => {
 
 describe("staleBuildEntries", () => {
   it("drops every cached build file the running build doesn't load", () => {
-    const cached = [at("incari.wasm?v=old").href, at("incari.wasm?v=new").href, at("incari.pack?v=new").href];
-    assert.deepEqual(staleBuildEntries(cached, ["incari.wasm?v=new", "incari.pack?v=new"], scope), [
-      at("incari.wasm?v=old").href,
+    const cached = [at("chromium.wasm?v=old").href, at("chromium.wasm?v=new").href, at("chromium.pack?v=new").href];
+    assert.deepEqual(staleBuildEntries(cached, ["chromium.wasm?v=new", "chromium.pack?v=new"], scope), [
+      at("chromium.wasm?v=old").href,
     ]);
   });
 });

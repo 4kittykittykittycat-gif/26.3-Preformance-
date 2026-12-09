@@ -15,8 +15,8 @@ F9 in game (or `?overlay`) shows, on every screen:
 - a frame-time graph with a 60 fps line.
 
 Times come from zones the game already marks for its own profiler. It costs nothing unless shown
-or asked for (`?profile`, or `-Dincari.profile=true` on the desktop). The page keeps the last
-16384 frames and start-up marks in `window.__incariFrames`.
+or asked for (`?profile`, or `-Dchromium.profile=true` on the desktop). The page keeps the last
+16384 frames and start-up marks in `window.__chromiumFrames`.
 
 ## Running it
 
@@ -49,7 +49,7 @@ Then the four load times, the warm start's parts, the title screen's live memory
 size.
 
 Reports: `app-web/build/benchmark/report.md` and `report.json`. Each run is appended to
-`~/.incari/benchmark-history.jsonl` for the trend charts (never committed).
+`~/.chromium/benchmark-history.jsonl` for the trend charts (never committed).
 
 ### Budgets and baseline
 
@@ -134,10 +134,10 @@ Private networks only: the page is a build with Mojang's code. After a failed ru
 
 ## CI's `perf` job
 
-Runs the benchmark on a self-hosted runner labelled `incari-perf` and posts the report in the job
+Runs the benchmark on a self-hosted runner labelled `chromium-perf` and posts the report in the job
 summary; a regression fails the job. Off until set up:
 
-1. Register a runner with the label `incari-perf` (JDK 25, Node 24+, Chrome, a GPU). Nothing is uploaded.
-2. Set repository variables `INCARI_PERF_RUNNER=true` and `INCARI_PERF_MACHINE` (default `desktop`).
+1. Register a runner with the label `chromium-perf` (JDK 25, Node 24+, Chrome, a GPU). Nothing is uploaded.
+2. Set repository variables `CHROMIUM_PERF_RUNNER=true` and `CHROMIUM_PERF_MACHINE` (default `desktop`).
 
 It never runs for pull requests from forks, whose code would run on that machine. Keep it that way.

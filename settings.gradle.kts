@@ -1,4 +1,4 @@
-rootProject.name = "incari"
+rootProject.name = "chromium"
 
 pluginManagement {
     repositories {
@@ -37,7 +37,7 @@ include(":platform-web")
 // The JDK pieces TeaVM lacks, for the browser build.
 include(":web-classlib")
 
-// The game: the patched vendor tree from work/client plus the Incari code it calls.
+// The game: the patched vendor tree from work/client plus the Chromium code it calls.
 include(":client")
 
 // The terrain mesher: no game types, so it also compiles alone for the page's workers.

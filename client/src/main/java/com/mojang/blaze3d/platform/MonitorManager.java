@@ -2,15 +2,15 @@ package com.mojang.blaze3d.platform;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
-import incari.client.platform.ClientPlatform;
-import incari.platform.api.window.DisplayInfo;
+import chromium.client.platform.ClientPlatform;
+import chromium.platform.api.window.DisplayInfo;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari's replacement for Mojang's monitor list (patches/classes.txt): the connected displays by
+ * Chromium's replacement for Mojang's monitor list (patches/classes.txt): the connected displays by
  * platform id, kept current by the platform's display events on the render thread.
  */
 public class MonitorManager {

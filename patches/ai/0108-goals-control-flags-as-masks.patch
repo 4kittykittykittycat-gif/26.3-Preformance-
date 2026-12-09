@@ -10,19 +10,19 @@ index c50e8aea838dd27e4925445e46e16aa2d80ef363..bc46baecf8787375db8986629cfb560b
 +++ b/src/main/java/net/minecraft/world/entity/ai/goal/Goal.java
 @@ -10,2 +10,3 @@
      private final EnumSet<Goal.Flag> flags = EnumSet.noneOf(Goal.Flag.class);
-+    private int incariFlagMask; // Incari: the flags as a mask (GoalFlags)
++    private int chromiumFlagMask; // Chromium: the flags as a mask (GoalFlags)
  
 @@ -37,2 +38,3 @@
          this.flags.addAll(requiredControlFlags);
-+        this.incariFlagMask = incari.client.world.GoalFlags.mask(this.flags); // Incari: the flags as a mask
++        this.chromiumFlagMask = chromium.client.world.GoalFlags.mask(this.flags); // Chromium: the flags as a mask
      }
 @@ -48,2 +50,8 @@
  
-+    // Incari start: the flags as a mask (GoalFlags)
-+    public int incariFlagMask() {
-+        return this.incariFlagMask;
++    // Chromium start: the flags as a mask (GoalFlags)
++    public int chromiumFlagMask() {
++        return this.chromiumFlagMask;
 +    }
-+    // Incari end
++    // Chromium end
 +
      protected int adjustedTickDelay(final int ticks) {
 diff --git a/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java b/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java
@@ -31,23 +31,23 @@ index 706a7ce383afef9d80197afafcb6e6dab138ae29..d2ce8bf9ab190817036b1dc7e44d2f42
 +++ b/src/main/java/net/minecraft/world/entity/ai/goal/GoalSelector.java
 @@ -26,2 +26,3 @@
      private final EnumSet<Goal.Flag> disabledFlags = EnumSet.noneOf(Goal.Flag.class);
-+    private int incariDisabledMask; // Incari: the disabled flags as a mask (GoalFlags)
++    private int chromiumDisabledMask; // Chromium: the disabled flags as a mask (GoalFlags)
  
 @@ -70,3 +71,3 @@
          for (WrappedGoal goal : this.availableGoals) {
 -            if (goal.isRunning() && (goalContainsAnyFlags(goal, this.disabledFlags) || !goal.canContinueToUse())) {
-+            if (goal.isRunning() && (incari.client.world.GoalFlags.containsAny(goal, this.disabledFlags, this.incariDisabledMask) || !goal.canContinueToUse())) { // Incari: flags as masks
++            if (goal.isRunning() && (chromium.client.world.GoalFlags.containsAny(goal, this.disabledFlags, this.chromiumDisabledMask) || !goal.canContinueToUse())) { // Chromium: flags as masks
                  goal.stop();
 @@ -80,3 +81,3 @@
          for (WrappedGoal goal : this.availableGoals) {
 -            if (!goal.isRunning() && !goalContainsAnyFlags(goal, this.disabledFlags) && goalCanBeReplacedForAllFlags(goal, this.lockedFlags) && goal.canUse()) {
-+            if (!goal.isRunning() && !incari.client.world.GoalFlags.containsAny(goal, this.disabledFlags, this.incariDisabledMask) && incari.client.world.GoalFlags.canReplaceAll(goal, this.lockedFlags, NO_GOAL) && goal.canUse()) { // Incari: flags as masks
++            if (!goal.isRunning() && !chromium.client.world.GoalFlags.containsAny(goal, this.disabledFlags, this.chromiumDisabledMask) && chromium.client.world.GoalFlags.canReplaceAll(goal, this.lockedFlags, NO_GOAL) && goal.canUse()) { // Chromium: flags as masks
                  for (Goal.Flag flag : goal.getFlags()) {
 @@ -114,2 +115,3 @@
          this.disabledFlags.add(flag);
-+        this.incariDisabledMask |= 1 << flag.ordinal(); // Incari: the disabled flags as a mask
++        this.chromiumDisabledMask |= 1 << flag.ordinal(); // Chromium: the disabled flags as a mask
      }
 @@ -118,2 +120,3 @@
          this.disabledFlags.remove(flag);
-+        this.incariDisabledMask &= ~(1 << flag.ordinal()); // Incari: the disabled flags as a mask
++        this.chromiumDisabledMask &= ~(1 << flag.ordinal()); // Chromium: the disabled flags as a mask
      }

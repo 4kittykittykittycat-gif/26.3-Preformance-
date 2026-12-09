@@ -11,10 +11,10 @@ index 8c51a9317033b2ee031b8bb27e8462ef48d8ca71..61eb025c15d9d94caabce99a6f4afe22
 +++ b/src/main/java/net/minecraft/world/level/lighting/LightEngine.java
 @@ -210,2 +210,8 @@
  
-+    // Incari start: the section's light as getLightValue reads it (the visible data, not queued updates), for the mesher's snapshot to copy whole (ADR 0027)
-+    public @Nullable DataLayer incariVisibleLayer(final long sectionNode) {
++    // Chromium start: the section's light as getLightValue reads it (the visible data, not queued updates), for the mesher's snapshot to copy whole (ADR 0027)
++    public @Nullable DataLayer chromiumVisibleLayer(final long sectionNode) {
 +        return this.storage.getDataLayer(sectionNode, false);
 +    }
-+    // Incari end
++    // Chromium end
 +
      public String getDebugData(final long sectionNode) {

@@ -5,7 +5,7 @@
 
 ## Context
 
-ADRs 0046 and 0047 left a seam for the restyle: Incari screens draw through `incari.client.ui`, game
+ADRs 0046 and 0047 left a seam for the restyle: Chromium screens draw through `chromium.client.ui`, game
 screens can be edited or replaced, and a `GuiSkin` can redraw any widget or texture. The maintainer
 picked **Frost** from mockups: translucent white glass over a cold dimmed backdrop, white text, an
 ice-blue accent (`#A9DCFF`), Red Hat Display, compact sizes. Most of the game's GUI is replaced;
@@ -17,7 +17,7 @@ It must cost almost nothing on the reference Chromebook, so it comes in two pres
 
 ### Presets
 
-`GuiPreset` in `incari/look.txt`, switched live from the module menu's sidebar. Same layout, colours
+`GuiPreset` in `chromium/look.txt`, switched live from the module menu's sidebar. Same layout, colours
 and font in both:
 
 - **Potato** (default): solid darker panels, no blur, no animation (hover gets an accent edge).
@@ -36,12 +36,12 @@ custom shader. `Icons` draws line icons the same way.
 
 `FrostSkin` redraws by sprite and texture name: buttons, sliders, fields, checkboxes, tabs,
 scrollers, tooltips, toasts, slots, hotbar, and every backdrop. `ScreenPanels` draws glass panels
-under edited or Incari-laid-out screens.
+under edited or Chromium-laid-out screens.
 
 ### Fonts
 
-Red Hat Display (text) and Michroma (wordmark), both OFL, in **Incari's built-in pack**
-(`IncariPack`, always on top). The browser has no FreeType, so **every** TrueType provider loads
+Red Hat Display (text) and Michroma (wordmark), both OFL, in **Chromium's built-in pack**
+(`ChromiumPack`, always on top). The browser has no FreeType, so **every** TrueType provider loads
 through `SmoothFont` over a new `PlatformFonts`: FreeType on the desktop, a 2D canvas in the
 browser (`CanvasFonts`: glyphs drawn white, alpha read back; coverage from the `cmap`, `FontCmap`).
 Glyphs are drawn at the GUI scale so they stay sharp, and again on a scale change. Resource packs'
@@ -70,12 +70,12 @@ turns the fallback off too.
 
 ## Limits
 
-- Older Incari screens (voice, Edit Profile, version list) use the game's widgets, which the skin draws.
+- Older Chromium screens (voice, Edit Profile, version list) use the game's widgets, which the skin draws.
 - Uncommon containers keep their texture's shapes.
 - Normal's eased effects reset when a screen is recreated.
 
 ## Consequences
 
-- Patches: blur radius, `SmoothFont` load and rescale, Incari's pack, title (two), tab list,
+- Patches: blur radius, `SmoothFont` load and rescale, Chromium's pack, title (two), tab list,
   scoreboard, chat and its field, container labels (two).
 - `smokeLook` screenshots the main screens and HUD in both presets and fails if the skin was dropped.

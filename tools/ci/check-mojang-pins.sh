@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Fails if a library pin in gradle/libs.versions.toml that must match Minecraft's version JSON
-# doesn't. Incari compiles against these jars and the game runs with Mojang's copies, so after a
-# Minecraft bump they have to move with it (docs/updating.md). Needs ./incari fetch first.
+# doesn't. Chromium compiles against these jars and the game runs with Mojang's copies, so after a
+# Minecraft bump they have to move with it (docs/updating.md). Needs ./chromium fetch first.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-version=$(sed -n 's/^minecraft\.version=//p' incari.properties | tr -d '[:space:]')
+version=$(sed -n 's/^minecraft\.version=//p' chromium.properties | tr -d '[:space:]')
 json="work/cache/versions/${version}/${version}.json"
 if [ ! -f "$json" ]; then
-  echo "No ${json}. Run ./incari fetch first." >&2
+  echo "No ${json}. Run ./chromium fetch first." >&2
   exit 1
 fi
 

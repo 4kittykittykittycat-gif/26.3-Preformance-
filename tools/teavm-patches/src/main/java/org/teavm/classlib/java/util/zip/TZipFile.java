@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): a deflated entry's stream ends with one
+ *  Modified for Chromium (tools/teavm-patches/README.md): a deflated entry's stream ends with one
  *  extra zero byte after its compressed data, as the JDK's ZipFile gives its raw inflater. Without
  *  it the inflater could still ask for input at the end of the data, and InflaterInputStream threw
  *  EOFException for an entry that was whole.

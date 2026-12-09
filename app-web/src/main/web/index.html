@@ -6,25 +6,25 @@
   <title>Chromium 26.3</title>
   <style>
     html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 14px system-ui, sans-serif; }
-    #incari-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
-    #incari-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    #chromium-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+    #chromium-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
       justify-content: center; gap: 12px; background: #000; }
-    #incari-loader[hidden] { display: none; }
-    #incari-track { width: min(420px, 80vw); height: 4px; background: #333; }
-    #incari-bar { width: 0; min-width: 4px; height: 100%; background: #fff; transition: width 120ms linear; }
-    #incari-bar.indeterminate { animation: incari-pulse 1.2s ease-in-out infinite; }
-    #incari-loader.failed #incari-bar { background: #e5534b; animation: none; }
-    #incari-status { font-size: 15px; color: #fff; }
-    #incari-detail { min-height: 1.4em; max-width: min(560px, 90vw); text-align: center; opacity: 0.8; }
-    @keyframes incari-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    #chromium-loader[hidden] { display: none; }
+    #chromium-track { width: min(420px, 80vw); height: 4px; background: #333; }
+    #chromium-bar { width: 0; min-width: 4px; height: 100%; background: #fff; transition: width 120ms linear; }
+    #chromium-bar.indeterminate { animation: chromium-pulse 1.2s ease-in-out infinite; }
+    #chromium-loader.failed #chromium-bar { background: #e5534b; animation: none; }
+    #chromium-status { font-size: 15px; color: #fff; }
+    #chromium-detail { min-height: 1.4em; max-width: min(560px, 90vw); text-align: center; opacity: 0.8; }
+    @keyframes chromium-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
   </style>
 </head>
 <body>
-  <canvas id="incari-canvas"></canvas>
-  <div id="incari-loader" role="status" aria-live="polite">
-    <div id="incari-track"><div id="incari-bar"></div></div>
-    <div id="incari-status">Loading</div>
-    <div id="incari-detail"></div>
+  <canvas id="chromium-canvas"></canvas>
+  <div id="chromium-loader" role="status" aria-live="polite">
+    <div id="chromium-track"><div id="chromium-bar"></div></div>
+    <div id="chromium-status">Loading</div>
+    <div id="chromium-detail"></div>
   </div>
   <noscript>The game needs JavaScript.</noscript>
   <!-- The loader (src/main/ts/boot.ts, types stripped by :app-web:pageScripts). Builds contain

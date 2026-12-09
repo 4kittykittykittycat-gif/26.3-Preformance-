@@ -1,6 +1,6 @@
 # The online service's protocol
 
-What the client sends to Incari's online service and expects back. The service is closed source;
+What the client sends to Chromium's online service and expects back. The service is closed source;
 it implements this file, so a change here is a change to both. Client code: `:online`'s
 `OnlineService`. `FakeService` (test fixtures, also served by `tools/onlinedev`) answers as the
 service should. Decisions: accounts ADR 0058, friends ADR 0059, releases ADR 0060, cosmetics
@@ -36,7 +36,7 @@ Protocol version: **1**.
 
 | `t` | Sent | `ok` answer |
 | --- | --- | --- |
-| `hello` | `v` (1), `client` (`incari/<game version>`) | `v`; optionally `limits`, `release`, `featured` |
+| `hello` | `v` (1), `client` (`chromium/<game version>`) | `v`; optionally `limits`, `release`, `featured` |
 | `count` | `install`, `version`, `kind` | — |
 | `challenge` | — | `challenge` (16 bytes, base64url, no padding), `bits` (0–40) |
 | `signup` | `username`, `password`, `challenge`, `nonce` | `token`, `recoveryCodes` (10), `account` |
@@ -73,7 +73,7 @@ Protocol version: **1**.
 | `t` | Sent | `ok` answer |
 | --- | --- | --- |
 | `presence` | `serverHash`, `name`, `server` (only while shared); or `serverHash: null` to clear | — |
-| `lookup` | `names` (1–256 Minecraft names) | `players`: `[{"name", "pid", "friend", "cosmetics", "badge"}]` for Incari players on the asker's server |
+| `lookup` | `names` (1–256 Minecraft names) | `players`: `[{"name", "pid", "friend", "cosmetics", "badge"}]` for Chromium players on the asker's server |
 | `settings` | any of `shareServer`, `messages`, `friendRequests`, `badge` | — |
 | `password` | `old`, `new` | — (all other sessions end) |
 | `codes` | `password` | `recoveryCodes` (10 new; old ones stop working) |
@@ -84,7 +84,7 @@ Protocol version: **1**.
 | `unblock` | `bid` | — |
 | `report` | `pid` or `username`, `reason`, `note` (≤500 chars) | — |
 
-- **Server hash:** SHA-256 (64 lowercase hex) of `incari-server-v1\n` + the normalized address:
+- **Server hash:** SHA-256 (64 lowercase hex) of `chromium-server-v1\n` + the normalized address:
   - trimmed;
   - plain address: host lower case, no trailing dot, port only if not 25565 (`[v6]:port` for IPv6);
   - `ws://`/`wss://`: scheme and host lower case, port only if not 80/443, path as written without
@@ -107,8 +107,8 @@ Protocol version: **1**.
 - **Block `label`:** the name the blocker saw (by `pid`) or typed (by `username`). Never reveals a
   blocked account's username. `bid` is opaque.
 - **Report reasons:** `harassment`, `inappropriate_name`, `spam`, `impersonation`, `other`.
-- **`badge`** ("Show others I use Incari", default `true`): carried by `lookup` and `seen`; the client
-  draws the Incari icon only when `true`. Changes go out as a `badge` event like a wardrobe change.
+- **`badge`** ("Show others I use Chromium", default `true`): carried by `lookup` and `seen`; the client
+  draws the Chromium icon only when `true`. Changes go out as a `badge` event like a wardrobe change.
   It hides the icon, not the account: lookups still answer.
 
 ## Friends and messages
@@ -187,7 +187,7 @@ support; worn cosmetics then stay on the device.
 
 | `t` | Fields | When |
 | --- | --- | --- |
-| `seen` | `name`, `pid`, `friend`, `cosmetics`, `badge` | A looked-up name arrived as an Incari player on the asker's server (no block either way) |
+| `seen` | `name`, `pid`, `friend`, `cosmetics`, `badge` | A looked-up name arrived as an Chromium player on the asker's server (no block either way) |
 | `gone` | `pid` | They left, signed out, or a block came between (looked-up names only) |
 | `cosmetics` | `pid`, `cosmetics` | A looked-up player on the asker's server changed what they wear |
 | `wardrobe` | `owned`, `equipped` | The account's wardrobe changed elsewhere, or it was given a cosmetic |

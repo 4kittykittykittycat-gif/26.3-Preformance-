@@ -1,11 +1,11 @@
 package com.mojang.blaze3d;
 
-import incari.client.platform.ClientPlatform;
-import incari.client.world.FolderDownloads;
+import chromium.client.platform.ClientPlatform;
+import chromium.client.world.FolderDownloads;
 import java.net.URI;
 import java.nio.file.Path;
 
-/** Incari's replacement for Mojang's {@code Blaze3D} helpers (patches/classes.txt), over the platform. */
+/** Chromium's replacement for Mojang's {@code Blaze3D} helpers (patches/classes.txt), over the platform. */
 public class Blaze3D {
 
     private static final double NANOS_PER_SECOND = 1_000_000_000.0;
@@ -44,7 +44,7 @@ public class Blaze3D {
 
     /**
      * Opens a folder for the player to put files in: the system's file manager, or in the browser
-     * the file picker, whose files reach the game as a drop. Incari's own folders (skins, capes).
+     * the file picker, whose files reach the game as a drop. Chromium's own folders (skins, capes).
      */
     public static void openFolderToAddFiles(final Path folder) {
         ClientPlatform.get()

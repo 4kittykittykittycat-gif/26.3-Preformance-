@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): String arguments and constant text are
+ *  Modified for Chromium (tools/teavm-patches/README.md): String arguments and constant text are
  *  appended with append(String), not append(Object), so concatenating strings never makes a
  *  virtual toString call.
  */

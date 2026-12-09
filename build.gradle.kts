@@ -2,8 +2,8 @@ import com.diffplug.gradle.spotless.SpotlessExtension
 import net.ltgt.gradle.errorprone.CheckSeverity
 import net.ltgt.gradle.errorprone.errorprone
 
-// Shared conventions for every Incari JVM module. Module-specific settings live in each
-// module's own build.gradle.kts. Warnings fail the build everywhere Incari code is compiled.
+// Shared conventions for every Chromium JVM module. Module-specific settings live in each
+// module's own build.gradle.kts. Warnings fail the build everywhere Chromium code is compiled.
 
 plugins {
     alias(libs.plugins.spotless) apply false
@@ -11,8 +11,8 @@ plugins {
 }
 
 /**
- * Modules whose sources are all Incari code. `:client` is the exception: it compiles the
- * vendor tree together with Incari's adapters, so it configures its own compiler flags.
+ * Modules whose sources are all Chromium code. `:client` is the exception: it compiles the
+ * vendor tree together with Chromium's adapters, so it configures its own compiler flags.
  */
 val mixedVendorModules = setOf(":client")
 
@@ -38,14 +38,14 @@ subprojects {
             options.encoding = "UTF-8"
             if (project.path !in mixedVendorModules) {
                 // -classfile: third-party jars (Guava in Mojang's set) reference annotation classes
-                // they don't ship; javac's complaint about that isn't about Incari code.
+                // they don't ship; javac's complaint about that isn't about Chromium code.
                 options.compilerArgs.addAll(listOf("-Xlint:all,-classfile", "-Werror"))
             }
             options.errorprone {
-                // Null-safety is part of every Incari signature: unannotated means non-null,
+                // Null-safety is part of every Chromium signature: unannotated means non-null,
                 // and @Nullable (JSpecify) marks the exceptions.
                 check("NullAway", if (name.contains("Test")) CheckSeverity.OFF else CheckSeverity.ERROR)
-                option("NullAway:AnnotatedPackages", "incari")
+                option("NullAway:AnnotatedPackages", "chromium")
                 option("NullAway:JSpecifyMode", "true")
             }
         }
@@ -56,7 +56,7 @@ subprojects {
 
         configure<SpotlessExtension> {
             java {
-                // Incari sources only. The vendor tree lives in work/ and is never reformatted.
+                // Chromium sources only. The vendor tree lives in work/ and is never reformatted.
                 target("src/*/java/**/*.java")
                 palantirJavaFormat(rootProject.libs.versions.palantir.java.format.get())
                 removeUnusedImports()

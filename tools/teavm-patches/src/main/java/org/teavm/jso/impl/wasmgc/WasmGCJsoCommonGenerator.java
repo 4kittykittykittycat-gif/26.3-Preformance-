@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): every function handed to JavaScript (an
+ *  Modified for Chromium (tools/teavm-patches/README.md): every function handed to JavaScript (an
  *  exported class's constructor, methods and properties, a module's functions) is also a function
  *  export of the module, named teavm.jsfn.<n>. JavaScript reaches them only through the function
  *  references given to the teavmJso imports, which Binaryen's closed-world optimizations (ADR 0034)
@@ -491,7 +491,7 @@ class WasmGCJsoCommonGenerator {
 
     private int jsFunctionExports;
 
-    // Incari: marks a function as handed to JavaScript, and exports it (see the header).
+    // Chromium: marks a function as handed to JavaScript, and exports it (see the header).
     private void exportToJs(WasmFunction fn) {
         fn.setReferenced(true);
         if (fn.getExportName() == null) {

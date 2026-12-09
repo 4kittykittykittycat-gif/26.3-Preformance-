@@ -14,7 +14,7 @@ index dcb7d6fae467a18f7e590d6e755cce93a4ce29e9..4efd7513dc444c189740ac234fc07b28
 @@ -3360,3 +3360,5 @@
      public LivingEntity.@Nullable SwingDescription getCurrentSwing() {
 -        return this.swingState.currentSwing;
-+        // Incari start: a spear's stab isn't drawn on the item swapped to
-+        return incari.client.render.entity.HeldSwings.drawn(this, this.swingState.currentSwing);
-+        // Incari end
++        // Chromium start: a spear's stab isn't drawn on the item swapped to
++        return chromium.client.render.entity.HeldSwings.drawn(this, this.swingState.currentSwing);
++        // Chromium end
      }

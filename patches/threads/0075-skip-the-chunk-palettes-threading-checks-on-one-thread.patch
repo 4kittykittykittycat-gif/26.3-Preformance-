@@ -11,13 +11,13 @@ index 7eb0de4f4abeba928eac78e564b724ea618f276c..b7527ea8edceca57cafcf46ae7dec6de
 +++ b/src/main/java/net/minecraft/util/ThreadingDetector.java
 @@ -29,2 +29,5 @@
      public void checkAndLock() {
-+        // Incari start: one thread can't race itself (ADR 0030)
-+        if (incari.client.platform.ClientPlatform.oneThread()) return;
-+        // Incari end
++        // Chromium start: one thread can't race itself (ADR 0030)
++        if (chromium.client.platform.ClientPlatform.oneThread()) return;
++        // Chromium end
          boolean released = false;
 @@ -54,2 +57,5 @@
      public void checkAndUnlock() {
-+        // Incari start: one thread can't race itself (ADR 0030)
-+        if (incari.client.platform.ClientPlatform.oneThread()) return;
-+        // Incari end
++        // Chromium start: one thread can't race itself (ADR 0030)
++        if (chromium.client.platform.ClientPlatform.oneThread()) return;
++        // Chromium end
          try {

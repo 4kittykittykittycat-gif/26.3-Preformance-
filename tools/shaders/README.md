@@ -24,5 +24,5 @@ translated and what WebGL2 can't run). Both hold translated Mojang shaders: neve
 
 ```sh
 ./gradlew :tools:shaders:check
-./gradlew :app-web:shaders          # the real run (needs ./incari setup)
+./gradlew :app-web:shaders          # the real run (needs ./chromium setup)
 ```

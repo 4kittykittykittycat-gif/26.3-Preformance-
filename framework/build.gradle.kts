@@ -6,7 +6,7 @@ plugins {
 
 // The module framework (ADR 0046): the Module base class, the event bus, the typed settings
 // schema, keybinds, HUD elements, profiles and their config. No game types: features/* see the game
-// only through what this module defines, and :client's incari.client.modules fills it in.
+// only through what this module defines, and :client's chromium.client.modules fills it in.
 dependencies {
     api(libs.jspecify)
 

@@ -3,7 +3,7 @@ From: incari-client <335801235+incari-client@users.noreply.github.com>
 Date: Wed, 4 Nov 2026 19:20:26 -0500
 Subject: [PATCH] chat: Sign chat with the Microsoft account's key
 
-Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
 index abb6acfaedc57d0ccd563944948091f90a594f0e..c2943e34b8b51ca87d440dd216e1024242cecc0e 100644
@@ -12,7 +12,7 @@ index abb6acfaedc57d0ccd563944948091f90a594f0e..c2943e34b8b51ca87d440dd216e10242
 @@ -2056,3 +2056,5 @@
      public ProfileKeyPairManager getProfileKeyPairManager() {
 -        return this.profileKeyPairManager;
-+        // Incari start: the chat key of the account signed in with Microsoft in Edit Profile
-+        return incari.client.account.MicrosoftProfileKeys.manager(this.profileKeyPairManager);
-+        // Incari end
++        // Chromium start: the chat key of the account signed in with Microsoft in Edit Profile
++        return chromium.client.account.MicrosoftProfileKeys.manager(this.profileKeyPairManager);
++        // Chromium end
      }

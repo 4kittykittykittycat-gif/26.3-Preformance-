@@ -12,7 +12,7 @@ sleep:4000
 click:0.5,0.97
 sleep:3000
 # Replay on, recording singleplayer, then the page again: recording starts at the login reply.
-eval:(async () => { let d = await navigator.storage.getDirectory(); for (const p of ["incari", "game", "incari", "modules"]) d = await d.getDirectoryHandle(p, {create: true}); const write = async (dir, name, text) => { const w = await (await dir.getFileHandle(name, {create: true})).createWritable(); await w.write(text); await w.close(); }; await write(d, "profiles.json", JSON.stringify({format: 1, active: "Default", profiles: ["Default"]})); const p = await d.getDirectoryHandle("profiles", {create: true}); await write(p, "Default.json", JSON.stringify({format: 1, modules: {replay: {enabled: true, settings: {singleplayer: true}}}})); globalThis.seeded = true; })()
+eval:(async () => { let d = await navigator.storage.getDirectory(); for (const p of ["chromium", "game", "chromium", "modules"]) d = await d.getDirectoryHandle(p, {create: true}); const write = async (dir, name, text) => { const w = await (await dir.getFileHandle(name, {create: true})).createWritable(); await w.write(text); await w.close(); }; await write(d, "profiles.json", JSON.stringify({format: 1, active: "Default", profiles: ["Default"]})); const p = await d.getDirectoryHandle("profiles", {create: true}); await write(p, "Default.json", JSON.stringify({format: 1, modules: {replay: {enabled: true, settings: {singleplayer: true}}}})); globalThis.seeded = true; })()
 waitfor:globalThis.seeded === true
 # A quick world, from the title screen (no world open to ask about leaving).
 eval:location.search = '?name=Player&world=Replay&seed=1&build=' + (new URLSearchParams(location.search).get('build') || '')
@@ -77,11 +77,11 @@ shot:build/browser-checks/replay-timeline.png
 
 # --- Render: the path plays without the HUD while the recorder records, then the video downloads ---
 click:0.480,0.953
-waitfor:globalThis.incariRecorder && incariRecorder.state === 'recording'
+waitfor:globalThis.chromiumRecorder && chromiumRecorder.state === 'recording'
 sleep:2500
 shot:build/browser-checks/replay-rendering.png
-waitfor:incariRecorder.state === 'idle'
-eval:'recorder error: ' + incariRecorder.error
-download:incari-replay-.*\.(webm|mp4)
+waitfor:chromiumRecorder.state === 'idle'
+eval:'recorder error: ' + chromiumRecorder.error
+download:chromium-replay-.*\.(webm|mp4)
 sleep:1500
 shot:build/browser-checks/replay-rendered.png

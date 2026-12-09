@@ -21,7 +21,7 @@ as it lasts, and deadlocks if what it waits for can only run on the render threa
   them in slots that start after the frame is drawn and end 2 ms before the next is due (at least
   4 ms). A started task runs to its end. A thread waiting on a queued task waits for the next slot,
   which comes even in a hidden tab (within a quarter second), so nothing deadlocks.
-- **Render-thread waits are counted:** the frame monitor (`window.__incariFrames`) times each frame;
+- **Render-thread waits are counted:** the frame monitor (`window.__chromiumFrames`) times each frame;
   if the animation-frame callback returns before the frame ends, the render thread waited. Every
   `Object.wait` is routed through `Waits`, which adds render-thread waits to the frame's total and
   prints the stack of any wait ≥ 50 ms.

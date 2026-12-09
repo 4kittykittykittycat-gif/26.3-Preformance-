@@ -6,7 +6,7 @@
 
 ## Context
 
-Players asked for Litematica. Litematica and malilib are LGPL-3.0. Incari's Minecraft exception
+Players asked for Litematica. Litematica and malilib are LGPL-3.0. Chromium's Minecraft exception
 (ADR 0002) can't be added to their code, so a port would have to stay LGPL in its own modules, carry
 rebuild duties for anyone hosting a build, and risks LGPL §2 (a modified library that depends on the
 application may have to go plain GPL). The author can't be expected to answer. A port is close to a
@@ -45,7 +45,7 @@ Check each point against real files before relying on it.
 ## Consequences
 
 - No LGPL modules, no extra notices, no rebuild duties on hosted builds.
-- Reviewers reject code that mirrors Litematica's structure or names. `./incari copycheck` covers
+- Reviewers reject code that mirrors Litematica's structure or names. `./chromium copycheck` covers
   only game code, so this is review-enforced.
 - AI-written code: the model may have seen Litematica in training. Implement from this ADR and real
-  files, and keep the design Incari's own.
+  files, and keep the design Chromium's own.

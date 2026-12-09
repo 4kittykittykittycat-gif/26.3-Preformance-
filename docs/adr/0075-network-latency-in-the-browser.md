@@ -15,7 +15,7 @@ Measured from the socket's `onmessage` (`desktop-cpu4`, release build, in play):
 A profile of the flythrough put the whole network path at ~6% of the page's time (event loop 1.7%,
 sending 0.6%, packet handling 3.4%). So the cost to fix was the latency, not the CPU.
 
-Splitting the time by stage showed the wait wasn't in Incari's code. In play, Chrome runs a
+Splitting the time by stage showed the wait wasn't in Chromium's code. In play, Chrome runs a
 zero-delay `setTimeout` set from a socket's `onmessage` **~36 ms late**, and a `MessageChannel`
 message ~70 ms late, while animation frames and socket messages come on time. TeaVM wakes every
 thread through `setTimeout` (`teavmAsync.offer`), so the connection's thread, woken to read a
@@ -26,8 +26,8 @@ page isn't busy.
 
 | Change | Where |
 | --- | --- |
-| The render thread waits for the next frame **or** a socket message (`window.__incariNetWake`), and delivers a message as it comes | platform-web `Dom`, `WebPlatform`, `WebSocketNetwork` |
-| The woken connection thread runs at once: the wake calls `incariRunWoken`, which runs the events offered during it (and those they chain, at most 32), not leaving them to their timers [`?netwake=timers`] | app-web `wakeups.ts` (`runWoken`), `boot.ts` |
+| The render thread waits for the next frame **or** a socket message (`window.__chromiumNetWake`), and delivers a message as it comes | platform-web `Dom`, `WebPlatform`, `WebSocketNetwork` |
+| The woken connection thread runs at once: the wake calls `chromiumRunWoken`, which runs the events offered during it (and those they chain, at most 32), not leaving them to their timers [`?netwake=timers`] | app-web `wakeups.ts` (`runWoken`), `boot.ts` |
 | A burst of messages reaches the pipeline as one event-loop task with one read-complete | net `NetConnectionChannel` |
 | `Inflater.reset` and `Deflater.reset` reset jzlib's stream in place, not a new one per packet; `TInflater` reads and writes a buffer's own array | web-classlib `TInflater`, `TDeflater`, `StreamResets` |
 | A whole-array send skips one copy | platform-web `WebSocketNetwork` |

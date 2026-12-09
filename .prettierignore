@@ -1,4 +1,4 @@
-# Prettier formats Incari's TypeScript and the files that configure it. Everything else has its
+# Prettier formats Chromium's TypeScript and the files that configure it. Everything else has its
 # own formatter (Java: Spotless) or isn't reformatted at all (the vendor tree, patches, docs).
 *
 !*/

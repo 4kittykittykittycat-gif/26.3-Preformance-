@@ -1,5 +1,5 @@
 {
-  // Incari's TypeScript: the browser host page. Strict everywhere, and only syntax that type
+  // Chromium's TypeScript: the browser host page. Strict everywhere, and only syntax that type
   // stripping can erase, so Node runs the tests straight from source. The storage worker
   // (platform-web/src/main/js) is JavaScript the page runs as it is, checked through its
   // JSDoc types.

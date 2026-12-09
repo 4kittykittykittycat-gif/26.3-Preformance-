@@ -2,7 +2,7 @@ package com.mojang.blaze3d.audio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import incari.client.audio.CompressedSoundStream;
+import chromium.client.audio.CompressedSoundStream;
 import java.nio.ByteBuffer;
 import javax.sound.sampled.AudioFormat;
 import net.minecraft.client.sounds.AudioStream;

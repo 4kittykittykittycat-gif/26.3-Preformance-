@@ -10,5 +10,5 @@ index 0b6a4ea85a87f3fa9b6f02b70b6eadb682f808e0..cfe81efcc6f4fcbc6fcf78e9893bfe2b
 +++ b/src/main/java/net/minecraft/client/renderer/SectionOcclusionGraph.java
 @@ -268,2 +268,3 @@
          while (!queue.isEmpty()) {
-+            incari.client.render.GraphUpdates.node(); // Incari: the full update spread over frames (ADR 0031)
++            chromium.client.render.GraphUpdates.node(); // Chromium: the full update spread over frames (ADR 0031)
              SectionOcclusionGraph.Node node = queue.poll();

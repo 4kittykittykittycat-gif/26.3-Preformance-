@@ -12,7 +12,7 @@ index 4ba7e148cadc0430cc002122db67f3d306261472..2a3f6d2748d9343b05c24905c82ed901
 @@ -36,3 +36,5 @@
      private static CompletableFuture<RealmsAvailability.Result> check() {
 -        if (Minecraft.getInstance().isOfflineDeveloperMode()) {
-+        // Incari start: a platform without Realms (the browser build) answers as offline developer mode does
-+        if (Minecraft.getInstance().isOfflineDeveloperMode() || !incari.client.platform.OnlineServices.isRealmsAvailable()) {
-+        // Incari end
++        // Chromium start: a platform without Realms (the browser build) answers as offline developer mode does
++        if (Minecraft.getInstance().isOfflineDeveloperMode() || !chromium.client.platform.OnlineServices.isRealmsAvailable()) {
++        // Chromium end
              return CompletableFuture.completedFuture(new RealmsAvailability.Result(RealmsAvailability.Type.AUTHENTICATION_ERROR));

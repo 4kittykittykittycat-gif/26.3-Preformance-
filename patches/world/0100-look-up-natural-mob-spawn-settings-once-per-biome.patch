@@ -11,7 +11,7 @@ index 64f7e8ab533442e43a05e7907d6712d28e231ca8..b5d6ffa04ebdab3a6bcace2a70ef9aed
 @@ -80,3 +80,5 @@
                      chunkGetter.query(ChunkPos.pack(pos), chunk -> {
 -                        MobSpawnSettings naturalMobSpawns = level.environmentAttributes().getValue(EnvironmentAttributes.NATURAL_MOB_SPAWNS, pos);
-+                        // Incari start: the settings looked up once per biome
-+                        MobSpawnSettings naturalMobSpawns = incari.client.world.SpawnCosts.naturalMobSpawns(level, pos);
-+                        // Incari end
++                        // Chromium start: the settings looked up once per biome
++                        MobSpawnSettings naturalMobSpawns = chromium.client.world.SpawnCosts.naturalMobSpawns(level, pos);
++                        // Chromium end
                          MobSpawnSettings.MobSpawnCost mobSpawnCost = naturalMobSpawns.getMobSpawnCost(entity.getType());

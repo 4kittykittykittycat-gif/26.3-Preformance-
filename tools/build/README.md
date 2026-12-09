@@ -1,20 +1,20 @@
-# tools/build: the `incari` CLI
+# tools/build: the `chromium` CLI
 
 Turns a fresh clone into a patched, editable Minecraft source tree, and edits to that tree back
-into patch files. This is how the repo stays patch-only. Run it through `./incari` at the repo root.
+into patch files. This is how the repo stays patch-only. Run it through `./chromium` at the repo root.
 
 | Command | Does |
 | --- | --- |
-| `./incari setup` | `fetch` + `decompile` + `apply`: a fresh clone to `work/client`; also clones the pinned Horizon into `work/horizon` (ADR 0068), warning instead of failing |
-| `./incari fetch` | Download the pinned version's jar and libraries, checked against Mojang's SHA-1s |
-| `./incari decompile` | Vineflower into `work/decompiled/<version>` (skipped if unchanged) |
-| `./incari apply [--force]` | Rebuild `work/client` from the decompiled source, `classes.txt` and `patches/`. Refuses to drop unsaved work without `--force` |
-| `./incari rebuild [--check]` | Regenerate `patches/` from `work/client`'s commits. `--check` fails if stale, or if a replaced class's stamp is |
-| `./incari classes [--stamp]` | List the classes `classes.txt` replaces whose Mojang original changed since their stamp; `--stamp` records the current ones once reviewed ([`docs/updating.md`](../../docs/updating.md)) |
-| `./incari assets` | Download the asset index and sounds for the desktop and dev server |
-| `./incari build [--out <dir>] [--only fast\|compatible\|rust] [--no-sounds] [--html]` | Release builds as one folder (`dist/web/`, ADR 0028) or one HTML file (`--html`, ADR 0057). The folder has the experimental Rust build in `rust/` when this machine can build it (ADR 0068; skipped, saying why, otherwise). Never share either ([`docs/self-hosting.md`](../../docs/self-hosting.md)) |
-| `./incari survey` | The TeaVM compile survey ([`tools/survey`](../survey/README.md)) |
-| `./incari copycheck` | Fail on code copied from the game ([`tools/copycheck`](../copycheck/README.md)) |
+| `./chromium setup` | `fetch` + `decompile` + `apply`: a fresh clone to `work/client`; also clones the pinned Horizon into `work/horizon` (ADR 0068), warning instead of failing |
+| `./chromium fetch` | Download the pinned version's jar and libraries, checked against Mojang's SHA-1s |
+| `./chromium decompile` | Vineflower into `work/decompiled/<version>` (skipped if unchanged) |
+| `./chromium apply [--force]` | Rebuild `work/client` from the decompiled source, `classes.txt` and `patches/`. Refuses to drop unsaved work without `--force` |
+| `./chromium rebuild [--check]` | Regenerate `patches/` from `work/client`'s commits. `--check` fails if stale, or if a replaced class's stamp is |
+| `./chromium classes [--stamp]` | List the classes `classes.txt` replaces whose Mojang original changed since their stamp; `--stamp` records the current ones once reviewed ([`docs/updating.md`](../../docs/updating.md)) |
+| `./chromium assets` | Download the asset index and sounds for the desktop and dev server |
+| `./chromium build [--out <dir>] [--only fast\|compatible\|rust] [--no-sounds] [--html]` | Release builds as one folder (`dist/web/`, ADR 0028) or one HTML file (`--html`, ADR 0057). The folder has the experimental Rust build in `rust/` when this machine can build it (ADR 0068; skipped, saying why, otherwise). Never share either ([`docs/self-hosting.md`](../../docs/self-hosting.md)) |
+| `./chromium survey` | The TeaVM compile survey ([`tools/survey`](../survey/README.md)) |
+| `./chromium copycheck` | Fail on code copied from the game ([`tools/copycheck`](../copycheck/README.md)) |
 
 Code: `Main`; `GameFiles` fetches, `Decompiler` decompiles, `ClientTree` applies and rebuilds,
 `WebBuild` runs `build`, `Horizon` fetches and builds the Rust build ([`rust/`](../../rust/README.md)).
@@ -29,7 +29,7 @@ work/
   survey/<version>/      survey output
   horizon/               the pinned Horizon commit (Rust build); horizon-stage/ with rust/mods applied,
                          horizon-resources/<version>/, horizon-target/, horizon-out/; horizon-override/,
-                         an INCARI_HORIZON_DIR checkout's files without its ignored builds
+                         an CHROMIUM_HORIZON_DIR checkout's files without its ignored builds
 ```
 
 ## Invariants
@@ -49,5 +49,5 @@ work/
 
 ```sh
 ./gradlew :tools:build:test     # a synthetic vendor tree: no network, no Mojang jar
-./incari setup && ./incari rebuild --check     # what CI runs end to end
+./chromium setup && ./chromium rebuild --check     # what CI runs end to end
 ```

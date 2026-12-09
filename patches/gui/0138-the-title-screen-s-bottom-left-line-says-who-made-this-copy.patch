@@ -12,7 +12,7 @@ index 80d9e3e19ccfc348f8f073ece4fb4a678d8440ac..4a59d413a0b0b0ee30198c5150ee3eb6
 @@ -322,3 +322,5 @@
  
 -        graphics.text(this.font, versionString, 2, this.height - 10, ARGB.white(widgetFade));
-+        // Incari start: the bottom-left line says who made this copy
-+        graphics.text(this.font, incari.client.TitleLine.TEXT, 2, this.height - 10, ARGB.white(widgetFade));
-+        // Incari end
++        // Chromium start: the bottom-left line says who made this copy
++        graphics.text(this.font, chromium.client.TitleLine.TEXT, 2, this.height - 10, ARGB.white(widgetFade));
++        // Chromium end
          if (this.realmsNotificationsEnabled() && widgetFade >= 1.0F) {

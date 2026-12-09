@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): a class whose subclasses' tags fall in many
+ *  Modified for Chromium (tools/teavm-patches/README.md): a class whose subclasses' tags fall in many
  *  ranges (an interface such as Function or Comparable, implemented all over the class hierarchy)
  *  finds the tag by a binary search of its ranges, where it walked every gap between them on each
  *  instanceof and cast.
@@ -121,7 +121,7 @@ public class WasmGCSupertypeFunctionGenerator implements WasmGCSupertypeFunction
 
         var body = function.getBody().builder();
         if (ranges.size() > SEARCHED_RANGES) {
-            // Incari: a binary search of the ranges, which every path returns from.
+            // Chromium: a binary search of the ranges, which every path returns from.
             body.getLocal(subtypeVar).structGet(classInfoStruct, tagOffset).setLocal(tagVar);
             searchRanges(body, tagVar, ranges, 0, ranges.size());
             body.unreachable();
@@ -150,11 +150,11 @@ public class WasmGCSupertypeFunctionGenerator implements WasmGCSupertypeFunction
         body.i32Const(1);
     }
 
-    // Incari: above this many ranges a class's tag is found by a binary search rather than a walk.
+    // Chromium: above this many ranges a class's tag is found by a binary search rather than a walk.
     private static final int SEARCHED_RANGES = 8;
 
     /**
-     * Incari: returns 1 if the tag is in one of ranges[from..to), else 0. The ranges are sorted
+     * Chromium: returns 1 if the tag is in one of ranges[from..to), else 0. The ranges are sorted
      * and don't overlap, so a tag below the middle range's lower bound can only be in the ranges
      * before it, and one at or above it only in the middle range or those after it.
      */

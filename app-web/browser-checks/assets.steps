@@ -1,5 +1,5 @@
 # ADR 0037: the Unicode font and the languages from the asset index (the panorama is no longer
-# fetched: menus show Incari's photo). The language list draws 日本語 with the
+# fetched: menus show Chromium's photo). The language list draws 日本語 with the
 # Unicode font; picking Japanese fetches its file before the reload, and the title screen is in
 # Japanese. Positions are for the 1280x577 viewport headless Chromium gives a 1280x720 window.
 #
@@ -22,10 +22,10 @@ click:0.5,0.17
 sleep:500
 # Done reloads the resources in Japanese.
 click:0.62,0.945
-wait:.*\[Incari\] Assets: fetched 1 files .*
+wait:.*\[Chromium\] Assets: fetched 1 files .*
 sleep:8000
 # Back to the title screen.
 click:0.5,0.945
 sleep:3000
 shot:build/browser-checks/assets-title-ja.png
-assert:window.incariStorage.read('/incari/game/options.txt').then(t => t !== null && t.includes('lang:ja_jp'))
+assert:window.chromiumStorage.read('/chromium/game/options.txt').then(t => t !== null && t.includes('lang:ja_jp'))

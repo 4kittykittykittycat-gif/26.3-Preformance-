@@ -4,7 +4,7 @@ Date: Sat, 31 Oct 2026 10:08:01 -0400
 Subject: [PATCH] multiplayer: Keep the Wisp choice when a server is edited or
  added again
 
-Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+Signed-off-by: chromium-client <335801235+chromium-client@users.noreply.github.com>
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 index 37251f6a34d8e8e9df484c26c0bc3dab4b193b6d..af67b8a9d3bf14f2470f862a43f586567b389dee 100644
@@ -12,15 +12,15 @@ index 37251f6a34d8e8e9df484c26c0bc3dab4b193b6d..af67b8a9d3bf14f2470f862a43f58656
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
 @@ -194,4 +194,5 @@
              current.setResourcePackStatus(this.editingServer.getResourcePackStatus());
--            // Incari start: keep the version chosen on the edit screen
-+            // Incari start: keep the version and Wisp choice made on the edit screen
-             current.incariVersion = this.editingServer.incariVersion;
-+            current.incariWisp = this.editingServer.incariWisp;
-             // Incari end
+-            // Chromium start: keep the version chosen on the edit screen
++            // Chromium start: keep the version and Wisp choice made on the edit screen
+             current.chromiumVersion = this.editingServer.chromiumVersion;
++            current.chromiumWisp = this.editingServer.chromiumWisp;
+             // Chromium end
 @@ -209,4 +210,5 @@
                  serverData.copyNameIconFrom(this.editingServer);
--                // Incari start: a hidden entry that is added again takes the version chosen for it
-+                // Incari start: a hidden entry that is added again takes the version and Wisp choice made for it
-                 serverData.incariVersion = this.editingServer.incariVersion;
-+                serverData.incariWisp = this.editingServer.incariWisp;
-                 // Incari end
+-                // Chromium start: a hidden entry that is added again takes the version chosen for it
++                // Chromium start: a hidden entry that is added again takes the version and Wisp choice made for it
+                 serverData.chromiumVersion = this.editingServer.chromiumVersion;
++                serverData.chromiumWisp = this.editingServer.chromiumWisp;
+                 // Chromium end

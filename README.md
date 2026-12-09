@@ -42,16 +42,16 @@ You need JDK 25 or newer, git, Node 24 or newer, and network access to Mojang's 
 Maven Central. Compiling the browser build needs about 20 GB of free memory.
 
 ```sh
-./incari setup                    # download 26.3, decompile it, apply the patches into work/client
+./chromium setup                    # download 26.3, decompile it, apply the patches into work/client
 npm ci                            # the TypeScript tooling
 
-./incari assets                   # once: the game's sounds and languages (~480 MB)
+./chromium assets                   # once: the game's sounds and languages (~480 MB)
 ./gradlew :app-desktop:run        # play on the desktop runtime, for debugging
 
 ./gradlew :app-web:teavm          # compile the browser build
 ./gradlew :app-web:serve          # serve it on http://localhost:8080/
 
-./incari build                    # every build as one folder for your own web server
+./chromium build                    # every build as one folder for your own web server
 ```
 
 The `Strip` workflow (`.github/workflows/strip.yml`) does the patch work on GitHub's runners:
@@ -60,7 +60,7 @@ it applies the patches to a fresh decompile, writes `patches/` back and runs the
 ## License
 
 GNU GPL version 3 or later, with an additional permission for combining it with Minecraft (see
-[`LICENSE`](LICENSE) and [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt)). Based on the Incari
+[`LICENSE`](LICENSE) and [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt)). Based on the Chromium
 Client source. Third-party fonts, code and libraries keep their own licences
 ([`NOTICE.md`](NOTICE.md)). Minecraft is a trademark of Mojang Studios; this project isn't
 affiliated with or endorsed by Mojang or Microsoft.

@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): instanceof of a value that is always null
+ *  Modified for Chromium (tools/teavm-patches/README.md): instanceof of a value that is always null
  *  answers false; it threw NullPointerException in the compiler, since the type inference gives
  *  such a value no type.
  */
@@ -1629,7 +1629,7 @@ public class WasmCodeGenerator implements InstructionVisitor, FlowTreeNodeVisito
             emitLocal(builder, insn.getValue());
             builder.test(wasmType);
         } else if (typeInference.typeOf(insn.getValue()) == null) {
-            // Incari: the type inference has no type for a value that is always null (as in
+            // Chromium: the type inference has no type for a value that is always null (as in
             // `null instanceof Item[]`), and null is an instance of nothing.
             builder.i32Const(0);
         } else {

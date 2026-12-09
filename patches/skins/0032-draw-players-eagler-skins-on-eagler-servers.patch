@@ -11,7 +11,7 @@ index 9356f5edb9f4112283dac54d765953e284709baa..63e5dd0574eb8dd0c15d462afc4b296c
 @@ -33,3 +33,5 @@
          boolean requireSecure = !minecraft.isLocalPlayer(profile.id());
 -        return minecraft.getSkinManager().createLookup(profile, requireSecure);
-+        // Incari start: on Eagler servers, skins come from the server by UUID
-+        return incari.client.skins.EaglerSkins.lookup(profile, minecraft.getSkinManager().createLookup(profile, requireSecure));
-+        // Incari end
++        // Chromium start: on Eagler servers, skins come from the server by UUID
++        return chromium.client.skins.EaglerSkins.lookup(profile, minecraft.getSkinManager().createLookup(profile, requireSecure));
++        // Chromium end
      }

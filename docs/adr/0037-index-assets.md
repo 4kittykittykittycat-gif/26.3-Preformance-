@@ -1,6 +1,6 @@
 # ADR 0037: The Unicode font and the languages from the asset index
 
-- Status: accepted; the panorama is no longer fetched (menus show Incari's own photo, `MenuBackdrop`)
+- Status: accepted; the panorama is no longer fetched (menus show Chromium's own photo, `MenuBackdrop`)
 - Date: 2026-10-05
 
 ## Context
@@ -12,9 +12,9 @@ The page took only sounds from the index (ADR 0013), and it showed:
   `pack.mcmeta`) are in the index.
 - **No Unicode font** (`font/unifont*.zip`, 1.8 MB): CJK, most non-Latin scripts and many symbols drew
   as boxes.
-- **A grey title panorama:** the jar holds blank stand-ins. (Since replaced by Incari's own photo.)
+- **A grey title panorama:** the jar holds blank stand-ins. (Since replaced by Chromium's own photo.)
 
-These are Mojang's files: fetched by `./incari assets` into the ignored cache and copied into the
+These are Mojang's files: fetched by `./chromium assets` into the ignored cache and copied into the
 builder's own folder (ADR 0028), like the sounds. Nothing is committed.
 
 ## Decision
@@ -42,4 +42,4 @@ builder's own folder (ADR 0028), like the sounds. Nothing is committed.
 - **A file system that fetches on open:** the page's file system never suspends (ADR 0011).
 - **Fetching when the language screen closes:** a new patch, a render-thread wait, and it misses a
   language saved from an earlier visit.
-- **Incari's own font:** only needed for a distributable build, which none is.
+- **Chromium's own font:** only needed for a distributable build, which none is.

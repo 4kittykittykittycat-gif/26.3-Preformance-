@@ -25,9 +25,9 @@ slower, and was a second compile to maintain.
     Chrome and Firefox).
 
   The names say what a player weighs (speed vs reach) and are used everywhere: the loading screen,
-  `?build=`, `-Pteavm.fast`, `build/teavm-fast/`, `./incari build --only`, the manifest.
+  `?build=`, `-Pteavm.fast`, `build/teavm-fast/`, `./chromium build --only`, the manifest.
 - **The JavaScript fallback goes.** Browsers without WebAssembly GC are told to update.
-- **TeaVM changes** (teavm-patches): with `incari.jspi` set, `AsyncMethodFinder` finds nothing async.
+- **TeaVM changes** (teavm-patches): with `chromium.jspi` set, `AsyncMethodFinder` finds nothing async.
   `Fiber.Jspi` runs each fiber through `WebAssembly.promising` and suspends on a
   `WebAssembly.Suspending` import. `JspiTransformer` routes `Fiber.suspend`/`start` there.
 - **The page:** `build.json` format 2 lists `fast` and `compatible`. Where both run, the loading
@@ -36,7 +36,7 @@ slower, and was a second compile to maintain.
   whole game (50 MB a load in `ReloadLeakProbe`; the lobby held three old games, 1,140 vs 356 MB).
   `jspi.ts` resumes each waiting fiber with an order to end, and it unwinds by trapping, with no
   Java code run.
-- **`./incari build`** compiles both; `--only` makes one.
+- **`./chromium build`** compiles both; `--only` makes one.
 
 ## Results
 

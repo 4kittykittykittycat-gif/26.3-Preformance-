@@ -1,21 +1,21 @@
-Incari web build (Minecraft {game})
+Chromium web build (Minecraft {game})
 ===================================
 
 DO NOT SHARE, UPLOAD OR PUBLISH THIS FOLDER.
 
 This folder contains Minecraft's code and files (the compiled game, the client jar, its
 sounds and translated shaders). Mojang owns them and doesn't allow redistributing them. The
-Incari project publishes only patches and source code, never builds, and gives nobody
+Chromium project publishes only patches and source code, never builds, and gives nobody
 permission to distribute a build: not on a public website, a file host, a mirror, a Discord
 server, a GitHub repository, Pages or Releases, or as a downloadable copy.
 
 You built this folder yourself from your own download of the game, for your own use. If you
 put it on a web server, it's your server and your responsibility: keep it to yourself or to
 people you know, behind a login or on a private network, and take it down when you're done.
-Anyone who shares or hosts a build does so on their own, not on behalf of the Incari project
+Anyone who shares or hosts a build does so on their own, not on behalf of the Chromium project
 or its contributors.
 
-Incari is not affiliated with or endorsed by Mojang or Microsoft. Minecraft is a trademark of
+Chromium is not affiliated with or endorsed by Mojang or Microsoft. Minecraft is a trademark of
 Mojang Studios. Players need to own Minecraft: Java Edition.
 
 
@@ -23,7 +23,7 @@ Serving it
 ----------
 
 Any static web server works: serve this folder as it is and open index.html. Everything is
-fetched by relative path, so a sub-folder (https://example.test/incari/) works too.
+fetched by relative path, so a sub-folder (https://example.test/chromium/) works too.
 
   * HTTPS (or localhost) is strongly recommended. Over plain HTTP from another machine the
     browser turns off the service worker (no caching between visits) and the origin private
@@ -41,7 +41,7 @@ Apache: the .htaccess in this folder sets all of it (it needs mod_headers and Al
 
 nginx:
 
-  location /incari/ {
+  location /chromium/ {
       alias /path/to/this/folder/;
       types { application/wasm wasm; text/javascript js; application/json json; text/html html; }
       gzip on;
@@ -70,6 +70,6 @@ Joining servers: the browser connects over WebSocket, so a server needs a WebSoc
 front (EaglerXServer, or a WebSocket bridge). A page served over HTTPS can only open wss://
 connections.
 
-Browsers: a current Chrome or Edge (what Incari is tested on) with WebGL 2 and WebAssembly GC.
+Browsers: a current Chrome or Edge (what Chromium is tested on) with WebGL 2 and WebAssembly GC.
 The Fast build needs Chrome or Edge 137 or Firefox 153; the Compatible build runs in Chrome 119,
 Firefox 120 and Safari 18.2 and later.

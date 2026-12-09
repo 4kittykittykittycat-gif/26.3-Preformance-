@@ -5,22 +5,22 @@
 
 ## Context
 
-The restyle reaches Incari's screens through `incari.client.ui` (ADR 0046), but players mostly see
+The restyle reaches Chromium's screens through `chromium.client.ui` (ADR 0046), but players mostly see
 the game's: title, pause, options. Each change to one had been its own patch; a restyle of a dozen
 screens would add dozens of hooks in vendor code that moves every release. And it must change how
 everything looks, not just where it sits.
 
 ## Decision
 
-Five hooks; the rest in `incari.client.ui`.
+Five hooks; the rest in `chromium.client.ui`.
 
 **Changing what's on a screen:**
 
 - **`ScreenEdits.edit(type, edit)`:** after each layout (`init`, `rebuildWidgets`, `resize`), edits
   get an `EditedScreen` to find widgets by their label's translation key and move, resize, relabel,
-  remove, or add Incari's. Edits state where things go, so they're idempotent across resizes; what
+  remove, or add Chromium's. Edits state where things go, so they're idempotent across resizes; what
   they added is removed before they run again.
-- **`ScreenEdits.replace(type, replacement)`:** `Gui.setScreen` shows Incari's screen instead.
+- **`ScreenEdits.replace(type, replacement)`:** `Gui.setScreen` shows Chromium's screen instead.
 
 Edits match a screen's exact class. One that throws is logged and skipped. Nothing registered: a map check.
 
@@ -47,5 +47,5 @@ look returns. No skin: a field read. With one: a call per sprite, so skins must 
 
 ## Consequences
 
-- The restyle is a `GuiSkin`, edits and replacements; Incari's screens follow with no change.
+- The restyle is a `GuiSkin`, edits and replacements; Chromium's screens follow with no change.
 - `smokeScreens` checks edits (also after a resize), a replacement, a test skin, and a throwing skin dropped.

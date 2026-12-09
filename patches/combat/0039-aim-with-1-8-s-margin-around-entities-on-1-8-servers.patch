@@ -11,7 +11,7 @@ index 4404c17761f3db3634e3b8c70c5ac8595c5ea7e4..4a8fc2a9f4ebdebdd241c68f58ad79c9
 @@ -2659,3 +2659,5 @@
      public float getPickRadius() {
 -        return 0.0F;
-+        // Incari start: 1.8 aims with a 0.1 margin around every entity
-+        return incari.client.legacy.LegacyCombat.pickRadius(0.0F);
-+        // Incari end
++        // Chromium start: 1.8 aims with a 0.1 margin around every entity
++        return chromium.client.legacy.LegacyCombat.pickRadius(0.0F);
++        // Chromium end
      }

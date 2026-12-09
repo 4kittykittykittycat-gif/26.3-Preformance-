@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): of(URI) asks the scheme's provider for the
+ *  Modified for Chromium (tools/teavm-patches/README.md): of(URI) asks the scheme's provider for the
  *  path, as the JDK does, instead of first asking for the file system, which the default provider
  *  grants only for the root URI.
  */

@@ -1,5 +1,5 @@
 /**
- * The single-file page (`./incari build --html`, ADR 0057): the whole build in one HTML file that
+ * The single-file page (`./chromium build --html`, ADR 0057): the whole build in one HTML file that
  * opens straight from the disk. `tools/webbuild`'s `SingleFile` puts every file of the web folder in
  * the page as base64 (gzipped where that helps) and this script in it, inline. It serves those files
  * to the page and to every worker by the names they already fetch them by, so the game's code is the
@@ -60,7 +60,7 @@ export interface FileScope {
   fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
   Worker?: new (url: string | URL, options?: WorkerOptions) => Worker;
   importScripts?: (...urls: string[]) => void;
-  incariFiles?: FileAccess;
+  chromiumFiles?: FileAccess;
 }
 
 /** A file the page decodes when it's first asked for. */
@@ -249,7 +249,7 @@ export function installFiles(scope: FileScope, setup: FileSetup, decode?: Decode
         port: channel.port2,
         script: { path, blob, module: options?.type === "module" },
       };
-      worker.postMessage({ incariFiles: files }, [channel.port2]);
+      worker.postMessage({ chromiumFiles: files }, [channel.port2]);
       return worker;
     };
     scope.Worker = OfflineWorker as unknown as new (url: string | URL, options?: WorkerOptions) => Worker;
@@ -270,7 +270,7 @@ export function installFiles(scope: FileScope, setup: FileSetup, decode?: Decode
       }
     },
   };
-  scope.incariFiles = access;
+  scope.chromiumFiles = access;
   return access;
 }
 
@@ -292,8 +292,8 @@ export function startWorker(scope: StartScope, install: typeof installFiles): vo
   const hold = (event: MessageEvent<unknown>): void => {
     held.push(event);
   };
-  const first = (event: MessageEvent<{ incariFiles?: FileSetup } | null>): void => {
-    const setup = event.data?.incariFiles;
+  const first = (event: MessageEvent<{ chromiumFiles?: FileSetup } | null>): void => {
+    const setup = event.data?.chromiumFiles;
     if (setup?.script === undefined) {
       return;
     }
@@ -325,7 +325,7 @@ export function shimSource(): string {
 }
 
 /** How `SingleFile` marks an embedded file: `<script type=...>` with the base64 as its text. */
-export const FILE_TYPE = "application/x-incari-file";
+export const FILE_TYPE = "application/x-chromium-file";
 
 /** One embedded file's element, as the page reads it. */
 export interface EmbeddedFile {
@@ -357,7 +357,7 @@ export async function decodeFile(file: EmbeddedFile, realFetch: FileScope["fetch
  * `about:blank` tab the page was written into, or a `blob:` or `data:` URL (how players open the
  * file where `file://` is blocked). Only the shim resolves against it, so it needn't exist.
  */
-export const FALLBACK_BASE = "file:///incari/";
+export const FALLBACK_BASE = "file:///chromium/";
 
 /** The folder of the page at `href`, or {@link FALLBACK_BASE} where `href` has none. */
 export function pageBase(href: string): string {
@@ -443,14 +443,14 @@ export function start(page: Window & FileScope): void {
     quietBeacons(page.navigator);
   }
   startPage(page, embeddedFiles(page.document)).catch((error: unknown) => {
-    const status = page.document.getElementById("incari-status");
-    const detail = page.document.getElementById("incari-detail");
+    const status = page.document.getElementById("chromium-status");
+    const detail = page.document.getElementById("chromium-detail");
     if (status !== null && detail !== null) {
       status.textContent = "The game couldn't start";
       detail.textContent = String(error);
     }
     console.error(
-      "[Incari] Crashed: " + (error instanceof Error && error.stack !== undefined ? error.stack : String(error)),
+      "[Chromium] Crashed: " + (error instanceof Error && error.stack !== undefined ? error.stack : String(error)),
     );
   });
 }

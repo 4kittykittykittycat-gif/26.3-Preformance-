@@ -10,7 +10,7 @@ simulates the player by 1.8's rules: sneaking under a slab, a thicker ladder or 
 gets corrected (rubber-banding) or flagged by anticheat. And 1.8 PvP means no attack cooldown, sword
 blocking, and a swing before each attack.
 
-ViaFabricPlus is the reference, but it's GPL-3.0 without Incari's Minecraft exception, so nothing of
+ViaFabricPlus is the reference, but it's GPL-3.0 without Chromium's Minecraft exception, so nothing of
 it is used: the behaviour is written fresh from what 1.8 does. Gate: side-by-side recordings with a
 real 1.8.9 client.
 

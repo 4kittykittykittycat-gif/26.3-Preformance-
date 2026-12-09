@@ -29,7 +29,7 @@ in a world, and 565 MB of linear memory. The desktop JVM holds 250 MB at the sam
 
 | Change | What |
 | --- | --- |
-| Data fixer built only when needed (`incari.client.datafix`) | The game builds every schema since 2013 at start-up, plus a discarded development check. The page passes current data through a stand-in and builds the real fixer only for old data. Most of the title-screen heap, and 2.1 s of start-up |
+| Data fixer built only when needed (`chromium.client.datafix`) | The game builds every schema since 2013 at start-up, plus a discarded development check. The page passes current data through a stand-in and builds the real fixer only for old data. Most of the title-screen heap, and 2.1 s of start-up |
 | Terrain heaps sized by tier (`TerrainHeaps`) | The game reserves 128 MB vertex + 32 MB index heaps per layer and 98 MB of staging: 540 MB of GPU memory, mirrored in linear memory. Now 32/8 MB at Standard (16/4 at Potato), staging 16 MB; a full heap gets another, costing one more multi-draw |
 | Draw-only buffers keep no copy (`WebGl2Buffer`) | Large, never-mapped vertex buffers write straight to WebGL. A read-back still works, with a warning |
 | Block states share equal data (`BlockStateSharing`) | Occlusion face arrays and sturdy-face tables are interned (a few hundred kinds among 35,000 states). `BlockStateSharingTest` checks every state |

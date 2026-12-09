@@ -27,8 +27,8 @@ shot:build/browser-checks/old-textures-selected.png
 click:0.623,0.945
 wait:.*Reloading ResourceManager.*programmer_art.*
 sleep:8000
-assert:window.incariStorage.read('/incari/game/options.txt').then(t => t !== null && t.includes('"programmer_art"'))
-waitfor:window.incariStorage.read('/incari/game/incari/modules/profiles/Default.json').then(t => t !== null && JSON.parse(t).modules.oldtextures.enabled === true)
+assert:window.chromiumStorage.read('/chromium/game/options.txt').then(t => t !== null && t.includes('"programmer_art"'))
+waitfor:window.chromiumStorage.read('/chromium/game/chromium/modules/profiles/Default.json').then(t => t !== null && JSON.parse(t).modules.oldtextures.enabled === true)
 # Back to the title screen.
 key:Escape
 sleep:2000
@@ -45,12 +45,12 @@ shot:build/browser-checks/old-textures-module.png
 click:0.545,0.215
 wait:.*Reloading ResourceManager.*
 sleep:8000
-assert:window.incariStorage.read('/incari/game/options.txt').then(t => t !== null && !t.includes('"programmer_art"'))
+assert:window.chromiumStorage.read('/chromium/game/options.txt').then(t => t !== null && !t.includes('"programmer_art"'))
 # And on again puts it back.
 click:0.545,0.215
 wait:.*Reloading ResourceManager.*programmer_art.*
 sleep:8000
-assert:window.incariStorage.read('/incari/game/options.txt').then(t => t !== null && t.includes('"programmer_art"'))
+assert:window.chromiumStorage.read('/chromium/game/options.txt').then(t => t !== null && t.includes('"programmer_art"'))
 key:Escape
 sleep:1500
 

@@ -2,7 +2,7 @@ package com.mojang.blaze3d.audio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import incari.platform.api.audio.AudioDeviceList;
+import chromium.platform.api.audio.AudioDeviceList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

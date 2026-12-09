@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): toArray() filled an array of the stream's
+ *  Modified for Chromium (tools/teavm-patches/README.md): toArray() filled an array of the stream's
  *  estimated size and overflowed it when the estimate was short; the array now grows.
  */
 package org.teavm.classlib.java.util.stream.impl;
@@ -172,7 +172,7 @@ public abstract class TSimpleStreamImpl<T> implements TStream<T> {
             while (next(consumer)) {
                 // go on
             }
-            array = consumer.array; // Incari: the consumer may have grown it.
+            array = consumer.array; // Chromium: the consumer may have grown it.
             if (consumer.index < array.length) {
                 array = Arrays.copyOf(array, consumer.index);
             }
@@ -351,7 +351,7 @@ public abstract class TSimpleStreamImpl<T> implements TStream<T> {
         @SuppressWarnings("unchecked")
         public boolean test(T t) {
             if (index == array.length) {
-                // Incari: an estimate is only an estimate; grow rather than overflow.
+                // Chromium: an estimate is only an estimate; grow rather than overflow.
                 array = Arrays.copyOf(array, Math.max(8, array.length * 2));
             }
             array[index++] = (A) t;

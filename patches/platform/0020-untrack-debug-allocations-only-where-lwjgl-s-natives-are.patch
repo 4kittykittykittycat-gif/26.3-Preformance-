@@ -12,9 +12,9 @@ index b59f462a94c69aec9a58f575e12e23aaedf2ca8f..082824e8b9816cdfad7817153ace5a95
 @@ -443,3 +443,7 @@
      public void untrack() {
 -        DebugMemoryUntracker.untrack(this.pixels);
-+        // Incari start: LWJGL's debug allocator exists only where its native libraries do
-+        if (incari.client.platform.PlatformLifecycle.hasNativeLibraries()) {
++        // Chromium start: LWJGL's debug allocator exists only where its native libraries do
++        if (chromium.client.platform.PlatformLifecycle.hasNativeLibraries()) {
 +            DebugMemoryUntracker.untrack(this.pixels);
 +        }
-+        // Incari end
++        // Chromium end
      }

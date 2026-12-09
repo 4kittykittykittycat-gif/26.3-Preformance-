@@ -6,7 +6,7 @@ where the player put it, and saves everything in the active profile. The client 
 module's settings screen from its settings alone.
 
 No game types: features see the game only through this module, and `client`'s
-`incari.client.modules` fills it in.
+`chromium.client.modules` fills it in.
 
 ## Code map
 
@@ -22,7 +22,7 @@ No game types: features see the game only through this module, and `client`'s
 - `game`: `Game`, the game as modules see it; `Blocks`, its block states and the world's blocks.
 - `lang`: `Lang`, the client's text in the player's language, keyed by the English (ADR 0079).
 - `config`: `Profiles`, `ProfileCodec` (the JSON), `ConfigStorage`.
-- Test fixtures: `incari.framework.testing.TestGame`, the game's side faked for feature tests;
+- Test fixtures: `chromium.framework.testing.TestGame`, the game's side faked for feature tests;
   `FakeBlocks`, a world of blocks.
 
 ## Invariants

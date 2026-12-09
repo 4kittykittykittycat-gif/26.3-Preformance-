@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): the constructor leaves the reference
+ *  Modified for Chromium (tools/teavm-patches/README.md): the constructor leaves the reference
  *  empty for a null referent instead of passing null to JavaScript's WeakRef, which throws.
  */
 package org.teavm.backend.wasm.intrinsics;

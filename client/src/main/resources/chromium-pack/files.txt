@@ -1,0 +1,35 @@
+# The client's pack: one file a line, by its path in the pack. "<path> = <file>" serves a file at
+# another path. The game's own font is left as it is: the client looks like vanilla.
+assets/chromium/font/red_hat_display.ttf
+assets/chromium/font/inter.ttf
+assets/chromium/font/fallback.ttf
+assets/chromium/font/nunito.ttf
+assets/chromium/font/poppins.ttf
+assets/chromium/font/jetbrains_mono.ttf
+# Chromium's text in other languages (ADR 0079); a regional variant reads its language's file.
+assets/chromium/lang/de_de.json
+assets/chromium/lang/es_es.json
+assets/chromium/lang/fr_fr.json
+assets/chromium/lang/it_it.json
+assets/chromium/lang/ja_jp.json
+assets/chromium/lang/ko_kr.json
+assets/chromium/lang/nl_nl.json
+assets/chromium/lang/pl_pl.json
+assets/chromium/lang/pt_br.json
+assets/chromium/lang/ru_ru.json
+assets/chromium/lang/tr_tr.json
+assets/chromium/lang/uk_ua.json
+assets/chromium/lang/zh_cn.json
+assets/chromium/lang/zh_tw.json
+assets/chromium/lang/de_at.json = assets/chromium/lang/de_de.json
+assets/chromium/lang/de_ch.json = assets/chromium/lang/de_de.json
+assets/chromium/lang/es_ar.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/es_cl.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/es_ec.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/es_mx.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/es_uy.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/es_ve.json = assets/chromium/lang/es_es.json
+assets/chromium/lang/fr_ca.json = assets/chromium/lang/fr_fr.json
+assets/chromium/lang/nl_be.json = assets/chromium/lang/nl_nl.json
+assets/chromium/lang/pt_pt.json = assets/chromium/lang/pt_br.json
+assets/chromium/lang/zh_hk.json = assets/chromium/lang/zh_tw.json

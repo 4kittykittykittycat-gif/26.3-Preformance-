@@ -103,7 +103,7 @@ const TIMER_WORKER_SOURCE =
 export function startTimerWorker(): TimerWorker | null {
   try {
     const url = URL.createObjectURL(new Blob([TIMER_WORKER_SOURCE], { type: "text/javascript" }));
-    const worker = new Worker(url, { name: "incari-timer" });
+    const worker = new Worker(url, { name: "chromium-timer" });
     const timerWorker: TimerWorker = {
       postMessage: (message) => {
         worker.postMessage(message);

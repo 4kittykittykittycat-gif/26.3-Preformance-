@@ -11,11 +11,11 @@ index b5e22d99bbcd123c671af1b6f9e7b545295b46b1..88ae09e0112ab2e0ea597c35ed03fe55
 +++ b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
 @@ -189,2 +189,9 @@
  
-+    // Incari start: write baked quads without five vectors each (items in the world)
++    // Chromium start: write baked quads without five vectors each (items in the world)
 +    @Override
 +    public void putBakedQuad(final PoseStack.Pose pose, final net.minecraft.client.resources.model.geometry.BakedQuad quad, final QuadInstance instance) {
-+        if (!incari.client.render.VertexMath.putBakedQuad(this, pose, quad, instance)) VertexConsumer.super.putBakedQuad(pose, quad, instance);
++        if (!chromium.client.render.VertexMath.putBakedQuad(this, pose, quad, instance)) VertexConsumer.super.putBakedQuad(pose, quad, instance);
 +    }
-+    // Incari end
++    // Chromium end
 +
      @Override

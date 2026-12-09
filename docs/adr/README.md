@@ -41,12 +41,12 @@ when you make a decision someone would otherwise have to rediscover.
 | [0020](0020-legacy-behaviour-layer.md) | The legacy behaviour layer: playing 1.8 servers as 1.8 did |
 | [0021](0021-profiler-and-benchmark.md) | The profiler, the benchmark and the performance gate |
 | [0022](0022-terrain-multi-draw.md) | Terrain in a few multi-draws a frame |
-| [0023](0023-worker-mesher.md) | Terrain meshed in Web Workers by Incari's own mesher |
+| [0023](0023-worker-mesher.md) | Terrain meshed in Web Workers by Chromium's own mesher |
 | [0024](0024-entities-particles-text.md) | Entities, particles and text |
 | [0025](0025-memory-diet.md) | The memory diet |
 | [0026](0026-startup.md) | Start-up |
 | [0027](0027-performance-follow-ups.md) | Performance follow-ups: the compile, the backend's calls, and the game's own costs |
-| [0028](0028-web-folder.md) | The web folder (`./incari build`) |
+| [0028](0028-web-folder.md) | The web folder (`./chromium build`) |
 | [0029](0029-edit-profile.md) | Edit Profile |
 | [0030](0030-game-side-optimizations.md) | Ideas from the Java optimization mods: draw lists, facing culling, sprite animation |
 | [0031](0031-floor-device-profiles.md) | What the floor stand-in's profiles found: items, ambient particles, glyphs, tints, indices |
@@ -75,27 +75,27 @@ when you make a decision someone would otherwise have to rediscover.
 | [0054](0054-screen-modules.md) | The screen modules: Shulker Tooltips, Screenshot Manager, Theme Editor |
 | [0055](0055-built-in-packs-and-old-textures.md) | The built-in packs in the page, and Old Textures |
 | [0056](0056-the-looks-first-performance-pass.md) | The look's first performance pass |
-| [0057](0057-single-file.md) | One HTML file (`./incari build --html`) |
-| [0058](0058-incari-accounts-client-side.md) | Incari accounts and the online service (client side) |
-| [0059](0059-incari-chat-friends-and-messages.md) | Incari chat: friends, messages and the chat menu |
+| [0057](0057-single-file.md) | One HTML file (`./chromium build --html`) |
+| [0058](0058-chromium-accounts-client-side.md) | Chromium accounts and the online service (client side) |
+| [0059](0059-chromium-chat-friends-and-messages.md) | Chromium chat: friends, messages and the chat menu |
 | [0060](0060-update-notice.md) | The update notice |
 | [0061](0061-cosmetics.md) | Cosmetics: the Wardrobe, worn cosmetics, emotes and personal effects |
-| [0062](0062-incari-settings-and-the-2026-10-12-batch.md) | Incari Settings, and the 2026-10-12 batch |
+| [0062](0062-chromium-settings-and-the-2026-10-12-batch.md) | Chromium Settings, and the 2026-10-12 batch |
 | [0063](0063-the-modules-first-performance-pass.md) | The modules' first performance pass |
 | [0064](0064-teavm-0-16.md) | TeaVM 0.16.0 |
 | [0065](0065-wispcraft.md) | Wispcraft: Java servers through a Wisp proxy |
 | [0066](0066-schematics-clean-room.md) | Schematics, written clean-room |
 | [0067](0067-custom-sky.md) | Custom Sky: resource packs' OptiFine skies |
 | [0068](0068-rust-build.md) | An experimental Rust build on Horizon |
-| [0069](0069-incari-client-on-horizon.md) | Incari Client itself on Horizon |
+| [0069](0069-chromium-client-on-horizon.md) | Chromium Client itself on Horizon |
 | [0070](0070-microsoft-sign-in.md) | Microsoft sign-in for online-mode servers |
 | [0071](0071-via-off-by-default.md) | Via is off unless the player turns it on |
 | [0072](0072-hidden-page-wakeups.md) | A hidden page keeps time in a worker, so servers don't time it out |
 | [0073](0073-combat-prediction-not-automation.md) | Combat modules predict; they never play for the player |
 | [0074](0074-no-mojang-services-in-the-browser.md) | The browser build never calls Mojang's services on its own |
 | [0075](0075-network-latency-in-the-browser.md) | Server messages reach the game within a frame in the browser |
-| [0076](0076-motion-blur-incaris-own-shader.md) | Motion Blur, Incari's first shader of its own |
+| [0076](0076-motion-blur-chromiums-own-shader.md) | Motion Blur, Chromium's first shader of its own |
 | [0077](0077-teavm-0-17.md) | TeaVM 0.17.0 |
 | [0078](0078-replay.md) | Replay: worlds recorded as the client heard them, watched from a free camera |
-| [0079](0079-incari-in-the-players-language.md) | Incari in the player's language: English keys, the game's language picks |
+| [0079](0079-chromium-in-the-players-language.md) | Chromium in the player's language: English keys, the game's language picks |
 | [0080](0080-replay-on-demand.md) | Replay records on demand (F7), keeps to a storage limit, and stays out of memory |

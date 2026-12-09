@@ -8,7 +8,7 @@ package com.jcraft.jzlib;
  * and deflater after every compressed packet, so without this each packet allocated and cleared
  * that state anew.
  *
- * <p>An Incari class (web-classlib's {@code Inflater} and {@code Deflater} substitutes call it),
+ * <p>An Chromium class (web-classlib's {@code Inflater} and {@code Deflater} substitutes call it),
  * placed in jzlib's package only to reach those two methods. jzlib's jar isn't sealed.
  */
 public final class StreamResets {

@@ -32,7 +32,7 @@ for library in viaversion viabackwards; do
     jar="$(find "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2" -name "$library-common-$version.jar" | head -n 1)"
     netty_jars="$netty_jars:$jar"
 done
-# Probes may also use Incari's platform classes (StorageProbe installs the file system).
+# Probes may also use Chromium's platform classes (StorageProbe installs the file system).
 cd "$root"
 ./gradlew -q :platform-web:classes
 # Probes compile for Java 25, as the game does; a newer javac must be told.

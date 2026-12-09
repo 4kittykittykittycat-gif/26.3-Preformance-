@@ -11,7 +11,7 @@ index 166e99bae17be638e9847d4a9ae42ce6a66140fc..39e2e9b38bcad26d4f073e2cd22be844
 +++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
 @@ -269,2 +269,5 @@
          public void resortTransparency() {
-+            // Incari start: a translucent order that holds from every camera is never sorted again
-+            if (incari.client.render.terrain.SectionDraws.keepsOrder(this.getSectionMesh())) return;
-+            // Incari end
++            // Chromium start: a translucent order that holds from every camera is never sorted again
++            if (chromium.client.render.terrain.SectionDraws.keepsOrder(this.getSectionMesh())) return;
++            // Chromium end
              if (this.getSectionMesh() instanceof CompiledSectionMesh mesh) {

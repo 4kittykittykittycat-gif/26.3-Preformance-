@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reports the size of Incari's changes to vendor code and fails if it grows past
+# Reports the size of Chromium's changes to vendor code and fails if it grows past
 # patches/budget.properties. Every vendor line touched is rebase cost on the next Minecraft drop,
 # and every context line is Mojang text in the repo, so growth has to be deliberate: raise the
 # budget in the same pull request and say why.
@@ -50,7 +50,7 @@ check max.changed.lines "$changed"
 check max.context.lines "$context"
 
 if [ "$over" -ne 0 ]; then
-  echo "Make the patches thinner (move logic into an Incari module), or raise $budget in this" >&2
+  echo "Make the patches thinner (move logic into an Chromium module), or raise $budget in this" >&2
   echo "pull request and explain the growth in its description." >&2
   exit 1
 fi

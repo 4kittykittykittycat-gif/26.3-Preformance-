@@ -1,4 +1,4 @@
-# Which Incari modules may depend on which. `./gradlew checkModuleBoundaries` (part of `check`)
+# Which Chromium modules may depend on which. `./gradlew checkModuleBoundaries` (part of `check`)
 # fails on any project dependency that isn't listed here, and on any module missing from this file.
 # ARCHITECTURE.md explains the layers; changing a line here is an architecture change and needs
 # a decision record in docs/adr/.
@@ -37,12 +37,12 @@
 
 # :framework is the module framework (ADR 0046): no game types. Each :features:<name> depends on it
 # alone, never on another feature, the game or the platform; :client lists the features and adapts
-# the game to the framework (incari.client.modules).
+# the game to the framework (chromium.client.modules).
 
 # tools:onlinedev serves :online's test fake over a real WebSocket, a stand-in for the online service
 # while the client's account screens are tried; never shipped.
-# :online is the client's side of Incari accounts and the online service (ADR 0058): the connection,
-# the protocol and the world's Incari players, no game types; :client draws its screens.
+# :online is the client's side of Chromium accounts and the online service (ADR 0058): the connection,
+# the protocol and the world's Chromium players, no game types; :client draws its screens.
 
 # Planned, each added when it's needed:
 #   :server-plugin      -   (EaglerXServer API only)

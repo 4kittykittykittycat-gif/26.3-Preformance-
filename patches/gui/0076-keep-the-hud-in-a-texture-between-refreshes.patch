@@ -10,19 +10,19 @@ index 3fd7c2d6e118c66a04b946dcb2dc9d2e121c10ae..9dd9daf1cd8218450035ac31c50a1683
 +++ b/src/main/java/net/minecraft/client/gui/Gui.java
 @@ -149,2 +149,5 @@
          this.guiRenderState.reset();
-+        // Incari start: the HUD kept in a texture between refreshes (ADR 0030)
-+        incari.client.gui.HudCache.beginFrame(shouldRenderLevel && this.overlay == null && this.screen == null);
-+        // Incari end
++        // Chromium start: the HUD kept in a texture between refreshes (ADR 0030)
++        chromium.client.gui.HudCache.beginFrame(shouldRenderLevel && this.overlay == null && this.screen == null);
++        // Chromium end
          GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(this.minecraft, this.guiRenderState, xMouse, yMouse);
 @@ -189,2 +192,9 @@
  
-+        // Incari start: the HUD kept in a texture between refreshes (ADR 0030)
-+        if (incari.client.gui.HudCache.reusing()) {
++        // Chromium start: the HUD kept in a texture between refreshes (ADR 0030)
++        if (chromium.client.gui.HudCache.reusing()) {
 +            profiler.pop();
 +            graphics.applyCursor(this.minecraft.getWindow());
 +            return;
 +        }
-+        // Incari end
++        // Chromium end
          if (shouldRenderLevel) {
 diff --git a/src/main/java/net/minecraft/client/gui/Hud.java b/src/main/java/net/minecraft/client/gui/Hud.java
 index 35c23b1f1784381744b15753da5c79ea9dc01754..4f48d5f660e4119c562486419c94646eebbdadb1 100644
@@ -30,9 +30,9 @@ index 35c23b1f1784381744b15753da5c79ea9dc01754..4f48d5f660e4119c562486419c94646e
 +++ b/src/main/java/net/minecraft/client/gui/Hud.java
 @@ -225,2 +225,5 @@
                  graphics.nextStratum();
-+                // Incari start: the HUD kept in a texture between refreshes (ADR 0030)
-+                if (incari.client.gui.HudCache.split(this.minecraft.gameRenderer.gameRenderState().guiRenderState)) return;
-+                // Incari end
++                // Chromium start: the HUD kept in a texture between refreshes (ADR 0030)
++                if (chromium.client.gui.HudCache.split(this.minecraft.gameRenderer.gameRenderState().guiRenderState)) return;
++                // Chromium end
                  this.extractHotbarAndDecorations(graphics, deltaTracker);
 diff --git a/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
 index 31771b85e536090eae4ee8adc8b09118bca8e443..0080b0292d90d51bca11e1ad8b38d82f1120bd3b 100644
@@ -40,16 +40,16 @@ index 31771b85e536090eae4ee8adc8b09118bca8e443..0080b0292d90d51bca11e1ad8b38d82f
 +++ b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
 @@ -131,2 +131,5 @@
          this.draw();
-+        // Incari start: the HUD kept in a texture between refreshes (ADR 0030)
-+        incari.client.gui.HudCache.composite();
-+        // Incari end
++        // Chromium start: the HUD kept in a texture between refreshes (ADR 0030)
++        chromium.client.gui.HudCache.composite();
++        // Chromium end
          profiler.popPush("endFrame");
 @@ -198,2 +201,8 @@
  
-+            // Incari start: the HUD above the crosshair goes into its texture, not after a blur (ADR 0030)
-+            if (incari.client.gui.HudCache.divided()) {
-+                if (this.draws.size() > this.firstDrawIndexAfterBlur) this.executeDrawRange(() -> "Incari HUD", incari.client.gui.HudCache.target(), dynamicTransforms, this.firstDrawIndexAfterBlur, this.draws.size());
++            // Chromium start: the HUD above the crosshair goes into its texture, not after a blur (ADR 0030)
++            if (chromium.client.gui.HudCache.divided()) {
++                if (this.draws.size() > this.firstDrawIndexAfterBlur) this.executeDrawRange(() -> "Chromium HUD", chromium.client.gui.HudCache.target(), dynamicTransforms, this.firstDrawIndexAfterBlur, this.draws.size());
 +                return;
 +            }
-+            // Incari end
++            // Chromium end
              if (this.draws.size() > this.firstDrawIndexAfterBlur) {

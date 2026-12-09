@@ -66,7 +66,7 @@ class Worker {
                 exports: {
                   main: () => {
                     if (program) {
-                      scope.__incariProgram = program;
+                      scope.__chromiumProgram = program;
                     }
                   },
                 },

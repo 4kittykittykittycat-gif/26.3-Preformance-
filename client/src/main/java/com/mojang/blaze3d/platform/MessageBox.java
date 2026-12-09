@@ -1,9 +1,9 @@
 package com.mojang.blaze3d.platform;
 
-import incari.client.platform.ClientPlatform;
+import chromium.client.platform.ClientPlatform;
 
 /**
- * Incari's replacement for Mojang's native message boxes (patches/classes.txt): the dialogs shown
+ * Chromium's replacement for Mojang's native message boxes (patches/classes.txt): the dialogs shown
  * when something fails before or outside the game's own UI.
  */
 public class MessageBox {

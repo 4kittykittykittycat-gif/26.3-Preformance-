@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): also links Fiber's instance checks
+ *  Modified for Chromium (tools/teavm-patches/README.md): also links Fiber's instance checks
  *  isResuming() and isSuspending(), which tools/teavm-patches' CoroutineFunctions has coroutines
  *  call, as TeaVM 0.15 did.
  */
@@ -163,7 +163,7 @@ public class WasmGCDependencies {
         analyzer.linkMethod(new MethodReference(Fiber.class, "isPresentAndSuspending", Fiber.class, boolean.class))
                 .propagate(1, Fiber.class)
                 .use();
-        // Incari: what coroutines call (CoroutineFunctions).
+        // Chromium: what coroutines call (CoroutineFunctions).
         analyzer.linkMethod(new MethodReference(Fiber.class, "isResuming", boolean.class)).use();
         analyzer.linkMethod(new MethodReference(Fiber.class, "isSuspending", boolean.class)).use();
         analyzer.linkMethod(new MethodReference(Fiber.class, "current", Fiber.class)).use();

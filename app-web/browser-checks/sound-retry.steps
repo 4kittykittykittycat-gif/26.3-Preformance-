@@ -11,7 +11,7 @@ eval:(() => { const of = window.fetch; const tries = new Map(); globalThis.fetch
 click:0.5,0.945
 wait:.*logged in with entity id.*
 sleep:6000
-eval:globalThis.before = incariAudio.buffersStarted
+eval:globalThis.before = chromiumAudio.buffersStarted
 
 key:KeyT
 sleep:800
@@ -39,4 +39,4 @@ click:0.5,0.5
 sleep:1500
 click:0.5,0.5
 sleep:3000
-eval:'buffers started: ' + (incariAudio.buffersStarted - before) + ', fetches: ' + JSON.stringify(fetchLog)
+eval:'buffers started: ' + (chromiumAudio.buffersStarted - before) + ', fetches: ' + JSON.stringify(fetchLog)

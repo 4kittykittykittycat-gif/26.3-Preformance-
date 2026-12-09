@@ -3,8 +3,8 @@ package com.mojang.blaze3d.audio;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import incari.platform.api.audio.DecodedAudio;
-import incari.platform.api.audio.PcmFormat;
+import chromium.platform.api.audio.DecodedAudio;
+import chromium.platform.api.audio.PcmFormat;
 import java.nio.ByteBuffer;
 import javax.sound.sampled.AudioFormat;
 import org.junit.jupiter.api.Test;

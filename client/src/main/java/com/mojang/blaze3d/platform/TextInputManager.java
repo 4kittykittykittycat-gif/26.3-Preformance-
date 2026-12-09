@@ -4,7 +4,7 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari's replacement for Mojang's text input manager (patches/classes.txt): turns text input on
+ * Chromium's replacement for Mojang's text input manager (patches/classes.txt): turns text input on
  * for whichever widget has focus, and tells the input method where that widget is.
  */
 public class TextInputManager {
