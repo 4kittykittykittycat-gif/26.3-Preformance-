@@ -46,8 +46,7 @@ public final class DesktopMain {
             DataFixing.buildLazily();
             DeferredModels.enable();
         }
-        if (System.getProperty("incari.sceneAgent") != null
-                || Boolean.getBoolean("incari.fixedName")) {
+        if (System.getProperty("incari.sceneAgent") != null || Boolean.getBoolean("incari.fixedName")) {
             // Tests, and -Pincari.username, name the player: no Edit Profile at start-up.
             PlayerName.fixAtLaunch();
         }

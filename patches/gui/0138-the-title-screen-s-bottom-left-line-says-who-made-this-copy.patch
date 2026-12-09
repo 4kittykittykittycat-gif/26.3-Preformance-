@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: strip <strip@localhost>
+Date: Wed, 9 Dec 2026 21:42:08 +0000
+Subject: [PATCH] gui: The title screen's bottom-left line says who made this
+ copy
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java b/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java
+index 80d9e3e19ccfc348f8f073ece4fb4a678d8440ac..4a59d413a0b0b0ee30198c5150ee3eb65434424c 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/TitleScreen.java
+@@ -322,3 +322,5 @@
+ 
+-        graphics.text(this.font, versionString, 2, this.height - 10, ARGB.white(widgetFade));
++        // Incari start: the bottom-left line says who made this copy
++        graphics.text(this.font, incari.client.TitleLine.TEXT, 2, this.height - 10, ARGB.white(widgetFade));
++        // Incari end
+         if (this.realmsNotificationsEnabled() && widgetFade >= 1.0F) {

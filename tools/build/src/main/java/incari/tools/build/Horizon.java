@@ -46,9 +46,7 @@ final class Horizon {
             try (Reader reader = Files.newBufferedReader(file)) {
                 props.load(reader);
             }
-            return new Pin(
-                    require(props, file, "horizon.repository"),
-                    require(props, file, "horizon.revision"));
+            return new Pin(require(props, file, "horizon.repository"), require(props, file, "horizon.revision"));
         }
 
         private static String require(Properties props, Path file, String key) {
@@ -164,8 +162,7 @@ final class Horizon {
      * Builds the Rust build into {@link #output}: Horizon's resources, the title edit, and its
      * threaded WebAssembly build (the page's service worker makes it cross-origin isolated).
      */
-    static void build(Workspace ws, BuildConfig config, Path checkout)
-            throws IOException, InterruptedException {
+    static void build(Workspace ws, BuildConfig config, Path checkout) throws IOException, InterruptedException {
         Path source = checkout.equals(pinnedSource(ws)) ? checkout : snapshot(ws, checkout);
         Path resources = prepare(ws, config, source);
         Path stage = stage(ws);
@@ -211,8 +208,7 @@ final class Horizon {
     static void titleLine(Path stage) throws IOException {
         Path file = stage.resolve(HORIZON_TITLE_FILE);
         String source = Files.readString(file);
-        String edited = source.replace(
-                HORIZON_TITLE_LINE, "let version = String::from(\"" + TITLE_LINE + "\");");
+        String edited = source.replace(HORIZON_TITLE_LINE, "let version = String::from(\"" + TITLE_LINE + "\");");
         if (edited.equals(source)) {
             throw new CliException(file + " has no Horizon version line to replace; Horizon's title screen changed");
         }

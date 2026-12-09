@@ -26,7 +26,7 @@ index aba39c429dd04961ebf89b8694fc0305f874f12e..714b43b8a9dd953fffe4f1a99ace69c9
 +            // Incari end
              case FAST: {
 diff --git a/src/main/java/net/minecraft/client/Options.java b/src/main/java/net/minecraft/client/Options.java
-index d228919efbcf89feec9607e0605a6e93b7ffac4c..e636479b4b227770787bb59772f691b9f3429cae 100644
+index 788fde49f4ca324c5f5bbca470ecda26c243f971..4213b649e6b55f0308015ec7de8a4dd7fa480b18 100644
 --- a/src/main/java/net/minecraft/client/Options.java
 +++ b/src/main/java/net/minecraft/client/Options.java
 @@ -163,3 +163,5 @@

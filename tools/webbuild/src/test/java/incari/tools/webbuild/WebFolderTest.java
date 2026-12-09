@@ -153,6 +153,7 @@ class WebFolderTest {
     void putsTheRustBuildInItsOwnFolderAndListsItsPage() throws Exception {
         write("rust/index.html", "<html>horizon");
         write("rust/pkg/horizon-client_bg.wasm", "rust module");
+        write("page/rust.html", "<html>rust page");
         Path out = dir.resolve("web");
         WebFolder.Summary summary = WebFolder.write(options(
                 out,
@@ -164,6 +165,7 @@ class WebFolderTest {
 
         assertThat(out.resolve("rust/index.html")).hasContent("<html>horizon");
         assertThat(out.resolve("rust/pkg/horizon-client_bg.wasm")).hasContent("rust module");
+        assertThat(out.resolve("rust.html")).hasContent("<html>rust page");
         assertThat(summary.builds()).containsExactly("Fast", "Compatible", "Rust");
         JsonObject manifest = JsonParser.parseString(Files.readString(out.resolve("build.json")))
                 .getAsJsonObject();

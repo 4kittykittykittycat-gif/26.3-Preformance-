@@ -8,10 +8,10 @@ An EaglerXServer that sends its pause menu gives the player its links
 there; the game's Server Links button repeated them.
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
-index 02aeb84f1c331aa080a5041fbc7e137d8b13884d..e351fdd577916f207930496a87754ece221066bb 100644
+index 7340db62e184cf426fa0b20a70aa16bbfc8f598a..eb1902f21f9f78bcbf4daf9b9663cae0e3161994 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
-@@ -203,2 +203,7 @@
+@@ -200,2 +200,7 @@
          ServerLinks serverLinks = this.minecraft.player.connection.serverLinks();
 +        // Incari start: no Server Links button where an Eagler server's own buttons take its place
 +        if (incari.client.eagler.PauseMenuHooks.replacesServerLinks()) {
