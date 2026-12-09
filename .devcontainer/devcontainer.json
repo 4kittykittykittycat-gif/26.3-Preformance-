@@ -1,0 +1,16 @@
+{
+  // A Codespace that builds the Java browser build and serves it on port 8080, privately to you.
+  // Pick the 8-core / 32 GB machine: the browser build's compile needs a 20 GB heap.
+  "name": "Chromium 26.3",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "25", "jdkDistro": "tem" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  "hostRequirements": { "cpus": 8, "memory": "32gb" },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Chromium 26.3", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": "bash tools/codespace/play.sh"
+}
