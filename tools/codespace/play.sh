@@ -15,5 +15,9 @@ if [ ! -f app-web/build/teavm-fast/chromium.wasm ]; then
   echo "Compiling with a ${heap} GB heap (this machine has ${total} GB)"
   ./gradlew --no-daemon :app-web:teavm :app-web:teavmMesher -Pteavm.fast -Pteavm.heap=${heap}g
 fi
+if [ -n "${PLAY_BUILD_ONLY:-}" ]; then
+  ./gradlew --no-daemon :app-web:shaders :app-web:pageScripts :app-web:buildManifest -Pteavm.fast
+  exit 0
+fi
 echo "Open the Ports tab and click port 8080 (or wait for the browser tab to open)."
 ./gradlew :app-web:serve -Pteavm.fast

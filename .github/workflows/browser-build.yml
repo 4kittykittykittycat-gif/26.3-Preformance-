@@ -1,0 +1,29 @@
+# Checks that the Fast browser build compiles on a machine the size of a 4-core Codespace (16 GB),
+# as tools/codespace/play.sh does it. Uploads nothing: the build contains Mojang code.
+name: Browser build
+
+on:
+  push:
+    branches: [strip-fps]
+    paths: [".github/workflows/browser-build.yml", "tools/codespace/**", "app-web/**", ".devcontainer/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build as the Codespace does
+        run: PLAY_BUILD_ONLY=1 bash tools/codespace/play.sh
