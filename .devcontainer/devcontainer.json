@@ -11,5 +11,11 @@
   "portsAttributes": {
     "8080": { "label": "Chromium 26.3", "onAutoForward": "openBrowser" }
   },
+  "customizations": {
+    "vscode": {
+      // The Java extension's own Gradle import would take memory the compile needs.
+      "settings": { "java.import.gradle.enabled": false, "java.autobuild.enabled": false }
+    }
+  },
   "postAttachCommand": "bash tools/codespace/play.sh"
 }

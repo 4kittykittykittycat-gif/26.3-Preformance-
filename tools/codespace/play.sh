@@ -12,6 +12,7 @@ if [ ! -f app-web/build/teavm-fast/chromium.wasm ]; then
   # The compile's heap: 20 GB, or what this machine has less 3 GB.
   total=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo)
   heap=$(( total - 3 < 20 ? total - 3 : 20 ))
+  ./gradlew --stop >/dev/null 2>&1 || true
   echo "Compiling with a ${heap} GB heap (this machine has ${total} GB)"
   ./gradlew --no-daemon :app-web:teavm :app-web:teavmMesher -Pteavm.fast -Pteavm.heap=${heap}g
 fi
