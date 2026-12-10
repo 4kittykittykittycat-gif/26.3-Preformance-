@@ -30,7 +30,6 @@ that vanilla doesn't, except the title screen's "made by maz_35".
 
 - **Never commit Mojang files or anything from `work/`**: jars, decompiled source, textures,
   sounds, models, language files, shaders (translated too), data dumps.
-- **Never commit or publish a build**, or link to a hosted one.
 - **Never copy decompiled code into a Chromium module.** `./chromium copycheck` checks.
 - **Never hand-edit `patches/`.** Commit in `work/client`, then `./chromium rebuild`.
 - **Never reformat vendor code** or edit it to silence a warning.
