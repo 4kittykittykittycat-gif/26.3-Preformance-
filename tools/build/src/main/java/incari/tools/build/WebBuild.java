@@ -67,7 +67,9 @@ final class WebBuild {
         }
         if (builds.contains("fast")) {
             Log.step("Compiling the Fast build (release; about ten minutes when the code changed)");
-            gradle(ws, List.of(":app-web:teavm", "-Pteavm.release", "-Pteavm.fast"));
+            // INCARI_WEB_PLAIN: without the release optimizations, for a machine they don't fit in.
+            gradle(ws, plain() ? List.of(":app-web:teavm", "-Pteavm.fast")
+                    : List.of(":app-web:teavm", "-Pteavm.release", "-Pteavm.fast"));
         }
         Log.step("Writing " + out);
         List<String> task = new ArrayList<>(List.of(
@@ -145,6 +147,11 @@ final class WebBuild {
             throw new CliException(out + " is inside the checkout and not git-ignored, so the build could be "
                     + "committed. Use the default under dist/, or somewhere outside the checkout");
         }
+    }
+
+    private static boolean plain() {
+        String plain = System.getenv("INCARI_WEB_PLAIN");
+        return plain != null && !plain.isEmpty();
     }
 
     private static void gradle(Workspace ws, List<String> arguments) throws IOException, InterruptedException {

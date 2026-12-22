@@ -3,6 +3,8 @@
 # runner. Nothing readable is uploaded.
 #   [tree] in the commit message: the patched source tree and its libraries, for working on patches.
 #   [skip build]: no browser build.
+# Two builds: `release` (what players get, branch chromium-v1-build) and `plain` (without TeaVM's ADVANCED optimizations;
+# needs less memory, for testing if the release one doesn't fit in the runner; branch chromium-v1-build-plain).
 name: Chromium V1
 
 on:
@@ -44,6 +46,12 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[skip build]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: release, branch: chromium-v1-build}
+          - {kind: plain, branch: chromium-v1-build-plain}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -57,7 +65,7 @@ jobs:
           df -h / /mnt; free -g
           sudo swapoff -a; sudo rm -f /mnt/swapfile /swap2
           sudo fallocate -l 14G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
-          mkdir -p ~/.gradle; echo "teavm.heap=14g" >> ~/.gradle/gradle.properties
+          mkdir -p ~/.gradle; echo "teavm.heap=12g" >> ~/.gradle/gradle.properties
       - run: npm ci
       - name: Patched source
         run: |
@@ -65,9 +73,17 @@ jobs:
           # Maven Central turns runners away now and then (429): try again.
           for n in 1 2 3 4 5; do ./incari setup && exit 0; sleep $((n * 45)); done; exit 1
       - name: Build
-        run: ./incari build --only fast --out "$RUNNER_TEMP/web"
+        env:
+          INCARI_WEB_PLAIN: ${{ matrix.kind == 'plain' && '1' || '' }}
+        # In a memory limit of its own: past it the compile swaps, and the runner's agent keeps its memory. Without that
+        # the runner "lost communication" after an hour.
+        run: |
+          ./gradlew --stop
+          sudo systemd-run --scope --quiet -p MemoryMax=13500M -p MemorySwapMax=infinity --uid="$(id -u)" --gid="$(id -g)" \
+            env PATH="$PATH" HOME="$HOME" JAVA_HOME="$JAVA_HOME" INCARI_WEB_PLAIN="$INCARI_WEB_PLAIN" \
+            ./incari build --only fast --out "$RUNNER_TEMP/web"
       - name: Encrypt and store
         run: |
           cd "$RUNNER_TEMP/web"; du -sh . assets 2>/dev/null; ls -la | head -40
           tar -cf - . | zstd -q -10 -T0 > /tmp/web; cd "$GITHUB_WORKSPACE"
-          tools/ci/store-encrypted.sh /tmp/web chromium-v1-build "${{ github.token }}"
+          tools/ci/store-encrypted.sh /tmp/web ${{ matrix.branch }} "${{ github.token }}"

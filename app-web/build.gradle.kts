@@ -166,6 +166,8 @@ tasks.register<JavaExec>("teavm") {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
     // `-Pteavm.heap=13g`: for a machine with less memory (CI).
     maxHeapSize = providers.gradleProperty("teavm.heap").getOrElse("20g")
+    // Java 25's smaller object headers: about a tenth less heap.
+    jvmArgs("-XX:+UseCompactObjectHeaders")
     val libraries = repoRoot.dir("work/cache/libraries").asFile
     // Incari's classes and the game as :client compiled it; the tool adds the Mojang libraries
     // tools/survey/rules.txt keeps. Mojang's other jars (LWJGL, JNA...) stay out on purpose.
