@@ -26,7 +26,11 @@ jobs:
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: 25}
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./incari setup
+      - name: Patched source
+        run: |
+          python3 tools/ci/review-metadata.py
+          # Maven Central turns runners away now and then (429): try again.
+          for n in 1 2 3 4 5; do ./incari setup && exit 0; sleep $((n * 45)); done; exit 1
       - run: ./gradlew :client:classes :app-web:classes --console=plain
       - name: Encrypt and store
         run: |
@@ -53,7 +57,11 @@ jobs:
           sudo fallocate -l 14G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
           mkdir -p ~/.gradle; echo "teavm.heap=14g" >> ~/.gradle/gradle.properties
       - run: npm ci
-      - run: ./incari setup
+      - name: Patched source
+        run: |
+          python3 tools/ci/review-metadata.py
+          # Maven Central turns runners away now and then (429): try again.
+          for n in 1 2 3 4 5; do ./incari setup && exit 0; sleep $((n * 45)); done; exit 1
       - name: Build
         run: ./incari build --only fast --out "$RUNNER_TEMP/web"
       - name: Encrypt and store
