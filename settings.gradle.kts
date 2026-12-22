@@ -2,6 +2,8 @@ rootProject.name = "incari"
 
 pluginManagement {
     repositories {
+        // Google's mirror of Maven Central first: Central turns CI runners away now and then (429).
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         gradlePluginPortal()
     }
 }
@@ -9,6 +11,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
         // ViaVersion, ViaBackwards and ViaRewind, and nothing else.
         maven("https://repo.viaversion.com") {
