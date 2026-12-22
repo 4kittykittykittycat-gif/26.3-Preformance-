@@ -1,5 +1,5 @@
 # Eaglercraft Online's 26.3 WASM build. Every build contains Mojang's code and this repository is public, so the result
-# is encrypted for its owner (tools/ci/build-cert.pem; the private key is not in the repository) before it leaves the
+# is encrypted for its owner (tools/ci/build-cert.txt; the private key is not in the repository) before it leaves the
 # runner. Nothing readable is uploaded.
 #   [tree] in the commit message: the patched source tree and its libraries, for working on patches.
 #   [skip build]: no browser build.

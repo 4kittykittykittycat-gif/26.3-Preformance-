@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# store-encrypted.sh <file> <branch> <token>: puts <file> on <branch>, encrypted for tools/ci/build-cert.pem and cut into
+# store-encrypted.sh <file> <branch> <token>: puts <file> on <branch>, encrypted for tools/ci/build-cert.txt and cut into
 # parts GitHub takes. The branch holds only the latest one.
 #   To read it: cat part.* | openssl cms -decrypt -binary -inform DER -inkey key.pem | zstd -d | tar -x
 set -euo pipefail
 out=$(mktemp -d)
-openssl cms -encrypt -binary -aes256 -stream -outform DER -in "$1" "$(dirname "$0")/build-cert.pem" | split -b 90m - "$out/part."
+openssl cms -encrypt -binary -aes256 -stream -outform DER -in "$1" "$(dirname "$0")/build-cert.txt" | split -b 90m - "$out/part."
 cd "$out"
 ls -la
 git init -q -b "$2"
