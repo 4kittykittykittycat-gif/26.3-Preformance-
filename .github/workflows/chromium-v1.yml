@@ -9,14 +9,14 @@ name: Chromium V1
 
 on:
   push:
-    branches: [chromium-v1]
+    branches: [main-chat-test]
     paths-ignore: ['**.md']
 
 permissions:
   contents: write
 
 concurrency:
-  group: chromium-v1
+  group: main-chat-test
   cancel-in-progress: true
 
 jobs:
@@ -50,8 +50,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {kind: release, branch: chromium-v1-build}
-          - {kind: plain, branch: chromium-v1-build-plain}
+          - {kind: release, branch: main-chat-test-build}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
