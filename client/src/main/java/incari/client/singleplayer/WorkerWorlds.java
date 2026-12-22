@@ -284,6 +284,12 @@ public final class WorkerWorlds {
         shareOn = relay;
     }
 
+    /** The running world's channel to its worker, for its realm; null when none runs. */
+    static @Nullable PlatformChannel realmChannel() {
+        Session current = session;
+        return current == null || !current.ready || current.ended ? null : current.channel;
+    }
+
     /** The connection {@link #load} made, once; null if it made none. */
     public static @Nullable Connection takeConnection() {
         Connection made = connection;
@@ -313,7 +319,7 @@ public final class WorkerWorlds {
             shared.tick();
         }
         // A shared world plays on under the owner's menus, as a LAN world does (ADR 0062).
-        boolean paused = minecraft.gui.isPausing() && shared == null;
+        boolean paused = minecraft.gui.isPausing() && shared == null && !WorldRealm.shared();
         if (paused != current.sentPaused) {
             current.sentPaused = paused;
             current.channel.send(WorldMessages.PAUSED, new byte[] {(byte) (paused ? 1 : 0)}, 0, 1);
@@ -475,10 +481,11 @@ public final class WorkerWorlds {
                     }
                     case WorldMessages.GUEST_SEND, WorldMessages.GUEST_END -> {
                         WorldSharing shared = sharing;
-                        if (shared != null) {
+                        if (!WorldRealm.fromWorker(message.kind(), bytes) && shared != null) {
                             shared.fromWorker(message.kind(), bytes);
                         }
                     }
+                    case WorldMessages.REALM_STATE -> WorldRealm.stateFromWorker(bytes);
                     case WorldMessages.FAILED -> {
                         failure = new String(bytes, StandardCharsets.UTF_8);
                         LOGGER.error("Singleplayer's server in a worker failed: {}", failure);

@@ -54,7 +54,7 @@ public final class WebFolder {
 
     /** The page's start-up scripts (src/main/ts, types stripped), beside {@code index.html}. */
     private static final List<String> SCRIPTS =
-            List.of("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker");
+            List.of("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker", "eo");
 
     /**
      * The asset index's files the page fetches besides the sounds (its {@code WebAssets} and the
@@ -64,7 +64,7 @@ public final class WebFolder {
     private static final String SOUND_LIST = "minecraft/sounds.json";
 
     private static final List<String> PAGE_ASSETS =
-            List.of(SOUND_LIST, "pack.mcmeta", "minecraft/font/", "minecraft/lang/", "minecraft/resourcepacks/");
+            List.of(SOUND_LIST, "pack.mcmeta", "minecraft/font/", "minecraft/lang/", "minecraft/resourcepacks/", "minecraft/textures/gui/title/background/");
 
     private WebFolder() {}
 

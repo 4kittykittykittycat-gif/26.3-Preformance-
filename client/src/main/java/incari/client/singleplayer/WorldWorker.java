@@ -116,6 +116,10 @@ public final class WorldWorker {
                         .orElse(false);
                 page.send(WorldMessages.READY, new byte[] {(byte) (hasIcon ? 1 : 0)}, 0, 1);
                 started.execute(() -> sendHostState(started));
+                started.reportRealm(state -> {
+                    byte[] bytes = state.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    page.send(WorldMessages.REALM_STATE, bytes, 0, bytes.length);
+                });
             }
             while (!started.isShutdown()) {
                 sendChanges();
@@ -249,6 +253,12 @@ public final class WorldWorker {
      */
     @SuppressWarnings("FutureReturnValueIgnored") // A failure is logged by the listener.
     private void connectGuest(WorkerServer started, int number) {
+        connectGuest(started, number, null);
+    }
+
+    /** As above; with {@code gate}'s guard, a realm's guest: the plain TCP stream, through the realm's gate. */
+    @SuppressWarnings("FutureReturnValueIgnored") // A failure is logged by the listener.
+    private void connectGuest(WorkerServer started, int number, @Nullable RealmGuard guard) {
         GuestLink guestEnd = new GuestLink(page, number);
         guests.put(number, guestEnd);
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
@@ -262,9 +272,16 @@ public final class WorldWorker {
                     protected void initChannel(Channel channel) {
                         ChannelPipeline pipeline = channel.pipeline();
                         Connection.configureSerialization(pipeline, PacketFlow.SERVERBOUND, false, null);
-                        incari.net.MessageFraming.install(pipeline, "splitter", "prepender", null);
-                        incari.net.relay.LanFraming.install(pipeline);
+                        if (guard == null) {
+                            incari.net.MessageFraming.install(pipeline, "splitter", "prepender", null);
+                            incari.net.relay.LanFraming.install(pipeline);
+                        }
                         connection.configurePacketHandler(pipeline);
+                        if (guard != null) {
+                            RealmGate gate = new RealmGate(started, guard, connection);
+                            guard.gates().add(gate);
+                            pipeline.addBefore("packet_handler", "realm_gate", gate);
+                        }
                     }
                 })
                 .connect(guestEnd.address())
@@ -332,6 +349,27 @@ public final class WorldWorker {
                 case WorldMessages.GUEST_OPEN -> {
                     if (running != null) {
                         connectGuest(running, WorldMessages.intAt(message.bytes(), 0));
+                    }
+                }
+                case WorldMessages.REALM -> {
+                    if (running != null) {
+                        boolean open = message.bytes()[0] != 0;
+                        boolean secure = message.bytes()[1] != 0;
+                        running.execute(() -> {
+                            running.realm().setSecure(secure);
+                            running.setShared(open);
+                        });
+                    }
+                }
+                case WorldMessages.REALM_GUEST -> {
+                    if (running != null) {
+                        connectGuest(running, WorldMessages.intAt(message.bytes(), 0), running.realm());
+                    }
+                }
+                case WorldMessages.REALM_COMMAND -> {
+                    if (running != null) {
+                        String command = new String(message.bytes(), java.nio.charset.StandardCharsets.UTF_8);
+                        running.execute(() -> running.realmCommand(command));
                     }
                 }
                 case WorldMessages.GUEST_MESSAGE -> {

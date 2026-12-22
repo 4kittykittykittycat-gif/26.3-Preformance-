@@ -99,6 +99,106 @@ final class WorkerServer extends MinecraftServer {
 
     private boolean guestCommandAccess;
 
+    private @Nullable RealmGuard realm;
+    private @Nullable Consumer<String> realmReport;
+    private String realmReported = "\t";
+
+    /** The realm's logins and bans, kept with the world. */
+    synchronized RealmGuard realm() {
+        RealmGuard made = realm;
+        if (made == null) {
+            made = new RealmGuard(getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT));
+            realm = made;
+        }
+        return made;
+    }
+
+    /** Hears who is in the realm and who is banned, whenever that changes. */
+    void reportRealm(Consumer<String> report) {
+        realmReport = report;
+    }
+
+    private void tickRealm() {
+        if (!shared) {
+            return;
+        }
+        RealmGuard guard = realm();
+        for (RealmGate gate : guard.gates()) {
+            gate.tick();
+        }
+        String state = guard.state();
+        Consumer<String> report = realmReport;
+        if (report != null && !state.equals(realmReported)) {
+            realmReported = state;
+            report.accept(state);
+        }
+    }
+
+    private void tellHost(String text, net.minecraft.ChatFormatting color) {
+        GameProfile owner = getSingleplayerProfile();
+        ServerPlayer host = owner == null ? null : getPlayerList().getPlayer(owner.id());
+        if (host != null) {
+            host.sendSystemMessage(net.minecraft.network.chat.Component.literal(text).withStyle(color));
+        }
+    }
+
+    /** The host's {@code kick|ban|unban|reset <name>}. */
+    void realmCommand(String command) {
+        String[] words = command.strip().split("\\s+");
+        String name = words.length > 1 ? words[1].replaceAll("[^A-Za-z0-9_]", "") : "";
+        if (name.isEmpty()) {
+            tellHost(
+                    "Realm tools: /realm kick <name>, /realm ban <name>, /realm unban <name>, /realm reset <name>",
+                    net.minecraft.ChatFormatting.GRAY);
+            return;
+        }
+        RealmGuard guard = realm();
+        RealmGate gate = null;
+        for (RealmGate each : guard.gates()) {
+            if (each.name().equalsIgnoreCase(name)) {
+                gate = each;
+            }
+        }
+        switch (RealmGuard.key(words[0])) {
+            case "kick" -> {
+                if (gate == null) {
+                    tellHost(name + " isn't in your realm.", net.minecraft.ChatFormatting.RED);
+                } else {
+                    gate.kick("You were kicked by the host.");
+                    tellHost("Kicked " + name + ".", net.minecraft.ChatFormatting.YELLOW);
+                }
+            }
+            case "ban" -> {
+                guard.ban(name);
+                if (gate != null) {
+                    gate.kick("You're banned from this realm.");
+                }
+                tellHost(
+                        "Banned " + name + ". They can't join this world's realm anymore.",
+                        net.minecraft.ChatFormatting.YELLOW);
+            }
+            case "unban" ->
+                tellHost(
+                        guard.unban(name) ? "Unbanned " + name + "." : name + " isn't banned.",
+                        net.minecraft.ChatFormatting.GREEN);
+            case "reset" -> {
+                if (guard.reset(name)) {
+                    tellHost(
+                            "Reset " + name + "'s login. Next time they join they make a new password with /register.",
+                            net.minecraft.ChatFormatting.GREEN);
+                    if (gate != null) {
+                        gate.say(
+                                "The host reset your login. Next time you join, use /register again.",
+                                net.minecraft.ChatFormatting.GOLD);
+                    }
+                } else {
+                    tellHost(name + " doesn't have a login on this world.", net.minecraft.ChatFormatting.GRAY);
+                }
+            }
+            default -> realmCommand("");
+        }
+    }
+
     /** The page's game paused or carried on. */
     void setClientPaused(boolean paused) {
         clientPaused = paused;
@@ -221,6 +321,7 @@ final class WorkerServer extends MinecraftServer {
             forceGameTimeSynchronization();
         }
         super.tickServer(haveTime);
+        tickRealm();
         int view = Math.max(MIN_DISTANCE, viewDistance);
         if (view != getPlayerList().getViewDistance()) {
             LOGGER.info(

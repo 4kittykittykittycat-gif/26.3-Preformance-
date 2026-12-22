@@ -9,8 +9,8 @@ package incari.client.net;
  */
 public record WispChoice(boolean on, String proxy) {
 
-    /** Wispcraft's own default proxy, run by Mercury Workshop. */
-    public static final String DEFAULT_PROXY = "wss://anura.pro/";
+    /** Eaglercraft Online's New York region. */
+    public static final String DEFAULT_PROXY = "wss://140-82-13-220.sslip.io/";
 
     public static final WispChoice OFF = new WispChoice(false, DEFAULT_PROXY);
 }

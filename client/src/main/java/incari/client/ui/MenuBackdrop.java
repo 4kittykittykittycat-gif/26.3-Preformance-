@@ -48,12 +48,12 @@ public final class MenuBackdrop {
 
     private MenuBackdrop() {}
 
-    /** Draws the photo over the whole screen, {@code width} by {@code height} GUI units. */
+    /** The game's own panorama over the whole screen: every menu, loading and connecting screen shows it. */
     public static void extract(GuiGraphicsExtractor graphics, int width, int height) {
-        extract(graphics, width, height, 1.0F);
+        Minecraft.getInstance().gameRenderer.panorama().extractRenderState(graphics, width, height);
     }
 
-    /** {@link #extract(GuiGraphicsExtractor, int, int)} at {@code alpha} (0 to 1). */
+    /** The photo at {@code alpha} (0 to 1): the start-up screen only, before the panorama's pictures are loaded. */
     public static void extract(GuiGraphicsExtractor graphics, int width, int height, float alpha) {
         if (width <= 0 || height <= 0 || alpha <= 0.0F) {
             return;

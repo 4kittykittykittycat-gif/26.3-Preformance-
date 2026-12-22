@@ -4,15 +4,11 @@ import incari.client.net.ConnectionDetailsScreen;
 import incari.client.net.DirectJoinVia;
 import incari.client.net.Reconnect;
 import incari.client.net.WispServers;
-import incari.client.relay.RelayScreen;
-import incari.client.ui.Look;
 import incari.client.ui.ScreenEdits;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DirectJoinServerScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.ManageServerScreen;
-import net.minecraft.client.gui.screens.PauseScreen;
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 
 /** Puts the client's look on: the skin ({@link Look}) and the edits to the game's screens. */
 public final class Looks {
@@ -27,9 +23,8 @@ public final class Looks {
             return;
         }
         started = true;
-        Look.start(minecraft);
-        ScreenEdits.edit(PauseScreen.class, PauseLook::edit);
-        ScreenEdits.edit(JoinMultiplayerScreen.class, RelayScreen::fitRow);
+        // No skin: Eaglercraft Online keeps the game's own look (as the 1.14.4 game does).
+        incari.client.eo.EoLook.start();
         ScreenEdits.edit(ManageServerScreen.class, WispServers::editServerScreen);
         ScreenEdits.edit(DirectJoinServerScreen.class, DirectJoinVia::edit);
         ScreenEdits.edit(DisconnectedScreen.class, Reconnect::edit);

@@ -77,6 +77,11 @@ public final class PlayerName {
         if (user == null) {
             user = first(launchedUser, gameDirectory.toPath());
         }
+        // The launcher's account, or this browser's own Java or Offline account.
+        User account = offline(launchedUser) ? incari.client.eo.EoAccounts.user() : null;
+        if (account != null) {
+            return account;
+        }
         // Signed in with Microsoft (ADR 0070): that account, whatever the launch said.
         User microsoft = MicrosoftAccounts.user();
         return microsoft != null ? microsoft : user;
@@ -100,7 +105,7 @@ public final class PlayerName {
 
     /** Whether the player can choose their name: they play offline, not signed in with Microsoft. */
     public static boolean editable() {
-        return launchedOffline() && MicrosoftAccounts.user() == null;
+        return launchedOffline() && MicrosoftAccounts.user() == null && incari.client.eo.EoAccounts.user() == null;
     }
 
     /** Whether the game was launched offline (no launcher account), so Incari's own sign-in applies. */
@@ -111,6 +116,10 @@ public final class PlayerName {
 
     /** The name the player plays under. */
     public static String name() {
+        User account = launchedOffline() ? incari.client.eo.EoAccounts.user() : null;
+        if (account != null) {
+            return account.getName();
+        }
         User microsoft = MicrosoftAccounts.user();
         if (microsoft != null) {
             return microsoft.getName();

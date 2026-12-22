@@ -23,6 +23,9 @@ public final class PauseMenuHooks {
      * Incari's badge (everything else of Incari's is behind it), then the server's own buttons.
      */
     public static void addButtons(GridLayout.RowHelper row) {
+        if (incari.client.eo.EoLook.addPauseButton(row)) {
+            return;
+        }
         row.addChild(
                 Ui.menuButton(IncariSettingsScreen.title(), Icons.INCARI, 204, () -> {
                             Minecraft minecraft = Minecraft.getInstance();

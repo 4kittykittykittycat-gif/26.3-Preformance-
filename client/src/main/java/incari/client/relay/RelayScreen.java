@@ -37,7 +37,7 @@ public final class RelayScreen extends Screen {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     /** The relay Eagler's clients try first, until the player names another. */
-    static final String DEFAULT_RELAY = "wss://relay.deev.is/";
+    static final String DEFAULT_RELAY = "wss://";
 
     private final Screen parent;
     private @Nullable EditBox relay;
@@ -52,6 +52,9 @@ public final class RelayScreen extends Screen {
 
     /** {@code JoinMultiplayerScreen}: the button to this screen. */
     public static void addButton(LinearLayout row, Screen multiplayerScreen) {
+        if (!incari.client.eo.Regions.current().isEmpty()) {
+            return; // Worlds are shared as realms, not through relays.
+        }
         row.addChild(Button.builder(
                         Component.literal(Lang.tr("Shared...")),
                         button -> Minecraft.getInstance().gui.setScreen(new RelayScreen(multiplayerScreen)))

@@ -41,9 +41,9 @@ final class WorldSharing {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    /** Eaglercraft's public relays, as its clients list them. */
+    /** None: outside relays aren't used, only the player's own (settings.txt). */
     static final String DEFAULT_RELAYS =
-            "wss://relay.deev.is/;wss://relay.lax1dude.net/;wss://relay.shhnowisnottheti.me/";
+            "";
 
     /** Stands for the join code in the shared message's sentence: never in a translation's own text. */
     private static final String CODE_MARK = "\u0001";
@@ -70,7 +70,8 @@ final class WorldSharing {
 
     /** Starts sharing the world in {@code worker} on the first of {@code relays} that answers; null if this platform can't. */
     static @Nullable WorldSharing start(PlatformChannel worker, String worldName, List<String> relays) {
-        if (!supported()) {
+        // No outside relays: worlds are shared as realms.
+        if (!supported() || relays.isEmpty()) {
             return null;
         }
         WorldSharing sharing = new WorldSharing(worker, worldName, relays);
@@ -87,9 +88,6 @@ final class WorldSharing {
             if (relay.startsWith("ws://") || relay.startsWith("wss://")) {
                 relays.add(relay.strip());
             }
-        }
-        if (relays.isEmpty()) {
-            relays.add(DEFAULT_RELAYS.split(";", -1)[0]);
         }
         return relays;
     }

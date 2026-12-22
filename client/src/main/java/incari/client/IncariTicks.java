@@ -39,6 +39,7 @@ public final class IncariTicks {
         QuickWorlds.tick(minecraft);
         // Before the modules: they read who's an Incari player (ADR 0058).
         IncariOnline.tick(minecraft);
+        incari.client.eo.EoLook.tick(minecraft);
         // Cosmetics read the service's emotes and what Incari players wear (ADR 0061).
         Cosmetics.tick(minecraft);
         IncariModules.tick(minecraft);

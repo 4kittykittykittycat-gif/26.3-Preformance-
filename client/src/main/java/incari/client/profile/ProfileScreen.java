@@ -1,8 +1,6 @@
 package incari.client.profile;
 
 import com.mojang.blaze3d.Blaze3D;
-import incari.client.account.MicrosoftAccounts;
-import incari.client.account.MicrosoftScreen;
 import incari.client.skins.OwnSkin;
 import incari.client.startup.DeferredModels;
 import incari.client.ui.Ui;
@@ -40,10 +38,10 @@ import org.jspecify.annotations.Nullable;
 public final class ProfileScreen extends Screen {
 
     private static final int LABEL = 0xFFA0A0A0;
-    private static final int PREVIEW_WIDTH = 56;
-    private static final int PREVIEW_HEIGHT = 100;
-    private static final int CONTROLS_WIDTH = 160;
-    private static final int GAP = 12;
+    private static final int PREVIEW_WIDTH = 80;
+    private static final int PREVIEW_HEIGHT = 130;
+    private static final int CONTROLS_WIDTH = 140;
+    private static final int GAP = 20;
 
     /** Where Done goes: the next start-up screen, or the screen this one was opened from. */
     private final Runnable next;
@@ -111,7 +109,7 @@ public final class ProfileScreen extends Screen {
             name = PlayerName.name();
         }
         int left = this.width / 2 - (PREVIEW_WIDTH + GAP + CONTROLS_WIDTH) / 2;
-        int top = Math.max(32, this.height / 2 - 76);
+        int top = this.height / 6 + 8;
         int controls = left + PREVIEW_WIDTH + GAP;
         previewX = left;
         previewY = top;
@@ -125,23 +123,15 @@ public final class ProfileScreen extends Screen {
                 capes,
                 button -> this.minecraft.gui.setScreen(new CapeScreen(this, skin)),
                 this.font));
-        if (PlayerName.launchedOffline()) {
-            // Signing in with Microsoft, for servers that check accounts (ADR 0070).
-            String microsoft = MicrosoftAccounts.account() != null
-                    ? Lang.tr("Microsoft: Signed In")
-                    : Lang.tr("Microsoft Sign-In");
-            int width = this.font.width(microsoft);
-            this.addRenderableWidget(new PlainTextButton(
-                    controls + CONTROLS_WIDTH - width,
-                    top - 11,
-                    width,
-                    10,
-                    Component.literal(microsoft),
-                    button -> this.minecraft.gui.setScreen(new MicrosoftScreen(this)),
-                    this.font));
+        if (incari.client.eo.EoAccounts.available()) {
+            this.addRenderableWidget(Button.builder(
+                            Component.literal("Sign in with Microsoft"),
+                            button -> this.minecraft.gui.setScreen(new incari.client.eo.AccountsScreen(this)))
+                    .bounds(this.width / 2 - 100, top + PREVIEW_HEIGHT + 39, 200, 20)
+                    .build());
         }
 
-        EditBox box = new EditBox(this.font, controls, top + 12, CONTROLS_WIDTH, 20, nameBox, username) {
+        EditBox box = new EditBox(this.font, controls, top + 16, CONTROLS_WIDTH, 20, nameBox, username) {
             @Override
             public void insertText(String input) {
                 // Only what a name can hold: letters, digits and underscores.
@@ -158,18 +148,18 @@ public final class ProfileScreen extends Screen {
         nameBox = this.addRenderableWidget(box);
 
         SkinDropdown dropdown = new SkinDropdown(
-                this.font, controls, top + 52, CONTROLS_WIDTH, 20, skin.choices(), skin.choice(), this::wear);
+                this.font, controls, top + 74, CONTROLS_WIDTH, 22, skin.choices(), skin.choice(), this::wear);
         skins = this.addRenderableWidget(dropdown);
         int half = (CONTROLS_WIDTH - 4) / 2;
         this.addRenderableWidget(Button.builder(Component.literal(Lang.tr("Add Skin")), button -> addSkin())
-                .bounds(controls, top + 76, half, 20)
+                .bounds(controls, top + 102, half, 20)
                 .build());
         this.addRenderableWidget(Button.builder(Component.literal(Lang.tr("Clear List")), button -> clearList())
-                .bounds(controls + CONTROLS_WIDTH - half, top + 76, half, 20)
+                .bounds(controls + CONTROLS_WIDTH - half, top + 102, half, 20)
                 .build());
 
         done = this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
-                .bounds(this.width / 2 - 100, top + PREVIEW_HEIGHT + 28, 200, 20)
+                .bounds(this.width / 2 - 100, top + PREVIEW_HEIGHT + 15, 200, 20)
                 .build());
         updateDone();
 
@@ -312,18 +302,18 @@ public final class ProfileScreen extends Screen {
         super.extractRenderState(graphics, listOpen ? -1 : mouseX, listOpen ? -1 : mouseY, a);
         graphics.centeredText(this.font, this.title, this.width / 2, 15, 0xFFFFFFFF);
         int controls = previewX + PREVIEW_WIDTH + GAP;
-        graphics.text(this.font, username, controls, previewY + 2, LABEL);
-        graphics.text(this.font, playerSkin, controls, previewY + 42, LABEL);
+        graphics.text(this.font, username, controls, previewY, LABEL);
+        graphics.text(this.font, playerSkin, controls, previewY + 58, LABEL);
         if (!nameEditable) {
             // Right of the label on its line, so it's cut short rather than drawn over it.
             String why = Ui.fit(
                     this.font,
                     PlayerName.editable() ? Lang.tr("Leave the world first") : Lang.tr("Set by your account"),
                     CONTROLS_WIDTH - this.font.width(username) - 6);
-            graphics.text(this.font, why, controls + CONTROLS_WIDTH - this.font.width(why), previewY + 2, 0xFF707070);
+            graphics.text(this.font, why, controls + CONTROLS_WIDTH - this.font.width(why), previewY, 0xFF707070);
         }
         Component shown = nameAccepted() ? message : nameRules;
-        int line = previewY + PREVIEW_HEIGHT + 12;
+        int line = previewY + PREVIEW_HEIGHT + 4;
         if (shown.equals(CommonComponents.EMPTY) && nameEditable && PlayerName.isSuggestion(name)) {
             // An auto-generated name repeats: warn before a server turns the player away for it.
             String note = Ui.fit(

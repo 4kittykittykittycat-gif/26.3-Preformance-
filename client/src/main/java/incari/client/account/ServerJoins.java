@@ -45,6 +45,9 @@ public final class ServerJoins {
      * @return null when joined, else why not, for the disconnect screen
      */
     public static @Nullable Component authenticate(String serverHash) {
+        if (incari.client.eo.EoAccounts.available()) {
+            return joinThroughAccountServer(serverHash);
+        }
         if (MicrosoftAccounts.account() == null) {
             return failed(Component.literal(Lang.tr(
                     "This server checks Minecraft accounts. Sign in with Microsoft in Edit Profile to join it.")));
@@ -74,6 +77,28 @@ public final class ServerJoins {
             Thread.currentThread().interrupt();
             return failed(Component.translatable("disconnect.loginFailedInfo.serversUnavailable"));
         }
+    }
+
+    private static @Nullable Component joinThroughAccountServer(String serverHash) {
+        if (!incari.client.eo.EoAccounts.java()) {
+            return failed(Component.literal(
+                    "This server needs a Java account. Sign in with Microsoft in Edit Profile to join it."));
+        }
+        String[] answer = incari.client.eo.EoAccounts.join(serverHash);
+        String body = answer.length > 1 ? answer[1] : "";
+        if (answer[0].startsWith("2")) {
+            return null;
+        }
+        if (answer[0].equals("0") || answer[0].startsWith("5")) {
+            return failed(Component.translatable("disconnect.loginFailedInfo.serversUnavailable"));
+        }
+        if (body.contains("InsufficientPrivileges")) {
+            return failed(Component.translatable("disconnect.loginFailedInfo.insufficientPrivileges"));
+        }
+        if (body.contains("UserBanned")) {
+            return failed(Component.translatable("disconnect.loginFailedInfo.userBanned"));
+        }
+        return failed(Component.translatable("disconnect.loginFailedInfo.invalidSession"));
     }
 
     private static Component failed(Component reason) {

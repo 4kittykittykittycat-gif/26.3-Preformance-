@@ -100,6 +100,9 @@ public final class Cosmetics {
     /** {@code AvatarRenderer.extractRenderState}'s end: what this player wears, on their state. */
     public static void extract(Avatar avatar, AvatarRenderState state) {
         if (avatar instanceof AbstractClientPlayer player) {
+            if (state.nameTag != null) {
+                state.nameTag = incari.client.eo.ChromiumTag.before(player.getGameProfile().name(), state.nameTag);
+            }
             Worn worn = wornBy(player);
             if (worn != Worn.NONE) {
                 dress(state, worn, player.getUUID());
@@ -120,6 +123,11 @@ public final class Cosmetics {
      * they show others they use Incari.
      */
     public static Component tabListName(UUID id, Component name) {
+        ClientPacketListener listed = Minecraft.getInstance().getConnection();
+        PlayerInfo player = listed == null ? null : listed.getPlayerInfo(id);
+        if (player != null) {
+            name = incari.client.eo.ChromiumTag.before(player.getProfile().name(), name);
+        }
         OnlineService online = IncariOnline.service();
         if (online.status() != Online.Status.SIGNED_IN) {
             return name;
@@ -133,6 +141,7 @@ public final class Cosmetics {
      * their name in the tab list, since most servers send chat as plain text with no sender.
      */
     public static Component chatMessage(Component message) {
+        message = incari.client.eo.ChromiumTag.chat(message);
         OnlineService online = IncariOnline.service();
         ClientPacketListener connection = Minecraft.getInstance().getConnection();
         if (online.status() != Online.Status.SIGNED_IN || connection == null) {

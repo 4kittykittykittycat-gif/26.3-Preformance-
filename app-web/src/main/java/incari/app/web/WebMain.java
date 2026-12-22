@@ -161,6 +161,7 @@ public final class WebMain {
         WebAssets.install(WebStorage.DEFAULT.assetsDirectory());
         Platforms.install(new WebPlatform(WebStorage.DEFAULT, files));
         WebCredits.install();
+        WebEoPage.install();
         // Realms is stripped from the browser build (tools/survey/rules.txt).
         OnlineServices.disableRealms();
         // Nor does it call Mojang's other services: no discovery, profile, key or telemetry requests.

@@ -64,6 +64,13 @@ final class WorldMessages {
     /** A guest's data channel closed: its number. */
     static final int GUEST_CLOSED = 12;
 
+    /** The world opens or closes as a realm: open, then Secure Mode, each 1 or 0. */
+    static final int REALM = 14;
+    /** A realm's guest came: their number. Their bytes follow as {@link #GUEST_MESSAGE}, a TCP client's stream. */
+    static final int REALM_GUEST = 15;
+    /** The host's kick, ban, unban or reset, and a name. */
+    static final int REALM_COMMAND = 16;
+
     // --- From the worker ------------------------------------------------------------------------
 
     /** The world's load: a stage's name, then chunks done and in all. */
@@ -91,6 +98,8 @@ final class WorldMessages {
     static final int GUEST_SEND = 29;
     /** The server closed a guest's connection: its number. */
     static final int GUEST_END = 30;
+    /** Who is in the realm and who is banned ({@code RealmGuard.state}). */
+    static final int REALM_STATE = 31;
 
     private WorldMessages() {}
 

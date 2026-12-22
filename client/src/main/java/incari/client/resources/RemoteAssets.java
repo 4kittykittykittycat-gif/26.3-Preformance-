@@ -17,9 +17,8 @@ import org.slf4j.Logger;
  * assets directory beside the client jar: the Unicode font and every language but English. The
  * desktop has the whole directory. The browser has only what it fetched, so it installs a {@link
  * Source} that downloads the files a reload is about to read: the font always, and the selected
- * language. Each is fetched once a page load; the service worker keeps them between loads. The
- * title panorama isn't fetched: no screen draws it (menus show {@code MenuBackdrop}'s photo), so
- * the jar's blank stand-ins do.
+ * language, and the title panorama. Each is fetched once a page load; the service worker keeps them
+ * between loads.
  */
 public final class RemoteAssets {
 
@@ -27,6 +26,9 @@ public final class RemoteAssets {
 
     /** The Unicode font's definitions and glyph sheets, the default font's fallback. */
     static final String FONT = "minecraft/font/";
+
+    /** Minecraft's own title panorama; the client jar only has one-pixel stand-ins. */
+    static final String PANORAMA = "minecraft/textures/gui/title/background/";
 
     /** Puts asset index files in the assets directory. */
     @FunctionalInterface
@@ -75,7 +77,9 @@ public final class RemoteAssets {
         CompletableFuture<Void> fetched = fetch(remote, assetsFor(language), background);
         List<PreparableReloadListener> gated = new ArrayList<>(listeners.size());
         for (PreparableReloadListener listener : listeners) {
-            boolean reads = listener instanceof LanguageManager || listener instanceof FontManager;
+            boolean reads = listener instanceof LanguageManager
+                    || listener instanceof FontManager
+                    || listener instanceof net.minecraft.client.renderer.texture.TextureManager;
             gated.add(reads ? new Gated(listener, fetched) : listener);
         }
         return gated;
@@ -126,7 +130,7 @@ public final class RemoteAssets {
 
     /** What a reload in {@code language} reads from the asset index. */
     static List<String> assetsFor(String language) {
-        List<String> assets = new ArrayList<>(List.of(FONT));
+        List<String> assets = new ArrayList<>(List.of(FONT, PANORAMA));
         // English is in the client jar.
         if (!language.equals("en_us")) {
             assets.add("minecraft/lang/" + language + ".json");

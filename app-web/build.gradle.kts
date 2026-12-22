@@ -387,7 +387,7 @@ tasks.register<JavaExec>("buildManifest") {
 fun pageServerArgs(experiment: Boolean): List<String> {
     val scripts = pageDir.get().dir("scripts").asFile
     val page = layout.projectDirectory.file("src/main/web/index.html").asFile
-    val names = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker")
+    val names = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker", "eo")
     return listOf("--file", "index.html=$page") +
         names.flatMap { listOf("--file", "$it.js=${scripts.resolve("$it.js")}") } +
         (if (experiment) emptyList() else listOf(
@@ -780,7 +780,7 @@ tasks.register<JavaExec>("checkDownloadSize") {
     val vendorJar = clientJar.get()
     // The loader page: its scripts, the build manifest and the asset pack.
     val scripts = pageDir.get().dir("scripts").asFile
-    val pageFiles = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker").map { "$it.js=${scripts.resolve("$it.js")}" } +
+    val pageFiles = listOf("boot", "loader", "features", "jspi", "wakeups", "cache-policy", "sw", "game-worker", "eo").map { "$it.js=${scripts.resolve("$it.js")}" } +
         listOf("build.json=${pageDir.get().file("build.json").asFile}", "incari.pack=${pageDir.get().file("incari.pack").asFile}")
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(

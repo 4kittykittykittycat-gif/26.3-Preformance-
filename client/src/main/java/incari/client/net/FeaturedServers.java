@@ -1,11 +1,5 @@
 package incari.client.net;
 
-import incari.client.IncariBuild;
-import incari.client.online.IncariOnline;
-import incari.client.ui.RoundRects;
-import incari.client.ui.Theme;
-import incari.framework.lang.Lang;
-import incari.online.OnlineService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -46,18 +40,16 @@ public final class FeaturedServers {
     /** A featured server: what the list calls it and where it is. */
     record Entry(String name, String address) {}
 
-    /** The built-in list, or the service's if it named one. */
+    /** Eaglercraft Online's Top servers, chosen on its own site. */
     static List<Entry> entries() {
-        OnlineService online = IncariOnline.service();
-        List<OnlineService.Featured> named = online.featuredServers();
-        if (named != null) {
-            List<Entry> entries = new ArrayList<>();
-            for (OnlineService.Featured server : named) {
-                entries.add(new Entry(server.name(), server.address()));
+        List<Entry> entries = new ArrayList<>();
+        for (String line : incari.client.eo.EoPage.get().call("eoTopServers").split("\n", -1)) {
+            String[] part = line.split("\t", -1);
+            if (part.length == 2 && !part[1].isEmpty()) {
+                entries.add(new Entry(part[0], part[1]));
             }
-            return entries;
         }
-        return parse(IncariBuild.FEATURED);
+        return entries;
     }
 
     /** {@code incari.featured}'s "name|address" entries, joined by ";"; malformed ones left out. */
@@ -155,9 +147,7 @@ public final class FeaturedServers {
         if (!is(server)) {
             return;
         }
-        String label = Lang.tr("Sponsored");
-        int width = font.width(label) + 8;
-        RoundRects.fill(graphics, x, y - 1, width, 10, 3, Theme.ACCENT & 0x40FFFFFF);
-        graphics.text(font, label, x + 4, y, Theme.ACCENT, false);
+        String label = "Top server";
+        graphics.text(font, label, x + 4, y, 0xFFFFC83D);
     }
 }

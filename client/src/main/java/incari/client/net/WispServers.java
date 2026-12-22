@@ -68,6 +68,12 @@ public final class WispServers {
      * pinger thread that reaches other servers next doesn't keep it.
      */
     public static void route(ServerData server) {
+        // In a browser every Java server goes through the region chosen in Multiplayer, Regions.
+        String region = incari.client.eo.Regions.current();
+        if (!region.isEmpty()) {
+            ROUTE.set(new WispChoice(true, region));
+            return;
+        }
         if (server.incariWisp.on()) {
             ROUTE.set(server.incariWisp);
         } else {
@@ -127,6 +133,9 @@ public final class WispServers {
      * beside it.
      */
     public static void editServerScreen(EditedScreen<ManageServerScreen> edited) {
+        if (!incari.client.eo.Regions.current().isEmpty()) {
+            return;
+        }
         for (AbstractWidget widget : edited.widgets()) {
             if (widget instanceof ServerVersions.VersionButton version) {
                 // From the full width, not the current one: a screen shown again is only laid out
@@ -177,6 +186,10 @@ public final class WispServers {
      * entered, or Wispcraft's default. It carries only TLS, so it can't read the sign-in.
      */
     public static WebSocketUrl signInProxy() {
+        WebSocketUrl region = WebSocketUrl.tryParse(incari.client.eo.Regions.current());
+        if (region != null) {
+            return region;
+        }
         Path folder = Minecraft.getInstance().gameDirectory.toPath().resolve("incari");
         WebSocketUrl saved = WebSocketUrl.tryParse(SavedWispProxy.load(folder));
         return saved != null ? saved : WebSocketUrl.parse(WispChoice.DEFAULT_PROXY);
