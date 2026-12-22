@@ -18,10 +18,10 @@ index ed78adea68fdc5111e43d12f1acd60eb9f92d484..853196c80929298d23b20d0ecd561ff8
 +        // Incari end
          this.layout.defaultCellSetting().padding(2);
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-index 48e0437ce5ee320baeab70fd1607e350f0373105..c5024bd43103571b70f58d20ab5e2d591d60cd83 100644
+index caeba6dd149e8a2a3a8289fb8863204dbb0e23be..ded1f6c00c21bd919816b2da93c70ccef0feb4d8 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-@@ -285,4 +285,4 @@
+@@ -295,4 +295,4 @@
                                                  .setState(
 -                                                    // Incari start: servers Via can translate for are compatible
 -                                                    incari.client.net.ServerVersions.isCompatible(this.serverData.protocol)

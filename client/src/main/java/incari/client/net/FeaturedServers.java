@@ -5,8 +5,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
 import net.minecraft.nbt.CompoundTag;
@@ -15,8 +13,8 @@ import net.minecraft.nbt.Tag;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Featured servers (ADR 0062): pinned atop the server list, marked Sponsored so it's plain they're
- * there because they're featured, and kept out of the player's own list: they can't be edited,
+ * Featured servers (ADR 0062): pinned atop the server list under a heading of their own
+ * ({@link ServerHeading}), and kept out of the player's own list: they can't be edited,
  * deleted or moved, and they're never written to {@code servers.dat}, so they come back each time
  * the list loads. The list is built in ({@code incari.featured} in incari.properties); the online
  * service's {@code hello} can replace it for a run.
@@ -137,17 +135,5 @@ public final class FeaturedServers {
                 || to >= servers.size()
                 || is(servers.get(from))
                 || is(servers.get(to));
-    }
-
-    /**
-     * Hook ({@code ServerSelectionList.OnlineServerEntry.extractContent}, after the name): the
-     * Sponsored label after a featured server's name, at ({@code x}, {@code y}).
-     */
-    public static void decorate(GuiGraphicsExtractor graphics, Font font, ServerData server, int x, int y) {
-        if (!is(server)) {
-            return;
-        }
-        String label = "Top server";
-        graphics.text(font, label, x + 4, y, 0xFFFFC83D);
     }
 }

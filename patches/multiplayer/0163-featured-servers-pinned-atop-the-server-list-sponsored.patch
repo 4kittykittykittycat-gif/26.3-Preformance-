@@ -16,21 +16,58 @@ index 3750c4ddcb3cca8e35bb63e9fd445d59483df59e..8e2e2db09df0d2ffc721b433afc45c3a
 +                // Incari end
              }
 diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-index 1fa99921cddf97590e119bd6ffaca16a16c090f6..48e0437ce5ee320baeab70fd1607e350f0373105 100644
+index 1fa99921cddf97590e119bd6ffaca16a16c090f6..caeba6dd149e8a2a3a8289fb8863204dbb0e23be 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
-@@ -309,2 +309,5 @@
-             graphics.text(this.minecraft.font, this.serverData.name, this.getContentX() + 32 + 3, this.getContentY() + 1, -1);
-+            // Incari start: a featured server's Sponsored label
-+            incari.client.net.FeaturedServers.decorate(graphics, this.minecraft.font, this.serverData, this.getContentX() + 32 + 3 + this.minecraft.font.width(this.serverData.name) + 4, this.getContentY() + 1);
+@@ -85,2 +85,9 @@
+ 
++    // Incari start: a heading's own height
++    @Override
++    protected int addEntry(final ServerSelectionList.Entry entry) {
++        return this.addEntry(entry, incari.client.net.ServerHeading.height(entry, this.defaultEntryHeight));
++    }
++    // Incari end
++
+     private void refreshEntries() {
+@@ -90,2 +97,5 @@
+         entriesToAdd.addAll(this.networkServers);
++        // Incari start: headings over the featured servers and the player's
++        incari.client.net.ServerHeading.addTo(entriesToAdd);
++        // Incari end
+         this.replaceEntries(entriesToAdd);
+@@ -316,3 +326,5 @@
+             this.extractIcon(graphics, this.getContentX(), this.getContentY(), this.icon.textureLocation());
+-            int index = ServerSelectionList.this.children().indexOf(this);
++            // Incari start: headings aren't servers
++            int index = incari.client.net.ServerHeading.index(ServerSelectionList.this.children(), this);
 +            // Incari end
-             List<FormattedCharSequence> lines = this.minecraft.font.split(this.serverData.motd, this.getContentWidth() - 32 - 2);
-@@ -490,2 +493,5 @@
+             if (this.serverData.state() == ServerData.State.PINGING) {
+@@ -470,3 +482,5 @@
+                 ServerSelectionList list = this.screen.serverSelectionList;
+-                int currentIndex = list.children().indexOf(this);
++                // Incari start: headings aren't servers
++                int currentIndex = incari.client.net.ServerHeading.index(list.children(), this);
++                // Incari end
+                 if (currentIndex == -1) {
+@@ -490,4 +504,10 @@
          private void swap(final int currentIndex, final int newIndex) {
 +            // Incari start: featured servers stay where they are
 +            if (incari.client.net.FeaturedServers.pinned(this.screen.getServers(), currentIndex, newIndex)) return;
 +            // Incari end
              this.screen.getServers().swap(currentIndex, newIndex);
+-            this.screen.serverSelectionList.swap(currentIndex, newIndex);
++            // Incari start: headings aren't servers
++            java.util.List<ServerSelectionList.Entry> rows = this.screen.serverSelectionList.children();
++            this.screen.serverSelectionList.swap(incari.client.net.ServerHeading.row(rows, currentIndex), incari.client.net.ServerHeading.row(rows, newIndex));
++            // Incari end
+         }
+@@ -503,3 +523,5 @@
+ 
+-            int currentIndex = this.screen.serverSelectionList.children().indexOf(this);
++            // Incari start: headings aren't servers
++            int currentIndex = incari.client.net.ServerHeading.index(this.screen.serverSelectionList.children(), this);
++            // Incari end
+             if (currentIndex > 0 && this.mouseOverTopLeftQuarter(relX, relY, 32)) {
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerList.java b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
 index 0cfcbc89f28840f9f1ad7471578eeef4a149fc67..75d5f548a948b1041d81ca439f09fe7463afae25 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerList.java
