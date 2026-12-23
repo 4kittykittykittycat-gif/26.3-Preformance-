@@ -1,10 +1,14 @@
 package incari.client.online;
 
+import incari.client.eo.RealmHostScreen;
+import incari.client.eo.RealmsScreen;
+import incari.client.singleplayer.WorldRealm;
 import incari.client.ui.Icons;
 import incari.client.ui.RoundRects;
 import incari.client.ui.ScreenEdits;
 import incari.client.ui.Theme;
 import incari.framework.lang.Lang;
+import incari.framework.online.Online;
 import incari.online.OnlineService;
 import incari.online.Social;
 import net.minecraft.client.Minecraft;
@@ -36,7 +40,20 @@ public final class ChatMenu {
 
     /** Opens the chat menu over {@code parent} (null for the game). */
     public static void open(@Nullable Screen parent) {
-        Minecraft.getInstance().gui.setScreen(new ChatMenuScreen(parent));
+        Minecraft minecraft = Minecraft.getInstance();
+        if (available()) {
+            minecraft.gui.setScreen(new ChatMenuScreen(parent));
+        } else if (WorldRealm.available() && parent != null) {
+            // Without the service, Realms are how friends play together.
+            minecraft.gui.setScreen(new RealmHostScreen(parent));
+        } else if (parent instanceof TitleScreen) {
+            minecraft.gui.setScreen(new RealmsScreen(parent));
+        }
+    }
+
+    /** Whether this build has the service the chat menu needs. */
+    public static boolean available() {
+        return IncariOnline.service().status() != Online.Status.OFF;
     }
 
     /**
@@ -69,7 +86,7 @@ public final class ChatMenu {
 
     /** From {@link IncariOnline#tick}: the chat box's button, once, and the toasts. */
     static void tick(Minecraft minecraft, OnlineService online) {
-        if (!installed) {
+        if (!installed && available()) {
             installed = true;
             ScreenEdits.edit(ChatScreen.class, edited -> {
                 ChatButton button = new ChatButton(online);

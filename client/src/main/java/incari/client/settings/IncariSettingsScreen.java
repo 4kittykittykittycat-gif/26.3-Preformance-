@@ -88,16 +88,18 @@ public final class IncariSettingsScreen extends ListScreen {
                 () -> minecraft.gui.setScreen(new RecorderScreen(this)));
         record.active = ScreenRecorder.supported();
         tiles.add(record);
-        tiles.add(tile(Icons.CHAT, Lang.tr("Incari Chat"), Lang.tr("Friends and messages with Incari players."), () -> {
-            ChatMenu.open(this);
-        }));
-        tiles.add(Ui.tile(
-                Icons.PERSON,
-                Component.literal(Lang.tr("Incari Account")),
-                () -> IncariOnline.service().status() == Online.Status.SIGNED_IN
-                        ? Lang.tr("Signed in. Manage your account.")
-                        : Lang.tr("Sign in to chat, add friends and save cosmetics."),
-                () -> minecraft.gui.setScreen(new AccountScreen(this))));
+        if (ChatMenu.available()) {
+            tiles.add(tile(Icons.CHAT, Lang.tr("Incari Chat"), Lang.tr("Friends and messages with Incari players."), () -> {
+                ChatMenu.open(this);
+            }));
+            tiles.add(Ui.tile(
+                    Icons.PERSON,
+                    Component.literal(Lang.tr("Incari Account")),
+                    () -> IncariOnline.service().status() == Online.Status.SIGNED_IN
+                            ? Lang.tr("Signed in. Manage your account.")
+                            : Lang.tr("Sign in to chat, add friends and save cosmetics."),
+                    () -> minecraft.gui.setScreen(new AccountScreen(this))));
+        }
         // Two to a row.
         for (int i = 0; i < tiles.size(); i += 2) {
             rows.add(list.across(tiles.subList(i, Math.min(i + 2, tiles.size()))));

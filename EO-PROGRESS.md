@@ -18,6 +18,7 @@ Statuses: **tested** (seen in the finished build), **only compiled**, **not done
 | W-009 | tested | A mistyped or offline address shows "Internal Exception: java.io.IOException: The Wisp proxy lost the connection" | Plain sentences now ("Couldn't reach the server. Check the address, or try again later.") | d986b4a: a mistyped and an offline address |
 | W-010 | tested | Signed in with Java, you see Alex or Steve instead of your own skin | The own skin was only worn without a sign-in token | d986b4a: own skin in the world and in Edit Profile |
 | W-011 | tested | The first start asks about the narrator, which the browser does not have | No longer asked | d986b4a: first start with new data |
-| W-012 | only compiled | World list and chat dates are hours off (always GMT) | TeaVM's time zone detection is off by default; the browser now names its zone (`TTimeZone`, `DateTimeZoneProvider` in tools/teavm-patches) | - |
+| W-012 | tested | World list and chat dates are hours off (always GMT) | TeaVM's time zone detection is off by default; the browser now names its zone (`TTimeZone`, `DateTimeZoneProvider` in tools/teavm-patches) | b08b286: the world list shows the local time |
 | W-013 | only compiled | A tab that crashes or is killed loses up to 5 minutes | Closing the tab saved already; now the world also saves every 45 s of real time (`WorkerServer`) | - |
 | W-014 | only compiled | "1 tries left" | "1 try left" (`RealmGate`) | - |
+| W-015 | only compiled | "Incari Chat" in the chat box, the friends icon of the pause menu and two buttons in Settings lead to "Chat isn't available" | That service is not in our build. The buttons are gone; the friends icon opens Realms (`ChatMenu`) | - |
