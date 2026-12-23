@@ -24,8 +24,8 @@ Statuses: **tested** (seen in the finished build), **only compiled**, **not done
 | W-015 | tested | "Incari Chat" in the chat box, the friends icon of the pause menu and two buttons in Settings lead to "Chat isn't available" | That service is not in our build. The buttons are gone; the friends icon opens Realms (`ChatMenu`) | f494672: no chat button; the icon is greyed out |
 | W-016 | tested | A second tab opens the same world, and everything done in it is lost | It never saved (no world gets damaged), but the warning was gone after 12 seconds. Singleplayer now says to close the other tab; without any storage (private window) it warns before the world list (`PlatformNotices`) | f494672: second tab refused with the reason |
 | W-017 | tested | A server's resource pack on `http://` never downloads | A page on https may not load it. It now comes through the region's relay (`RelayDownload`); `https://` packs still need a host that allows other sites | 34557eb: a pack on http:// loads after "Yes" |
-| W-018 | only compiled | Storage full: chunks are not saved and nobody says so; "Saving world" stays for minutes | Every chunk that failed wrote three error reports. Now one line, the "Saving failed" notice, and the chunk is tried again with the next save (`WorkerServer.reportChunkSaveFailure`) | - |
-| W-019 | only compiled | Sound goes on when the tab is in the background | Quiet while the tab is out of sight (`AudioJs`) | - |
+| W-018 | tested | Storage full: chunks are not saved and nobody says so; "Saving world" stays for minutes | Every chunk that failed wrote three error reports. Now one line, the "Saving failed" notice, and the chunk is tried again with the next save (`WorkerServer.reportChunkSaveFailure`) | ca45356: the notice appears, leaving takes 15 s instead of 3 minutes, the world opens again |
+| W-019 | tested | Sound goes on when the tab is in the background | Quiet while the tab is out of sight (`AudioJs`) | ca45356: sound stops and comes back |
 
 ## Common bugs, checked in b08b286 (26.3 WASM)
 Keyboard: no key reaches the page (F1, F3, F5, Tab, Space, Backspace, arrows, /), copy and paste with the outside, accents and other
@@ -36,4 +36,17 @@ glowing outline, torch light at night, rain, portals: passed. Sound with test to
 In f494672: two tabs, tab completion, trading, book, lingering potion, fireball, boat, TNT, water, crops, kick reason, a server that dies,
 mouse free on the next screen, 320x240 to 1366x700: passed.
 In 34557eb: blocked storage (says before the world list that worlds won't be saved), no WebGL, a browser that is too old: clear messages, passed.
-Not tested: 10 minutes in the background, sound by ear.
+
+## Final checks in ca45356
+| What | Result |
+|---|---|
+| Starts: normal, a 1.12 settings file, a damaged one | 0 page errors |
+| Online-mode server (Mojang's own 26.3, run locally) | 10 of 10, chat both ways, leaving, kick reason |
+| Placed, saved, page reloaded, opened again, 3 times | blocks, chest contents and inventory kept |
+| Long test, 77.2 minutes | 0 errors, 0 deaths; page process 1.27 to 1.78 GB, 1.27 GB again after a reload |
+| Game speed | 640 ticks in 32.1 s |
+| Slow mouse: 200 moves of 0.4 | 11.9 degrees: this version never had the bug of 1.12.2 and Rust |
+| M11: no raw movement, no mouse lock | normal lock; starts, 0 page errors |
+
+Not repeated in ca45356 (passed in d986b4a, see above): sign-in, the 9 Realms points, M1 to M10, M12, M13. Realm login with a Rust guest: 34557eb.
+Not tested: 10 minutes in the background, sound by ear, a real graphics card, guests from older versions.
