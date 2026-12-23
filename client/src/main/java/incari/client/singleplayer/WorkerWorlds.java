@@ -486,6 +486,9 @@ public final class WorkerWorlds {
                         }
                     }
                     case WorldMessages.REALM_STATE -> WorldRealm.stateFromWorker(bytes);
+                    case WorldMessages.SAVE_FAILED ->
+                        incari.client.platform.PlatformNotices.show(
+                                Minecraft.getInstance(), incari.platform.api.PlatformNotice.SAVE_FAILED);
                     case WorldMessages.FAILED -> {
                         failure = new String(bytes, StandardCharsets.UTF_8);
                         LOGGER.error("Singleplayer's server in a worker failed: {}", failure);

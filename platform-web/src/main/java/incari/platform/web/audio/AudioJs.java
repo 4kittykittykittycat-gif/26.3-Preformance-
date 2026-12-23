@@ -51,16 +51,19 @@ final class AudioJs {
 
     /**
      * Whether a sound started now will be heard soon: the context runs, or a gesture has asked it
-     * to. Before the first gesture it might not run for minutes, and short sounds are dropped then
-     * rather than all heard at once when it does.
+     * to. Before the first gesture it might not run for minutes, nor while the tab is out of sight, and
+     * short sounds are dropped then rather than all heard at once when it does.
      */
-    @JSBody(params = "ctx", script = "return ctx.state === 'running' || globalThis.incariAudio.unlockRequested;")
+    @JSBody(
+            params = "ctx",
+            script = "var a = globalThis.incariAudio;"
+                    + " return ctx.state === 'running' || (a.unlockRequested && !a.quietened);")
     static native boolean startsSoon(JSObject ctx);
 
     /**
      * Browsers start an audio context suspended until the page gets a click or a key press. This
      * shows a small prompt until then, resumes the context on the first gesture anywhere on the
-     * page, and starts the streams that were waiting for it.
+     * page, and starts the streams that were waiting for it. Later it is quiet while the tab is out of sight.
      */
     @JSBody(
             params = "ctx",
@@ -74,6 +77,9 @@ final class AudioJs {
                     + "  a.unlocked = true; startPending(); }"
                     + " function gesture() { a.unlockRequested = true; ctx.resume().then(done, function() {}); }"
                     + " ctx.addEventListener('statechange', done);"
+                    + " document.addEventListener('visibilitychange', function() {"
+                    + "  if (document.hidden && ctx.state === 'running') { a.quietened = true; ctx.suspend(); }"
+                    + "  else if (!document.hidden && a.quietened) { a.quietened = false; ctx.resume(); } });"
                     + " if (ctx.state === 'running') { a.unlocked = true; return; }"
                     + " a.unlocked = false;"
                     + " prompt = document.createElement('div'); prompt.id = 'incari-audio-unlock';"

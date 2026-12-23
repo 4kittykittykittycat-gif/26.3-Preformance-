@@ -18,6 +18,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.RegistryLayer;
 import net.minecraft.server.Services;
 import net.minecraft.server.WorldStem;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.progress.LevelLoadListener;
 import net.minecraft.server.notifications.NotificationManager;
@@ -29,7 +30,10 @@ import net.minecraft.server.players.PlayerList;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.debugchart.LocalSampleLogger;
 import net.minecraft.util.debugchart.SampleLogger;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.storage.RegionStorageInfo;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.level.storage.PlayerDataStorage;
@@ -50,6 +54,7 @@ final class WorkerServer extends MinecraftServer {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final long AUTOSAVE_NANOS = 45_000_000_000L;
+    private static final long SAVE_FAILURE_NANOS = 30_000_000_000L;
     /** The integrated server's least view and simulation distance. */
     private static final int MIN_DISTANCE = 2;
 
@@ -61,6 +66,9 @@ final class WorkerServer extends MinecraftServer {
     private volatile int viewDistance;
     private volatile int simulationDistance;
     private boolean paused = true;
+    private volatile Runnable saveFailed = () -> {};
+    /** When a chunk last failed to save and was reported ({@link System#nanoTime}); 0 for never. */
+    private volatile long lastSaveFailure;
     /** When the world last went to disk by itself (nanoTime). */
     private long lastAutosave = System.nanoTime();
     private int appliedSimulationDistance;
@@ -262,6 +270,35 @@ final class WorkerServer extends MinecraftServer {
     private void sendPermissions() {
         for (ServerPlayer player : getPlayerList().getPlayers()) {
             getPlayerList().sendPlayerPermissionLevel(player);
+        }
+    }
+
+    /** What to do when chunks can't be stored; called at most every 30 seconds, from any thread. */
+    void onSaveFailed(Runnable tellPlayer) {
+        saveFailed = tellPlayer;
+    }
+
+    /**
+     * The browser's storage is full, most likely. The game's own answer, three error reports for every chunk, takes
+     * minutes when a whole world can't be stored ("Saving world" seems stuck), and tells nobody here. This says it once,
+     * and the chunk stays changed: the next save tries it again.
+     */
+    @Override
+    public void reportChunkSaveFailure(Throwable throwable, RegionStorageInfo storageInfo, ChunkPos pos) {
+        long now = System.nanoTime();
+        if (lastSaveFailure == 0 || now - lastSaveFailure >= SAVE_FAILURE_NANOS) {
+            lastSaveFailure = now;
+            LOGGER.error("Failed to save chunk {},{} and maybe more", pos.x(), pos.z(), throwable);
+            saveFailed.run();
+        }
+        if (isRunning() && !isStopped()) {
+            execute(() -> {
+                ServerLevel level = getLevel(storageInfo.dimension());
+                LevelChunk chunk = level == null ? null : level.getChunkSource().getChunkNow(pos.x(), pos.z());
+                if (chunk != null && isRunning()) {
+                    chunk.markUnsaved();
+                }
+            });
         }
     }
 

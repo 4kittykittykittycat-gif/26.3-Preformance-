@@ -20,10 +20,12 @@ Statuses: **tested** (seen in the finished build), **only compiled**, **not done
 | W-011 | tested | The first start asks about the narrator, which the browser does not have | No longer asked | d986b4a: first start with new data |
 | W-012 | tested | World list and chat dates are hours off (always GMT) | TeaVM's time zone detection is off by default; the browser now names its zone (`TTimeZone`, `DateTimeZoneProvider` in tools/teavm-patches) | b08b286: the world list shows the local time |
 | W-013 | tested | A tab that crashes or is killed loses up to 5 minutes | Closing the tab saved already; now the world also saves every 45 s of real time (`WorkerServer`) | b08b286: browser killed 53 s after placing blocks, blocks, items and place all kept |
-| W-014 | only compiled | "1 tries left" | "1 try left" (`RealmGate`) | - |
+| W-014 | tested | "1 tries left" | "1 try left" (`RealmGate`) | 34557eb: Rust guest, wrong password twice, then the right one |
 | W-015 | tested | "Incari Chat" in the chat box, the friends icon of the pause menu and two buttons in Settings lead to "Chat isn't available" | That service is not in our build. The buttons are gone; the friends icon opens Realms (`ChatMenu`) | f494672: no chat button; the icon is greyed out |
 | W-016 | tested | A second tab opens the same world, and everything done in it is lost | It never saved (no world gets damaged), but the warning was gone after 12 seconds. Singleplayer now says to close the other tab; without any storage (private window) it warns before the world list (`PlatformNotices`) | f494672: second tab refused with the reason |
-| W-017 | only compiled | A server's resource pack on `http://` never downloads | A page on https may not load it. It now comes through the region's relay (`RelayDownload`); `https://` packs still need a host that allows other sites | - |
+| W-017 | tested | A server's resource pack on `http://` never downloads | A page on https may not load it. It now comes through the region's relay (`RelayDownload`); `https://` packs still need a host that allows other sites | 34557eb: a pack on http:// loads after "Yes" |
+| W-018 | only compiled | Storage full: chunks are not saved and nobody says so; "Saving world" stays for minutes | Every chunk that failed wrote three error reports. Now one line, the "Saving failed" notice, and the chunk is tried again with the next save (`WorkerServer.reportChunkSaveFailure`) | - |
+| W-019 | only compiled | Sound goes on when the tab is in the background | Quiet while the tab is out of sight (`AudioJs`) | - |
 
 ## Common bugs, checked in b08b286 (26.3 WASM)
 Keyboard: no key reaches the page (F1, F3, F5, Tab, Space, Backspace, arrows, /), copy and paste with the outside, accents and other
@@ -33,4 +35,5 @@ Broken resource packs: ignored, passed. Look: chest, ender chest, shulker box, h
 glowing outline, torch light at night, rain, portals: passed. Sound with test tones: clean, sliders right and kept: passed.
 In f494672: two tabs, tab completion, trading, book, lingering potion, fireball, boat, TNT, water, crops, kick reason, a server that dies,
 mouse free on the next screen, 320x240 to 1366x700: passed.
-Not tested: storage full, a real private window, 10 minutes in the background, sound by ear.
+In 34557eb: blocked storage (says before the world list that worlds won't be saved), no WebGL, a browser that is too old: clear messages, passed.
+Not tested: 10 minutes in the background, sound by ear.

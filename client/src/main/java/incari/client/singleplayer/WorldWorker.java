@@ -103,6 +103,7 @@ public final class WorldWorker {
         try {
             storage.takeOver(start.files());
             WorkerServer started = startServer(start);
+            started.onSaveFailed(() -> page.send(WorldMessages.SAVE_FAILED));
             server.set(started);
             Thread reader = new Thread(this::readPage, "Page reader");
             reader.setDaemon(true);

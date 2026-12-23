@@ -100,6 +100,8 @@ final class WorldMessages {
     static final int GUEST_END = 30;
     /** Who is in the realm and who is banned ({@code RealmGuard.state}). */
     static final int REALM_STATE = 31;
+    /** Chunks couldn't be stored (the browser's storage is full): the player should know. At most every 30 s. */
+    static final int SAVE_FAILED = 32;
 
     private WorldMessages() {}
 
