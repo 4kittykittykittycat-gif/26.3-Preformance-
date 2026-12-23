@@ -53,8 +53,8 @@ public final class SmoothFont implements GlyphProvider {
      */
     private static final Identifier FALLBACK = Identifier.fromNamespaceAndPath("incari", "fallback.ttf");
 
-    /** The theme's font: its file in Incari's pack, or null for the game's own pixel font. */
-    private static volatile @Nullable String chosenFile = "red_hat_display.ttf";
+    /** The theme's font: its file in Incari's pack, or null for the game's own pixel font, the default. */
+    private static volatile @Nullable String chosenFile;
 
     private static volatile float chosenScale = 1.0F;
 

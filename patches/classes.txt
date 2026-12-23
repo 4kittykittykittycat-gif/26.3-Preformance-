@@ -39,3 +39,6 @@ delete  com.mojang.blaze3d.audio.OpenAlUtil
 
 # Networking (ADR 0009): server addresses may be ws:// or wss:// URLs, for the WebSocket transport.
 replace net.minecraft.client.multiplayer.resolver.ServerAddress  client/src/main/java/net/minecraft/client/multiplayer/resolver/ServerAddress.java  26.3@14a581ac5e01
+
+# A browser can't see the local network: no scan, no error in the log.
+replace net.minecraft.client.server.LanServerDetection           client/src/main/java/net/minecraft/client/server/LanServerDetection.java           26.3@da78b435edbe

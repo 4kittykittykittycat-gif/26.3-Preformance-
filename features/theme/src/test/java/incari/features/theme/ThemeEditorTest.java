@@ -19,7 +19,7 @@ class ThemeEditorTest {
         game.system().load();
         assertThat(module.isEnabled()).isTrue();
         assertThat(game.theme).isEqualTo(ThemeColors.FROST);
-        assertThat(game.font).isEqualTo(UiFont.RED_HAT_DISPLAY);
+        assertThat(game.font).isEqualTo(UiFont.MINECRAFT);
         module.setEnabled(false);
         assertThat(module.isEnabled()).isTrue();
         assertThat(module.label()).isEqualTo("Frost");

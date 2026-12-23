@@ -32,6 +32,7 @@ public final class ServerHeading extends ServerSelectionList.LANHeader {
 
     /** Hook ({@code ServerSelectionList.refreshEntries}): the headings, when there are Top servers. */
     public static void addTo(List<ServerSelectionList.Entry> rows) {
+        rows.removeIf(row -> row instanceof ServerSelectionList.LANHeader); // a browser can't scan the local network
         int top = 0;
         int online = 0;
         for (ServerSelectionList.Entry row : rows) {

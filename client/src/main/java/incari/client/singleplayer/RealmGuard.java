@@ -161,7 +161,9 @@ final class RealmGuard {
     }
 
     synchronized boolean unban(String name) {
-        boolean was = banned.remove(key(name));
+        // TeaVM's TreeSet.remove always answers false: an unban was never saved
+        boolean was = banned.contains(key(name));
+        banned.remove(key(name));
         save();
         return was;
     }

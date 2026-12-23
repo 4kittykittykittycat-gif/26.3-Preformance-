@@ -79,7 +79,7 @@ public final class ThemeEditor extends Module {
             .integer("radius", "Corner rounding", 0, 8, ThemeColors.FROST.radius())
             .describedAs("How round buttons and panels are.");
     final ChoiceSetting<UiFont> font = settings()
-            .choice("font", "Font", UiFont.values(), UiFont.RED_HAT_DISPLAY, UiFont::label)
+            .choice("font", "Font", UiFont.values(), UiFont.MINECRAFT, UiFont::label)
             .describedAs("The text's font, in the menus, the HUD and the game.");
 
     private @Nullable ThemeColors applied;
@@ -142,11 +142,11 @@ public final class ThemeEditor extends Module {
 
     @Override
     protected void onDisable() {
-        // Only after a failure: back to Frost and Incari's font.
+        // Only after a failure: back to Frost and the game's font.
         applied = null;
         appliedFont = null;
         system().game().applyTheme(null);
-        system().game().applyFont(UiFont.RED_HAT_DISPLAY);
+        system().game().applyFont(UiFont.MINECRAFT);
     }
 
     /** Applies the settings when they've changed: a color field's typing shows at once. */

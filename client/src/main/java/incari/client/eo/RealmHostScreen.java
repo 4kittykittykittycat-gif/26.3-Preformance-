@@ -27,6 +27,9 @@ public final class RealmHostScreen extends EoScreen {
 
     private boolean hosting;
 
+    /** Ticks until Private and Public can be pressed, after closing a realm. */
+    private int justClosed;
+
     public RealmHostScreen(Screen parent) {
         super(parent, "Realms");
     }
@@ -37,17 +40,23 @@ public final class RealmHostScreen extends EoScreen {
         int left = cx() - 100;
         if (hosting) {
             button(left, cy() + 24, 98, "Copy Code", () -> EoPage.get().call("eoCopy", Realm.now().address()));
-            button(left + 102, cy() + 24, 98, "Close Realm", () -> EoPage.get().call("eoRealmHostClose"));
+            button(left + 102, cy() + 24, 98, "Close Realm", () -> {
+                EoPage.get().call("eoRealmHostClose");
+                justClosed = 15;
+            });
             button(left, cy() + 48, 200, "Players & Bans", () -> minecraft.gui.setScreen(new Players(this)));
         } else {
             button(left, cy() - 30, 200, "Secure Mode: " + (secure ? "§aON" : "§cOFF"), () -> {
                 secure = !secure;
                 rebuildWidgets();
             });
-            button(left, cy() + 14, 98, "Private", () -> start(false));
-            button(left + 102, cy() + 14, 98, "Public", () -> start(true));
+            // Where "Close Realm" was: a double click on that must not open a new realm.
+            button(left, cy() + 14, 98, "Private", () -> start(false)).active = justClosed <= 0;
+            button(left + 102, cy() + 14, 98, "Public", () -> start(true)).active = justClosed <= 0;
         }
-        button(left, Math.min(height / 4 + 144, height - 26), 200, CommonComponents.GUI_DONE, this::onClose);
+        // Under the other buttons also where the GUI is small on a big screen.
+        int done = Math.min(height - 26, Math.max(height / 4 + 144, cy() + 74));
+        button(left, done, 200, CommonComponents.GUI_DONE, this::onClose);
     }
 
     private static void start(boolean open) {
@@ -56,7 +65,7 @@ public final class RealmHostScreen extends EoScreen {
 
     @Override
     public void tick() {
-        if (Realm.now().hosting() != hosting) {
+        if (Realm.now().hosting() != hosting || (justClosed > 0 && --justClosed == 0)) {
             rebuildWidgets();
         }
     }
