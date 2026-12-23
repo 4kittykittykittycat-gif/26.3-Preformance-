@@ -1,6 +1,7 @@
 package incari.client.look;
 
 import incari.client.eo.RealmsScreen;
+import incari.client.platform.PlatformNotices;
 import incari.client.profile.PlayerName;
 import incari.client.profile.ProfileScreen;
 import java.util.function.Consumer;
@@ -21,7 +22,6 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -56,7 +56,7 @@ public final class TitleLook {
         }
         int cx = title.width / 2;
         int y = title.height / 4 + 48;
-        add.accept(button(Component.translatable("menu.singleplayer"), cx - 100, y, 200, () -> open(new SelectWorldScreen(title))));
+        add.accept(button(Component.translatable("menu.singleplayer"), cx - 100, y, 200, () -> open(PlatformNotices.singleplayer(title))));
         add.accept(button(
                 Component.translatable("menu.multiplayer"), cx - 100, y + 24, 200, () -> open(new JoinMultiplayerScreen(title))));
         add.accept(button(Component.literal("Realms"), cx - 100, y + 48, 200, () -> open(new RealmsScreen(title))));
