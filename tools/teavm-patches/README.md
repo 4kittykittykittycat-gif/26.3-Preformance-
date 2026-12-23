@@ -30,6 +30,7 @@ tests run on the JVM.
 | `TFormatter` | `%d` of `MIN_VALUE` printed `--` | A doubled minus sign in formatted numbers | `FormatterTest` |
 | `TSortedStreamImpl`, `TSimpleStreamImpl` | Sorted stream kept the source's size estimate | Tab list crashed in multiplayer | `StreamToArrayTest` |
 | `TSimpleStreamSpliterator` and its int, long and double versions | `tryAdvance` answered true once more after the last element, without giving one | The last mob of every chunk was made twice ("UUID of added entity already exists"): Guava's `mapWithIndex` reads through it | `StreamSpliteratorTest` |
+| `TTimeZone`, `DateTimeZoneProvider` | The default zone is always GMT (TeaVM's detection is off by default) | World list, chat and file times are hours off: the browser now names its zone | `TimeZoneTest` |
 | `TCharset` | `forName` knew only the canonical names, not `ISO_8859_1` | "Protocol error" on every online-mode server: the login hashes the server id through that name | `CharsetTest` |
 | `WasmGCJsoCommonGenerator` | Functions given to JavaScript weren't exported | Binaryen's `--closed-world` deleted `main` (ADR 0034) | — |
 | `WasmGCSupertypeFunctionGenerator` | `instanceof` and casts walked every tag range of a widely implemented interface | Slow type checks at start-up (ADR 0026) | — |

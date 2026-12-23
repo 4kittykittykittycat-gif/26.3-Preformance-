@@ -49,6 +49,7 @@ import org.slf4j.Logger;
 final class WorkerServer extends MinecraftServer {
 
     private static final Logger LOGGER = LogUtils.getLogger();
+    private static final long AUTOSAVE_NANOS = 45_000_000_000L;
     /** The integrated server's least view and simulation distance. */
     private static final int MIN_DISTANCE = 2;
 
@@ -60,6 +61,8 @@ final class WorkerServer extends MinecraftServer {
     private volatile int viewDistance;
     private volatile int simulationDistance;
     private boolean paused = true;
+    /** When the world last went to disk by itself (nanoTime). */
+    private long lastAutosave = System.nanoTime();
     private int appliedSimulationDistance;
     private boolean forceGameMode = true;
 
@@ -321,6 +324,7 @@ final class WorkerServer extends MinecraftServer {
             forceGameTimeSynchronization();
         }
         super.tickServer(haveTime);
+        autosaveSoon(wasPaused);
         tickRealm();
         int view = Math.max(MIN_DISTANCE, viewDistance);
         if (view != getPlayerList().getViewDistance()) {
@@ -335,6 +339,21 @@ final class WorkerServer extends MinecraftServer {
             LOGGER.info("Changing simulation distance to {}, from {}", simulation, appliedSimulationDistance);
             getPlayerList().setSimulationDistance(simulation);
             appliedSimulationDistance = simulation;
+        }
+    }
+
+    /**
+     * Saves every 45 seconds of real time. The game's own autosave is every 6000 ticks: five minutes, more
+     * on a slow computer, and a tab that crashes or is killed takes all of it along.
+     */
+    private void autosaveSoon(boolean wasPaused) {
+        long now = System.nanoTime();
+        if (wasPaused) {
+            // Pausing saved the world.
+            lastAutosave = now;
+        } else if (now - lastAutosave >= AUTOSAVE_NANOS) {
+            saveEverything(true, false, false);
+            lastAutosave = System.nanoTime();
         }
     }
 
