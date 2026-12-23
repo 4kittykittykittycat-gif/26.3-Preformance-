@@ -131,11 +131,15 @@ public final class OwnSkin {
 
     /**
      * Who wears this skin where no server sends one: the player, while they play offline under
-     * {@code id}; null for everyone else.
+     * {@code id} or with a Java account of the page (whose skin this then is: a page can't ask
+     * Minecraft's own service for it); null for everyone else.
      */
     public static @Nullable PlayerSkin forSelf(java.util.UUID id) {
         net.minecraft.client.User user = Minecraft.getInstance().getUser();
-        return id.equals(user.getProfileId()) && "0".equals(user.getAccessToken()) ? shared().playerSkin() : null;
+        return id.equals(user.getProfileId())
+                        && ("0".equals(user.getAccessToken()) || incari.client.eo.EoAccounts.java())
+                ? shared().playerSkin()
+                : null;
     }
 
     /** The game's default skins, in the order the list shows them. */
