@@ -163,11 +163,10 @@ class PlayerNameTest {
     }
 
     @Test
-    void suggestsNamesWithIncariThatEveryServerTakes() {
+    void suggestsNamesEveryServerTakes() {
         Random random = new Random(1);
         for (int i = 0; i < 10_000; i++) {
             String name = PlayerName.suggest(random);
-            assertThat(name).contains("Incari");
             assertThat(PlayerName.isValid(name)).as(name).isTrue();
             assertThat(PlayerName.isSuggestion(name)).as(name).isTrue();
         }
@@ -175,12 +174,12 @@ class PlayerNameTest {
 
     @Test
     void tellsMadeUpNamesFromChosenOnes() {
-        assertThat(PlayerName.isSuggestion("IncariFox482")).isTrue();
-        assertThat(PlayerName.isSuggestion("YeeIncari07")).isFalse();
-        assertThat(PlayerName.isSuggestion("YeeIncari70")).isTrue();
-        assertThat(PlayerName.isSuggestion("IncariFox")).isFalse();
-        assertThat(PlayerName.isSuggestion("IncariFox1")).isFalse();
+        assertThat(PlayerName.isSuggestion("YeerVigg482")).isTrue();
+        assertThat(PlayerName.isSuggestion("YeeVool07")).isFalse();
+        assertThat(PlayerName.isSuggestion("YeeVool70")).isTrue();
+        assertThat(PlayerName.isSuggestion("YeerVigg")).isFalse();
+        assertThat(PlayerName.isSuggestion("YeerVigg1")).isFalse();
         assertThat(PlayerName.isSuggestion("Steve_123")).isFalse();
-        assertThat(PlayerName.isSuggestion("Incari123")).isFalse();
+        assertThat(PlayerName.isSuggestion("Yeer123")).isFalse();
     }
 }

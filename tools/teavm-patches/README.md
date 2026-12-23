@@ -29,6 +29,7 @@ tests run on the JVM.
 | `TByteBuffer` | Absolute bulk `put` copied nothing when the source had no bytes after its position | Zero projection matrix; blank sprites | `AbsoluteBulkPutTest` |
 | `TFormatter` | `%d` of `MIN_VALUE` printed `--` | A doubled minus sign in formatted numbers | `FormatterTest` |
 | `TSortedStreamImpl`, `TSimpleStreamImpl` | Sorted stream kept the source's size estimate | Tab list crashed in multiplayer | `StreamToArrayTest` |
+| `TSimpleStreamSpliterator` and its int, long and double versions | `tryAdvance` answered true once more after the last element, without giving one | The last mob of every chunk was made twice ("UUID of added entity already exists"): Guava's `mapWithIndex` reads through it | `StreamSpliteratorTest` |
 | `WasmGCJsoCommonGenerator` | Functions given to JavaScript weren't exported | Binaryen's `--closed-world` deleted `main` (ADR 0034) | — |
 | `WasmGCSupertypeFunctionGenerator` | `instanceof` and casts walked every tag range of a widely implemented interface | Slow type checks at start-up (ADR 0026) | — |
 | `CoroutineFunctions`, `WasmGCDependencies` | 0.16.0's coroutines check the fiber with static `isPresentAndSuspending(fiber)`, twice the code of 0.15's `isSuspending()` and called after every call that may suspend; V8 then inlined less of the game | Compatible build 17% slower in the lobby at 4x throttle (ADR 0064) | — |
