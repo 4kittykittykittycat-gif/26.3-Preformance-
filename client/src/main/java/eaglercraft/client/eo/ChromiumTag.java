@@ -53,6 +53,11 @@ public final class ChromiumTag {
             Pattern.compile("(?i)^/?(?:tell|msg|w|m|whisper|message|pm|dm|t)\\s+(\\w{2,16})(?:\\s.*)?$");
     private static final Pattern NAME = Pattern.compile("(?<!\\w)\\w{2,16}(?!\\w)");
 
+    /** What comes after a name in the game's own news about a player ("maz_35 joined the game"), not in chat. */
+    private static final Pattern NEWS = Pattern.compile("(?i)^ (?:has )?(?:joined|left|quit|was|died|has|made|completed|"
+            + "reached|fell|drowned|burned|blew|hit|tried|went|walked|suffocated|starved|froze|withered|discovered|"
+            + "experienced|didn't|connected|disconnected|logged|voted|is now|earned|unlocked)\\b.*");
+
     /** Kind of logo by lower-case name: who the account server says is here, and the player. */
     private static Map<String, String> here = Map.of();
 
@@ -230,8 +235,13 @@ public final class ChromiumTag {
      * ("&lt;someone&gt; ...") only a name with an end of its own is.
      */
     private static boolean isSender(String line, int start, int end) {
-        return start < line.length()
-                && (!ends(line, 0, start) || ends(line, end, Math.min(line.length(), end + NEAR)));
+        if (start >= line.length()) {
+            return false;
+        }
+        if (ends(line, end, Math.min(line.length(), end + NEAR))) {
+            return true;
+        }
+        return !ends(line, 0, start) && !NEWS.matcher(line.substring(end)).matches();
     }
 
     /** Whether the game's own line {@code key} is something a player said. */

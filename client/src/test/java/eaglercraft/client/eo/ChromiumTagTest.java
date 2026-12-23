@@ -48,6 +48,9 @@ class ChromiumTagTest {
         assertThat(sender("<Stranger> maz_35 is cool")).isNull();
         assertThat(sender("[MOD] Stranger: hi maz_35")).isNull();
         assertThat(sender("hello everyone")).isNull();
+        assertThat(sender("maz_35 joined the game")).isNull();
+        assertThat(sender("[+] maz_35 has joined!")).isNull();
+        assertThat(sender("maz_35 was slain by Zombie")).isNull();
         assertThat(sender(Component.translatable("multiplayer.player.joined", "maz_35"))).isNull();
     }
 
