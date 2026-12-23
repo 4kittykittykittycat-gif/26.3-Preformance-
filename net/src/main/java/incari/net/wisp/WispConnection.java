@@ -2,7 +2,6 @@ package incari.net.wisp;
 
 import incari.platform.api.net.NetConnection;
 import incari.platform.api.net.PlatformNetwork;
-import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -52,6 +51,8 @@ public final class WispConnection implements NetConnection {
     private int credit;
 
     private boolean gameOpen;
+    /** Whether the server has sent anything. */
+    private boolean answered;
     private boolean closed;
     private final List<ByteBuffer> unsent = new ArrayList<>();
     private int unsentBytes;
@@ -189,18 +190,21 @@ public final class WispConnection implements NetConnection {
         }
     }
 
-    /** The proxy's reason for closing a stream, for the disconnect screen. */
-    static String reason(int code) {
+    /**
+     * The relay's reason for closing a stream, for the disconnect screen. Relays give 3 (and 0x41)
+     * for nearly everything, a mistyped address too, so what counts is whether the server answered.
+     */
+    static String reason(int code, boolean answered) {
         return switch (code) {
-            case 0x41 -> "The Wisp proxy couldn't open the connection";
-            case 0x42 -> "The Wisp proxy couldn't reach the server";
-            case 0x43 -> "The Wisp proxy timed out connecting to the server";
-            case 0x44 -> "The server refused the Wisp proxy's connection";
-            case 0x47 -> "The connection through the Wisp proxy timed out";
-            case 0x48 -> "The Wisp proxy blocks this server";
-            case 0x49 -> "The Wisp proxy is limiting connections; try again soon";
-            case 0x03 -> "The Wisp proxy lost the connection";
-            default -> "The Wisp proxy closed the connection (reason " + code + ")";
+            case 0x43 -> "The server didn't answer in time. It may be offline.";
+            case 0x44 -> "The server refused the connection. It may be offline, or the port is wrong.";
+            case 0x47 -> "The connection to the server timed out.";
+            case 0x48 -> "The relay doesn't allow this server. Try another Region.";
+            case 0x49 -> "The relay has too many connections right now. Try again soon, or choose another Region.";
+            default ->
+                answered
+                        ? "Lost the connection to the server."
+                        : "Couldn't reach the server. Check the address, or try again later.";
         };
     }
 
@@ -245,6 +249,7 @@ public final class WispConnection implements NetConnection {
                     }
                     case DATA -> {
                         if (stream == GAME_STREAM && gameOpen) {
+                            answered = true;
                             data = payload;
                         } else if (stream == SRV_STREAM && srvReply != null) {
                             connected = srvData(payload);
@@ -254,7 +259,8 @@ public final class WispConnection implements NetConnection {
                         int code = payload.hasRemaining() ? payload.get() & 0xFF : 0;
                         if (stream == GAME_STREAM && gameOpen) {
                             close = true;
-                            closedBy = code == CLOSE_VOLUNTARY ? null : new IOException(reason(code));
+                            closedBy =
+                                    code == CLOSE_VOLUNTARY ? null : new WispException(reason(code, answered));
                             finish();
                         } else if (stream == SRV_STREAM && srvReply != null) {
                             // No answer from the resolver: join the address as written.
@@ -264,7 +270,7 @@ public final class WispConnection implements NetConnection {
                         } else if (stream == 0) {
                             // The proxy turned the whole connection down.
                             close = true;
-                            closedBy = new IOException(reason(code));
+                            closedBy = new WispException(reason(code, answered));
                             finish();
                         }
                     }
@@ -341,7 +347,7 @@ public final class WispConnection implements NetConnection {
             if (tell) {
                 Throwable reason = cause != null || wasOpen
                         ? cause
-                        : new IOException("Couldn't reach the Wisp proxy " + address.proxy());
+                        : new WispException("Couldn't reach the relay. Check your internet, or choose another Region.");
                 listener.closed(reason);
             }
         }

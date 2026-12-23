@@ -108,7 +108,7 @@ class WispConnectionTest {
         proxy.listener.closed(null);
 
         assertThat(heard.connected).isFalse();
-        assertThat(heard.cause).hasMessageContaining("wisp.example.net");
+        assertThat(heard.cause).hasMessageContaining("the relay");
     }
 
     @Test

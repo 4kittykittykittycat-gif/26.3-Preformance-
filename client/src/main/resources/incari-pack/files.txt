@@ -16,6 +16,8 @@ assets/incari/font/poppins.ttf
 assets/incari/font/jetbrains_mono.ttf
 assets/incari/font/badge.json
 assets/incari/textures/font/badge.png
+assets/incari/font/chromium_tag.json
+assets/incari/textures/font/chromium_logo.png
 assets/incari/shaders/post/motion_blur.fsh = assets/incari/shaders/post/motion_blur.frag
 # Incari's text in other languages (ADR 0079); a regional variant reads its language's file.
 assets/incari/lang/de_de.json

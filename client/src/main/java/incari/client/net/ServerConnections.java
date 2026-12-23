@@ -19,6 +19,7 @@ import incari.net.relay.LanFraming;
 import incari.net.relay.LanLogin;
 import incari.net.relay.RelayWorldAddress;
 import incari.net.wisp.WispAddress;
+import incari.net.wisp.WispException;
 import incari.via.IncariVia;
 import incari.via.ViaPipeline;
 import io.netty.bootstrap.Bootstrap;
@@ -494,6 +495,12 @@ public final class ServerConnections {
         @Override
         public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
             LOGGER.warn("The connection to {} failed", address, cause);
+            String message = cause.getMessage();
+            if (cause instanceof WispException && message != null && ctx.pipeline().last() instanceof Connection game) {
+                // Written for the player: without the game's "Internal Exception: java.io..." around it.
+                game.disconnect(Component.literal(message));
+                return;
+            }
             ctx.fireExceptionCaught(cause);
         }
     }

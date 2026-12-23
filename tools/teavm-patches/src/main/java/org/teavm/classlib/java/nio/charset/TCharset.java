@@ -1,0 +1,171 @@
+/*
+ *  Copyright 2015 Alexey Andreev.
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ *  Modified for Incari (tools/teavm-patches/README.md): forName() knew only the six canonical names.
+ *  It now takes the JDK's usual other names for them too, such as ISO_8859_1.
+ */
+package org.teavm.classlib.java.nio.charset;
+
+import java.util.*;
+import org.teavm.classlib.java.nio.TByteBuffer;
+import org.teavm.classlib.java.nio.TCharBuffer;
+
+public abstract class TCharset implements Comparable<TCharset> {
+    private String canonicalName;
+    private String[] aliases;
+    private Set<String> aliasSet;
+
+    protected TCharset(String canonicalName, String[] aliases) {
+        checkCanonicalName(canonicalName);
+        for (String alias : aliases) {
+            checkCanonicalName(alias);
+        }
+        this.canonicalName = canonicalName;
+        this.aliases = aliases.clone();
+    }
+
+    private static void checkCanonicalName(String name) {
+        if (name.isEmpty()) {
+            throw new TIllegalCharsetNameException(name);
+        }
+        if (!isValidCharsetStart(name.charAt(0))) {
+            throw new TIllegalCharsetNameException(name);
+        }
+        for (int i = 1; i < name.length(); ++i) {
+            char c = name.charAt(i);
+            switch (c) {
+                case '-':
+                case '+':
+                case '.':
+                case ':':
+                case '_':
+                    break;
+                default:
+                    if (!isValidCharsetStart(c)) {
+                        throw new TIllegalCharsetNameException(name);
+                    }
+                    break;
+            }
+        }
+    }
+
+    private static boolean isValidCharsetStart(char c) {
+        return c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z';
+    }
+
+    public static TCharset forName(String charsetName) {
+        if (charsetName == null) {
+            throw new IllegalArgumentException("charsetName is null");
+        }
+        checkCanonicalName(charsetName);
+        TCharset charset = Charsets.value.get(charsetName.toUpperCase());
+        if (charset == null) {
+            throw new TUnsupportedCharsetException(charsetName);
+        }
+        return charset;
+    }
+
+    public static TCharset defaultCharset() {
+        return Charsets.value.get("UTF-8");
+    }
+
+    public final String name() {
+        return canonicalName;
+    }
+
+    public final Set<String> aliases() {
+        if (aliasSet == null) {
+            aliasSet = new HashSet<>();
+            for (String alias : aliases) {
+                aliasSet.add(alias);
+            }
+            aliasSet = Collections.unmodifiableSet(aliasSet);
+        }
+        return aliasSet;
+    }
+
+    public String displayName() {
+        return canonicalName;
+    }
+
+    public abstract boolean contains(TCharset cs);
+
+    public abstract TCharsetDecoder newDecoder();
+
+    public abstract TCharsetEncoder newEncoder();
+
+    public boolean canEncode() {
+        return true;
+    }
+
+    public final TCharBuffer decode(TByteBuffer bb) {
+        try {
+            return newDecoder()
+                    .onMalformedInput(TCodingErrorAction.REPLACE)
+                    .onUnmappableCharacter(TCodingErrorAction.REPLACE)
+                    .decode(bb);
+        } catch (TCharacterCodingException e) {
+            throw new AssertionError("Should never been thrown", e);
+        }
+    }
+
+    public final TByteBuffer encode(TCharBuffer cb) {
+        try {
+            return newEncoder()
+                    .onMalformedInput(TCodingErrorAction.REPLACE)
+                    .onUnmappableCharacter(TCodingErrorAction.REPLACE)
+                    .encode(cb);
+        } catch (TCharacterCodingException e) {
+            throw new AssertionError("Should never been thrown", e);
+        }
+    }
+
+    public final TByteBuffer encode(String str) {
+        return encode(TCharBuffer.wrap(str));
+    }
+
+    @Override
+    public final int compareTo(TCharset that) {
+        return canonicalName.compareToIgnoreCase(that.canonicalName);
+    }
+
+    static class Charsets {
+        private static final Map<String, TCharset> value = new HashMap<>();
+
+        private static void alias(String name, String... others) {
+            for (String other : others) {
+                value.put(other, value.get(name));
+            }
+        }
+
+        static {
+            TCharset[] charsets = { TStandardCharsets.UTF_8, TStandardCharsets.US_ASCII,
+                    TStandardCharsets.ISO_8859_1, TStandardCharsets.UTF_16, TStandardCharsets.UTF_16BE,
+                    TStandardCharsets.UTF_16LE };
+            for (TCharset charset : charsets) {
+                value.put(charset.name(), charset);
+            }
+            // The JDK's aliases, in upper case as forName looks them up.
+            alias("UTF-8", "UTF8", "UNICODE-1-1-UTF-8");
+            alias("US-ASCII", "ASCII", "ASCII7", "ISO646-US", "ISO_646.IRV:1991", "ISO_646.IRV:1983", "646", "CP367",
+                    "IBM367", "ANSI_X3.4-1968", "ANSI_X3.4-1986", "ISO-IR-6", "US", "CSASCII");
+            alias("ISO-8859-1", "ISO_8859_1", "ISO8859_1", "ISO8859-1", "ISO_8859-1", "ISO_8859-1:1987", "8859_1",
+                    "LATIN1", "L1", "ISO-IR-100", "IBM819", "IBM-819", "CP819", "819", "CSISOLATIN1");
+            alias("UTF-16", "UTF_16", "UTF16", "UNICODE", "UNICODEBIG");
+            alias("UTF-16BE", "UTF_16BE", "ISO-10646-UCS-2", "X-UTF-16BE", "UNICODEBIGUNMARKED");
+            alias("UTF-16LE", "UTF_16LE", "X-UTF-16LE", "UNICODELITTLEUNMARKED");
+        }
+    }
+}

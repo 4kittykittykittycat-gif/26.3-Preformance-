@@ -13,3 +13,6 @@ Statuses: **tested** (seen in the finished build), **only compiled**, **not done
 | W-004 | only compiled | Multiplayer shows "Scanning for games on your local network" and logs an error | A browser can't scan. The row and the scan are gone | - |
 | W-005 | only compiled | "isn't banned" after unbanning somebody | The TeaVM of the 1.12.2 version answers false from `TreeSet.remove`. This version's TeaVM is newer and looks right; it now asks with `contains` first either way | - |
 | W-006 | only compiled | A new player gets a name with "Incari" in it | Names now come from the word list of our other versions | - |
+| W-007 | only compiled | "Internal Exception: java.lang.IllegalStateException: Protocol error" on every server with online mode | The login asks for the charset `ISO_8859_1`; TeaVM knew only `ISO-8859-1`. Fixed in tools/teavm-patches (`TCharset`) | cause proven: with the name swapped in a test copy, Mojang's own 26.3 server let us in, same key, chat both ways |
+| W-008 | only compiled | The Chromium tag is an empty box in chat and the tab list | Its two files were missing from the pack's list `files.txt` | - |
+| W-009 | only compiled | A mistyped or offline address shows "Internal Exception: java.io.IOException: The Wisp proxy lost the connection" | Plain sentences now ("Couldn't reach the server. Check the address, or try again later.") | - |
