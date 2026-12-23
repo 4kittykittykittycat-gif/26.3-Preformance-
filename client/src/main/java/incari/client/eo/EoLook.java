@@ -24,6 +24,9 @@ public final class EoLook {
     }
 
     public static void tick(Minecraft minecraft) {
+        // The first start's question about the narrator, which a browser doesn't have. Ticks run while the game loads,
+        // before it picks its first screen.
+        minecraft.options.onboardAccessibility = false;
         EoAccounts.tick(minecraft);
         WorldRealm.tick(minecraft);
         ChromiumTag.tick(minecraft);
