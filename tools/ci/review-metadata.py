@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mojang republishes a release's version JSON now and then (a refreshed asset index), which breaks the pin in
-incari.properties. This does the review the pin asks for: the new JSON must name the same client jar, Java version and
+eaglercraft.properties. This does the review the pin asks for: the new JSON must name the same client jar, Java version and
 libraries, every one by its checksum, as the copy reviewed on 2026-12-21. Only then is the pin moved, for this run."""
 import hashlib, json, re, sys, urllib.request
 
@@ -13,7 +13,7 @@ def get(url):
         return answer.read()
 
 
-text = open('incari.properties', encoding='utf-8').read()
+text = open('eaglercraft.properties', encoding='utf-8').read()
 version = re.search(r'^minecraft\.version=(.+)$', text, re.M)[1]
 entry = next(v for v in json.loads(get(MANIFEST))['versions'] if v['id'] == version)
 raw = get(entry['url'])
@@ -29,5 +29,5 @@ print(f"{version}: JSON {sha}, {len(libraries)} libraries, asset index {data['as
 if found != REVIEWED:
     sys.exit('the client jar or a library changed: this needs a person to look at it')
 print('client jar and libraries as reviewed')
-open('incari.properties', 'w', encoding='utf-8').write(
+open('eaglercraft.properties', 'w', encoding='utf-8').write(
     re.sub(r'^minecraft\.versionJson\.sha1=.*$', f'minecraft.versionJson.sha1={sha}', text, flags=re.M))

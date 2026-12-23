@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 15 Oct 2026 18:43:22 -0400
+Subject: [PATCH] cosmetics: Eaglercraft's badge before Eaglercraft players'
+ names in chat
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/components/ChatComponent.java b/src/main/java/net/minecraft/client/gui/components/ChatComponent.java
+index 79bc07ab81dbae312d62d65f3530c370f6cef56a..7305a371fa4283e8dc96c14a45c17c560b85d739 100644
+--- a/src/main/java/net/minecraft/client/gui/components/ChatComponent.java
++++ b/src/main/java/net/minecraft/client/gui/components/ChatComponent.java
+@@ -264,3 +264,5 @@
+     ) {
+-        GuiMessage message = new GuiMessage(this.minecraft.gui.hud.getGuiTicks(), contents, signature, source, tag);
++        // Eaglercraft start: the Chromium tag before a line whose sender plays on it
++        GuiMessage message = new GuiMessage(this.minecraft.gui.hud.getGuiTicks(), eaglercraft.client.eo.ChromiumTag.chat(contents), signature, source, tag);
++        // Eaglercraft end
+         if (this.visibleMessageFilter.test(message)) {

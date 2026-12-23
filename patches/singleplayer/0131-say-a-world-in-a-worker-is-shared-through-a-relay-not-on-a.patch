@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Mon, 12 Oct 2026 22:54:48 -0400
+Subject: [PATCH] singleplayer: Say a world in a worker is shared through a
+ relay, not on a port
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java b/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
+index cf39f588c7770e91bd2f0c8da7edd3bad2ca8082..ba3198383466addd9da77be0422bc449ff6f94a9 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/WorldOptionsScreen.java
+@@ -637,2 +637,5 @@
+                 : Component.translatable("menu.multiplayerOptions.publish.started.online");
++            // Eaglercraft start: a world in a worker is shared through a relay, not on a port (ADR 0062)
++            if (eaglercraft.client.singleplayer.WorkerWorlds.publishedMessage() != null) message = eaglercraft.client.singleplayer.WorkerWorlds.publishedMessage();
++            // Eaglercraft end
+             this.sendPublishMessage(message);

@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 8 Oct 2026 23:16:27 -0400
+Subject: [PATCH] worldgen: Take the surface rules' first positional draw
+ without making the random
+
+
+diff --git a/src/main/java/net/minecraft/world/level/levelgen/XoroshiroRandomSource.java b/src/main/java/net/minecraft/world/level/levelgen/XoroshiroRandomSource.java
+index 7aa4e52d4d526925525fa5f88069218d1be2f737..97afcbf2131fdd26897bf7b626e67dac15cdfb29 100644
+--- a/src/main/java/net/minecraft/world/level/levelgen/XoroshiroRandomSource.java
++++ b/src/main/java/net/minecraft/world/level/levelgen/XoroshiroRandomSource.java
+@@ -138,2 +138,12 @@
+ 
++        // Eaglercraft start: the seeds a position's random is made with, for eaglercraft.client.world.PositionalRandoms
++        public long eaglercraftSeedAt(final int x, final int y, final int z) {
++            return Mth.getSeed(x, y, z) ^ this.seedLo;
++        }
++
++        public long eaglercraftSeedHi() {
++            return this.seedHi;
++        }
++        // Eaglercraft end
++
+         @VisibleForTesting
+diff --git a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
+index c2790f80cb41c8e0e4508cae29d70ec44309d3af..11a3def0347b7dad4507c6333b2ded8f723f13be 100644
+--- a/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
++++ b/src/main/java/net/minecraft/world/level/levelgen/material/MaterialSystem.java
+@@ -220,3 +220,5 @@
+         double noiseValue = this.surfaceNoise.get(blockX, 0.0, blockZ);
+-        return (int)(noiseValue * 2.75 + 3.0 + this.noiseRandom.at(blockX, 0, blockZ).nextDouble() * 0.25);
++        // Eaglercraft start: the first draw without making the random
++        return (int)(noiseValue * 2.75 + 3.0 + eaglercraft.client.world.PositionalRandoms.nextDoubleAt(this.noiseRandom, blockX, 0, blockZ) * 0.25);
++        // Eaglercraft end
+     }
+diff --git a/src/main/java/net/minecraft/world/level/levelgen/material/condition/VerticalGradientCondition.java b/src/main/java/net/minecraft/world/level/levelgen/material/condition/VerticalGradientCondition.java
+index fe68d13f80bf9358e30939ea257a0bbe84dc42df..1a40f58402a49432baa4490f75da567d9313164b 100644
+--- a/src/main/java/net/minecraft/world/level/levelgen/material/condition/VerticalGradientCondition.java
++++ b/src/main/java/net/minecraft/world/level/levelgen/material/condition/VerticalGradientCondition.java
+@@ -44,4 +44,5 @@
+                 double probability = Mth.map(blockY, trueAtAndBelow, falseAtAndAbove, 1.0, 0.0);
+-                RandomSource random = randomFactory.at(this.context.blockX(), blockY, this.context.blockZ());
+-                return random.nextFloat() < probability;
++                // Eaglercraft start: the first draw without making the random
++                return eaglercraft.client.world.PositionalRandoms.nextFloatAt(randomFactory, this.context.blockX(), blockY, this.context.blockZ()) < probability;
++                // Eaglercraft end
+             }

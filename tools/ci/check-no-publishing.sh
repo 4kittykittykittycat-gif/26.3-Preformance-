@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails if any workflow could publish a build. Every Incari build contains Mojang code, so CI
+# Fails if any workflow could publish a build. Every Eaglercraft build contains Mojang code, so CI
 # may compile and test, but must never upload artifacts, cut releases or deploy pages.
 set -euo pipefail
 

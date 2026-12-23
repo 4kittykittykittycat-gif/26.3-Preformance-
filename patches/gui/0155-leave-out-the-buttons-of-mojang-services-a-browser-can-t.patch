@@ -1,0 +1,89 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 23 Dec 2026 18:15:35 -0500
+Subject: [PATCH] gui: Leave out the buttons of Mojang services a browser can't
+ reach
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
+index 2b9135760e6dd14d611a243d38d424a5180afba1..ce12cab3504b5aecc89785bc4eefd4eb96282138 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/PauseScreen.java
+@@ -107,53 +107,6 @@
+         helper.addChild(this.openScreenButton(STATS, () -> new StatsScreen(this, this.minecraft.player.getStats())));
+-        LinearLayout iconButtonRow = LinearLayout.horizontal().spacing(4);
+-        SpriteIconButton reportBugsButton = SpriteIconButton.builder(REPORT_BUGS, ConfirmLinkScreen.confirmLink(this, CommonLinks.SNAPSHOT_BUGS_FEEDBACK), true)
+-            .width(20)
+-            .sprite(Identifier.withDefaultNamespace("pause_menu/bug"), 15, 15)
+-            .withTootip()
+-            .build();
+-        reportBugsButton.active = !SharedConstants.getCurrentVersion().dataVersion().isSideSeries();
+-        iconButtonRow.addChild(reportBugsButton);
+-        SpriteIconButton feedbackButton = SpriteIconButton.builder(
+-                SEND_FEEDBACK,
+-                ConfirmLinkScreen.confirmLink(this, SharedConstants.getCurrentVersion().stable() ? CommonLinks.RELEASE_FEEDBACK : CommonLinks.SNAPSHOT_FEEDBACK),
+-                true
+-            )
+-            .width(20)
+-            .sprite(Identifier.withDefaultNamespace("pause_menu/social_interactions"), 15, 15)
+-            .withTootip()
+-            .build();
+-        iconButtonRow.addChild(feedbackButton);
+-        this.friends = CommonButtons.friends(
+-            20,
+-            var1x -> OnlineOptionsScreen.confirmFriendsListEnabled(this.minecraft, () -> this.minecraft.gui.setScreen(new FriendsOverlayScreen(this)), this),
+-            !this.minecraft.isDemo() && !this.minecraft.isOfflineDeveloperMode()
+-        );
+-        iconButtonRow.addChild(this.friends);
+-        SpriteIconButton playerReportingButton = SpriteIconButton.builder(
+-                PLAYER_REPORTING, var1x -> this.minecraft.gui.setScreen(new SocialInteractionsScreen(this)), true
+-            )
+-            .width(20)
+-            .sprite(Identifier.withDefaultNamespace("pause_menu/player_reporting"), 15, 15)
+-            .withTootip()
+-            .build();
+-        iconButtonRow.addChild(playerReportingButton);
+-        IntegratedServer integratedServer = this.minecraft.getSingleplayerServer();
+-        if (integratedServer != null && this.minecraft.player != null) {
+-            List<Entry<UUID, PlayerInfo>> list = this.minecraft
+-                .player
+-                .connection
+-                .getSeenPlayers()
+-                .entrySet()
+-                .stream()
+-                .filter(entry -> entry.getKey() != this.minecraft.player.getUUID())
+-                .toList();
+-            if (list.isEmpty()) {
+-                playerReportingButton.active = false;
+-                playerReportingButton.setTooltip(NO_PLAYERS_TO_REPORT_TOOLTIP);
+-            }
+-        }
+-
+-        helper.addChild(iconButtonRow, 2, gridLayout.newCellSettings().alignHorizontallyCenter());
++        // Eaglercraft: no row of icons; bug reports, friends and player reporting are Mojang's services, which a browser can't reach
+         // Eaglercraft start: voice chat's screen, on a server with Eagler voice
+         eaglercraft.client.eagler.VoiceScreen.addPauseButton(helper, this);
++        // Eaglercraft end
+         // Eaglercraft start: an Eagler server's own buttons (its pause_menu.yml)
+@@ -185,2 +138,3 @@
+         gridLayout.visitWidgets(this::addRenderableWidget);
++        eaglercraft.client.eagler.PauseMenuHooks.addOverlays(this, this::addRenderableOnly); // Eaglercraft: an Eagler server's icons over its buttons
+     }
+diff --git a/src/main/java/net/minecraft/client/gui/screens/options/OnlineOptionsScreen.java b/src/main/java/net/minecraft/client/gui/screens/options/OnlineOptionsScreen.java
+index a81eef5eb9428d18ee774f79564e446fb5f8e594..d86325ba7e12664b0687c169b387af686f3c387f 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/options/OnlineOptionsScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/options/OnlineOptionsScreen.java
+@@ -53,2 +53,5 @@
+     public static void confirmFriendsListEnabled(final Minecraft minecraft, final Runnable onEnabled, final @Nullable Screen lastScreen) {
++        // Eaglercraft start: Mojang's friends need a Microsoft account's services; Realms are how friends play together here
++        if (eaglercraft.client.eo.EoLook.openFriends(lastScreen)) return;
++        // Eaglercraft end
+         PlayerSocialManager playerSocialManager = minecraft.getPlayerSocialManager();
+diff --git a/src/main/java/net/minecraft/client/gui/screens/social/PlayerEntry.java b/src/main/java/net/minecraft/client/gui/screens/social/PlayerEntry.java
+index 72408dd2de9608395c3284523e6d2a35cbdd83eb..51b6ec4db0f62b705a2e4b953b92f7a636c1d1b2 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/social/PlayerEntry.java
++++ b/src/main/java/net/minecraft/client/gui/screens/social/PlayerEntry.java
+@@ -124,2 +124,3 @@
+             this.reportButton.setTooltipDelay(TOOLTIP_DELAY);
++            this.reportButton.visible = false; // Eaglercraft: Mojang's player reports need Mojang's services
+             this.hideButton = new ImageButton(0, 0, 20, 20, MUTE_BUTTON_SPRITES, button -> {

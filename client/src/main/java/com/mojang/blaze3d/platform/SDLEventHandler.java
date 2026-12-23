@@ -1,12 +1,11 @@
 package com.mojang.blaze3d.platform;
 
-import incari.client.modules.IncariModules;
-import incari.client.platform.ClientPlatform;
-import incari.client.platform.PlatformNotices;
-import incari.platform.api.PlatformNotice;
-import incari.platform.api.input.KeyAction;
-import incari.platform.api.input.KeyModifiers;
-import incari.platform.api.window.PlatformEventListener;
+import eaglercraft.client.platform.ClientPlatform;
+import eaglercraft.client.platform.PlatformNotices;
+import eaglercraft.platform.api.PlatformNotice;
+import eaglercraft.platform.api.input.KeyAction;
+import eaglercraft.platform.api.input.KeyModifiers;
+import eaglercraft.platform.api.window.PlatformEventListener;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
@@ -18,7 +17,7 @@ import net.minecraft.client.server.IntegratedServer;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari's replacement for Mojang's SDL event pump (patches/classes.txt). The name stays because
+ * Eaglercraft's replacement for Mojang's SDL event pump (patches/classes.txt). The name stays because
  * the game refers to it; the events now come from the platform, and go to the same handlers.
  *
  * <p>Window events update the {@link Window} at once. Input events are handed to the game through
@@ -37,7 +36,7 @@ public class SDLEventHandler implements PlatformEventListener {
     /** The game loop has run a pass, so frames have begun ({@link #pumpEvents}). */
     private boolean looping;
 
-    /** The game's one handler, for Incari's own wait loops (singleplayer's server in a worker). */
+    /** The game's one handler, for Eaglercraft's own wait loops (singleplayer's server in a worker). */
     private static @Nullable SDLEventHandler current;
 
     public SDLEventHandler(final Minecraft minecraft, final Window window) {
@@ -117,8 +116,7 @@ public class SDLEventHandler implements PlatformEventListener {
     public void minimizedChanged(final boolean minimized) {
         if (minimized) {
             // A hidden page may be closed next, with nothing run after.
-            IncariModules.saveNow();
-            // Singleplayer's server on the page saves now too, as it does when the game pauses (a
+            // Singleplayer's server on the page saves now, as it does when the game pauses (a
             // world in a worker is told by the page itself: PlatformChannel.sendWhenLeaving).
             IntegratedServer server = this.minecraft.getSingleplayerServer();
             if (server != null) {
@@ -180,10 +178,8 @@ public class SDLEventHandler implements PlatformEventListener {
 
     @Override
     public void keymapChanged() {
-        // Key names depend on the layout: refresh them where they're shown (the modules' HUD
-        // names keys too, Keystrokes).
+        // Key names depend on the layout: refresh them where they're shown.
         this.minecraft.execute(() -> {
-            IncariModules.keymapChanged();
             if (this.minecraft.gui.screen() instanceof KeyBindsScreen keyBinds) {
                 keyBinds.refreshKeybindLabels();
             }

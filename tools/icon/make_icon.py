@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Draws Incari's icon: a snow-white pine with a comet circling up it, its tail fading below.
+"""Draws Eaglercraft's icon: a snow-white pine with a comet circling up it, its tail fading below.
 
     python3 tools/icon/make_icon.py
 
-Writes tools/icon/incari-icon.svg (the source art, 512 units square, transparent), and with
+Writes tools/icon/eaglercraft-icon.svg (the source art, 512 units square, transparent), and with
 rsvg-convert on the path, the PNGs the client reads: the window icon's sizes and the 256-pixel
-image the GUI draws the mark from (incari.client.ui.Logo), under the Incari pack; the 32-pixel
-badge glyph the incari:badge font shows before Incari players' name tags; and the page's
+image the GUI draws the mark from (eaglercraft.client.ui.Logo), under the Eaglercraft pack; the 32-pixel
+badge glyph the eaglercraft:badge font shows before Eaglercraft players' name tags; and the page's
 favicon, the 48-pixel PNG written into app-web's index.html (so the one-file build has it too).
 
 Standard library only. The trail is a cone-shaped helix around the tree, cut in short quads: SVG
@@ -23,11 +23,11 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PACK = HERE.parents[1] / "client/src/main/resources/incari-pack/assets/incari/textures/gui"
+PACK = HERE.parents[1] / "client/src/main/resources/eaglercraft-pack/assets/eaglercraft/textures/gui"
 PAGE = HERE.parents[1] / "app-web/src/main/web/index.html"
 SIZES = (16, 32, 48, 128, 256)
 FAVICON = 48
-BADGE = HERE.parents[1] / "client/src/main/resources/incari-pack/assets/incari/textures/font/badge.png"
+BADGE = HERE.parents[1] / "client/src/main/resources/eaglercraft-pack/assets/eaglercraft/textures/font/badge.png"
 
 CX = 256
 TIP = 50
@@ -181,7 +181,7 @@ def svg():
 
 
 def main():
-    source = HERE / "incari-icon.svg"
+    source = HERE / "eaglercraft-icon.svg"
     source.write_text(svg())
     print(f"Wrote {source}")
     if shutil.which("rsvg-convert") is None:
@@ -192,7 +192,7 @@ def main():
         png = PACK / f"icon_{size}.png"
         subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), str(source), "-o", str(png)], check=True)
         print(f"Wrote {png}")
-    # The badge, cropped so the tree runs from the glyph's top to its baseline: incari:badge's glyph
+    # The badge, cropped so the tree runs from the glyph's top to its baseline: eaglercraft:badge's glyph
     # is 9 units with 8 above the baseline, as tall as the name tag's capitals.
     side = (TRUNK_BOTTOM - TIP) * 9 / 8
     cropped = HERE / "badge.svg"

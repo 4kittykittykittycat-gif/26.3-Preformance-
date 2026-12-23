@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 13 Oct 2026 18:56:28 -0400
+Subject: [PATCH] multiplayer: The player's saved servers marked as theirs,
+ kept beside featured ones
+
+
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerList.java b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+index 162ead132ddb18a387f7d1326f64d2a43baf6bed..7fad5b0cba160ae24087b5da24ca086f7cb614d9 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerList.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+@@ -44,3 +44,3 @@
+                 // Eaglercraft start: featured servers first, never saved
+-                if (eaglercraft.client.net.FeaturedServers.isSavedCopy(serverData)) return;
++                if (eaglercraft.client.net.FeaturedServers.isSavedCopy(serverTag, serverData)) return;
+                 // Eaglercraft end
+@@ -77,2 +77,5 @@
+             CompoundTag tag = new CompoundTag();
++            // Eaglercraft start: the player's own entries told apart from older builds' featured copies
++            eaglercraft.client.net.FeaturedServers.markOwn(serverTags);
++            // Eaglercraft end
+             tag.put("servers", serverTags);

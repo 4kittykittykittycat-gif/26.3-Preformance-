@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sun, 25 Oct 2026 20:37:03 -0400
+Subject: [PATCH] multiplayer: Join a server through a Wisp proxy (Wispcraft),
+ chosen per server
+
+Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
+index 62d4ece33e8d89f481b5b72f50fd9490d659cf8e..89efc101e1d581a0b43416723cdf915ef398b22a 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
+@@ -103,2 +103,5 @@
+ 
++                    // Eaglercraft start: a server joined through a Wisp proxy is resolved by the proxy
++                    eaglercraft.client.net.WispServers.route(server);
++                    // Eaglercraft end
+                     Optional<InetSocketAddress> resolvedAddress = ServerNameResolver.DEFAULT
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
+index 9087fc70b225af5e21c86570bf6d956182671ed3..ec256783626134e843038129fb810fd320b32269 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
+@@ -38,2 +38,5 @@
+     // Eaglercraft end
++    // Eaglercraft start: whether to join this server through a Wisp proxy (Wispcraft), saved with it
++    public eaglercraft.client.net.WispChoice eaglercraftWisp = eaglercraft.client.net.WispChoice.OFF;
++    // Eaglercraft end
+ 
+@@ -58,2 +61,5 @@
+         // Eaglercraft end
++        // Eaglercraft start: the Wisp choice
++        eaglercraft.client.net.WispServers.write(this, tag);
++        // Eaglercraft end
+         return tag;
+@@ -77,2 +83,5 @@
+         // Eaglercraft end
++        // Eaglercraft start: the Wisp choice
++        eaglercraft.client.net.WispServers.read(server, tag);
++        // Eaglercraft end
+         return server;
+@@ -125,2 +134,5 @@
+         // Eaglercraft end
++        // Eaglercraft start: the Wisp choice
++        this.eaglercraftWisp = other.eaglercraftWisp;
++        // Eaglercraft end
+     }
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
+index 65cd5e0115c542896f1bf400cd77f12c1d8327f9..d82b1852b66558001266b8f7c7a5e0a0647458c3 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerStatusPinger.java
+@@ -61,2 +61,5 @@
+         // Eaglercraft end
++        // Eaglercraft start: a server joined through a Wisp proxy is resolved by the proxy
++        eaglercraft.client.net.WispServers.route(data);
++        // Eaglercraft end
+         Optional<InetSocketAddress> resolvedAddress = ServerNameResolver.DEFAULT.resolveAddress(rawAddress).map(ResolvedServerAddress::asInetSocketAddress);
+diff --git a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
+index 2d6be7a04f1e0c135c85edbe11dca0c7e38fa431..32e2d1134ef38badc1e466860875e93f9b229e6e 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
++++ b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
+@@ -26,2 +26,7 @@
+         // Eaglercraft end
++        // Eaglercraft start: a Wisp proxy resolves the host itself
++        if (eaglercraft.client.net.WispServers.isRouted(address)) {
++            return eaglercraft.client.net.WispServers.resolve(address, this.addressCheck);
++        }
++        // Eaglercraft end
+         Optional<ResolvedServerAddress> resolvedAddress = this.resolver.resolve(address);

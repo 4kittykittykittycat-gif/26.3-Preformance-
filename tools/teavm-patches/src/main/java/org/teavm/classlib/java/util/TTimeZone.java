@@ -152,7 +152,7 @@ public abstract class TTimeZone implements Serializable, Cloneable {
      */
     public static TTimeZone getDefault() {
         if (defaultTz == null) {
-            // Incari: the browser says which zone it is in. detectTimezone is switched off by default.
+            // Eaglercraft: the browser says which zone it is in. detectTimezone is switched off by default.
             defaultTz = new TIANATimeZone(DateTimeZoneProvider.browserTimezone());
             if (defaultTz == null) {
                 defaultTz = TTimeZone.GMT;

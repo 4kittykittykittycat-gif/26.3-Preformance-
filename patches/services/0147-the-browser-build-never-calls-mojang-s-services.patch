@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Fri, 13 Nov 2026 22:10:17 -0500
+Subject: [PATCH] services: The browser build never calls Mojang's services
+
+Minecraft builds an online discovery service, which starts fetching
+from Mojang (and retrying) the moment it's made. Where the platform
+has Mojang's services off, it gets the offline one instead.
+
+Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 8abc80effe36bcab2f665759dbf970e12b8ab7f9..ae9894342da13981d6f3016a43d70bc5c4ac8232 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -406,3 +406,5 @@
+         this.offlineDeveloperMode = gameConfig.game.offlineDeveloperMode;
+-        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode);
++        // Eaglercraft start: the browser build never calls Mojang's services
++        MinecraftServicesDiscoveryService discoveryService = eaglercraft.client.platform.OnlineServices.discovery(this.proxy, !this.offlineDeveloperMode);
++        // Eaglercraft end
+         this.services = Services.create(discoveryService, this.gameDirectory);

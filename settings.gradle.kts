@@ -1,4 +1,4 @@
-rootProject.name = "incari"
+rootProject.name = "eaglercraft"
 
 pluginManagement {
     repositories {
@@ -32,7 +32,6 @@ include(":tools:teavm-patches")
 include(":tools:shaders")
 include(":tools:sprites")
 include(":tools:wsbridge")
-include(":tools:onlinedev")
 
 // The platform layer (ARCHITECTURE.md, layer 1).
 include(":platform-api")
@@ -41,56 +40,11 @@ include(":platform-web")
 // The JDK pieces TeaVM lacks, for the browser build.
 include(":web-classlib")
 
-// The game: the patched vendor tree from work/client plus the Incari code it calls.
+// The game: the patched vendor tree from work/client plus the Eaglercraft code it calls.
 include(":client")
 
 // The terrain mesher: no game types, so it also compiles alone for the page's workers.
 include(":mesher")
-
-// Incari accounts and the online service, client side (ADR 0058): no game types.
-include(":online")
-
-// The module framework (ADR 0046) and the features built on it, one project each.
-include(":framework")
-include(":features:togglesprint")
-include(":features:lowfire")
-include(":features:nohurtcam")
-include(":features:clearchat")
-include(":features:armorpotionview")
-include(":features:customscoreboard")
-include(":features:waypoints")
-include(":features:minimap")
-include(":features:fpsdisplay")
-include(":features:cps")
-include(":features:reachdisplay")
-include(":features:keystrokes")
-include(":features:coordinates")
-include(":features:shieldtotem")
-include(":features:cooldownindicator")
-include(":features:crosshair")
-include(":features:freelook")
-include(":features:zoom")
-include(":features:saturation")
-include(":features:weatherchanger")
-include(":features:lowshield")
-include(":features:shortitems")
-include(":features:oldtextures")
-include(":features:oldanimations")
-include(":features:shulkertooltips")
-include(":features:theme")
-include(":features:blockoutline")
-include(":features:hitcolor")
-include(":features:glintcolor")
-include(":features:hiteffects")
-include(":features:fullbright")
-include(":features:nofog")
-include(":features:replay")
-include(":features:motionblur")
-include(":features:customsky")
-include(":features:hitboxes")
-include(":features:schematics")
-include(":features:norender")
-include(":features:fastcrystal")
 
 // Graphics backends under the game's GpuDevice API (the desktop keeps Mojang's own).
 include(":render-webgl2")

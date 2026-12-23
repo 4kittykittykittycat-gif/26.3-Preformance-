@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 13:30:53 -0500
+Subject: [PATCH] loading: The loading screen closes once the player's section
+ is uploaded, not into its fade
+
+Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
+index 7bdceb3de67b7e81a9dc209def36bf355b4a996a..bbf2779d066a1c35109280d8b2785355b656a829 100644
+--- a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
++++ b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
+@@ -316,2 +316,5 @@
+             long chunkFadeDuration = Util.toMillis(this.optionsRenderState.chunkSectionFadeInTime);
++            // Eaglercraft start: the loading screen closes once the player's section is uploaded, not a third into its fade (server switches wait 0.25 s less)
++            chunkFadeDuration = 0L;
++            // Eaglercraft end
+             if (this.isSectionCompiledAndVisible(this.levelRenderState.cameraRenderState.blockPos, chunkFadeDuration)) {

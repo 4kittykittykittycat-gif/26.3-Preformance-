@@ -1,10 +1,10 @@
 package com.mojang.blaze3d.platform;
 
 import com.mojang.logging.LogUtils;
-import incari.client.platform.ClientPlatform;
-import incari.client.platform.DisplayModes;
-import incari.platform.api.window.DisplayInfo;
-import incari.platform.api.window.DisplayMode;
+import eaglercraft.client.platform.ClientPlatform;
+import eaglercraft.client.platform.DisplayModes;
+import eaglercraft.platform.api.window.DisplayInfo;
+import eaglercraft.platform.api.window.DisplayMode;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -12,7 +12,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari's replacement for Mojang's monitor record (patches/classes.txt): one display and the
+ * Eaglercraft's replacement for Mojang's monitor record (patches/classes.txt): one display and the
  * fullscreen modes the game offers on it, built from what the platform reports.
  */
 public record Monitor(

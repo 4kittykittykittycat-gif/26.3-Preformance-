@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Wed, 30 Sep 2026 22:21:50 -0400
+Subject: [PATCH] render: Size the terrain's heaps by the device's tier
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
+index 931520e8de7fd5ea1c818302a4b11157c2602f01..18e98118ea0742ce69d6079864932af4e959c3af 100644
+--- a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
++++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
+@@ -68,7 +68,9 @@
+         GpuDevice gpuDevice = RenderSystem.getDevice();
+-        this.stagingBuffer = StagingBuffer.create("Chunk", gpuDevice, 102760448);
++        // Eaglercraft start: the terrain's heaps and staging buffer sized by the device's tier
++        this.stagingBuffer = StagingBuffer.create("Chunk", gpuDevice, eaglercraft.client.render.TerrainHeaps.stagingSize(102760448));
+         this.chunkUberBuffers = Util.makeEnumMap(ChunkSectionLayer.class, layer -> {
+             VertexFormat vertexFormat = layer.pipeline(false).getVertexFormatBinding(0);
+-            UberGpuBuffer<SectionMesh> vertexUberBuffer = new UberGpuBuffer<>(layer.label(), 32, 134217728, vertexFormat.getVertexSize(), this.stagingBuffer);
+-            UberGpuBuffer<SectionMesh> indexUberBuffer = new UberGpuBuffer<>(layer.label(), 64, 33554432, 8, this.stagingBuffer);
++            UberGpuBuffer<SectionMesh> vertexUberBuffer = new UberGpuBuffer<>(layer.label(), 32, eaglercraft.client.render.TerrainHeaps.vertexHeapSize(134217728), vertexFormat.getVertexSize(), this.stagingBuffer);
++            UberGpuBuffer<SectionMesh> indexUberBuffer = new UberGpuBuffer<>(layer.label(), 64, eaglercraft.client.render.TerrainHeaps.indexHeapSize(33554432), 8, this.stagingBuffer);
++            // Eaglercraft end
+             return new SectionRenderDispatcher.SectionUberBuffers(vertexUberBuffer, indexUberBuffer);

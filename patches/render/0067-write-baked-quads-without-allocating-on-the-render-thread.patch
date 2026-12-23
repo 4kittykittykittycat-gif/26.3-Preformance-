@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 01:08:20 -0400
+Subject: [PATCH] render: Write baked quads without allocating on the render
+ thread
+
+
+diff --git a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
+index 3bbca90a51d10bae2f8e2ed8436e8a2fff0b88c5..13892b7fb66295103d5fee069449dac212363bba 100644
+--- a/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
++++ b/src/main/java/com/mojang/blaze3d/vertex/BufferBuilder.java
+@@ -189,2 +189,9 @@
+ 
++    // Eaglercraft start: write baked quads without five vectors each (items in the world)
++    @Override
++    public void putBakedQuad(final PoseStack.Pose pose, final net.minecraft.client.resources.model.geometry.BakedQuad quad, final QuadInstance instance) {
++        if (!eaglercraft.client.render.VertexMath.putBakedQuad(this, pose, quad, instance)) VertexConsumer.super.putBakedQuad(pose, quad, instance);
++    }
++    // Eaglercraft end
++
+     @Override

@@ -5,30 +5,30 @@ Subject: [PATCH] net: Keep each server's version choice with it
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
-index d7c040d9696f2652ac626b6a7dfcfeee9cbcb260..d341e525944cc6a230b66473898a20b870d2835a 100644
+index d7c040d9696f2652ac626b6a7dfcfeee9cbcb260..9087fc70b225af5e21c86570bf6d956182671ed3 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
 @@ -35,2 +35,5 @@
      private ServerData.State state = ServerData.State.INITIAL;
-+    // Incari start: the version the player chose for this server (Via), saved with it
-+    public int incariVersion = incari.client.net.ServerVersions.AUTO;
-+    // Incari end
++    // Eaglercraft start: the version the player chose for this server (Via), saved with it
++    public int eaglercraftVersion = eaglercraft.client.net.ServerVersions.AUTO;
++    // Eaglercraft end
  
 @@ -52,2 +55,5 @@
  
-+        // Incari start: the chosen version
-+        incari.client.net.ServerVersions.write(this, tag);
-+        // Incari end
++        // Eaglercraft start: the chosen version
++        eaglercraft.client.net.ServerVersions.write(this, tag);
++        // Eaglercraft end
          return tag;
 @@ -68,2 +74,5 @@
          server.acceptedCodeOfConduct = tag.getIntOr("acceptedCodeOfConduct", 0);
-+        // Incari start: the chosen version
-+        incari.client.net.ServerVersions.read(server, tag);
-+        // Incari end
++        // Eaglercraft start: the chosen version
++        eaglercraft.client.net.ServerVersions.read(server, tag);
++        // Eaglercraft end
          return server;
 @@ -113,2 +122,5 @@
          this.type = other.type;
-+        // Incari start: the chosen version
-+        this.incariVersion = other.incariVersion;
-+        // Incari end
++        // Eaglercraft start: the chosen version
++        this.eaglercraftVersion = other.eaglercraftVersion;
++        // Eaglercraft end
      }

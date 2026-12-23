@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 23 Dec 2026 18:15:34 -0500
+Subject: [PATCH] eo: Show the tab list, and the player's own tag, in
+ singleplayer too
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/Hud.java b/src/main/java/net/minecraft/client/gui/Hud.java
+index fa42bfd742dd8cf38b866f8c1484eaac9967af3f..c4fb7821aa1745da11d02802bf94d028583e8c64 100644
+--- a/src/main/java/net/minecraft/client/gui/Hud.java
++++ b/src/main/java/net/minecraft/client/gui/Hud.java
+@@ -436,3 +436,3 @@
+         if (!this.minecraft.options.keyPlayerList.isDown()
+-            || this.minecraft.isLocalServer() && this.minecraft.player.connection.getListedOnlinePlayers().size() <= 1 && displayObjective == null) {
++            || this.minecraft.player.connection.getListedOnlinePlayers().isEmpty() && displayObjective == null) {
+             this.tabList.setVisible(false);
+diff --git a/src/main/java/net/minecraft/client/gui/screens/inventory/InventoryScreen.java b/src/main/java/net/minecraft/client/gui/screens/inventory/InventoryScreen.java
+index 6ed06d48f83abdf1d6d3660c7b9fda51630fec53..7cef481a4605725574d7cc277ef43793cfb4b789 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/inventory/InventoryScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/inventory/InventoryScreen.java
+@@ -147,2 +147,3 @@
+         renderState.outlineColor = 0;
++        if (entity == Minecraft.getInstance().player) renderState.nameTag = null; // Eaglercraft: the player's own name shows over their head only in the world
+         return renderState;

@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 6 Oct 2026 23:28:27 -0400
+Subject: [PATCH] client: Singleplayer's server runs in a worker where the
+ platform has one
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 4dddeeab52469a0e41acf7ae25a6be8c20b220fa..37740e408e2051ae58cdc43fbb1ce3d905b06e75 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -1239,3 +1239,6 @@
+         boolean var28 = this.pause;
+-        this.pause = this.hasSingleplayerServer() && this.gui.isPausing() && !this.singleplayerServer.isPublished();
++        this.pause = this.hasSingleplayerServer() && this.gui.isPausing() && !this.singleplayerServer.isPublished()
++            // Eaglercraft start: a world whose server runs in a worker pauses as an integrated server's does (ADR 0039)
++            || eaglercraft.client.singleplayer.WorkerWorlds.pauses(this);
++            // Eaglercraft end
+         if (!var28 && this.pause) {
+@@ -1617,3 +1620,6 @@
+     public void pauseGame(final boolean suppressPauseMenuIfWeReallyArePausing) {
+-        boolean canGameReallyBePaused = this.hasSingleplayerServer() && !this.singleplayerServer.isPublished();
++        boolean canGameReallyBePaused = this.hasSingleplayerServer() && !this.singleplayerServer.isPublished()
++            // Eaglercraft start: a world whose server runs in a worker can pause (ADR 0039)
++            || eaglercraft.client.singleplayer.WorkerWorlds.running();
++            // Eaglercraft end
+         this.gui.setPauseScreen(suppressPauseMenuIfWeReallyArePausing, canGameReallyBePaused);
+@@ -2056,2 +2062,12 @@
+         // Eaglercraft end
++        // Eaglercraft start: the world's server runs in a worker where the platform has one (ADR 0039)
++        if (eaglercraft.client.singleplayer.WorkerWorlds.load(this, levelSourceAccess, packRepository, worldStem, gameRules, newWorld)) {
++            Connection workerConnection = eaglercraft.client.singleplayer.WorkerWorlds.takeConnection();
++            if (workerConnection != null) {
++                this.isLocalServer = true;
++                this.pendingConnection = workerConnection;
++            }
++            return;
++        }
++        // Eaglercraft end
+         this.disconnectWithProgressScreen();
+@@ -2199,2 +2215,6 @@
+ 
++            // Eaglercraft start: a world whose server runs in a worker saves and stops there (ADR 0039)
++            eaglercraft.client.singleplayer.WorkerWorlds.stopAndWait(this);
++            // Eaglercraft end
++
+             this.setScreenAndShow(screen);

@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 00:17:10 -0400
+Subject: [PATCH] startup: Load models after the title screen where the entry
+ point asks
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 8eb73ef28e08cf1889adcd968b83d3ac6f9639c8..5f6cdc70f2d6dc6f31c960fbce11b716a78f223e 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -2047,2 +2047,5 @@
+     ) {
++        // Eaglercraft start: a world needs the models, which may still be loading after the title screen
++        if (eaglercraft.client.startup.DeferredModels.whenReady(() -> this.doWorldLoad(levelSourceAccess, packRepository, worldStem, gameRules, newWorld))) return;
++        // Eaglercraft end
+         this.disconnectWithProgressScreen();
+diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
+index e50120ffbe2171d254028c7455459fad5a2c7a22..62d4ece33e8d89f481b5b72f50fd9490d659cf8e 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
+@@ -62,2 +62,5 @@
+     ) {
++        // Eaglercraft start: a world needs the models, which may still be loading after the title screen
++        if (eaglercraft.client.startup.DeferredModels.whenReady(() -> startConnecting(parent, minecraft, hostAndPort, data, isQuickPlay, transferState))) return;
++        // Eaglercraft end
+         if (minecraft.gui.screen() instanceof ConnectScreen) {
+diff --git a/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java b/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
+index 2bccd6a2ade7e5d2bda6f031202700f9811b8f01..4d7f51162f4e1110c464ea48c72cfc5afaa88982 100644
+--- a/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
++++ b/src/main/java/net/minecraft/server/packs/resources/ReloadableResourceManager.java
+@@ -47,3 +47,5 @@
+         this.resources = new MultiPackResourceManager(this.type, resourcePacks);
+-        return SimpleReloadInstance.create(this.resources, this.listeners, backgroundExecutor, mainThreadExecutor, initialTask, LOGGER.isDebugEnabled());
++        // Eaglercraft start: the first reload may leave the models until after the title screen
++        return eaglercraft.client.startup.DeferredModels.createReload(this.resources, this.listeners, backgroundExecutor, mainThreadExecutor, initialTask, LOGGER.isDebugEnabled());
++        // Eaglercraft end
+     }

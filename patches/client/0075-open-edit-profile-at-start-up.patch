@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 21:55:19 -0400
+Subject: [PATCH] client: Open Edit Profile at start-up
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
+index 3fd7c2d6e118c66a04b946dcb2dc9d2e121c10ae..42a2e8b9c17c28cbc50ed88b883c8d1b28334fc0 100644
+--- a/src/main/java/net/minecraft/client/gui/Gui.java
++++ b/src/main/java/net/minecraft/client/gui/Gui.java
+@@ -417,2 +417,5 @@
+ 
++        // Eaglercraft start: Edit Profile before the title screen, as Eagler clients open
++        eaglercraft.client.profile.ProfileScreen.addAtStartup(screens);
++        // Eaglercraft end
+         return onboardingScreenAdded;

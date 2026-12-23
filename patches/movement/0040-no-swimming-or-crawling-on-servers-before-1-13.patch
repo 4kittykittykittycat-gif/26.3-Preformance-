@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 29 Sep 2026 18:53:34 -0400
+Subject: [PATCH] movement: No swimming or crawling on servers before 1.13
+
+
+diff --git a/src/main/java/net/minecraft/world/entity/Entity.java b/src/main/java/net/minecraft/world/entity/Entity.java
+index 54c72acd71b37ae70637833a7ddb6a414d2f8885..681d23984da2c33ead97d29de48753a63e5ee97d 100644
+--- a/src/main/java/net/minecraft/world/entity/Entity.java
++++ b/src/main/java/net/minecraft/world/entity/Entity.java
+@@ -1676,2 +1676,5 @@
+     public void updateSwimming() {
++        // Eaglercraft start: no swimming on servers before 1.13
++        if (eaglercraft.client.legacy.LegacyPlayer.noSwimming(this)) return;
++        // Eaglercraft end
+         if (this.isSwimming()) {
+diff --git a/src/main/java/net/minecraft/world/entity/player/Player.java b/src/main/java/net/minecraft/world/entity/player/Player.java
+index b427ddc6ee22625162d14e9fbaa8de52dc79befb..99ad0de1da12a16bf3eb36622d773738e1cd1923 100644
+--- a/src/main/java/net/minecraft/world/entity/player/Player.java
++++ b/src/main/java/net/minecraft/world/entity/player/Player.java
+@@ -345,2 +345,5 @@
+     protected void updatePlayerPose() {
++        // Eaglercraft start: no swimming or crawling pose on servers before 1.13
++        if (eaglercraft.client.legacy.LegacyPlayer.updatePose(this)) return;
++        // Eaglercraft end
+         if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.SWIMMING)) {

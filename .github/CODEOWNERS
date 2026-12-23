@@ -2,18 +2,18 @@
 # open pull requests that touch these paths, but a person approves them.
 
 # Patches into Mojang code and the manifest of replaced classes.
-/patches/                  @incari-client
+/patches/                  @eaglercraft-client
 # Graphics and networking.
-/render-*/                 @incari-client
-/tools/shaders/            @incari-client
-/net/                      @incari-client
+/render-*/                 @eaglercraft-client
+/tools/shaders/            @eaglercraft-client
+/net/                      @eaglercraft-client
 # Licensing, and the guards and workflow that keep the repo legal.
-/LICENSE                   @incari-client
-/LICENSE-EXCEPTION.txt     @incari-client
-/DCO.txt                   @incari-client
-/docs/adr/0002-*           @incari-client
-/.github/                  @incari-client
-/tools/ci/                 @incari-client
-/tools/copycheck/          @incari-client
+/LICENSE                   @eaglercraft-client
+/LICENSE-EXCEPTION.txt     @eaglercraft-client
+/DCO.txt                   @eaglercraft-client
+/docs/adr/0002-*           @eaglercraft-client
+/.github/                  @eaglercraft-client
+/tools/ci/                 @eaglercraft-client
+/tools/copycheck/          @eaglercraft-client
 # The architecture's allowed dependencies.
-/gradle/module-boundaries.txt  @incari-client
+/gradle/module-boundaries.txt  @eaglercraft-client

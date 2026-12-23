@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 29 Sep 2026 18:53:34 -0400
+Subject: [PATCH] combat: No attack cooldown on 1.8 servers
+
+
+diff --git a/src/main/java/net/minecraft/world/entity/player/Player.java b/src/main/java/net/minecraft/world/entity/player/Player.java
+index 99ad0de1da12a16bf3eb36622d773738e1cd1923..c58e96430fe0cef4a00d70c17bf8bf44c4521501 100644
+--- a/src/main/java/net/minecraft/world/entity/player/Player.java
++++ b/src/main/java/net/minecraft/world/entity/player/Player.java
+@@ -1812,2 +1812,5 @@
+     public float getAttackStrengthScale(final float a) {
++        // Eaglercraft start: 1.8 servers have no attack cooldown
++        if (eaglercraft.client.legacy.LegacyCombat.noCooldown()) return 1.0F;
++        // Eaglercraft end
+         return Mth.clamp((this.attackStrengthTicker + a) / this.getCurrentItemAttackStrengthDelay(), 0.0F, 1.0F);

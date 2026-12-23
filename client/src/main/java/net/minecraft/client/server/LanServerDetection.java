@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Games on the local network: none. A browser can't listen for their announcements, so the game's scan only failed
- * with an error; the multiplayer screen's "Scanning" row is left out by {@code incari.client.net.ServerHeading}.
+ * with an error; the multiplayer screen's "Scanning" row is left out by {@code eaglercraft.client.net.ServerHeading}.
  */
 public class LanServerDetection {
 

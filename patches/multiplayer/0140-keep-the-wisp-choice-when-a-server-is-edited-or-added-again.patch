@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 31 Oct 2026 10:08:01 -0400
+Subject: [PATCH] multiplayer: Keep the Wisp choice when a server is edited or
+ added again
+
+Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
+index 11067e5ff151323775b2a8face18b71834d7bf90..0aa4706fc624bf94cf88af41ad43d7f3698ab690 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
+@@ -197,4 +197,5 @@
+             current.setResourcePackStatus(this.editingServer.getResourcePackStatus());
+-            // Eaglercraft start: keep the version chosen on the edit screen
++            // Eaglercraft start: keep the version and Wisp choice made on the edit screen
+             current.eaglercraftVersion = this.editingServer.eaglercraftVersion;
++            current.eaglercraftWisp = this.editingServer.eaglercraftWisp;
+             // Eaglercraft end
+@@ -212,4 +213,5 @@
+                 serverData.copyNameIconFrom(this.editingServer);
+-                // Eaglercraft start: a hidden entry that is added again takes the version chosen for it
++                // Eaglercraft start: a hidden entry that is added again takes the version and Wisp choice made for it
+                 serverData.eaglercraftVersion = this.editingServer.eaglercraftVersion;
++                serverData.eaglercraftWisp = this.editingServer.eaglercraftWisp;
+                 // Eaglercraft end

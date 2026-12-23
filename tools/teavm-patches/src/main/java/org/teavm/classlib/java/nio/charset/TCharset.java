@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): forName() knew only the six canonical names.
+ *  Modified for Eaglercraft (tools/teavm-patches/README.md): forName() knew only the six canonical names.
  *  It now takes the JDK's usual other names for them too, such as ISO_8859_1.
  */
 package org.teavm.classlib.java.nio.charset;

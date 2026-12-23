@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Wed, 30 Sep 2026 21:55:23 -0400
+Subject: [PATCH] datafix: Build the data fixer only when something needs
+ upgrading
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 34ee728df57e1181b14906d799a3e8a8fe900da4..8eb73ef28e08cf1889adcd968b83d3ac6f9639c8 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -424,3 +424,5 @@
+         KeybindResolver.setKeyResolver(KeyMapping::createNameSupplier);
+-        this.fixerUpper = DataFixers.getDataFixer();
++        // Eaglercraft start: the data fixer may be built only when something needs upgrading
++        this.fixerUpper = eaglercraft.client.datafix.DataFixing.fixer();
++        // Eaglercraft end
+         this.gameThread = Thread.currentThread();
+diff --git a/src/main/java/net/minecraft/client/main/Main.java b/src/main/java/net/minecraft/client/main/Main.java
+index c12641c15be959795fb2aad19c1aee08c1b2ed70..a72c68f24a6cd67db687b7eedb457694ac79c637 100644
+--- a/src/main/java/net/minecraft/client/main/Main.java
++++ b/src/main/java/net/minecraft/client/main/Main.java
+@@ -156,3 +156,5 @@
+             TracyClient.reportAppInfo("Minecraft Java Edition " + SharedConstants.getCurrentVersion().name());
+-            CompletableFuture<?> dataFixerOptimization = DataFixers.optimize(DataFixTypes.TYPES_FOR_LEVEL_LIST);
++            // Eaglercraft start: none where the data fixer is built only when needed
++            CompletableFuture<?> dataFixerOptimization = eaglercraft.client.datafix.DataFixing.optimizeAtStart(DataFixTypes.TYPES_FOR_LEVEL_LIST);
++            // Eaglercraft end
+             CrashReport.preload();

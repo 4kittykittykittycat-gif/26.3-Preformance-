@@ -1,0 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 23 Dec 2026 18:15:34 -0500
+Subject: [PATCH] client: List the open source software in the build
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/CreditsAndAttributionScreen.java b/src/main/java/net/minecraft/client/gui/screens/CreditsAndAttributionScreen.java
+index 5be620b821536bdd5e50e866ef1bab338cf0ff8f..2164e800aaea1131c8e021c7ee0728391ee9ea6d 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/CreditsAndAttributionScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/CreditsAndAttributionScreen.java
+@@ -32,2 +32,3 @@
+         content.addChild(Button.builder(LICENSES_BUTTON, ConfirmLinkScreen.confirmLink(this, CommonLinks.LICENSES)).width(210).build());
++        content.addChild(eaglercraft.client.credits.CreditsScreen.button(this, 210)); // Eaglercraft: the open source software in this build
+         this.layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose()).width(200).build());

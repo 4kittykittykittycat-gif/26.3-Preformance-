@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sun, 4 Oct 2026 16:07:48 -0400
+Subject: [PATCH] render: Drop kept tint biomes only near a chunk that came or
+ went
+
+
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
+index ad79f6d43a54194f730d47e62bc16a8a9cdf3e6f..316709c59635c5178b7ac38385eb8593bfe0df54 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
+@@ -503,3 +503,3 @@
+     public void unload(final LevelChunk levelChunk) {
+-        eaglercraft.client.render.TintBlend.changed(); // Eaglercraft: the biomes held changed (ADR 0027)
++        eaglercraft.client.render.TintBlend.chunkChanged(levelChunk.getPos().x(), levelChunk.getPos().z()); // Eaglercraft: the biomes held changed (ADR 0027, 0034)
+         levelChunk.clearAllBlockEntities();
+@@ -510,3 +510,3 @@
+     public void onChunkLoaded(final ChunkPos pos) {
+-        eaglercraft.client.render.TintBlend.changed(); // Eaglercraft: the biomes held changed (ADR 0027)
++        eaglercraft.client.render.TintBlend.chunkChanged(pos.x(), pos.z()); // Eaglercraft: the biomes held changed (ADR 0027, 0034)
+         this.tintCaches.forEach((resolver, cache) -> cache.invalidateForChunk(pos.x(), pos.z()));

@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sun, 4 Oct 2026 15:11:14 -0400
+Subject: [PATCH] render: Never re-sort a translucent order that holds from
+ every camera
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
+index 18e98118ea0742ce69d6079864932af4e959c3af..768ae5316ab42aaec4662620f17f2720ab109155 100644
+--- a/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
++++ b/src/main/java/net/minecraft/client/renderer/chunk/SectionRenderDispatcher.java
+@@ -269,2 +269,5 @@
+         public void resortTransparency() {
++            // Eaglercraft start: a translucent order that holds from every camera is never sorted again
++            if (eaglercraft.client.render.terrain.SectionDraws.keepsOrder(this.getSectionMesh())) return;
++            // Eaglercraft end
+             if (this.getSectionMesh() instanceof CompiledSectionMesh mesh) {

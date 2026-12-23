@@ -1,0 +1,14 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Mon, 12 Oct 2026 19:04:57 -0400
+Subject: [PATCH] cosmetics: Draw Eaglercraft cosmetics on players
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/entity/player/AvatarRenderer.java b/src/main/java/net/minecraft/client/renderer/entity/player/AvatarRenderer.java
+index 1fd159147ffcf439c2fe034e32f5c9ce24fd4bd3..081c3f82e0ff2379e891cc0ce394291e9509245a 100644
+--- a/src/main/java/net/minecraft/client/renderer/entity/player/AvatarRenderer.java
++++ b/src/main/java/net/minecraft/client/renderer/entity/player/AvatarRenderer.java
+@@ -187,2 +187,3 @@
+         }
++        eaglercraft.client.eo.ChromiumTag.overHead(entity, state, partialTicks); // Eaglercraft: the Chromium tag
+     }

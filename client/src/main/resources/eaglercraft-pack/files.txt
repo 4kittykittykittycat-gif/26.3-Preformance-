@@ -1,0 +1,30 @@
+# The client's own files: one a line, by its path in the pack. "<path> = <file>" serves a file at another path.
+assets/eaglercraft/font/chromium_tag.json
+assets/eaglercraft/textures/font/chromium_logo.png
+# The client's text in other languages; a regional variant reads its language's file.
+assets/eaglercraft/lang/de_de.json
+assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/fr_fr.json
+assets/eaglercraft/lang/it_it.json
+assets/eaglercraft/lang/ja_jp.json
+assets/eaglercraft/lang/ko_kr.json
+assets/eaglercraft/lang/nl_nl.json
+assets/eaglercraft/lang/pl_pl.json
+assets/eaglercraft/lang/pt_br.json
+assets/eaglercraft/lang/ru_ru.json
+assets/eaglercraft/lang/tr_tr.json
+assets/eaglercraft/lang/uk_ua.json
+assets/eaglercraft/lang/zh_cn.json
+assets/eaglercraft/lang/zh_tw.json
+assets/eaglercraft/lang/de_at.json = assets/eaglercraft/lang/de_de.json
+assets/eaglercraft/lang/de_ch.json = assets/eaglercraft/lang/de_de.json
+assets/eaglercraft/lang/es_ar.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/es_cl.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/es_ec.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/es_mx.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/es_uy.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/es_ve.json = assets/eaglercraft/lang/es_es.json
+assets/eaglercraft/lang/fr_ca.json = assets/eaglercraft/lang/fr_fr.json
+assets/eaglercraft/lang/nl_be.json = assets/eaglercraft/lang/nl_nl.json
+assets/eaglercraft/lang/pt_pt.json = assets/eaglercraft/lang/pt_br.json
+assets/eaglercraft/lang/zh_hk.json = assets/eaglercraft/lang/zh_tw.json

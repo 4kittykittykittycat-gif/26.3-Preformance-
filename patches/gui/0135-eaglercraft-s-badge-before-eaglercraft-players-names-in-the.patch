@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 13 Oct 2026 20:57:25 -0400
+Subject: [PATCH] gui: Eaglercraft's badge before Eaglercraft players' names in
+ the tab list
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/components/PlayerTabOverlay.java b/src/main/java/net/minecraft/client/gui/components/PlayerTabOverlay.java
+index 597ad868b91c68c34f3454cc64302355efe37a62..f61475570d9f99e5f2889e4f4143b68298e917e6 100644
+--- a/src/main/java/net/minecraft/client/gui/components/PlayerTabOverlay.java
++++ b/src/main/java/net/minecraft/client/gui/components/PlayerTabOverlay.java
+@@ -105,3 +105,5 @@
+         for (PlayerInfo info : playerInfos) {
+-            Component playerName = this.getNameForDisplay(info);
++            // Eaglercraft start: the Chromium tag before the names of people who play on it
++            Component playerName = eaglercraft.client.eo.ChromiumTag.inTabList(info.getProfile().name(), this.getNameForDisplay(info));
++            // Eaglercraft end
+             maxNameWidth = Math.max(maxNameWidth, this.minecraft.font.width(playerName));

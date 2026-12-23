@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 18:11:22 -0400
+Subject: [PATCH] entities: Draw all-or-nothing-alpha skins in the solid phase
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java b/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
+index 88dc48572d853934f57e271ddc3ac0dc1ff3529b..f41afe819f600c15b440191d9b63ff830eb8c972 100644
+--- a/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
++++ b/src/main/java/net/minecraft/client/renderer/SubmitNodeCollection.java
+@@ -256,3 +256,4 @@
+                 this.waterMask.submit(submit);
+-            } else if (!renderType.forceSolidModelPhase() && renderType.hasBlending()) {
++            } else if (!renderType.forceSolidModelPhase() && renderType.hasBlending()
++                && !eaglercraft.client.render.entity.OpaqueSkins.drawsAsSolid(renderType, tintedColor)) { // Eaglercraft: all-or-nothing alpha draws as solid (ADR 0027)
+                 this.translucentModels.submit(submit);
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java b/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
+index e39e28ccaea233f2d221080b91a9011966fbecf8..30731737a1387fb6d139ed101d3d5c8e028f2a6b 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/DynamicTexture.java
+@@ -51,2 +51,3 @@
+             RenderSystem.getDevice().createCommandEncoder().writeToTexture(this.texture, this.pixels);
++            eaglercraft.client.render.entity.OpaqueSkins.uploaded(this.texture, this.pixels); // Eaglercraft: note all-or-nothing alpha (ADR 0027)
+         } else {
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java b/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
+index cd27b085c839cd107927d38741ed9d6edc46dac3..173523d1045421f76103c944be0bfa85f3a27a0d 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/ReloadableTexture.java
+@@ -43,2 +43,3 @@
+         device.createCommandEncoder().writeToTexture(this.texture, image);
++        eaglercraft.client.render.entity.OpaqueSkins.uploaded(this.texture, image); // Eaglercraft: note all-or-nothing alpha (ADR 0027)
+     }

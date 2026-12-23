@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 13 Oct 2026 17:09:52 -0400
+Subject: [PATCH] multiplayer: Saved copies of featured servers left out of the
+ list
+
+
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerList.java b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+index 61aed8e0ceacf8475bc326c273f9f819b73361a6..162ead132ddb18a387f7d1326f64d2a43baf6bed 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerList.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+@@ -43,2 +43,5 @@
+                 ServerData serverData = ServerData.read(serverTag);
++                // Eaglercraft start: featured servers first, never saved
++                if (eaglercraft.client.net.FeaturedServers.isSavedCopy(serverData)) return;
++                // Eaglercraft end
+                 if (serverTag.getBooleanOr("hidden", false)) {

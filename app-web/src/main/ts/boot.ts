@@ -2,7 +2,7 @@
  * The host page's loader: checks the browser, reads the build manifest, offers Fast (recommended) or
  * Compatible where both run (ADR 0036), streams the build with a progress bar, registers the service
  * worker that caches it, and starts the game. The game then reports its start-up steps through
- * `window.incariLoader` until its first frame, when the loading screen goes.
+ * `window.eaglercraftLoader` until its first frame, when the loading screen goes.
  *
  * Loaded by `index.html` as a module; `:app-web:pageScripts` strips the types.
  */
@@ -37,7 +37,7 @@ import {
   type WasmTarget,
 } from "./loader.ts";
 
-/** What the game's code calls while it starts (`incari.app.web.LoaderPage`, platform-web's first frame). */
+/** What the game's code calls while it starts (`eaglercraft.app.web.LoaderPage`, platform-web's first frame). */
 export interface LoaderHooks {
   /** A start-up step, shown under the bar. */
   status(text: string): void;
@@ -45,7 +45,7 @@ export interface LoaderHooks {
   done(): void;
 }
 
-/** TeaVM's WebAssembly GC loader, which `incari.wasm-runtime.js` defines. */
+/** TeaVM's WebAssembly GC loader, which `eaglercraft.wasm-runtime.js` defines. */
 interface TeaVmRuntime {
   wasmGC: {
     load(
@@ -58,10 +58,10 @@ interface TeaVmRuntime {
   };
 }
 
-interface IncariWindow {
-  incariLoader?: LoaderHooks;
-  /** What the game reads about its build (`incari.app.web.LoaderPage`). */
-  incariBuild?: {
+interface EaglercraftWindow {
+  eaglercraftLoader?: LoaderHooks;
+  /** What the game reads about its build (`eaglercraft.app.web.LoaderPage`). */
+  eaglercraftBuild?: {
     id: string;
     game: string;
     release: boolean;
@@ -75,27 +75,27 @@ interface IncariWindow {
    * A timer a hidden page still gets on time (wakeups.ts): platform-web's frames and background
    * pool fall back on it while the page is hidden.
    */
-  incariTimer?: PageTimer;
+  eaglercraftTimer?: PageTimer;
   /**
    * Calls `wake`, then runs the thread wake-ups it caused (wakeups.ts, `runWoken`): platform-web's
    * network wake calls it rather than leave them to timers the browser runs late in play.
    */
-  incariRunWoken?: (wake: () => void) => void;
+  eaglercraftRunWoken?: (wake: () => void) => void;
   /** The single-file page's embedded files (offline.ts): where a script of theirs loads from. */
-  incariFiles?: { base: string; url(href: string): string };
+  eaglercraftFiles?: { base: string; url(href: string): string };
 }
 
-const page = window as unknown as IncariWindow & Window;
+const page = window as unknown as EaglercraftWindow & Window;
 const options = new URLSearchParams(location.search);
 /** What page-relative URLs resolve against: the single-file page's folder, whose own URL may have none. */
-const pageUrl = page.incariFiles?.base ?? location.href;
+const pageUrl = page.eaglercraftFiles?.base ?? location.href;
 
-const screen = element("incari-loader");
-const track = element("incari-track");
-const picker = element("incari-choose");
-const bar = element("incari-bar");
-const statusLine = element("incari-status");
-const detailLine = element("incari-detail");
+const screen = element("eaglercraft-loader");
+const track = element("eaglercraft-track");
+const picker = element("eaglercraft-choose");
+const bar = element("eaglercraft-bar");
+const statusLine = element("eaglercraft-status");
+const detailLine = element("eaglercraft-detail");
 
 function element(id: string): HTMLElement {
   const found = document.getElementById(id);
@@ -110,10 +110,21 @@ function show(status: string, detail = ""): void {
   detailLine.textContent = detail;
 }
 
-/** The bar's fill, 0 to 1; null for a step that can't say how far it is (the bar pulses). */
-function progress(fraction: number | null): void {
-  bar.classList.toggle("indeterminate", fraction === null);
-  bar.style.width = fraction === null ? "100%" : `${String(Math.round(fraction * 1000) / 10)}%`;
+/** How much of the bar is the page's; the game's own loading screen fills the rest (`LoadingFade.FROM_PAGE`). */
+const PAGE_SHARE = 0.5;
+/** Of the page's share, the download's; the steps after it take the rest between them. */
+const DOWNLOAD_SHARE = 0.6;
+let filled = 0;
+
+/** Fills the page's share of the bar up to `fraction` (0 to 1). Like the game's, it never goes back. */
+function progress(fraction: number): void {
+  filled = Math.max(filled, Math.min(fraction, 1));
+  bar.style.width = `${String(Math.round(filled * PAGE_SHARE * 1000) / 10)}%`;
+}
+
+/** A step without a size of its own: a part of what's left of the bar. */
+function step(): void {
+  progress(filled + (1 - filled) * 0.25);
 }
 
 let failed = false;
@@ -127,15 +138,14 @@ function fail(error: unknown): void {
   const text = error instanceof Error ? error.message : String(error);
   screen.classList.add("failed");
   screen.hidden = false;
-  progress(1);
   show("The game couldn't start", text);
   // One line, so log readers that split on newlines still get the whole stack.
   const stack = error instanceof Error && error.stack !== undefined ? error.stack : text;
-  console.error("[Incari] Crashed: " + stack.replace(/\n\s*/g, " | "));
+  console.error("[Eaglercraft] Crashed: " + stack.replace(/\n\s*/g, " | "));
 }
 
 /** Where the player's last pick is kept, to start the next choice on it. */
-const BUILD_KEY = "incari.build";
+const BUILD_KEY = "eaglercraft.build";
 
 function rememberedBuild(): string | null {
   try {
@@ -163,11 +173,9 @@ function askForBuild(builds: readonly BuildOption[], initial: BuildKind): Promis
   picker.hidden = false;
   return new Promise((resolve) => {
     for (const build of builds) {
-      const button = element(`incari-pick-${build.kind}`) as HTMLButtonElement;
-      // Rust's button is hidden unless this copy has it.
-      button.hidden = false;
+      const button = element(`eaglercraft-pick-${build.kind}`) as HTMLButtonElement;
       button.disabled = !build.available;
-      element(`incari-why-${build.kind}`).textContent = build.reason ?? "";
+      element(`eaglercraft-why-${build.kind}`).textContent = build.reason ?? "";
       button.addEventListener("click", () => {
         picker.hidden = true;
         track.hidden = false;
@@ -199,7 +207,7 @@ async function readManifest(): Promise<BuildManifest> {
 async function registerWorker(manifest: BuildManifest): Promise<void> {
   const workers = navigator.serviceWorker as ServiceWorkerContainer | undefined;
   // The single-file page holds every file itself, and a page opened from the disk can't have one.
-  if (workers === undefined || page.incariFiles !== undefined) {
+  if (workers === undefined || page.eaglercraftFiles !== undefined) {
     return;
   }
   if (options.get("sw") === "off") {
@@ -216,7 +224,7 @@ async function registerWorker(manifest: BuildManifest): Promise<void> {
     }
   } catch (error) {
     // Older browsers have no module workers: the game runs, uncached.
-    console.warn("[Incari] No service worker, so nothing is cached between visits: " + String(error));
+    console.warn("[Eaglercraft] No service worker, so nothing is cached between visits: " + String(error));
   }
 }
 
@@ -224,7 +232,7 @@ function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
     // A script element fetches without `fetch`, so the single-file page's shim can't answer it.
-    script.src = page.incariFiles?.url(src) ?? src;
+    script.src = page.eaglercraftFiles?.url(src) ?? src;
     script.onload = () => {
       resolve();
     };
@@ -257,7 +265,7 @@ async function cachedByWorker(url: string): Promise<boolean> {
 async function withDownloadProgress<T>(url: string, total: number, label: string, work: () => Promise<T>): Promise<T> {
   const absolute = new URL(url, pageUrl).href;
   if (await cachedByWorker(absolute)) {
-    progress(null);
+    progress(DOWNLOAD_SHARE);
     show("Starting the game", "From this browser's cache");
     return work();
   }
@@ -269,10 +277,9 @@ async function withDownloadProgress<T>(url: string, total: number, label: string
       return response;
     }
     return countingResponse(response, (received) => {
-      progress(total > 0 ? Math.min(received / total, 1) : null);
+      progress(total > 0 ? Math.min(received / total, 1) * DOWNLOAD_SHARE : filled);
       show(label, total > 0 ? `${formatBytes(received)} of ${formatBytes(total)}` : formatBytes(received));
       if (total > 0 && received >= total) {
-        progress(null);
         show("Compiling the game", "");
       }
     });
@@ -310,10 +317,10 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
   const timerWorker = options.get("wakeups") === "timers" ? null : startTimerWorker();
   const pageTimer = timerWorker === null ? null : createPageTimer(timerWorker);
   if (pageTimer !== null) {
-    page.incariTimer = pageTimer;
+    page.eaglercraftTimer = pageTimer;
   }
-  if (page.incariBuild !== undefined) {
-    page.incariBuild.program = { runtime: versioned(manifest, target.runtime), module: moduleUrl, jspi: jspi !== null };
+  if (page.eaglercraftBuild !== undefined) {
+    page.eaglercraftBuild.program = { runtime: versioned(manifest, target.runtime), module: moduleUrl, jspi: jspi !== null };
   }
   const teavm = await withDownloadProgress(moduleUrl, sizeOf(manifest, target.module), "Downloading the game", () =>
     runtime.wasmGC.load(moduleUrl, {
@@ -333,7 +340,7 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
           // A server message's connection thread runs as the message comes (ADR 0075);
           // `?netwake=timers` leaves it to TeaVM's timer, which play delays ~35 ms.
           if (options.get("netwake") !== "timers") {
-            page.incariRunWoken = (wake) => {
+            page.eaglercraftRunWoken = (wake) => {
               pageImports.runWoken(wake);
             };
           }
@@ -348,7 +355,7 @@ async function startBuild(manifest: BuildManifest, kind: BuildKind, target: Wasm
     // the back/forward cache keeps, whose game can't run again: it reloads if it comes back.
     window.addEventListener("pagehide", (event) => {
       console.log(
-        `[Incari] Loader: page hidden${event.persisted ? " into the back/forward cache" : ""}; ending its threads`,
+        `[Eaglercraft] Loader: page hidden${event.persisted ? " into the back/forward cache" : ""}; ending its threads`,
       );
       jspi.terminate();
     });
@@ -371,7 +378,7 @@ async function boot(): Promise<void> {
   // Not one from a browser extension's script, which isn't the game's to end.
   window.addEventListener("error", (event) => {
     if (/^(chrome|moz|safari(-web)?)-extension:/.test(event.filename)) {
-      console.warn(`[Incari] Ignored an extension's error: ${event.message}`);
+      console.warn(`[Eaglercraft] Ignored an extension's error: ${event.message}`);
       return;
     }
     fail(event.error ?? event.message);
@@ -379,10 +386,10 @@ async function boot(): Promise<void> {
   window.addEventListener("unhandledrejection", (event) => {
     fail(event.reason);
   });
-  page.incariLoader = {
+  page.eaglercraftLoader = {
     status: (text) => {
       if (!failed) {
-        progress(null);
+        step();
         show(text, "");
       }
     },
@@ -394,7 +401,6 @@ async function boot(): Promise<void> {
   };
 
   show("Checking your browser");
-  progress(null);
   const features = await detectFeatures();
   const manifest = await readManifest();
   const builds = buildOptions(features, manifest);
@@ -418,11 +424,11 @@ async function boot(): Promise<void> {
   }
   if (choice.kind === "rust") {
     // Its own page, files and service worker (ADR 0068).
-    console.log("[Incari] Loader: opening the Rust build");
+    console.log("[Eaglercraft] Loader: opening the Rust build");
     location.assign(rustPage(choice.target, location.href));
     return;
   }
-  page.incariBuild = {
+  page.eaglercraftBuild = {
     id: manifest.id,
     game: manifest.game,
     release: manifest.release,
@@ -438,14 +444,14 @@ async function boot(): Promise<void> {
   const why =
     requested !== null ? "asked for in the address" : only !== undefined ? "the only one that runs here" : "picked";
   console.log(
-    `[Incari] Loader: build ${manifest.id.slice(0, 12)} (${manifest.release ? "release" : "development"}), running ${buildName(
+    `[Eaglercraft] Loader: build ${manifest.id.slice(0, 12)} (${manifest.release ? "release" : "development"}), running ${buildName(
       choice.kind,
     )} (${why}); JSPI ${features.jspi ? "yes" : "no"}, cross-origin isolated ${features.crossOriginIsolated ? "yes" : "no"}`,
   );
   await registerWorker(manifest);
   const started = performance.now();
   await startBuild(manifest, choice.kind, choice.target);
-  console.log(`[Incari] Loader: build loaded and started in ${String(Math.round(performance.now() - started))} ms`);
+  console.log(`[Eaglercraft] Loader: build loaded and started in ${String(Math.round(performance.now() - started))} ms`);
 }
 
 boot().catch(fail);

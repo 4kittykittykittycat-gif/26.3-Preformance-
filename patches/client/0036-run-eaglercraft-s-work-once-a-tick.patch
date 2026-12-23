@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 29 Sep 2026 18:36:09 -0400
+Subject: [PATCH] client: Run Eaglercraft's work once a tick
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 65934ec623d76139721f36c0154984dd970558a5..d31dafeded66b7ae3b4ea203be7c9a95e70ccc7c 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -1809,2 +1809,5 @@
+         this.gui.tick();
++        // Eaglercraft start: Eaglercraft's per-tick work (voice chat)
++        eaglercraft.client.EaglercraftTicks.tick(this);
++        // Eaglercraft end
+         if (this.gui.screen() != null) {

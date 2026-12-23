@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 3 Oct 2026 18:28:19 -0400
+Subject: [PATCH] particles: Draw particles instanced
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java b/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
+index de0109be355920bb3563b30470839ecc23f6d03b..a9ba123406105be7dd8b2ceec27cf29e30d7b154 100644
+--- a/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
++++ b/src/main/java/net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer.java
+@@ -43,2 +43,5 @@
+                             );
++                            // Eaglercraft start: drawn instanced where the backend can (ADR 0032)
++                            if (!eaglercraft.client.particle.ParticleInstancing.take(particles, layer, draw))
++                            // Eaglercraft end
+                             particles.buildLayer(layer, stagedVertexBuffer.getVertexBuilder(draw));
+@@ -59,2 +62,5 @@
+         this.dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy());
++        // Eaglercraft start: the instanced particles uploaded (ADR 0032)
++        eaglercraft.client.particle.ParticleInstancing.upload();
++        // Eaglercraft end
+     }
+@@ -86,2 +92,7 @@
+         for (Entry<SingleQuadParticle.Layer, StagedVertexBuffer.Draw> entry : group.layers.entrySet()) {
++            // Eaglercraft start: a layer taken to draw instanced, at the game's draw's place (ADR 0032)
++            if (eaglercraft.client.particle.ParticleInstancing.draw(entry.getValue(), renderPass, stage != null ? getOitPipeline(stage, entry.getKey()) : entry.getKey().pipeline(), group.textures.get(entry.getKey()))) {
++                continue;
++            }
++            // Eaglercraft end
+             StagedVertexBuffer.ExecuteInfo executeInfo = stagedBuffer.getExecuteInfo(entry.getValue());
+@@ -108,2 +119,5 @@
+     public void finishExecute(final FeatureFrameContext context) {
++        // Eaglercraft start
++        eaglercraft.client.particle.ParticleInstancing.endFrame();
++        // Eaglercraft end
+         this.groups.clear();
+diff --git a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
+index 96614b2badccdb01f31980438d837221c21e3252..77960f1d19ef2745b02afaddff7f2e4997c25381 100644
+--- a/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
++++ b/src/main/java/net/minecraft/client/renderer/state/level/QuadParticleRenderState.java
+@@ -63,2 +63,11 @@
+ 
++    // Eaglercraft start: a layer's particles as kept, to draw them instanced (ADR 0032)
++    public void eaglercraftParticles(final SingleQuadParticle.Layer layer, final eaglercraft.client.particle.ParticleInstancing.Sink sink) {
++        QuadParticleRenderState.Storage storage = this.particles.get(layer);
++        if (storage != null) {
++            sink.accept(storage.floatValues, storage.intValues, storage.currentParticleIndex);
++        }
++    }
++    // Eaglercraft end
++
+     public Set<SingleQuadParticle.Layer> layers() {

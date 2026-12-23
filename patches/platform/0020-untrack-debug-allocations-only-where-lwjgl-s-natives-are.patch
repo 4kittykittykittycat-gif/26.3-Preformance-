@@ -6,15 +6,15 @@ Subject: [PATCH] platform: Untrack debug allocations only where LWJGL's
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/platform/NativeImage.java b/src/main/java/com/mojang/blaze3d/platform/NativeImage.java
-index b59f462a94c69aec9a58f575e12e23aaedf2ca8f..082824e8b9816cdfad7817153ace5a951612dcb9 100644
+index b59f462a94c69aec9a58f575e12e23aaedf2ca8f..e1416a4e3aa564eb6defd615af8ef95cd3821023 100644
 --- a/src/main/java/com/mojang/blaze3d/platform/NativeImage.java
 +++ b/src/main/java/com/mojang/blaze3d/platform/NativeImage.java
 @@ -443,3 +443,7 @@
      public void untrack() {
 -        DebugMemoryUntracker.untrack(this.pixels);
-+        // Incari start: LWJGL's debug allocator exists only where its native libraries do
-+        if (incari.client.platform.PlatformLifecycle.hasNativeLibraries()) {
++        // Eaglercraft start: LWJGL's debug allocator exists only where its native libraries do
++        if (eaglercraft.client.platform.PlatformLifecycle.hasNativeLibraries()) {
 +            DebugMemoryUntracker.untrack(this.pixels);
 +        }
-+        // Incari end
++        // Eaglercraft end
      }

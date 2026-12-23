@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Mon, 12 Oct 2026 22:39:58 -0400
+Subject: [PATCH] multiplayer: Featured servers pinned atop the server list,
+ Sponsored, never saved or deleted
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
+index 8be1cb2e99d768c4e947d0a24804f4af76ee2fc0..11067e5ff151323775b2a8face18b71834d7bf90 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen.java
+@@ -269,2 +269,5 @@
+                 this.deleteButton.active = true;
++                // Eaglercraft start: featured servers can't be edited or deleted
++                if (eaglercraft.client.net.FeaturedServers.is(((ServerSelectionList.OnlineServerEntry)entry).getServerData())) this.editButton.active = this.deleteButton.active = false;
++                // Eaglercraft end
+             }
+diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
+index b4380bfbfa5bf2ebfdf5ff362c26e0accfdc1160..923f888b259c69e8cfe60a716197d1c0ca9d41fb 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
++++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
+@@ -85,2 +85,9 @@
+ 
++    // Eaglercraft start: a heading's own height
++    @Override
++    protected int addEntry(final ServerSelectionList.Entry entry) {
++        return this.addEntry(entry, eaglercraft.client.net.ServerHeading.height(entry, this.defaultEntryHeight));
++    }
++    // Eaglercraft end
++
+     private void refreshEntries() {
+@@ -90,2 +97,5 @@
+         entriesToAdd.addAll(this.networkServers);
++        // Eaglercraft start: headings over the featured servers and the player's
++        eaglercraft.client.net.ServerHeading.addTo(entriesToAdd);
++        // Eaglercraft end
+         this.replaceEntries(entriesToAdd);
+@@ -316,3 +326,5 @@
+             this.extractIcon(graphics, this.getContentX(), this.getContentY(), this.icon.textureLocation());
+-            int index = ServerSelectionList.this.children().indexOf(this);
++            // Eaglercraft start: headings aren't servers
++            int index = eaglercraft.client.net.ServerHeading.index(ServerSelectionList.this.children(), this);
++            // Eaglercraft end
+             if (this.serverData.state() == ServerData.State.PINGING) {
+@@ -470,3 +482,5 @@
+                 ServerSelectionList list = this.screen.serverSelectionList;
+-                int currentIndex = list.children().indexOf(this);
++                // Eaglercraft start: headings aren't servers
++                int currentIndex = eaglercraft.client.net.ServerHeading.index(list.children(), this);
++                // Eaglercraft end
+                 if (currentIndex == -1) {
+@@ -490,4 +504,10 @@
+         private void swap(final int currentIndex, final int newIndex) {
++            // Eaglercraft start: featured servers stay where they are
++            if (eaglercraft.client.net.FeaturedServers.pinned(this.screen.getServers(), currentIndex, newIndex)) return;
++            // Eaglercraft end
+             this.screen.getServers().swap(currentIndex, newIndex);
+-            this.screen.serverSelectionList.swap(currentIndex, newIndex);
++            // Eaglercraft start: headings aren't servers
++            java.util.List<ServerSelectionList.Entry> rows = this.screen.serverSelectionList.children();
++            this.screen.serverSelectionList.swap(eaglercraft.client.net.ServerHeading.row(rows, currentIndex), eaglercraft.client.net.ServerHeading.row(rows, newIndex));
++            // Eaglercraft end
+         }
+@@ -503,3 +523,5 @@
+ 
+-            int currentIndex = this.screen.serverSelectionList.children().indexOf(this);
++            // Eaglercraft start: headings aren't servers
++            int currentIndex = eaglercraft.client.net.ServerHeading.index(this.screen.serverSelectionList.children(), this);
++            // Eaglercraft end
+             if (currentIndex > 0 && this.mouseOverTopLeftQuarter(relX, relY, 32)) {
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerList.java b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+index 0cfcbc89f28840f9f1ad7471578eeef4a149fc67..61aed8e0ceacf8475bc326c273f9f819b73361a6 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerList.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerList.java
+@@ -33,2 +33,5 @@
+             this.hiddenServerList.clear();
++            // Eaglercraft start: featured servers first, never saved
++            eaglercraft.client.net.FeaturedServers.addTo(this.serverList);
++            // Eaglercraft end
+             CompoundTag tag = NbtIo.read(this.minecraft.gameDirectory.toPath().resolve("servers.dat"));
+@@ -56,2 +59,5 @@
+             for (ServerData server : this.serverList) {
++                // Eaglercraft start: featured servers first, never saved
++                if (eaglercraft.client.net.FeaturedServers.is(server)) continue;
++                // Eaglercraft end
+                 CompoundTag serverTag = server.write();
+@@ -114,2 +120,5 @@
+     public void remove(final ServerData thing) {
++        // Eaglercraft start: featured servers can't be deleted
++        if (eaglercraft.client.net.FeaturedServers.is(thing)) return;
++        // Eaglercraft end
+         if (!this.serverList.remove(thing)) {

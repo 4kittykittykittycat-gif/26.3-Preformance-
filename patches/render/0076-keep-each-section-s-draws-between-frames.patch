@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Fri, 2 Oct 2026 07:51:32 -0400
+Subject: [PATCH] render: Keep each section's draws between frames
+
+
+diff --git a/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java b/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
+index ad78869113d09f529bcc707abbf3d9aded3abe57..c424706aa2889f1afa9ee34c52e037b9c8045faf 100644
+--- a/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
++++ b/src/main/java/com/mojang/blaze3d/vertex/UberGpuBuffer.java
+@@ -96,2 +96,5 @@
+                             this.allocationMap.put(entry.getKey(), allocation);
++                            // Eaglercraft start: a section's kept draws are read again (ADR 0030)
++                            eaglercraft.client.render.terrain.SectionDraws.moved(entry.getKey());
++                            // Eaglercraft end
+                             runCallbackUnchecked(entry.getKey(), entry.getValue());
+@@ -139,2 +142,5 @@
+         if (allocation != null) {
++            // Eaglercraft start: a section's kept draws are read again (ADR 0030)
++            eaglercraft.client.render.terrain.SectionDraws.moved(allocationKey);
++            // Eaglercraft end
+             for (Pair<TlsfAllocator, UberGpuBuffer.UberGpuBufferHeap> node : this.nodes) {
+diff --git a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
+index 75d6116c17df4ff932c65cd49164fba0cd5d58ae..7bdceb3de67b7e81a9dc209def36bf355b4a996a 100644
+--- a/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
++++ b/src/main/java/net/minecraft/client/renderer/LevelRenderer.java
+@@ -894,2 +894,5 @@
+     public ChunkSectionsToRender prepareChunkRendersIndirect(final Matrix4fc modelViewMatrix, final boolean respectTranslucentOrder) {
++        // Eaglercraft start: the draw list from each section's kept draws, quads facing away left out (ADR 0030)
++        if (eaglercraft.client.render.terrain.TerrainDrawLists.enabled()) return eaglercraft.client.render.terrain.TerrainDrawLists.prepare(this.sectionRenderDispatcher, this.visibleSections, modelViewMatrix, respectTranslucentOrder, this.optionsRenderState.chunkSectionFadeInTime, this.levelRenderState.cameraRenderState.pos);
++        // Eaglercraft end
+         EnumMap<ChunkSectionLayer, List<LevelRenderer.ChunkDrawGroup>> drawGroups = new EnumMap<>(ChunkSectionLayer.class);
+diff --git a/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java b/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
+index 46b753ce8d5e7b23229e938650a4ae72ec3e453c..89a1a0850c5a03d8cc23d850324a0074decf0fa7 100644
+--- a/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
++++ b/src/main/java/net/minecraft/client/renderer/chunk/CompiledSectionMesh.java
+@@ -33,2 +33,5 @@
+     private final long compileTaskStartTimeNs;
++    // Eaglercraft start: the mesh's draws kept between frames (ADR 0030)
++    public final eaglercraft.client.render.terrain.SectionDraws eaglercraftDraws;
++    // Eaglercraft end
+ 
+@@ -45,2 +48,5 @@
+         this.compileTaskStartTimeNs = compileTaskStartTimeNs;
++        // Eaglercraft start: the mesh's draws kept between frames (ADR 0030)
++        this.eaglercraftDraws = eaglercraft.client.render.terrain.SectionDraws.of(results);
++        // Eaglercraft end
+     }

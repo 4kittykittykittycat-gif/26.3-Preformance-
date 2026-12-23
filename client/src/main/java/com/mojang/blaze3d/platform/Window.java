@@ -4,12 +4,13 @@ import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.logging.LogUtils;
 import com.mojang.renderpearl.api.device.GpuBackend;
-import incari.client.platform.ClientPlatform;
-import incari.client.platform.DisplayModes;
-import incari.platform.api.window.DisplayMode;
-import incari.platform.api.window.IconImage;
-import incari.platform.api.window.PlatformWindow;
-import incari.platform.api.window.WindowSpec;
+import eaglercraft.client.platform.ClientPlatform;
+import eaglercraft.client.platform.DisplayModes;
+import eaglercraft.platform.api.window.DisplayMode;
+import eaglercraft.platform.api.window.IconImage;
+import eaglercraft.platform.api.window.PlatformWindow;
+import eaglercraft.platform.api.window.WindowSpec;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -22,11 +23,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.main.SilentInitException;
 import net.minecraft.server.packs.PackMetadataResources;
+import net.minecraft.server.packs.resources.IoSupplier;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 /**
- * Incari's replacement for Mojang's window (patches/classes.txt). It keeps the game-facing state
+ * Eaglercraft's replacement for Mojang's window (patches/classes.txt). It keeps the game-facing state
  * and rules (sizes, GUI scale, the fullscreen request, crash details) and leaves the operating
  * system to a {@link PlatformWindow}: SDL on the desktop, the canvas in the browser.
  */
@@ -151,7 +153,7 @@ public final class Window implements AutoCloseable {
         return ClientPlatform.get().description();
     }
 
-    /** The platform window behind this one, for Incari code that needs more than the game uses. */
+    /** The platform window behind this one, for Eaglercraft code that needs more than the game uses. */
     public PlatformWindow platformWindow() {
         return this.platformWindow;
     }
@@ -273,24 +275,21 @@ public final class Window implements AutoCloseable {
 
     // --- Icon ---
 
-    /** Incari's icon in each size the window can pick from (tools/icon), in the Incari pack. */
-    private static final int[] ICON_SIZES = {16, 32, 48, 128, 256};
-
-    /**
-     * Shows Incari's icon, not the game's: {@code resources} and {@code iconSet} name the game's,
-     * and are left unread.
-     */
+    /** Eaglercraft's icon in each size the window can pick from (tools/icon), in the Eaglercraft pack. */
+    /** Shows the game's icon: {@code iconSet} of {@code resources}. */
     public void setIcon(final PackMetadataResources resources, final IconSet iconSet) throws IOException {
-        List<IconImage> sizes = new ArrayList<>(ICON_SIZES.length);
-        for (int size : ICON_SIZES) {
-            String path = "/incari-pack/assets/incari/textures/gui/icon_" + size + ".png";
-            try (InputStream in = Window.class.getResourceAsStream(path)) {
-                if (in == null) {
-                    throw new IOException("Incari's pack has no " + path);
-                }
-                try (NativeImage image = NativeImage.read(in)) {
-                    sizes.add(new IconImage(image.getWidth(), image.getHeight(), rgbaBytes(image)));
-                }
+        List<IoSupplier<InputStream>> icons;
+        try {
+            icons = iconSet.getStandardIcons(resources);
+        } catch (FileNotFoundException e) {
+            // In a browser, where the page shows the icon already.
+            return;
+        }
+        List<IconImage> sizes = new ArrayList<>();
+        for (IoSupplier<InputStream> icon : icons) {
+            try (InputStream in = icon.get();
+                    NativeImage image = NativeImage.read(in)) {
+                sizes.add(new IconImage(image.getWidth(), image.getHeight(), rgbaBytes(image)));
             }
         }
         this.platformWindow.setIcon(sizes);

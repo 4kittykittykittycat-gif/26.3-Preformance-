@@ -6,7 +6,7 @@ Subject: [PATCH] platform: Start and stop the platform where the game started
 
 
 diff --git a/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java b/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
-index 5bd55b32473701e1f40472fff4adfb101c715e93..fdeff68214d6520994cf14103767f8f50c8a1dcb 100644
+index 5bd55b32473701e1f40472fff4adfb101c715e93..6f2e28c9925559896aa7d01b06a9706e038e62ed 100644
 --- a/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
 +++ b/src/main/java/com/mojang/blaze3d/systems/RenderSystem.java
 @@ -6,3 +6,2 @@
@@ -41,12 +41,12 @@ index 5bd55b32473701e1f40472fff4adfb101c715e93..fdeff68214d6520994cf14103767f8f5
 -        } else {
 -            return SDLTimer::SDL_GetTicksNS;
 -        }
-+        // Incari start: the platform starts the window system and provides the clock
-+        return incari.client.platform.PlatformLifecycle.start();
-+        // Incari end
++        // Eaglercraft start: the platform starts the window system and provides the clock
++        return eaglercraft.client.platform.PlatformLifecycle.start();
++        // Eaglercraft end
      }
 diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
-index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..35571cc31b3e18bb5d0e3643681b25fc81045081 100644
+index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..556b8ebec489c1db96c193c124e7c9b5490e138f 100644
 --- a/src/main/java/net/minecraft/client/Minecraft.java
 +++ b/src/main/java/net/minecraft/client/Minecraft.java
 @@ -261,3 +261,2 @@
@@ -56,7 +56,7 @@ index 5a2e5bb721a6104be3dde617d6ed548fd7d24229..35571cc31b3e18bb5d0e3643681b25fc
 @@ -1153,3 +1152,5 @@
              RenderSystem.unloadTrackedBackendLibrary();
 -            SDLInit.SDL_Quit();
-+            // Incari start: stop the platform instead of SDL directly
-+            incari.client.platform.PlatformLifecycle.stop();
-+            // Incari end
++            // Eaglercraft start: stop the platform instead of SDL directly
++            eaglercraft.client.platform.PlatformLifecycle.stop();
++            // Eaglercraft end
              Util.shutdownExecutors();

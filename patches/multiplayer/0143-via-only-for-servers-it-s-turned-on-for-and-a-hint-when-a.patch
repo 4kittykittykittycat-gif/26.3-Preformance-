@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 21:30:16 -0500
+Subject: [PATCH] multiplayer: Via only for servers it's turned on for, and a
+ hint when a version is refused
+
+Signed-off-by: bedrock3359 <181285672+nobuildersnotools@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
+index 012afddc6b6b8a92139ffd1dc0de063cb0f13ae8..a8b4c8ad0d1c5abe7ba6ddd8ace818053a435c45 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
++++ b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
+@@ -48,3 +48,5 @@
+         this.layout.addChild(new StringWidget(this.title, this.font));
+-        this.layout.addChild(new MultiLineTextWidget(this.details.reason(), this.font).setMaxWidth(this.width - 50).setCentered(true));
++        // Eaglercraft start: a version refusal with Via off says how to turn it on
++        this.layout.addChild(new MultiLineTextWidget(eaglercraft.client.net.ViaHint.reason(this.details.reason()), this.font).setMaxWidth(this.width - 50).setCentered(true));
++        // Eaglercraft end
+         this.layout.defaultCellSetting().padding(2);
+diff --git a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
+index 923f888b259c69e8cfe60a716197d1c0ca9d41fb..73fdf5d15bb7c38c7a97bdb577a9a2c9bd9f18fb 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
++++ b/src/main/java/net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.java
+@@ -295,4 +295,4 @@
+                                                 .setState(
+-                                                    // Eaglercraft start: servers Via can translate for are compatible
+-                                                    eaglercraft.client.net.ServerVersions.isCompatible(this.serverData.protocol)
++                                                    // Eaglercraft start: servers Via can translate for are compatible, with Via on
++                                                    eaglercraft.client.net.ServerVersions.isCompatible(this.serverData)
+                                                     // Eaglercraft end
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ServerData.java b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
+index ec256783626134e843038129fb810fd320b32269..592e2d928459eedf0cddb2179735d6f3e839d66d 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ServerData.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ServerData.java
+@@ -35,4 +35,4 @@
+     private ServerData.State state = ServerData.State.INITIAL;
+-    // Eaglercraft start: the version the player chose for this server (Via), saved with it
+-    public int eaglercraftVersion = eaglercraft.client.net.ServerVersions.AUTO;
++    // Eaglercraft start: the version the player chose for this server (Via, off by default), saved with it
++    public int eaglercraftVersion = eaglercraft.client.net.ServerVersions.OFF;
+     // Eaglercraft end

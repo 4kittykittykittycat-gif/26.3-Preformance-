@@ -5,12 +5,12 @@ Subject: [PATCH] net: Join again with the version a server's refusal names
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
-index 3eadecbf7e8e8e2c40731ccb2779656774c32d24..ed78adea68fdc5111e43d12f1acd60eb9f92d484 100644
+index 3eadecbf7e8e8e2c40731ccb2779656774c32d24..012afddc6b6b8a92139ffd1dc0de063cb0f13ae8 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/DisconnectedScreen.java
 @@ -43,2 +43,5 @@
      protected void init() {
-+        // Incari start: a join Incari can recover (a version refusal, a password, a redirect) goes on
-+        if (incari.client.net.JoinFailures.handle(this.minecraft, this.parent, this.details.reason())) return;
-+        // Incari end
++        // Eaglercraft start: a join Eaglercraft can recover (a version refusal, a password, a redirect) goes on
++        if (eaglercraft.client.net.JoinFailures.handle(this.minecraft, this.parent, this.details.reason())) return;
++        // Eaglercraft end
          this.layout.defaultCellSetting().alignHorizontallyCenter().padding(10);

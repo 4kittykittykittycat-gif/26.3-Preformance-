@@ -151,7 +151,7 @@ public final class DateTimeZoneProvider {
     }
 
     /**
-     * Incari: the browser's own zone, by its name; or, when the zone data doesn't know the name, a fixed
+     * Eaglercraft: the browser's own zone, by its name; or, when the zone data doesn't know the name, a fixed
      * zone with the browser's present offset. TeaVM's detectTimezone compares every zone it has with the
      * browser and is switched off by default (DateTimeZoneProviderPatch), which left every date in GMT.
      */

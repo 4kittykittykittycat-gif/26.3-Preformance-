@@ -31,8 +31,8 @@ dependencies {
 }
 
 application {
-    applicationName = "incari-webbuild"
-    mainClass = "incari.tools.webbuild.Main"
+    applicationName = "eaglercraft-webbuild"
+    mainClass = "eaglercraft.tools.webbuild.Main"
     // TeaVM's dependency analysis over the game is memory-hungry.
     applicationDefaultJvmArgs = listOf("-Xmx16g")
 }

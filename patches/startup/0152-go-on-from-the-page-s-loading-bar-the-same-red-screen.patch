@@ -1,0 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 23 Dec 2026 18:15:34 -0500
+Subject: [PATCH] startup: Go on from the page's loading bar, the same red
+ screen
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java b/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
+index f9be7fa1f9f740468dba2ae96c1a4601521d6a5c..439fb1c756cece170d87c0d09dd64c1672903229 100644
+--- a/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
++++ b/src/main/java/net/minecraft/client/gui/screens/LoadingOverlay.java
+@@ -53,2 +53,3 @@
+         this.fadeIn = fadeIn;
++        this.currentProgress = eaglercraft.client.startup.LoadingFade.start(fadeIn); // Eaglercraft: the browser's page filled the bar's first part
+     }
+@@ -142,3 +143,3 @@
+         int barY = (int)(graphics.guiHeight() * 0.8325);
+-        float actualProgress = this.reload.getActualProgress();
++        float actualProgress = eaglercraft.client.startup.LoadingFade.progress(this.fadeIn, this.reload.getActualProgress()); // Eaglercraft: as above
+         this.currentProgress = Mth.clamp(this.currentProgress * 0.95F + actualProgress * 0.050000012F, 0.0F, 1.0F);

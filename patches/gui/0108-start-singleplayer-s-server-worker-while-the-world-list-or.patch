@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Wed, 7 Oct 2026 22:57:43 -0400
+Subject: [PATCH] gui: Start singleplayer's server worker while the world list
+ or world creation shows
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
+index 544793bb43c69232e2d47d701878ed35845eb7d9..69f00fb18e0aee81ddbaa39ee21536e11a1ae656 100644
+--- a/src/main/java/net/minecraft/client/gui/Gui.java
++++ b/src/main/java/net/minecraft/client/gui/Gui.java
+@@ -264,2 +264,5 @@
+         this.screen = screen;
++        // Eaglercraft start: singleplayer's server worker started ahead of a world being opened (ADR 0041)
++        eaglercraft.client.singleplayer.WorkerWorlds.screenShown(screen);
++        // Eaglercraft end
+         if (this.screen != null) {

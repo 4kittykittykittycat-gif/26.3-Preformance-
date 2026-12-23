@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 00:52:04 -0400
+Subject: [PATCH] textures: Make vanilla sprites from the build's decoded
+ copies
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
+index d3847e145302810fe6b32af20a345efc217379d2..0c305e7e8a8a6a71e9ae84bfdcf4853263b3d63f 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
+@@ -85,2 +85,6 @@
+     public void increaseMipLevel(final int mipLevel) {
++        // Eaglercraft start: the build's mip levels of a vanilla sprite, where it has them
++        NativeImage[] prebuilt = eaglercraft.client.render.SpriteCache.mipLevels(this.originalImage, mipLevel);
++        if (prebuilt != null) { this.byMipLevel = prebuilt; return; }
++        // Eaglercraft end
+         try {
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
+index df1a3817ae224dcc7687610dc62a8e1a5b473aeb..550073cbbe2f83b353f729be6934a7013d64888a 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/atlas/SpriteResourceLoader.java
+@@ -41,2 +41,6 @@
+             NativeImage image;
++            // Eaglercraft start: the build's decoded copy of a vanilla sprite, where it has one
++            NativeImage prebuilt = eaglercraft.client.render.SpriteCache.image(spriteLocation, resource);
++            if (prebuilt != null) image = prebuilt; else
++            // Eaglercraft end
+             try (InputStream is = resource.open()) {

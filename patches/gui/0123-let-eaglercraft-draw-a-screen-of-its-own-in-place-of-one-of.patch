@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 10 Oct 2026 10:09:13 -0400
+Subject: [PATCH] gui: Let Eaglercraft draw a screen of its own in place of one
+ of the game's
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
+index 69f00fb18e0aee81ddbaa39ee21536e11a1ae656..8547df82a48797a91dea9ec03636595beb1d88d6 100644
+--- a/src/main/java/net/minecraft/client/gui/Gui.java
++++ b/src/main/java/net/minecraft/client/gui/Gui.java
+@@ -263,2 +263,5 @@
+ 
++        // Eaglercraft start: a screen Eaglercraft draws in place of the game's (ScreenEdits)
++        screen = eaglercraft.client.ui.ScreenEdits.replaced(screen);
++        // Eaglercraft end
+         this.screen = screen;

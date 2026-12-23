@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Tue, 29 Sep 2026 18:53:34 -0400
+Subject: [PATCH] combat: Swing before attacking on 1.8 servers
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index d31dafeded66b7ae3b4ea203be7c9a95e70ccc7c..34ee728df57e1181b14906d799a3e8a8fe900da4 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -1685,2 +1685,5 @@
+ 
++                // Eaglercraft start: 1.8 clients swing before they attack or dig
++                boolean swung = eaglercraft.client.legacy.LegacyCombat.swingFirst(this.player, attackAnimation);
++                // Eaglercraft end
+                 switch (this.hitResult.getType()) {
+@@ -1710,2 +1713,5 @@
+ 
++                // Eaglercraft start: not again if it swung first (1.8 servers)
++                if (!swung)
++                // Eaglercraft end
+                 this.player.swing(InteractionHand.MAIN_HAND, attackAnimation, false);

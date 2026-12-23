@@ -1,7 +1,7 @@
 {
-  "name": "incari",
+  "name": "eaglercraft",
   "private": true,
-  "description": "Tooling for Incari's TypeScript and JavaScript: the browser host page (app-web/src/main/ts) and the storage worker (platform-web/src/main/js).",
+  "description": "Tooling for Eaglercraft's TypeScript and JavaScript: the browser host page (app-web/src/main/ts) and the storage worker (platform-web/src/main/js).",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",

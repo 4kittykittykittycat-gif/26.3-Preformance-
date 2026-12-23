@@ -16,6 +16,6 @@ dependencies {
 }
 
 application {
-    applicationName = "incari-build"
-    mainClass = "incari.tools.build.Main"
+    applicationName = "eaglercraft-build"
+    mainClass = "eaglercraft.tools.build.Main"
 }

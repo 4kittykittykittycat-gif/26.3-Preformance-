@@ -3,7 +3,7 @@
 /**
  * Eaglercraft Online's side of the page: accounts (from the launcher, or Java and Offline accounts of this browser),
  * Regions and Top servers, Realms (the public list, and hosting through the Realms hub) and the Chromium tag. The same
- * code as the 26.3 Rust game's page; the game calls the functions on globalThis (incari.app.web.WebEoPage), with text
+ * code as the 26.3 Rust game's page; the game calls the functions on globalThis (eaglercraft.app.web.WebEoPage), with text
  * in and out. Only our own servers: eaglercraft.online, the Realms hub and the two Wisp regions.
  */
 const log = (level, text) => console.info(`Eaglercraft Online ${level}: ${text}`);
@@ -265,7 +265,7 @@ globalThis.eoTopServers = () => {
 
 // ---- Realms ----
 (() => {
-// What realms.js calls the engine: here a queue between this page and the game's Java side (incari.client.eo.RealmHost).
+// What realms.js calls the engine: here a queue between this page and the game's Java side (eaglercraft.client.eo.RealmHost).
 //   to the game: [2 open | 3 data | 4 close][guest u32 BE][bytes]; from it: eoGuestSend(guest, bytes), eoGuestEnd(guest)
 const inbox = [];
 const outbox = new Map(); // guest -> chunks, or null once it ended
@@ -531,8 +531,28 @@ async function post(server, name) {
   });
 }
 
+// The player's own logo: always there, since they play on this client. Its colour is the one the account server gave
+// last, kept on this device.
+const MINE = 'chromium.tag.v1';
+function own(name) {
+  let kind = '';
+  try { kind = localStorage.getItem(MINE) || ''; } catch (_) { /* no storage: gray */ }
+  return /^\w{2,16}$/.test(name) ? `${name.toLowerCase()}:${kind === 'owner' || kind === 'media' ? kind : 'player'}` : '';
+}
+function withOwn(out, name) {
+  const mine = own(name), at = mine.slice(0, mine.indexOf(':') + 1);
+  if (!mine) return out;
+  const said = out.split('\n').find(line => line.startsWith(at));
+  if (said) {
+    if (said !== mine) try { localStorage.setItem(MINE, said.slice(at.length)); } catch (_) { /* no storage */ }
+    return out;
+  }
+  return out ? `${out}\n${mine}` : mine;
+}
+
 // server address (or empty), name in game; "name:kind" lines (kind: owner, media, player)
-globalThis.eoTag = (address, name) => {
+globalThis.eoTag = (address, name) => withOwn(others(address, name), name);
+const others = (address, name) => {
   const key = serverKey(address), now = Date.now();
   if (key !== S.key) { S.key = key; S.out = ''; S.at = 0; S.wait = 0; }
   if (!token() && !launcher) return S.out = '';

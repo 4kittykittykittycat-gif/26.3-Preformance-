@@ -1,10 +1,10 @@
 package com.mojang.blaze3d.audio;
 
-import incari.platform.api.Platforms;
-import incari.platform.api.audio.PlatformAudio;
+import eaglercraft.platform.api.Platforms;
+import eaglercraft.platform.api.audio.PlatformAudio;
 
 /**
- * Incari replacement: tracks device changes the platform announces, instead of polling. The
+ * Eaglercraft replacement: tracks device changes the platform announces, instead of polling. The
  * platform's notice only raises a flag; the list itself is re-read on the game's next tick, as
  * {@link AbstractDeviceTracker} does for every tracker.
  */

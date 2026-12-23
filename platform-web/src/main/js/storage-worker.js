@@ -1,5 +1,5 @@
 // @ts-check
-// Incari's storage worker (ADR 0011). The page keeps its file system in memory; this worker
+// Eaglercraft's storage worker (ADR 0011). The page keeps its file system in memory; this worker
 // keeps the durable copy: in the origin private file system (OPFS) where the browser has it,
 // written with synchronous access handles (which only workers get), or in IndexedDB where it
 // doesn't (insecure origins, older browsers). It also caches the client jar.
@@ -114,11 +114,12 @@ function pathsOf(ops) {
  *   getFile(): Promise<File>,
  *   createSyncAccessHandle?: () => Promise<SyncHandle>,
  *   createWritable?: (options?: {keepExistingData?: boolean}) => Promise<FileSystemWritableFileStream>,
+ *   move?: (directory: DirectoryHandle, name: string) => Promise<void>,
  *   kind: "file"}} FileHandle
  */
 
 /** Where the client jar is cached in OPFS: beside the file system's folder, never loaded with it. */
-const CACHE_FOLDER = ".incari-cache";
+const CACHE_FOLDER = ".eaglercraft-cache";
 
 /**
  * Whether `error` is a DOMException (or error) of this name. By shape, not by class: the
@@ -145,7 +146,7 @@ function parts(path) {
 
 /**
  * The store in the origin private file system: a folder per folder, a file per file, under the
- * same paths as the page's (so "/incari/game/options.txt" is incari/game/options.txt there).
+ * same paths as the page's (so "/eaglercraft/game/options.txt" is eaglercraft/game/options.txt there).
  * @param {DirectoryHandle} root
  * @returns {Backend}
  */
@@ -431,6 +432,21 @@ function committed(transaction) {
   });
 }
 
+const STORAGE = "eaglercraft-storage";
+
+/**
+ * @param {IDBFactory} factory
+ * @returns {Promise<IDBDatabase>}
+ */
+function openDatabase(factory) {
+  const open = factory.open(STORAGE, 1);
+  open.onupgradeneeded = () => {
+    open.result.createObjectStore("files", { keyPath: "path" });
+    open.result.createObjectStore("cache");
+  };
+  return done(open);
+}
+
 /**
  * The store in IndexedDB: a record per file or folder, keyed by path. Each batch of changes is
  * one transaction, so it lands whole or not at all.
@@ -439,13 +455,7 @@ function committed(transaction) {
  * @returns {Promise<Backend>}
  */
 async function indexedDbBackend(factory, keyRange) {
-  const open = factory.open("incari-storage", 1);
-  open.onupgradeneeded = () => {
-    open.result.createObjectStore("files", { keyPath: "path" });
-    open.result.createObjectStore("cache");
-  };
-  /** @type {IDBDatabase} */
-  const db = await done(open);
+  const db = await openDatabase(factory);
 
   /** @param {string} path */
   function below(path) {
@@ -570,21 +580,160 @@ function memoryBackend() {
   };
 }
 
+/** What the client's folders were called before; a player's worlds may still be in them. */
+const BEFORE = ["inc", "ari"].join("");
+const NOW = "eaglercraft";
+/** In the new folder while files are still on their way into it, so an interrupted move goes on next time. */
+const MOVING = ".moving";
+const UNMOVED = "couldn't move the saved files to their new folder";
+
+/**
+ * Where a file the client stored under its old folders belongs now.
+ * @param {string[]} names
+ * @returns {string[]}
+ */
+function renamed(names) {
+  return names.map((name, i) => (name === BEFORE && (i === 0 || (i === 2 && names[1] === "game")) ? NOW : name));
+}
+
+/**
+ * Moves everything stored under the old folder to the new one, once: worlds, settings, skins and sign-ins. A file is
+ * in one of the two places at any moment, never in neither.
+ * @param {DirectoryHandle} root
+ */
+async function moveFolder(root) {
+  /** @type {DirectoryHandle} */
+  let before;
+  try {
+    before = await root.getDirectoryHandle(BEFORE);
+  } catch {
+    return;
+  }
+  /** @type {DirectoryHandle | null} */
+  let now = null;
+  try {
+    now = await root.getDirectoryHandle(NOW);
+    await now.getFileHandle(MOVING);
+  } catch {
+    if (now) {
+      // Already in use, with worlds of its own: the old folder stays as it is.
+      return;
+    }
+    now = await root.getDirectoryHandle(NOW, { create: true });
+    await now.getFileHandle(MOVING, { create: true });
+  }
+
+  /**
+   * @param {DirectoryHandle} from
+   * @param {string[]} path
+   */
+  async function move(from, path) {
+    /** @type {[string, DirectoryHandle | FileHandle][]} */
+    const entries = [];
+    for await (const entry of from.entries()) {
+      entries.push(entry);
+    }
+    let to = root;
+    for (const name of renamed(path)) {
+      to = await to.getDirectoryHandle(name, { create: true });
+    }
+    for (const [name, handle] of entries) {
+      if (handle.kind === "directory") {
+        if (path.length > 1 || name !== "cache") {
+          await move(handle, [...path, name]);
+        }
+        await from.removeEntry(name, { recursive: true });
+      } else if (handle.move) {
+        await handle.move(to, name);
+      } else {
+        const bytes = new Uint8Array(await (await handle.getFile()).arrayBuffer());
+        const target = await to.getFileHandle(name, { create: true });
+        if (target.createSyncAccessHandle) {
+          const access = await target.createSyncAccessHandle();
+          try {
+            access.truncate(0);
+            access.write(bytes, { at: 0 });
+            access.flush();
+          } finally {
+            access.close();
+          }
+        } else if (target.createWritable) {
+          const stream = await target.createWritable();
+          await stream.write(bytes);
+          await stream.close();
+        } else {
+          throw new Error("This browser can't write to the origin private file system");
+        }
+        await from.removeEntry(name);
+      }
+    }
+  }
+
+  await move(before, [BEFORE]);
+  await root.removeEntry(BEFORE, { recursive: true });
+  await now.removeEntry(MOVING);
+  try {
+    await root.removeEntry(`.${BEFORE}-cache`, { recursive: true });
+  } catch {
+    // No cache of the client jar there.
+  }
+}
+
+/**
+ * The same for a browser that keeps the files in IndexedDB.
+ * @param {IDBFactory} factory
+ */
+async function moveDatabase(factory) {
+  const old = `${BEFORE}-storage`;
+  const names = typeof factory.databases === "function" ? (await factory.databases()).map((info) => info.name) : [];
+  if (!names.includes(old) || names.includes(STORAGE)) {
+    return;
+  }
+  const from = await done(factory.open(old));
+  const records = /** @type {Entry[]} */ (
+    from.objectStoreNames.contains("files")
+      ? await done(from.transaction("files", "readonly").objectStore("files").getAll())
+      : []
+  );
+  from.close();
+  const to = await openDatabase(factory);
+  const transaction = to.transaction("files", "readwrite");
+  const finished = committed(transaction);
+  for (const record of records) {
+    transaction.objectStore("files").put({ ...record, path: `/${renamed(parts(record.path)).join("/")}` });
+  }
+  await finished;
+  to.close();
+  factory.deleteDatabase(old);
+}
+
 /**
  * The best store this browser offers: OPFS, else IndexedDB, else none.
  * @param {Scope} scope
  * @param {string[]} problems where to say why a better one wasn't used
+ * @param {boolean} move whether files stored under the client's old folders may be moved: no other tab uses them
  * @returns {Promise<Backend>}
  */
-async function chooseBackend(scope, problems) {
+async function chooseBackend(scope, problems, move) {
   try {
     const root = /** @type {DirectoryHandle} */ (/** @type {unknown} */ (await scope.navigator.storage.getDirectory()));
+    if (move) {
+      try {
+        await moveFolder(root);
+      } catch (error) {
+        // Goes on at the next start. Until then nothing is saved, so no world is written while half of it is elsewhere.
+        problems.push(`${UNMOVED} (${describe(error)})`);
+      }
+    }
     return opfsBackend(root);
   } catch (error) {
     problems.push(`no origin private file system (${describe(error)})`);
   }
   if (scope.indexedDB && scope.IDBKeyRange) {
     try {
+      if (move) {
+        await moveDatabase(scope.indexedDB);
+      }
       return await indexedDbBackend(scope.indexedDB, scope.IDBKeyRange);
     } catch (error) {
       problems.push(`no IndexedDB (${describe(error)})`);
@@ -656,9 +805,12 @@ function serve(scope) {
       case "open": {
         /** @type {string[]} */
         const problems = [];
-        const locked = await takeLock(scope.navigator, String(message.lock));
-        backend = await chooseBackend(scope, problems);
-        readOnly = !locked || backend.kind === "memory";
+        // The old name's lock too: a tab with an older build of the game may still be writing.
+        const locked =
+          (await takeLock(scope.navigator, String(message.lock))) &&
+          (await takeLock(scope.navigator, `${BEFORE}-storage`));
+        backend = await chooseBackend(scope, problems, locked);
+        readOnly = !locked || backend.kind === "memory" || problems.some((problem) => problem.startsWith(UNMOVED));
         const inPlace = /** @type {InPlace | undefined} */ (message.inPlace) ?? null;
         /** @type {Entry[]} */
         let entries;

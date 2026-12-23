@@ -1,0 +1,71 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Fri, 2 Oct 2026 07:51:32 -0400
+Subject: [PATCH] textures: Animate only the block sprites something draws
+
+
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
+index 0c305e7e8a8a6a71e9ae84bfdcf4853263b3d63f..4cec86384e1ffe2d9289a5442f613354bee65b5f 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/SpriteContents.java
+@@ -378,2 +378,8 @@
+ 
++        // Eaglercraft start: draw the current frame though it didn't change this tick (ADR 0030)
++        public void eaglercraftRedraw() {
++            this.isDirty = true;
++        }
++        // Eaglercraft end
++
+         public void drawToAtlas(final RenderPass renderPass, final GpuBufferSlice ubo) {
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
+index ecc446aa05c36f9ab3c52b85a7d77fc731d8ccd6..e083be5a98618215ddea282f9d9f2a8f5b14e014 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlas.java
+@@ -132,2 +132,5 @@
+         }
++        // Eaglercraft start: animate only the block sprites something draws (ADR 0030)
++        eaglercraft.client.render.AnimatedSprites.atlasBuilt(this, this.sprites, this.animatedTexturesStates, this.mipViews);
++        // Eaglercraft end
+ 
+@@ -241,3 +244,5 @@
+ 
+-            this.uploadAnimationFrames();
++            // Eaglercraft start: animate only the block sprites something draws (ADR 0030)
++            if (!eaglercraft.client.render.AnimatedSprites.upload(this, this.animatedTexturesStates)) this.uploadAnimationFrames();
++            // Eaglercraft end
+         }
+@@ -286,2 +291,5 @@
+         this.animatedTexturesStates = List.of();
++        // Eaglercraft start: animate only the block sprites something draws (ADR 0030)
++        eaglercraft.client.render.AnimatedSprites.atlasCleared(this);
++        // Eaglercraft end
+         this.texturesByName = Map.of();
+diff --git a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
+index dadf4974ded93b48bf2def353c530100dad59d78..208cd13aac66682b8f9f750b825ac8f7f78d5506 100644
+--- a/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
++++ b/src/main/java/net/minecraft/client/renderer/texture/TextureAtlasSprite.java
+@@ -37,2 +37,6 @@
+ 
++    // Eaglercraft start: the blocks atlas's id for an animated sprite, else -1 (ADR 0030)
++    public int eaglercraftAnimatedId = -1;
++    // Eaglercraft end
++
+     public int getX() {
+@@ -46,2 +50,5 @@
+     public float getU0() {
++        // Eaglercraft start: note an animated sprite as drawn (ADR 0030)
++        if (this.eaglercraftAnimatedId >= 0) eaglercraft.client.render.AnimatedSprites.used(this.eaglercraftAnimatedId);
++        // Eaglercraft end
+         return this.u0;
+@@ -50,2 +57,5 @@
+     public float getU1() {
++        // Eaglercraft start: note an animated sprite as drawn (ADR 0030)
++        if (this.eaglercraftAnimatedId >= 0) eaglercraft.client.render.AnimatedSprites.used(this.eaglercraftAnimatedId);
++        // Eaglercraft end
+         return this.u1;
+@@ -67,2 +77,5 @@
+     public float getU(final float offset) {
++        // Eaglercraft start: note an animated sprite as drawn (ADR 0030)
++        if (this.eaglercraftAnimatedId >= 0) eaglercraft.client.render.AnimatedSprites.used(this.eaglercraftAnimatedId);
++        // Eaglercraft end
+         float diff = this.u1 - this.u0;

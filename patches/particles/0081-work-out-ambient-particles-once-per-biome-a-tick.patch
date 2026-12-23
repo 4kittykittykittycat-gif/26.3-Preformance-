@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 3 Oct 2026 01:21:55 -0400
+Subject: [PATCH] particles: Work out ambient particles once per biome a tick
+
+
+diff --git a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
+index 7d019eca6c889a3dfca61102defde08d37fdecf1..ad79f6d43a54194f730d47e62bc16a8a9cdf3e6f 100644
+--- a/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
++++ b/src/main/java/net/minecraft/client/multiplayer/ClientLevel.java
+@@ -565,2 +565,3 @@
+         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
++        eaglercraft.client.particle.AmbientParticles.beginTick(); // Eaglercraft: ambient particles once per biome a tick (ADR 0031)
+ 
+@@ -615,3 +616,5 @@
+         if (!state.isCollisionShapeFullBlock(this, pos)) {
+-            for (AmbientParticle particle : this.environmentAttributes().getValue(EnvironmentAttributes.AMBIENT_PARTICLES, pos)) {
++            // Eaglercraft start: ambient particles once per biome a tick (ADR 0031)
++            for (AmbientParticle particle : eaglercraft.client.particle.AmbientParticles.at(this, pos)) {
++            // Eaglercraft end
+                 if (particle.canSpawn(this.random)) {

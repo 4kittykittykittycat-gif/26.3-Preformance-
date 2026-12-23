@@ -1,12 +1,12 @@
 package com.mojang.blaze3d.audio;
 
-import incari.platform.api.Platforms;
-import incari.platform.api.audio.AudioDeviceList;
+import eaglercraft.platform.api.Platforms;
+import eaglercraft.platform.api.audio.AudioDeviceList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Incari replacement: the output devices the platform offers, in the game's own type. The options
+ * Eaglercraft replacement: the output devices the platform offers, in the game's own type. The options
  * screen lists {@link #allDevices}; the sound engine compares snapshots to notice changes, which
  * is why this stays a record (value equality).
  */

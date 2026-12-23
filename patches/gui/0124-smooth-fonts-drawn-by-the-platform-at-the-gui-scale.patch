@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 10 Oct 2026 11:55:18 -0400
+Subject: [PATCH] gui: Smooth fonts drawn by the platform, at the GUI scale
+
+Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 37740e408e2051ae58cdc43fbb1ce3d905b06e75..bf209edc0e3893b0977db3081212e8c15e8d9e15 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -1447,2 +1447,5 @@
+         this.window.setGuiScale(guiScale);
++        // Eaglercraft start: smooth fonts are drawn again at the new scale
++        eaglercraft.client.ui.SmoothFont.guiScale(guiScale, this::updateFontOptions);
++        // Eaglercraft end
+         if (this.gui.screen() != null) {
+diff --git a/src/main/java/net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition.java b/src/main/java/net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition.java
+index 9a573fc1aaa1953095da2a6d4afe93dd771d5bfd..3bdc6b8cb67bae390fc60708957a79c575db2152 100644
+--- a/src/main/java/net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition.java
++++ b/src/main/java/net/minecraft/client/gui/font/providers/TrueTypeGlyphProviderDefinition.java
+@@ -49,2 +49,6 @@
+     private GlyphProvider load(final ResourceManager resourceManager) throws IOException {
++        // Eaglercraft start: the platform draws TrueType fonts (the browser has no FreeType), at the GUI scale
++        GlyphProvider smooth = eaglercraft.client.ui.SmoothFont.load(resourceManager, this.location, this.size, this.shift.x, this.shift.y, this.skip);
++        if (smooth != null) return smooth;
++        // Eaglercraft end
+         FT_Face face = null;

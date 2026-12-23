@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Thu, 1 Oct 2026 21:55:19 -0400
+Subject: [PATCH] client: Play under the name chosen in Edit Profile
+
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index 2ddd27a35eb5d719e5a8167f5c729f0fe9b44e79..5dcee82554b00d22ec4b2e193aeadb0942ae5319 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -2624,3 +2624,5 @@
+     public User getUser() {
+-        return this.user;
++        // Eaglercraft start: offline, the player plays under the name they chose in Edit Profile
++        return eaglercraft.client.profile.PlayerName.user(this.user, this.gameDirectory);
++        // Eaglercraft end
+     }
+@@ -2633,3 +2635,5 @@
+         ProfileResult profileResult = this.profileFuture.join();
+-        return profileResult != null ? profileResult.profile() : new GameProfile(this.user.getProfileId(), this.user.getName());
++        // Eaglercraft start: offline, the player plays under the name they chose in Edit Profile
++        return profileResult != null ? profileResult.profile() : new GameProfile(this.getUser().getProfileId(), this.getUser().getName());
++        // Eaglercraft end
+     }

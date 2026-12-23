@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): tryAdvance() answered true after the last
+ *  Modified for Eaglercraft (tools/teavm-patches/README.md): tryAdvance() answered true after the last
  *  element, having given none, so a caller that trusts the answer took the last element twice.
  */
 package org.teavm.classlib.java.util.stream.doubleimpl;

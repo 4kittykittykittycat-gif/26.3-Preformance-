@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sun, 11 Oct 2026 12:19:21 -0400
+Subject: [PATCH] gui: Let Eaglercraft's own render states take the clip
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
+index c663485dc4f2b23b4a37db4a14a5f954e3e57da5..ac340fb15c0183721859bb6f9193ea75a52db290 100644
+--- a/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
++++ b/src/main/java/net/minecraft/client/gui/GuiGraphicsExtractor.java
+@@ -157,2 +157,7 @@
+ 
++    // Eaglercraft start: Eaglercraft's own render states join the GUI with its clip (RoundRects, Circles)
++    public @Nullable ScreenRectangle eaglercraftScissor() { return this.scissorStack.peek(); }
++    public void eaglercraftSubmit(final net.minecraft.client.renderer.state.gui.GuiElementRenderState state) { this.guiRenderState.addGuiElement(state); }
++    // Eaglercraft end
++
+     public void horizontalLine(int x0, int x1, final int y, final int col) {

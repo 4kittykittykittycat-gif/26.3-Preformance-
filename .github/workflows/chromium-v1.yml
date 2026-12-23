@@ -33,7 +33,7 @@ jobs:
         run: |
           python3 tools/ci/review-metadata.py
           # Maven Central turns runners away now and then (429): try again.
-          for n in 1 2 3 4 5; do ./incari setup && exit 0; sleep $((n * 45)); done; exit 1
+          for n in 1 2 3 4 5; do ./eaglercraft setup && exit 0; sleep $((n * 45)); done; exit 1
       - run: ./gradlew :client:classes :app-web:classes --console=plain
       - name: Encrypt and store
         run: |
@@ -71,17 +71,17 @@ jobs:
         run: |
           python3 tools/ci/review-metadata.py
           # Maven Central turns runners away now and then (429): try again.
-          for n in 1 2 3 4 5; do ./incari setup && exit 0; sleep $((n * 45)); done; exit 1
+          for n in 1 2 3 4 5; do ./eaglercraft setup && exit 0; sleep $((n * 45)); done; exit 1
       - name: Build
         env:
-          INCARI_WEB_PLAIN: ${{ matrix.kind == 'plain' && '1' || '' }}
+          EAGLERCRAFT_WEB_PLAIN: ${{ matrix.kind == 'plain' && '1' || '' }}
         # In a memory limit of its own: past it the compile swaps, and the runner's agent keeps its memory. Without that
         # the runner "lost communication" after an hour.
         run: |
           ./gradlew --stop
           sudo systemd-run --scope --quiet -p MemoryMax=13500M -p MemorySwapMax=infinity --uid="$(id -u)" --gid="$(id -g)" \
-            env PATH="$PATH" HOME="$HOME" JAVA_HOME="$JAVA_HOME" INCARI_WEB_PLAIN="$INCARI_WEB_PLAIN" \
-            ./incari build --only fast --out "$RUNNER_TEMP/web"
+            env PATH="$PATH" HOME="$HOME" JAVA_HOME="$JAVA_HOME" EAGLERCRAFT_WEB_PLAIN="$EAGLERCRAFT_WEB_PLAIN" \
+            ./eaglercraft build --only fast --out "$RUNNER_TEMP/web"
       - name: Encrypt and store
         run: |
           cd "$RUNNER_TEMP/web"; du -sh . assets 2>/dev/null; ls -la | head -40

@@ -1,4 +1,4 @@
-import incari.platform.web.storage.WebFileSystem;
+import eaglercraft.platform.web.storage.WebFileSystem;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -27,9 +27,9 @@ public final class StorageProbe {
     private StorageProbe() {}
 
     public static void main(String[] args) throws IOException {
-        WebFileSystem files = WebFileSystem.install(List.of("/incari/dropped"));
+        WebFileSystem files = WebFileSystem.install(List.of("/eaglercraft/dropped"));
         StringBuilder problems = new StringBuilder();
-        Path game = Path.of("/incari/game");
+        Path game = Path.of("/eaglercraft/game");
 
         Path marker = game.resolve("probe-runs.txt");
         int runs = Files.exists(marker) ? Integer.parseInt(Files.readString(marker).trim()) : 0;
@@ -37,7 +37,7 @@ public final class StorageProbe {
 
         Path downloads = game.resolve("downloads");
         Files.createDirectories(downloads);
-        if (!Files.isDirectory(downloads) || Files.exists(Path.of("/incari/game/incari"))) {
+        if (!Files.isDirectory(downloads) || Files.exists(Path.of("/eaglercraft/game/eaglercraft"))) {
             problems.append(" createDirectories");
         }
         try (FileChannel log = FileChannel.open(
@@ -82,7 +82,7 @@ public final class StorageProbe {
                 problems.append(" walk ").append(count);
             }
         }
-        if (!new File("/incari/classpath").exists() && new File("/tmp").isDirectory()) {
+        if (!new File("/eaglercraft/classpath").exists() && new File("/tmp").isDirectory()) {
             // Nothing mounted in a probe; /tmp is there.
         } else if (!new File("/tmp").isDirectory()) {
             problems.append(" /tmp");

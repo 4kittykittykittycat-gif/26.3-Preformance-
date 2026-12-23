@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Wed, 23 Dec 2026 18:15:34 -0500
+Subject: [PATCH] voice: List the push to talk key with the game's
+
+
+diff --git a/src/main/java/net/minecraft/client/Options.java b/src/main/java/net/minecraft/client/Options.java
+index e72fec864d3a2d7f33f99e30bfd850f900b08607..dfbf6700bbd71e65c4396446cd8104bf1d0d4014 100644
+--- a/src/main/java/net/minecraft/client/Options.java
++++ b/src/main/java/net/minecraft/client/Options.java
+@@ -803,3 +803,4 @@
+             this.keyHotbarSlots,
+-            this.debugKeys
++            this.debugKeys,
++            new KeyMapping[] {eaglercraft.client.EaglercraftKeys.PUSH_TO_TALK} // Eaglercraft: voice chat on Eagler servers
+         )

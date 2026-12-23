@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Sat, 10 Oct 2026 11:56:07 -0400
+Subject: [PATCH] client: Eaglercraft's own resource pack
+
+Signed-off-by: incari-client <335801235+incari-client@users.noreply.github.com>
+
+diff --git a/src/main/java/net/minecraft/client/Minecraft.java b/src/main/java/net/minecraft/client/Minecraft.java
+index bf209edc0e3893b0977db3081212e8c15e8d9e15..2ac11750eea19de338a8484336f209450495454b 100644
+--- a/src/main/java/net/minecraft/client/Minecraft.java
++++ b/src/main/java/net/minecraft/client/Minecraft.java
+@@ -398,3 +398,7 @@
+         );
+-        this.resourcePackRepository = new PackRepository(clientPackSource, this.downloadedPackSource.createRepositorySource(), directoryPacks);
++        this.resourcePackRepository = new PackRepository(
++            clientPackSource,
++            this.downloadedPackSource.createRepositorySource(),
++            directoryPacks
++        );
+         this.vanillaPackResources = clientPackSource.getVanillaPack();
+@@ -717,3 +721,3 @@
+         this.gui.setScreen(new GenericMessageScreen(Component.translatable("gui.loadingMinecraft")));
+-        List<PackResources> packs = this.resourcePackRepository.openAllSelected();
++        List<PackResources> packs = eaglercraft.client.ui.EaglercraftPack.with(this.resourcePackRepository.openAllSelected()); // Eaglercraft: the client's own files (the tag's picture, texts)
+         this.reloadStateTracker.startReload(ResourceLoadStateTracker.ReloadReason.INITIAL, packs);
+@@ -1039,3 +1043,3 @@
+         this.resourcePackRepository.reload();
+-        List<PackResources> packs = this.resourcePackRepository.openAllSelected();
++        List<PackResources> packs = eaglercraft.client.ui.EaglercraftPack.with(this.resourcePackRepository.openAllSelected()); // Eaglercraft: the client's own files (the tag's picture, texts)
+         if (!isRecovery) {

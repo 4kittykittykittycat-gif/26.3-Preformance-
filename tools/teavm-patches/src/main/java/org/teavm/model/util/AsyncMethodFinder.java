@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  *
- *  Modified for Incari (tools/teavm-patches/README.md): with the system property incari.jspi set,
+ *  Modified for Eaglercraft (tools/teavm-patches/README.md): with the system property eaglercraft.jspi set,
  *  finds no async methods, for a WebAssembly GC build whose suspensions use JSPI (see Fiber).
  */
 package org.teavm.model.util;
@@ -66,9 +66,9 @@ public class AsyncMethodFinder {
 
     public void find(ListableClassReaderSource classSource) {
         this.classSource = classSource;
-        // Incari: in a JSPI build (WebAssembly JavaScript Promise Integration) the engine suspends
+        // Eaglercraft: in a JSPI build (WebAssembly JavaScript Promise Integration) the engine suspends
         // the whole stack itself, so no method is compiled as a coroutine.
-        if (Boolean.getBoolean("incari.jspi")) {
+        if (Boolean.getBoolean("eaglercraft.jspi")) {
             hasAsyncMethods = false;
             return;
         }

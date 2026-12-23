@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: incari-client <335801235+incari-client@users.noreply.github.com>
+Date: Fri, 2 Oct 2026 15:15:39 -0400
+Subject: [PATCH] gui: Keep the HUD in a texture between refreshes
+
+
+diff --git a/src/main/java/net/minecraft/client/gui/Gui.java b/src/main/java/net/minecraft/client/gui/Gui.java
+index 42a2e8b9c17c28cbc50ed88b883c8d1b28334fc0..544793bb43c69232e2d47d701878ed35845eb7d9 100644
+--- a/src/main/java/net/minecraft/client/gui/Gui.java
++++ b/src/main/java/net/minecraft/client/gui/Gui.java
+@@ -149,2 +149,5 @@
+         this.guiRenderState.reset();
++        // Eaglercraft start: the HUD kept in a texture between refreshes (ADR 0030)
++        eaglercraft.client.gui.HudCache.beginFrame(shouldRenderLevel && this.overlay == null && this.screen == null);
++        // Eaglercraft end
+         GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(this.minecraft, this.guiRenderState, xMouse, yMouse);
+@@ -189,2 +192,9 @@
+ 
++        // Eaglercraft start: the HUD kept in a texture between refreshes (ADR 0030)
++        if (eaglercraft.client.gui.HudCache.reusing()) {
++            profiler.pop();
++            graphics.applyCursor(this.minecraft.getWindow());
++            return;
++        }
++        // Eaglercraft end
+         if (shouldRenderLevel) {
+diff --git a/src/main/java/net/minecraft/client/gui/Hud.java b/src/main/java/net/minecraft/client/gui/Hud.java
+index abfdcd3821b4380cfa7dbbf0c3891e83a79852d9..fa42bfd742dd8cf38b866f8c1484eaac9967af3f 100644
+--- a/src/main/java/net/minecraft/client/gui/Hud.java
++++ b/src/main/java/net/minecraft/client/gui/Hud.java
+@@ -225,2 +225,5 @@
+                 graphics.nextStratum();
++                // Eaglercraft start: the HUD kept in a texture between refreshes (ADR 0030)
++                if (eaglercraft.client.gui.HudCache.split(this.minecraft.gameRenderer.gameRenderState().guiRenderState)) return;
++                // Eaglercraft end
+                 this.extractHotbarAndDecorations(graphics, deltaTracker);
+diff --git a/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
+index 31771b85e536090eae4ee8adc8b09118bca8e443..7061319d069f3b3b8899b0609c8092c8c83859a4 100644
+--- a/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
++++ b/src/main/java/net/minecraft/client/gui/render/GuiRenderer.java
+@@ -131,2 +131,5 @@
+         this.draw();
++        // Eaglercraft start: the HUD kept in a texture between refreshes (ADR 0030)
++        eaglercraft.client.gui.HudCache.composite();
++        // Eaglercraft end
+         profiler.popPush("endFrame");
+@@ -198,2 +201,8 @@
+ 
++            // Eaglercraft start: the HUD above the crosshair goes into its texture, not after a blur (ADR 0030)
++            if (eaglercraft.client.gui.HudCache.divided()) {
++                if (this.draws.size() > this.firstDrawIndexAfterBlur) this.executeDrawRange(() -> "Eaglercraft HUD", eaglercraft.client.gui.HudCache.target(), dynamicTransforms, this.firstDrawIndexAfterBlur, this.draws.size());
++                return;
++            }
++            // Eaglercraft end
+             if (this.draws.size() > this.firstDrawIndexAfterBlur) {

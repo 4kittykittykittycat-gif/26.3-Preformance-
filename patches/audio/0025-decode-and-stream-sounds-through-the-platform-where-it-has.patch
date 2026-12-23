@@ -6,20 +6,20 @@ Subject: [PATCH] audio: Decode and stream sounds through the platform where it
 
 
 diff --git a/src/main/java/net/minecraft/client/sounds/SoundBufferLibrary.java b/src/main/java/net/minecraft/client/sounds/SoundBufferLibrary.java
-index 30fcc733ef0bbbb1e330635871228a906b632408..13ab5585b5d73bddab0be81b1a56275e0fd3136f 100644
+index 30fcc733ef0bbbb1e330635871228a906b632408..6edd6ad8161a7cc85712989463b56809ab2a1f52 100644
 --- a/src/main/java/net/minecraft/client/sounds/SoundBufferLibrary.java
 +++ b/src/main/java/net/minecraft/client/sounds/SoundBufferLibrary.java
 @@ -26,2 +26,6 @@
      public CompletableFuture<SoundBuffer> getCompleteBuffer(final Identifier location) {
-+        // Incari start: the platform may decode sounds itself (the browser: natively, off the page's thread)
-+        CompletableFuture<SoundBuffer> platformDecoded = incari.client.audio.PlatformSoundLoading.completeBuffer(this.cache, this.resourceManager, location);
++        // Eaglercraft start: the platform may decode sounds itself (the browser: natively, off the page's thread)
++        CompletableFuture<SoundBuffer> platformDecoded = eaglercraft.client.audio.PlatformSoundLoading.completeBuffer(this.cache, this.resourceManager, location);
 +        if (platformDecoded != null) return platformDecoded;
-+        // Incari end
++        // Eaglercraft end
          return this.cache.computeIfAbsent(location, l -> CompletableFuture.supplyAsync(() -> {
 @@ -40,2 +44,6 @@
      public CompletableFuture<AudioStream> getStream(final Identifier location, final boolean looping) {
-+        // Incari start: a device that streams compressed files gets the whole file (the browser plays it as media)
-+        CompletableFuture<AudioStream> platformStream = incari.client.audio.PlatformSoundLoading.stream(this.resourceManager, location, looping);
++        // Eaglercraft start: a device that streams compressed files gets the whole file (the browser plays it as media)
++        CompletableFuture<AudioStream> platformStream = eaglercraft.client.audio.PlatformSoundLoading.stream(this.resourceManager, location, looping);
 +        if (platformStream != null) return platformStream;
-+        // Incari end
++        // Eaglercraft end
          return CompletableFuture.supplyAsync(() -> {

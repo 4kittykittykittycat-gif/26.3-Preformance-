@@ -5,14 +5,14 @@ Subject: [PATCH] net: Resolve WebSocket addresses without DNS or SRV lookups
 
 
 diff --git a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
-index e02f8e45a9b5e9c4a995cef0b24a3e0267b55bc9..70f15022312422c2e14931ac1d38bd3bc4687d72 100644
+index e02f8e45a9b5e9c4a995cef0b24a3e0267b55bc9..2d6be7a04f1e0c135c85edbe11dca0c7e38fa431 100644
 --- a/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 +++ b/src/main/java/net/minecraft/client/multiplayer/resolver/ServerNameResolver.java
 @@ -21,2 +21,7 @@
      public Optional<ResolvedServerAddress> resolveAddress(final ServerAddress address) {
-+        // Incari start: a WebSocket address needs no DNS or SRV lookup
-+        if (incari.client.net.WebSocketConnections.isWebSocket(address)) {
-+            return incari.client.net.WebSocketConnections.resolve(address, this.addressCheck);
++        // Eaglercraft start: a WebSocket address needs no DNS or SRV lookup
++        if (eaglercraft.client.net.WebSocketConnections.isWebSocket(address)) {
++            return eaglercraft.client.net.WebSocketConnections.resolve(address, this.addressCheck);
 +        }
-+        // Incari end
++        // Eaglercraft end
          Optional<ResolvedServerAddress> resolvedAddress = this.resolver.resolve(address);

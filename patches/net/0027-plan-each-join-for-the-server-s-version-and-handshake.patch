@@ -5,12 +5,12 @@ Subject: [PATCH] net: Plan each join for the server's version and handshake
 
 
 diff --git a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
-index ee1325f73462eab62d4f8619b689d226dd624dc1..4626640c9473381233d6108bda1347490cf0d640 100644
+index ee1325f73462eab62d4f8619b689d226dd624dc1..e50120ffbe2171d254028c7455459fad5a2c7a22 100644
 --- a/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 +++ b/src/main/java/net/minecraft/client/gui/screens/ConnectScreen.java
 @@ -118,2 +118,5 @@
                      address = resolvedAddress.get();
-+                    // Incari start: work out the server's version (Via) and its handshake (Eagler)
-+                    incari.client.net.ServerConnections.prepare(server, hostAndPort);
-+                    // Incari end
++                    // Eaglercraft start: work out the server's version (Via) and its handshake (Eagler)
++                    eaglercraft.client.net.ServerConnections.prepare(server, hostAndPort);
++                    // Eaglercraft end
                      Connection pendingConnection;
