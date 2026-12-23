@@ -54,7 +54,21 @@ public final class PackDownloads {
         if (network.canOpenSockets()) {
             return HttpUtil.downloadFile(targetDir, url, headers, hashing, wanted, maxSize, proxy, listener);
         }
-        return download(targetDir, url.toString(), hashing, wanted, maxSize, listener, network::fetch);
+        return download(
+                targetDir, url.toString(), hashing, wanted, maxSize, listener, (at, max) -> overRelay(network, at, max));
+    }
+
+    /** The platform's fetch, but {@code http://} through the relay first: an https page can't load that itself. */
+    private static byte[] overRelay(PlatformNetwork network, String url, int maxBytes) throws IOException {
+        if (!url.regionMatches(true, 0, "http://", 0, 7)) {
+            return network.fetch(url, maxBytes);
+        }
+        RelayDownload.Answer answer = RelayDownload.get(network, url, maxBytes);
+        byte[] body = answer.body();
+        if (body != null) {
+            return body;
+        }
+        return network.fetch(java.util.Objects.requireNonNull(answer.movedTo()), maxBytes);
     }
 
     /**
