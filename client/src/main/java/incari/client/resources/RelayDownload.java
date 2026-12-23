@@ -82,7 +82,8 @@ final class RelayDownload {
         try {
             return parse(exchange.result.get(TIMEOUT_SECONDS, TimeUnit.SECONDS), maxBytes);
         } catch (ExecutionException e) {
-            throw new IOException("Couldn't fetch " + url + ": " + e.getCause().getMessage(), e);
+            Throwable cause = e.getCause();
+            throw new IOException("Couldn't fetch " + url + ": " + (cause == null ? e : cause).getMessage(), e);
         } catch (TimeoutException e) {
             throw new IOException(url + " took too long", e);
         } catch (InterruptedException e) {
