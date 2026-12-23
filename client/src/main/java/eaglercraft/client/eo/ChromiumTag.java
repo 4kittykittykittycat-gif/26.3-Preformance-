@@ -24,6 +24,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -152,7 +153,7 @@ public final class ChromiumTag {
         Minecraft minecraft = Minecraft.getInstance();
         if (state.nameTag == null
                 && player instanceof LocalPlayer
-                && player.equals(minecraft.getCameraEntity())
+                && isCamera(minecraft, player)
                 && !minecraft.options.getCameraType().isFirstPerson()
                 && !minecraft.gui.hud.isHidden()
                 && !player.isInvisible()
@@ -167,6 +168,11 @@ public final class ChromiumTag {
         if (state.nameTag != null) {
             state.nameTag = before(player.getGameProfile().name(), state.nameTag);
         }
+    }
+
+    private static boolean isCamera(Minecraft minecraft, Player player) {
+        Entity camera = minecraft.getCameraEntity();
+        return camera != null && camera.equals(player);
     }
 
     /** {@code ChatComponent.addMessage}: a chat line with the logo before it when who sent it has one. */
@@ -285,8 +291,13 @@ public final class ChromiumTag {
         for (int i = from; i < to; i++) {
             char c = line.charAt(i);
             // From the arrows to the dingbats: every arrow and pointer chat formats use.
-            if (c == ':' || c == '>' || c == '\u00bb' || c == '\u203a' || c >= '\u2190' && c <= '\u21ff'
-                    || c >= '\u2794' && c <= '\u27be' || c >= '\u25b6' && c <= '\u25ba') {
+            if (c == ':'
+                    || c == '>'
+                    || c == '\u00bb'
+                    || c == '\u203a'
+                    || (c >= '\u2190' && c <= '\u21ff')
+                    || (c >= '\u2794' && c <= '\u27be')
+                    || (c >= '\u25b6' && c <= '\u25ba')) {
                 return true;
             }
         }

@@ -275,7 +275,6 @@ public final class Window implements AutoCloseable {
 
     // --- Icon ---
 
-    /** Eaglercraft's icon in each size the window can pick from (tools/icon), in the Eaglercraft pack. */
     /** Shows the game's icon: {@code iconSet} of {@code resources}. */
     public void setIcon(final PackMetadataResources resources, final IconSet iconSet) throws IOException {
         List<IoSupplier<InputStream>> icons;
