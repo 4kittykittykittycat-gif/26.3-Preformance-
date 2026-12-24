@@ -50,7 +50,7 @@ them outside fullscreen.
 
 ## Setting up what checks need
 
-**Assets:** `./incari assets` once. The dev server serves them from `work/cache/assets`.
+**Assets:** `./eaglercraft assets` once. The dev server serves them from `work/cache/assets`.
 
 **Server** (`server-join`, `screenshot`, `soak`, `audio-positional`): a vanilla 26.3 server behind
 `tools/wsbridge`, with RCON, played as `IncariWeb`. The jar is Mojang's: keep it in `run/` (ignored),

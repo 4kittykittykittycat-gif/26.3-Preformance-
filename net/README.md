@@ -27,7 +27,7 @@ Version translation is `:via`'s job.
 
 ## Invariants
 
-- **No game types**, only `platform-api` and Netty (`BoundaryTest`). `client`'s `incari.client.net`
+- **No game types**, only `platform-api` and Netty (`BoundaryTest`). `client`'s `eaglercraft.client.net`
   is the game-facing half.
 - **The game's handler names survive**, so everything added relative to "splitter" and
   "prepender" works on both transports.

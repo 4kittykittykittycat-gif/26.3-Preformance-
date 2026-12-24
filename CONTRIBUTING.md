@@ -19,11 +19,11 @@ These keep the project safe from takedowns. CI enforces what it can.
 Needs JDK 25+, git and Node 24+.
 
 ```sh
-./incari setup      # download 26.3, decompile, patch into work/client; installs the pre-commit hook
+./eaglercraft setup      # download 26.3, decompile, patch into work/client; installs the pre-commit hook
 npm ci              # TypeScript tooling
 ```
 
-Every `./incari` command: [`tools/build/README.md`](tools/build/README.md). Where things are:
+Every `./eaglercraft` command: [`tools/build/README.md`](tools/build/README.md). Where things are:
 [`ARCHITECTURE.md`](ARCHITECTURE.md). Why things are as they are: [`docs/adr/`](docs/adr/README.md).
 For larger changes, open a discussion or write an ADR first.
 
@@ -34,7 +34,7 @@ cd work/client
 # edit, then commit one change per commit; the subject prefix becomes the folder under patches/
 git commit -am "render: Route section compile to the mesher"
 cd ../..
-./incari rebuild    # writes patches/render/NNNN-route-section-compile-to-the-mesher.patch
+./eaglercraft rebuild    # writes patches/render/NNNN-route-section-compile-to-the-mesher.patch
 ```
 
 Then commit the changed `patches/` files in this repo. Never edit patch files by hand.
@@ -52,8 +52,8 @@ Then commit the changed `patches/` files in this repo. Never edit patch files by
 ```sh
 ./gradlew check              # format, Error Prone, NullAway, boundaries, tests, client build
 npm run check                # TypeScript: types, lint, format, tests
-./incari rebuild --check     # patches/ matches your work/client commits
-./incari copycheck           # nothing copied from the game
+./eaglercraft rebuild --check     # patches/ matches your work/client commits
+./eaglercraft copycheck           # nothing copied from the game
 ```
 
 `./gradlew spotlessApply` and `npm run format` fix formatting. A maintainer must review changes to
@@ -78,4 +78,4 @@ CI rejects commits without a sign-off.
 | `INCARI_RCON_PASSWORD` | Smoke tests that drive a local server over RCON |
 | `INCARI_ONLINE_URL` | Which service `tools/onlinedev/peer.mjs` talks to |
 | `INCARI_BENCH`, `INCARI_BENCH_OFF` | Turn on `TerrainStepBench` and pick what it compares |
-| `INCARI_BUILD_OPTS`, `INCARI_SURVEY_OPTS`, `INCARI_COPYCHECK_OPTS` | JVM options for the `./incari` tools |
+| `INCARI_BUILD_OPTS`, `INCARI_SURVEY_OPTS`, `INCARI_COPYCHECK_OPTS` | JVM options for the `./eaglercraft` tools |

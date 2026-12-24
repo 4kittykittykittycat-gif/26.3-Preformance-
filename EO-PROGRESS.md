@@ -1,6 +1,6 @@
 # Eaglercraft Online 26.3 WASM: progress and bugs
 
-Branch `chromium-v1`. The build is encrypted (tools/ci/build-cert.txt). Not published anywhere: Incari's okay is missing.
+Branch `chromium-v1`. The build is encrypted (tools/ci/build-cert.txt). Not published anywhere: the okay of Incari, whose GPL client this is made from, is missing.
 Statuses: **tested** (seen in the finished build), **only compiled**, **not done**.
 
 ## Bugs
@@ -26,6 +26,26 @@ Statuses: **tested** (seen in the finished build), **only compiled**, **not done
 | W-017 | tested | A server's resource pack on `http://` never downloads | A page on https may not load it. It now comes through the region's relay (`RelayDownload`); `https://` packs still need a host that allows other sites | 34557eb: a pack on http:// loads after "Yes" |
 | W-018 | tested | Storage full: chunks are not saved and nobody says so; "Saving world" stays for minutes | Every chunk that failed wrote three error reports. Now one line, the "Saving failed" notice, and the chunk is tried again with the next save (`WorkerServer.reportChunkSaveFailure`) | ca45356: the notice appears, leaving takes 15 s instead of 3 minutes, the world opens again |
 | W-019 | tested | Sound goes on when the tab is in the background | Quiet while the tab is out of sight (`AudioJs`) | ca45356: sound stops and comes back |
+| W-020 | tested | Chromium tag missing: chat formats like `name ➜ hi`, a colour on every letter, nicknames, singleplayer, and every game opened without a signed-in launcher account | The sender is the first player here in the line, by a clickable name or by its words, with all colours removed (`ChromiumTag.sender`, with tests). The own name always has the logo, in the colour the account server gave last; it shows over the head in F5, and the tab list opens in singleplayer | 445f48e: seven formats, three lines without a logo, tab list, F5, none in the inventory, realm: red, gray, pink |
+
+## The base client is gone (2026-12-23, asked for by maz_35)
+Gone: all modules and their settings, the module menu (Right Shift), profiler (F9), recorder (F8), emotes, cosmetics, chat, accounts, usage counts,
+update notices, replays, the look with its fonts, the snowy loading page, Reconnect / Auto Reconnect / Details on the disconnect screen, the icon
+row in the pause menu, the resource pack entry, the brand. The code, files, console lines, storage and download names are `eaglercraft` now.
+The page shows the game's own red loading screen from the first picture, with one bar for the page's and the game's loading.
+Kept because the GPL asks for it: `LICENSE.txt` beside the build and the last entry of Credits & Attribution > Open Source.
+Saved worlds, settings, skins and sign-ins move from the old folder at the first start (`moveFolder` in storage-worker.js); a move that is cut off
+goes on next time, and nothing is saved before it is complete. `app-desktop` (the old project's development app) was not carried over and does not compile.
+
+| Checked in 445f48e (`boot.js` and `sw.js` are newer: see the commit after it) | Result |
+|---|---|
+| The old name in the build | only in LICENSE.txt and that one entry; 0 lines in the console |
+| Old version, then this one, in the same browser | world, name and settings there; old folder and downloads gone |
+| Right Shift, G, F8, F9 | nothing |
+| Every settings page, all key binds, pause menu in a world and on a server | no gaps, nothing left over |
+| Mouse tests M1 to M8, M10, M12, M13 | passed |
+| Online-mode server | 10 of 10, chat both ways, leaving, kick reason |
+| Realm, blocks placed, page reloaded | kept |
 
 ## Common bugs, checked in b08b286 (26.3 WASM)
 Keyboard: no key reaches the page (F1, F3, F5, Tab, Space, Backspace, arrows, /), copy and paste with the outside, accents and other

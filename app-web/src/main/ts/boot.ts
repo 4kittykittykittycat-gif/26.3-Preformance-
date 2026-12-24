@@ -217,7 +217,9 @@ async function registerWorker(manifest: BuildManifest): Promise<void> {
     return;
   }
   try {
-    await workers.register("sw.js", { type: "module", scope: "./" });
+    const registration = await workers.register("sw.js", { type: "module", scope: "./" });
+    // Now, not when the browser next thinks of it: an older build's worker would keep that build's downloads.
+    registration.update().catch(() => undefined);
     await Promise.race([workers.ready, new Promise((resolve) => setTimeout(resolve, 3000))]);
     if (workers.controller !== null && manifest.files.length > 0) {
       workers.controller.postMessage({ type: "build", keep: manifest.files.map((f) => versioned(manifest, f.path)) });

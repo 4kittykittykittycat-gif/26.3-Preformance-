@@ -5,8 +5,8 @@ from the decompiled tree is easy to do by accident, for people and agents. This 
 half of "write it fresh"; review is the other half.
 
 ```sh
-./incari copycheck                 # after ./incari setup, ~10 seconds; CI runs it too
-./incari copycheck --window=40     # stricter, for spot checks
+./eaglercraft copycheck                 # after ./eaglercraft setup, ~10 seconds; CI runs it too
+./eaglercraft copycheck --window=40     # stricter, for spot checks
 ```
 
 `JavaTokens` lexes, `WindowIndex` hashes every 60-token window of the game, `CopyCheck` reports

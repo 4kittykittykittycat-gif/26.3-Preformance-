@@ -5,7 +5,7 @@ debugger and profiler before browser problems get in the way. `DesktopMain` inst
 and graphics backends, then starts the game's own `Main`.
 
 ```sh
-./incari assets                              # once (~480 MB)
+./eaglercraft assets                              # once (~480 MB)
 ./gradlew :app-desktop:run                   # play offline in run/; -Pincari.username=<name> skips Edit Profile
 ```
 

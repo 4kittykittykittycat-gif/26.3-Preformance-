@@ -59,7 +59,7 @@ Incari's half with the same gates as every other module. Put logic in the strict
 
 ## The vendor tree
 
-The repo never contains Mojang code ([ADR 0001](docs/adr/0001-patch-only-repo.md)). `./incari setup`
+The repo never contains Mojang code ([ADR 0001](docs/adr/0001-patch-only-repo.md)). `./eaglercraft setup`
 downloads the pinned jar, decompiles it with Vineflower, and builds `work/client`: a git repo of the
 vendor commit, then `patches/classes.txt`, then one commit per patch.
 

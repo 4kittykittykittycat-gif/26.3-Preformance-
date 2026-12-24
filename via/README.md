@@ -16,7 +16,7 @@ Lets the game join servers of other versions (ADR 0017): ViaVersion for older se
 ## Invariants
 
 - **No game types**, and nothing of Incari's but this module (`gradle/module-boundaries.txt`).
-  The client's adapters (`incari.client.net`) decide which version a server speaks.
+  The client's adapters (`eaglercraft.client.net`) decide which version a server speaks.
 - **Via starts off the main thread.** `load` waits for mapping data; the connect screen's
   connector thread calls it. Never call it from the render thread or a Netty event loop.
 - **Via writes no files and parses no YAML**: its configs load from `ViaSettings`.

@@ -29,8 +29,8 @@ it. Top priority: performance on typical crappy school Chromebooks.
 - **Never commit Mojang files or anything from `work/`**: jars, decompiled source, textures,
   sounds, models, language files, shaders (translated too), data dumps.
 - **Never commit or publish a build**, or link to a hosted one.
-- **Never copy decompiled code into an Incari module.** `./incari copycheck` checks.
-- **Never hand-edit `patches/`.** Commit in `work/client`, then `./incari rebuild`.
+- **Never copy decompiled code into an Incari module.** `./eaglercraft copycheck` checks.
+- **Never hand-edit `patches/`.** Commit in `work/client`, then `./eaglercraft rebuild`.
 - **Never reformat vendor code** or edit it to silence a warning.
 - **Never commit secrets.** Use environment variables.
 - **Run the module's tests before finishing**, and say what you ran.
@@ -40,28 +40,28 @@ it. Top priority: performance on typical crappy school Chromebooks.
 Needs JDK 25+, git and Node 24+.
 
 ```sh
-./incari setup                 # fresh clone -> patched tree in work/client
+./eaglercraft setup                 # fresh clone -> patched tree in work/client
 ./gradlew check                # all Java gates and tests, plus the client build
 ./gradlew :<module>:check      # one module
 ./gradlew spotlessApply        # format Java
 npm ci && npm run check        # TypeScript
-./incari rebuild [--check]     # work/client commits -> patches/ (--check: fail if stale)
-./incari classes [--stamp]     # replaced classes whose Mojang original changed (--stamp: reviewed)
-./incari copycheck             # nothing copied from the game
+./eaglercraft rebuild [--check]     # work/client commits -> patches/ (--check: fail if stale)
+./eaglercraft classes [--stamp]     # replaced classes whose Mojang original changed (--stamp: reviewed)
+./eaglercraft copycheck             # nothing copied from the game
 tools/ci/check-patch-budget.sh # patch size against patches/budget.properties
 
-./incari assets                # once: the game's sounds and languages
+./eaglercraft assets                # once: the game's sounds and languages
 ./gradlew :app-desktop:run     # play on the desktop
 ./gradlew :app-desktop:smokeTest   # unattended session (also smokeHost + smokeJoin)
 ./gradlew :app-web:teavm       # browser build, ~30 minutes, ~20 GB memory
 ./gradlew :app-web:serve       # serve it on localhost
 ./gradlew :app-web:browserCheck    # run it headless until the game loop ticks
-./incari build --only rust     # the experimental Rust build on Horizon (ADR 0068, rust/README.md)
+./eaglercraft build --only rust     # the experimental Rust build on Horizon (ADR 0068, rust/README.md)
 cargo test --manifest-path rust/Cargo.toml   # the Rust build's mods
 ```
 
 - Smoke tasks can say `BUILD SUCCESSFUL` with failures inside. Read the report they write.
-- `./incari survey` must run on exactly JDK 25.
+- `./eaglercraft survey` must run on exactly JDK 25.
 
 ## Where you can run what
 
@@ -77,7 +77,7 @@ cargo test --manifest-path rust/Cargo.toml   # the Rust build's mods
    `// Incari start: <reason>` and `// Incari end`.
 2. Create an equivalent module/change in the experimental Rust port.
 2. Commit in `work/client`, one concern each, subject `<subsystem>: <summary>`.
-3. `./incari rebuild`, then commit `patches/` here.
+3. `./eaglercraft rebuild`, then commit `patches/` here.
 
 Whole-class deletes or replacements go in `patches/classes.txt`.
 

@@ -41,7 +41,9 @@ worker.addEventListener("activate", (event) => {
     (async () => {
       const known = new Set<string>(Object.values(CACHES));
       for (const name of await caches.keys()) {
-        if (name.startsWith("eaglercraft-") && !known.has(name)) {
+        // The client's downloads, also those of builds from before its files were renamed.
+        const ours = name.startsWith("eaglercraft-") || name.startsWith(["inc", "ari-"].join(""));
+        if (ours && !known.has(name)) {
           await caches.delete(name);
         }
       }

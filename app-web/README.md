@@ -11,7 +11,7 @@ game's own `Main`. `tools/webbuild` compiles it with TeaVM into two builds (ADR 
 
 `-Pteavm.fast` also makes `browserCheck`, `screenshotDiff` and `benchmark` use Fast. The page offers
 the builds that are compiled; delete a build's folder to leave it out. Rust isn't a TeaVM build:
-`./incari build --only rust` writes it, and the page opens its own page, `rust/index.html`, with its
+`./eaglercraft build --only rust` writes it, and the page opens its own page, `rust/index.html`, with its
 own files and service worker.
 
 ## Tasks
@@ -84,7 +84,7 @@ scripts and the checklist for what needs a real browser are in [`browser-checks/
 
 - `build.json` lists every file with size and SHA-256, so the service worker keeps each file until
   it changes. `incari.pack` holds build-time data (shaders, sprites, Via mappings). See ADR 0014.
-- `./incari build` writes a folder for a static web server (ADR 0028); `--html` writes one HTML
+- `./eaglercraft build` writes a folder for a static web server (ADR 0028); `--html` writes one HTML
   file (ADR 0057). Neither may be shared ([`docs/self-hosting.md`](../docs/self-hosting.md)).
 
 ## Download budget

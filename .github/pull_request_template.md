@@ -18,7 +18,7 @@
 ## Checklist
 
 - [ ] `./gradlew check` and `npm run check` pass locally
-- [ ] `./incari rebuild --check` and `./incari copycheck` pass (if Java or patches changed)
+- [ ] `./eaglercraft rebuild --check` and `./eaglercraft copycheck` pass (if Java or patches changed)
 - [ ] Patches are one- or two-line hooks into Incari modules, marked `// Incari start: <reason>` / `// Incari end`
 - [ ] No Mojang content, builds or links to playable builds; nothing copied from the decompiled game
 - [ ] Tests cover the change, and the module README still describes it

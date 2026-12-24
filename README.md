@@ -40,27 +40,27 @@ You need JDK 25 or newer, git, Node 24 or newer, and network access to Mojang's 
 Maven Central. Compiling the browser build needs about 20 GB of free memory.
 
 ```sh
-./incari setup                    # download 26.3, decompile it, apply the patches into work/client
+./eaglercraft setup                    # download 26.3, decompile it, apply the patches into work/client
 npm ci                            # the TypeScript tooling
 
-./incari assets                   # once: the game's sounds and languages (~480 MB)
+./eaglercraft assets                   # once: the game's sounds and languages (~480 MB)
 ./gradlew :app-desktop:run        # play on the desktop runtime, for debugging
 
 ./gradlew :app-web:teavm          # compile the browser build (about ten minutes)
 ./gradlew :app-web:serve          # serve it on http://localhost:8080/
 
-./incari build                    # both release builds as one folder for your own web server
+./eaglercraft build                    # both release builds as one folder for your own web server
 ```
 
 Then read [`ARCHITECTURE.md`](ARCHITECTURE.md) for how the pieces fit,
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for the patch workflow and the checks, and
-[`tools/build/README.md`](tools/build/README.md) for every `./incari` command.
+[`tools/build/README.md`](tools/build/README.md) for every `./eaglercraft` command.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `incari`, `incari.cmd`, `incari.properties` | The build CLI's launcher, the pinned Minecraft version, and Incari's version and defaults |
+| `incari`, `incari.cmd`, `eaglercraft.properties` | The build CLI's launcher, the pinned Minecraft version, and Incari's version and defaults |
 | `patches/` | Incari's changes to the game, as patch files plus a class manifest |
 | `client/` | Builds the game from `work/client`, plus the Incari code its patches call |
 | `platform-api/`, `platform-desktop/`, `platform-web/` | The platform layer the game runs on: window, input, audio, files, threads, networking |

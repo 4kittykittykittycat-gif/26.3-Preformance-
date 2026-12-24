@@ -6,9 +6,9 @@ triaged as **stub**, **shim**, **rewrite** or **delete** into
 [`docs/port-backlog.md`](../../docs/port-backlog.md). `tools/webbuild` uses the same rules.
 
 ```sh
-./incari fetch                                              # once
-JAVA_HOME=<JDK 25> ./incari survey                          # about a minute
-JAVA_HOME=<JDK 25> ./incari survey --reclassify             # re-triage the last run, seconds
+./eaglercraft fetch                                              # once
+JAVA_HOME=<JDK 25> ./eaglercraft survey                          # about a minute
+JAVA_HOME=<JDK 25> ./eaglercraft survey --reclassify             # re-triage the last run, seconds
 ```
 
 `INCARI_SURVEY_OPTS=-Xmx20g` raises the heap (default 12 GB).

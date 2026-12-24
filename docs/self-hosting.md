@@ -1,6 +1,6 @@
 # Building Incari for a web server
 
-`./incari build` turns a set-up checkout into one folder any static web server can serve, or one
+`./eaglercraft build` turns a set-up checkout into one folder any static web server can serve, or one
 HTML file that plays from disk.
 
 ## Don't share builds
@@ -20,13 +20,13 @@ Incari isn't affiliated with Mojang or Microsoft. Everyone who plays needs to ow
 
 ## Making the folder
 
-Needs `./incari setup` (JDK 25, git, Node 24) and about 20 GB of free memory.
+Needs `./eaglercraft setup` (JDK 25, git, Node 24) and about 20 GB of free memory.
 
 ```sh
-./incari build                    # Fast and Compatible into dist/web/ (git-ignored)
-./incari build --out ~/incari-web # anywhere outside the checkout
-./incari build --only fast        # one compile; Safari and older browsers can't play
-./incari build --no-sounds        # no asset index (~460 MB less): silent, English only
+./eaglercraft build                    # Fast and Compatible into dist/web/ (git-ignored)
+./eaglercraft build --out ~/incari-web # anywhere outside the checkout
+./eaglercraft build --only fast        # one compile; Safari and older browsers can't play
+./eaglercraft build --no-sounds        # no asset index (~460 MB less): silent, English only
 ```
 
 | Build | Needs | Notes |
@@ -57,8 +57,8 @@ replace the development ones in `app-web/build/`.
 
 ## Defaults to check
 
-A build talks to a few services by default. Change them in `incari.properties` (or with the Gradle
-property named) before `./incari build` if they aren't what you want:
+A build talks to a few services by default. Change them in `eaglercraft.properties` (or with the Gradle
+property named) before `./eaglercraft build` if they aren't what you want:
 
 | Default | Setting | What it does |
 | --- | --- | --- |
@@ -91,9 +91,9 @@ can only open `wss://` addresses.
 ## One HTML file
 
 ```sh
-./incari build --html                         # both builds: dist/incari.html, 133 MB
-./incari build --html --only fast             # Fast only, smaller
-./incari build --html --out ~/incari.html
+./eaglercraft build --html                         # both builds: dist/incari.html, 133 MB
+./eaglercraft build --html --only fast             # Fast only, smaller
+./eaglercraft build --html --out ~/incari.html
 ```
 
 Plays when opened from disk, no server needed (ADR 0057). Same rules: never share it; the file says

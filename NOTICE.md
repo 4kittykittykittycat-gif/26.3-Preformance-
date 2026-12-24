@@ -21,7 +21,7 @@ from Mojang on your machine.
 
 ## In a build
 
-A build (`./incari build`) also contains, fetched at build time:
+A build (`./eaglercraft build`) also contains, fetched at build time:
 
 | What | Licence |
 | --- | --- |
