@@ -46,6 +46,7 @@ goes on next time, and nothing is saved before it is complete. `app-desktop` (th
 | Mouse tests M1 to M8, M10, M12, M13 | passed |
 | Online-mode server | 10 of 10, chat both ways, leaving, kick reason |
 | Realm, blocks placed, page reloaded | kept |
+| Play test, 22.6 minutes: travel, settings pages, Nether, End, mobs, save and open again | 0 errors, 0 deaths, 0 lines with the old name |
 
 ## Common bugs, checked in b08b286 (26.3 WASM)
 Keyboard: no key reaches the page (F1, F3, F5, Tab, Space, Backspace, arrows, /), copy and paste with the outside, accents and other
