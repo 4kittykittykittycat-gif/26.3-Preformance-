@@ -71,3 +71,8 @@ In 34557eb: blocked storage (says before the world list that worlds won't be sav
 
 Not repeated in ca45356 (passed in d986b4a, see above): sign-in, the 9 Realms points, M1 to M10, M12, M13. Realm login with a Rust guest: 34557eb.
 Not tested: 10 minutes in the background, sound by ear, a real graphics card, guests from older versions.
+
+## One HTML file (24 Dec)
+
+`SingleFile` packs the folder into one page: 5,045 files, 108 MB, all effects as smaller sounds, no music or discs. The packed page couldn't load `eo.js` from the disk (no accounts, no tag); `offline.ts` now starts it from the embedded files, before `boot.js`.
+Tested from `file://` with fake accounts and a local hub: start, new worlds, save and restart of the browser, tab closed without saving, tag, realm between two copies, sign-in, 10 of 10 online joins, kick, mouse tests, Nether, End, all settings pages, 14.6 minutes of play with 0 errors. Not tested: sound by ear, a real graphics card.

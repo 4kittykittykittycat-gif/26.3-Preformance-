@@ -41,14 +41,16 @@ public final class SingleFile {
     private static final String NOTICE = SIGNATURE + """
 
             DO NOT SHARE, UPLOAD OR PUBLISH THIS FILE.
-            It contains Minecraft's code and files, which Mojang doesn't allow redistributing. The Eaglercraft
-            project never publishes builds and gives nobody permission to. It is for your own use, on
-            your own machine; see docs/self-hosting.md. Eaglercraft is not affiliated with or endorsed by
-            Mojang or Microsoft. -->
+            It contains Minecraft's code and files, which Mojang doesn't allow redistributing. Not
+            affiliated with or endorsed by Mojang or Microsoft. The open source software in it and its
+            licences: Options, Credits & Attribution, Open Source. -->
             """;
 
     /** The line in {@code index.html} the inline loader replaces. */
     private static final String BOOT = "<script type=\"module\" src=\"boot.js\"></script>";
+
+    /** The page's other module, which the inline loader starts too ({@code PAGE_MODULES} in offline.ts). */
+    private static final String ONLINE = "  <script type=\"module\" src=\"eo.js\"></script>\n";
 
     /** The folder's files that don't go in: the server's, and the service worker's. */
     private static final List<String> LEFT_OUT =
@@ -99,7 +101,7 @@ public final class SingleFile {
             throw new CliException(folder + " isn't a folder ./eaglercraft build wrote");
         }
         requireReplaceable(out);
-        String page = Files.readString(folder.resolve("index.html"));
+        String page = Files.readString(folder.resolve("index.html")).replace(ONLINE, "");
         if (!page.contains(BOOT)) {
             throw new CliException("index.html has no " + BOOT + " for the inline loader to replace");
         }

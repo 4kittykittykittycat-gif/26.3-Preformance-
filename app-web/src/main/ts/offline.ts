@@ -369,7 +369,7 @@ export function pageBase(href: string): string {
 }
 
 /**
- * The page's side: installs the shim over the embedded files and starts `boot.js`. The scripts are
+ * The page's side: installs the shim over the embedded files and starts the page's modules. The scripts are
  * decoded first (workers and `importScripts` need them at once); the rest when first fetched, so
  * the build the player doesn't pick and the languages they don't use are never decoded.
  */
@@ -401,11 +401,20 @@ export async function startPage(page: Window & FileScope, files: readonly Embedd
     },
     decodeLater,
   );
-  const boot = page.document.createElement("script");
-  boot.type = "module";
-  boot.src = await access.moduleUrl("boot.js");
-  page.document.body.append(boot);
+  // The page's own modules, in the order index.html has them: the game calls eo.js' functions.
+  for (const path of PAGE_MODULES) {
+    if (blobs[path] !== undefined) {
+      const module = page.document.createElement("script");
+      module.type = "module";
+      module.async = false;
+      module.src = await access.moduleUrl(path);
+      page.document.body.append(module);
+    }
+  }
 }
+
+/** The modules `index.html` starts, in order; `SingleFile` leaves their elements out. */
+const PAGE_MODULES = ["eo.js", "boot.js"];
 
 /** The embedded files in `document`, each element removed once its text is read. */
 export function embeddedFiles(document: Document): EmbeddedFile[] {
